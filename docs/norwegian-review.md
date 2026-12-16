@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 345 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 346 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -138,6 +138,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `study.findings` | Findings | Funn |
 | `study.finding` | {name}: {field} {value} {unit} | {name}: {field} {value} {unit} |
 | `study.table` | Table 1. Comparison | Tabell 1. Sammenligning |
+| `study.part` | Part {n} of {total} | Del {n} av {total} |
 | `study.figure` | Figure 1 | Figur 1 |
 | `study.warning` | {name}: {warning} | {name}: {warning} |
 | `study.source` | Model: J. H. Østmoe, National Budgeting Model. | Modell: J. H. Østmoe, National Budgeting Model. |

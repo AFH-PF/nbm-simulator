@@ -159,14 +159,30 @@ thead th .bad-mark { margin-left: auto; }
 .sheet h4 { margin: 1.25rem 0 .35rem; }
 .sheet .run, .sheet .meta, .sheet .src { color: #4d4d4d; margin: 0; }
 .sheet .src { margin-top: 1.25rem; border-top: 1px solid #ccc; padding-top: .5rem; }
-.sheet .mini { font-size: .72rem; }
-.sheet .mini th, .sheet .mini td { padding: .3rem .2rem; }
-.sheet .mini .n { white-space: normal; overflow-wrap: anywhere; }
+.sheet .mini { font-size: .72rem; table-layout: fixed; min-width: 28rem; }
+.sheet .mini caption { font-weight: 400; color: var(--muted); padding: .6rem 0 .1rem; }
+.sheet .mini thead td { width: 26%; }
+.sheet .mini th, .sheet .mini td { padding: .3rem .2rem; overflow-wrap: anywhere; }
+/* A number breaks at a space, or inside only if it is wider than its whole column. */
+.sheet .mini .n { white-space: normal; overflow-wrap: break-word; }
 .print-warn { border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-ink); padding: .4rem .6rem; }
+.sheet .finding { margin-top: .75rem; }
+.sheet .finding p { margin: 0; }
+.sheet .finding .print-warn { border-left-width: 5px; margin-top: .35rem; }
+.sheet .finding .print-warn p + p { margin-top: .2rem; }
+.sheet .figcap { margin: 0; font-weight: 600; }
+.sheet .bar-row { margin-top: .6rem; }
+.sheet .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: .75rem; margin-bottom: .2rem; }
+.sheet .bar-head > span { min-width: 0; overflow-wrap: anywhere; }
+.sheet .bar-row svg { display: block; overflow: visible; }
+.sheet .bar-row .bar { fill: var(--bar); }
+.sheet .bar-row.bad .bar { fill: var(--warn-line); }
+.sheet .bar-row .hatch { stroke: var(--warn-bg); stroke-width: 2.5; }
+.sheet .bar-row .zero { stroke: var(--ink); stroke-width: 1; }
 .foot { font-size: .75rem; color: var(--muted); padding: 1.5rem 1rem 2rem; text-align: center; }
 @media (forced-colors: active) {
   .seg label:has(input:checked), .screens label:has(input:checked) { outline: 2px solid; outline-offset: -4px; }
-  .chart .bar { fill: CanvasText; }
+  .chart .bar, .sheet .bar-row .bar { fill: CanvasText; }
 }
 @media print {
   @page { size: A4; margin: 14mm; }
@@ -174,6 +190,11 @@ thead th .bad-mark { margin-left: auto; }
   body:has(.sheet) *:not(:has(.sheet)):not(.sheet):not(.sheet *) { display: none !important; }
   body:has(.sheet) *:has(.sheet) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; max-width: none !important; min-height: 0 !important; background: #fff !important; }
   .sheet { max-width: none; border: 0; box-shadow: none; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* Nothing scrolls on paper: what did not fit would be left out. */
+  .sheet .scroll { overflow: visible; }
+  .sheet .mini { min-width: 0; }
+  /* A page may end between these, not inside them. */
+  .sheet .keep, .sheet .finding, .sheet .scroll, .sheet .bar-row { break-inside: avoid; }
 }
 
 /* ---- what the app adds to the mock-up ---- */

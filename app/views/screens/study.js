@@ -1,15 +1,64 @@
-import { chart } from '../chart.js';
+import { reportBars } from '../chart.js';
 import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, nameOf, num, reviewNote, svgLabel, tx, txWith, unitLabel,
+  badMark, cellRef, fieldName, fileError, header, inspector, label, num, reviewNote, tx, txWith, unit, unitLabel,
 } from '../parts.js';
 import { comparisonColumns } from './compare.js';
 
+/** Paradigms and Scenarios side by side in one table of the report. More do not fit across an A4 page. */
+export const COLUMNS_PER_TABLE = 4;
+
+/** What a reader must know about one item's results, to be printed directly under them. */
+function notes(ctx, column) {
+  const note = (title, text) => h('div', { class: 'print-warn' },
+    h('p', {}, h('span', { 'aria-hidden': 'true' }, '⚠'), ' ',
+      h('strong', {}, txWith(ctx, 'study.warning', { name: label(ctx, column.item), warning: title }))),
+    text && h('p', {}, text));
+  if (!column.run.ok) {
+    return note(tx(ctx, column.run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs'));
+  }
+  return column.codes.map((code) => note(tx(ctx, `warning.${code}.title`), tx(ctx, `warning.${code}.text`)));
+}
+
+function finding(ctx, column) {
+  const value = column.results.C46 ?? null;
+  return h('div', { class: 'finding' },
+    h('p', {}, txWith(ctx, 'study.finding', {
+      name: label(ctx, column.item),
+      field: tx(ctx, 'field.C46'),
+      value: num(ctx, 'C46', value),
+      unit: value === null ? '' : unitLabel(ctx, 'C46', column.paradigm),
+    })),
+    notes(ctx, column));
+}
+
+function tables(ctx, columns) {
+  const parts = [];
+  for (let i = 0; i < columns.length; i += COLUMNS_PER_TABLE) parts.push(columns.slice(i, i + COLUMNS_PER_TABLE));
+  return parts.map((part, n) => {
+    const which = parts.length > 1 && { n: n + 1, total: parts.length };
+    const name = [ctx.i18n.t('compare.table'), which && ctx.i18n.t('study.part', which)].filter(Boolean).join('. ');
+    return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': name },
+      h('table', { class: 'mini' },
+        which && h('caption', {}, tx(ctx, 'study.part', which)),
+        h('thead', {}, h('tr', {}, h('td'), part.map((column) => h('th', { scope: 'col', class: column.bad ? 'bad' : null },
+          label(ctx, column.item), column.bad && badMark(ctx))))),
+        h('tbody', {}, REPORT_ROWS.map((cell) => h('tr', {},
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, part[0].paradigm)),
+          part.map((column) => h('td', { class: column.bad ? 'bad' : null }, num(ctx, cell, column.results[cell] ?? null))))))));
+  });
+}
+
+/** A heading and the blocks under it. The heading is printed on the same page as the first block. */
+function section([first, ...rest], ...heading) {
+  return [h('div', { class: 'keep' }, heading, first), rest];
+}
+
+/** The report: the preview on the screen, and the only thing that is printed. */
 function sheet(ctx) {
   const excluded = ctx.state.study.excluded;
-  const all = comparisonColumns(ctx);
-  const columns = all.filter((column) => !excluded.includes(column.id));
+  const columns = comparisonColumns(ctx).filter((column) => !excluded.includes(column.id));
   const body = [
     h('p', { class: 'run' }, tx(ctx, 'app.name'), ' · ', tx(ctx, 'screen.study')),
     h('h3', {}, label(ctx, ctx.state.study)),
@@ -18,33 +67,15 @@ function sheet(ctx) {
   if (columns.length === 0) {
     body.push(h('p', {}, tx(ctx, 'study.empty')));
   } else {
-    body.push(
-      h('h4', {}, tx(ctx, 'study.findings')),
-      columns.map((column) => h('p', {}, txWith(ctx, 'study.finding', {
-        name: label(ctx, column.item),
-        field: tx(ctx, 'field.C46'),
-        value: num(ctx, 'C46', column.results.C46 ?? null),
-        unit: unitLabel(ctx, 'C46', column.paradigm),
-      }))));
+    body.push(section(columns.map((column) => finding(ctx, column)), h('h4', {}, tx(ctx, 'study.findings'))));
     if (!excluded.includes('comparison')) {
       body.push(
-        h('h4', {}, tx(ctx, 'study.table')),
-        h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
-          h('table', { class: 'mini' },
-            h('thead', {}, h('tr', {}, h('td'), columns.map((column) => h('th', { scope: 'col' },
-              label(ctx, column.item), column.bad && [' ', h('span', { 'aria-hidden': 'true' }, '⚠')])))),
-            h('tbody', {}, REPORT_ROWS.map((cell) => h('tr', {},
-              h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell)),
-              columns.map((column) => h('td', { class: column.bad ? 'bad' : null }, num(ctx, cell, column.results[cell] ?? null)))))))));
-    }
-    body.push(columns.flatMap((column) => column.codes.map((code) => h('p', { class: 'print-warn' },
-      h('span', { 'aria-hidden': 'true' }, '⚠'), ' ',
-      txWith(ctx, 'study.warning', { name: label(ctx, column.item), warning: tx(ctx, `warning.${code}.title`) })))));
-    if (!excluded.includes('comparison')) {
-      body.push(h('h4', {}, tx(ctx, 'study.figure')), chart(ctx, 'C46', columns[0].paradigm, columns.map((column) => ({
-        name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
-        value: column.results.C46 ?? null, bad: column.bad,
-      })), 'print'));
+        section(tables(ctx, columns), h('h4', {}, tx(ctx, 'study.table'))),
+        section(reportBars(ctx, 'C46', columns.map((column) => ({
+          label: label(ctx, column.item), value: column.results.C46 ?? null, bad: column.bad,
+        }))),
+        h('h4', {}, tx(ctx, 'study.figure')),
+        h('p', { class: 'figcap' }, fieldName(ctx, 'C46'), cellRef(ctx, 'C46'), ' ', unit(ctx, 'C46', columns[0].paradigm))));
     }
     const files = [...new Set(columns.map((column) => column.paradigm.workbook).filter(Boolean))];
     body.push(h('p', { class: 'src' }, tx(ctx, 'study.source'),

@@ -1,6 +1,6 @@
 # User guide
 
-*In progress (package 10). Covers what the app does as of package 8.*
+*In progress (package 10). Covers what the app does as of package 9.*
 
 The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text, the decimal sign and how digits are grouped. Neither changes any result.
 
@@ -69,7 +69,15 @@ Choose one input to vary, and give either a range (from, to, number of values) o
 Tick the Paradigms and Scenarios to put side by side. The table shows values, or differences from the first column. Results in base-year prices are not subtracted between Paradigms with different base years.
 
 ## 6. Study
-Choose what goes into the report and press **Print or save as PDF**.
+Tick what goes into the report under **Include in report**. **Print preview** shows the report, and nothing but what is ticked is in it.
+
+- Each ticked Paradigm and Scenario gets a finding with its unemployment rate. A warning about its results, or the reason it has no result, is printed directly under the finding.
+- **Comparison** adds a table and a figure of the ticked Paradigms and Scenarios. The table has four side by side, and continues in numbered parts if there are more.
+- You can choose between the Paradigms and Scenarios that are ticked on the Comparison screen. Tick one there first if it is missing.
+
+The numbers are the ones on the other screens, in the role and language you have chosen, so set those before you print.
+
+To print, press **Print or save as PDF**. Your browser's print dialog opens with the report on A4 pages. For a PDF file, choose **Save as PDF** as the printer (**Save to PDF** in Firefox). You do not need to turn on background graphics.
 
 **Save Study file** downloads `nbm-study.json`: your Paradigms, Scenarios, Comparison and what is ticked for the report. **Open Study file** opens such a file again, on this device or another, and replaces the Study you have open. A file that is damaged or has invalid values is refused and nothing changes.
 

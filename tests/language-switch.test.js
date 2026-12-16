@@ -95,6 +95,8 @@ const cases = {
   'Study, unreadable in the browser': { status: 'unreadable', ui: on('study') },
   'Study without the Comparison': { study: (s) => { s.study.excluded = ['comparison']; }, ui: on('study') },
   'Study with nothing included': { study: (s) => { s.study.excluded = [...s.comparison.columns]; }, ui: on('study') },
+  'Study, more columns than fit in one table': { study: withColumns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']), ui: on('study') },
+  'Study, a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; }, ui: on('study') },
 
   'Walkthrough, meet the economy': { ui: walkAt({ step: 0 }) },
   'Walkthrough, prediction': { ui: walkAt({ step: 1, prediction: 'down' }) },

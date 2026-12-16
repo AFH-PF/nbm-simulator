@@ -186,6 +186,7 @@
   "study.findings": {"text": "Funn", "source": null, "approved": false},
   "study.finding": {"text": "{name}: {field} {value} {unit}", "source": null, "approved": false},
   "study.table": {"text": "Tabell 1. Sammenligning", "source": null, "approved": false},
+  "study.part": {"text": "Del {n} av {total}", "source": null, "approved": false},
   "study.figure": {"text": "Figur 1", "source": null, "approved": false},
   "study.warning": {"text": "{name}: {warning}", "source": null, "approved": false},
   "study.source": {"text": "Modell: J. H. Østmoe, National Budgeting Model.", "source": null, "approved": false},
