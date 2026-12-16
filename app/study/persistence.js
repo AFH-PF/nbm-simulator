@@ -1,19 +1,159 @@
-// Saving, opening and importing. The views call only this interface, and show
-// each control as available or not from the `can` flags.
+// Saving, opening and importing. The views call only this interface.
 //
-// Package 4 implements it here, on top of `store.get()`, `store.replace()` and
-// `store.addParadigm()`. File contents are untrusted: validate them in this
-// module before they reach the store. Methods reject with an Error whose
-// message is a code; the views show their own translated text.
+// - The open Study is saved in the browser (localStorage) after every change,
+//   and restored the next time the app is opened.
+// - saveFile and openFile write and read the same state as a JSON file.
+// - importParadigm adds a Paradigm from a CSV file in NBM layout.
+//
+// Files and stored data are untrusted and are validated in full before they
+// reach the store. Methods reject with a FileError, whose code the views
+// translate. A file that is rejected changes nothing.
 
-export function createPersistence(/* store */) {
-  const unavailable = async () => {
-    throw new Error('not-available');
+import { readParadigmCsv } from './csv.js';
+import { FileError } from './file-error.js';
+import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
+
+export const STORAGE_KEY = 'nbm.study';
+export const MAX_STUDY_BYTES = 5 * 1024 * 1024;
+export const MAX_CSV_BYTES = 1024 * 1024;
+export const FILE_NAME = 'nbm-study.json';
+
+function browserStorage() {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null; // storage is blocked
+  }
+}
+
+function browserDownload(text, name) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url));
+}
+
+async function readText(file, extension, maxBytes, prefix) {
+  if (!file.name.toLowerCase().endsWith(extension)) throw new FileError(`${prefix}-file-type`);
+  if (file.size > maxBytes) throw new FileError(`${prefix}-too-large`);
+  try {
+    return await file.text();
+  } catch {
+    throw new FileError('file-unreadable');
+  }
+}
+
+/** A Paradigm's name from its file name: printable, and not too long. */
+export function nameFromFile(fileName) {
+  return fileName.replace(/\.csv$/i, '').replace(/\p{C}/gu, '').trim().slice(0, 200).trim();
+}
+
+/**
+ * @param {ReturnType<import('./store.js').createStore>} store
+ * @param {object} [env] replaced in tests
+ */
+export function createPersistence(store, {
+  storage = browserStorage(),
+  download = browserDownload,
+  events = globalThis.window ?? null,
+} = {}) {
+  // 'on': changes are saved in this browser. 'unavailable': the browser does not
+  // let us. 'unreadable': something is saved that we cannot read, and it is left
+  // untouched until a Study file is opened.
+  let status = storage ? 'on' : 'unavailable';
+  let last = null; // what we know is in storage
+  const listeners = new Set();
+  const setStatus = (next) => {
+    if (next === status) return;
+    status = next;
+    listeners.forEach((listener) => listener());
   };
+
+  function load(text) {
+    const state = parseStudy(text);
+    last = JSON.stringify(state);
+    store.replace(state);
+  }
+
+  function autosave() {
+    if (!storage || status === 'unreadable') return;
+    const text = JSON.stringify(store.get());
+    if (text === last) return;
+    try {
+      storage.setItem(STORAGE_KEY, text);
+      last = text;
+      setStatus('on');
+    } catch {
+      setStatus('unavailable');
+    }
+  }
+
+  if (storage) {
+    let saved = null;
+    try {
+      saved = storage.getItem(STORAGE_KEY);
+    } catch {
+      status = 'unavailable';
+    }
+    if (saved !== null) {
+      try {
+        load(saved);
+      } catch {
+        status = 'unreadable';
+      }
+    }
+  }
+  store.subscribe(autosave);
+
+  // Another tab saved the Study. Follow it, so this tab does not later
+  // overwrite that work with an older state.
+  events?.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY || event.newValue === null || event.newValue === last) return;
+    try {
+      load(event.newValue);
+      setStatus('on');
+    } catch {
+      // Written by something we do not understand. Stop saving over it.
+      setStatus('unreadable');
+    }
+  });
+
   return {
-    can: { save: false, open: false, importParadigm: false },
-    saveFile: unavailable, //       () => Promise<void>
-    openFile: unavailable, //       (File) => Promise<void>
-    importParadigm: unavailable, // (File) => Promise<void>
+    can: { save: true, open: true, importParadigm: true },
+
+    /** 'on', 'unavailable' or 'unreadable': whether changes are saved in this browser. */
+    status: () => status,
+
+    /** Called when `status()` changes. */
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+
+    async saveFile() {
+      const state = validateStudy(store.get()); // never write a file that would not reopen
+      download(`${JSON.stringify(state, null, 2)}\n`, FILE_NAME);
+    },
+
+    async openFile(file) {
+      const state = parseStudy(await readText(file, '.json', MAX_STUDY_BYTES, 'study'));
+      if (status === 'unreadable') setStatus('on'); // the person chose to replace it
+      store.replace(state);
+    },
+
+    /** @returns {Promise<string>} the id of the new Paradigm */
+    async importParadigm(file) {
+      const read = readParadigmCsv(await readText(file, '.csv', MAX_CSV_BYTES, 'csv'));
+      const state = store.get();
+      if (state.paradigms.length >= MAX_PARADIGMS) throw new FileError('too-many-paradigms');
+      const taken = new Set([...state.paradigms, ...state.scenarios].map((item) => item.id));
+      let n = 1;
+      while (taken.has(`P${n}`)) n += 1;
+      const id = `P${n}`;
+      store.addParadigm({ id, name: nameFromFile(file.name) || id, ...read });
+      return id;
+    },
   };
 }

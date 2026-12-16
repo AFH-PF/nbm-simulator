@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { evaluate } from '../app/study/evaluate.js';
-import { createPersistence } from '../app/study/persistence.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
 
 const fixture = (id) => JSON.parse(readFileSync(new URL(`./fixtures/${id}.json`, import.meta.url)));
@@ -92,12 +91,3 @@ describe('store', () => {
   });
 });
 
-describe('persistence before package 4', () => {
-  it('reports itself unavailable and rejects', async () => {
-    const persistence = createPersistence(createStore());
-    assert.deepEqual(persistence.can, { save: false, open: false, importParadigm: false });
-    await assert.rejects(persistence.saveFile(), /not-available/);
-    await assert.rejects(persistence.openFile(), /not-available/);
-    await assert.rejects(persistence.importParadigm(), /not-available/);
-  });
-});

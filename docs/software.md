@@ -1,6 +1,6 @@
 # Software notes
 
-*In progress (package 11). Covers the app as of package 6.*
+*In progress (package 11). Covers the app as of package 4.*
 
 ## Running it
 The app is static files in `app/`, with no build step. It uses ES modules and loads its language files with `fetch`, so it needs to be served over HTTP (opening `index.html` from disk does not work). Any static server will do:
@@ -15,15 +15,42 @@ Then open <http://127.0.0.1:8000/>.
 | Folder | What is in it |
 |---|---|
 | `app/engine/` | The workbook formulas, validation, goal seek, sweeps. |
-| `app/study/` | `store.js`: state of the open Study. `evaluate.js`: the only place the model is run on user input, always after `validateInputs`. `persistence.js`: the interface for saving, opening and importing. `builtin.js`: the three Paradigms. |
+| `app/study/` | `store.js`: state of the open Study. `evaluate.js`: the only place the model is run on user input, always after `validateInputs`. `persistence.js`: saving, opening and importing, on top of `study-file.js` (validation of a Study) and `csv.js` (reading a Paradigm from CSV). `builtin.js`: the three Paradigms. |
 | `app/views/` | One file per screen in `screens/`. `format.js`: numbers to and from text. `warnings.js`: the warning rules. `dom.js`: element building and in-place updates. |
 | `app/i18n/` | One JSON file per language, listed in `languages.json`. |
 
 ## State
 Views read state with `store.get()` and change it through the store's methods; the store notifies the page, which re-renders. State holds inputs only. Every result is recalculated.
 
-## For package 4
-Implement `createPersistence(store)` in `app/study/persistence.js` and set its `can` flags to `true`. The Save and Open buttons and the Import control are already wired to it, so the views should not need to change. Validate file contents there: `store.replace()` and `store.addParadigm()` expect data that has been validated. An imported Paradigm needs `id`, `name`, `baseYear` and the 19 `inputs`.
+## Saving, opening and importing
+The views use only `createPersistence(store)` from `app/study/persistence.js`: `saveFile()`, `openFile(file)`, `importParadigm(file)`, and `status()` for whether changes are being saved in the browser. A file that cannot be used rejects with a `FileError`; the views show `file.error.<code>` from the language files.
+
+`store.replace()` and `store.addParadigm()` do not validate. Anything from a file or from storage goes through `validateStudy` or `readParadigmCsv` first.
+
+### Study format
+A Study file, and the value under `nbm.study` in `localStorage`, is the state returned by `store.get()`:
+
+```json
+{
+  "version": 1,
+  "paradigms": [{ "id": "P1", "name": "...", "baseYear": 2025, "year": 2026, "inputs": { "A6": 5650000 } }],
+  "scenarios": [{ "id": "s1", "paradigmId": "P1", "name": "...", "changes": { "A27": 0.05 } }],
+  "comparison": { "columns": ["P1", "s1"] },
+  "study": { "name": "...", "excluded": ["comparison"] }
+}
+```
+
+(`inputs` is shortened here: a Paradigm has all 19.) It holds inputs and never results. `validateStudy` checks all of it and rejects unknown keys. Some rules worth knowing:
+
+- A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must have exactly the values in `builtin.js`, so a file cannot show other numbers under a workbook's name.
+- An imported Paradigm must pass `validateInputs`. A Scenario's changes only have to be finite numbers, because the editor allows values that have no result.
+- `nameKey` (a key in the language files) is accepted only for the names the app itself uses. Everything else has `name`.
+- A change to the format that older code cannot read needs a new `version`.
+
+Stored data that fails validation is never overwritten by autosave. Only opening a Study file replaces it.
+
+### CSV
+`csv.js` reads the layout described in the [user guide](user-guide.md#importing-a-paradigm-from-csv). The files in `tests/fixtures/csv/` were saved by LibreOffice from the workbooks in `data/workbooks/`, including one saved "as shown" that must be refused.
 
 ## Languages
 `en.json` is the base: one string per key. In other files each key is one of:

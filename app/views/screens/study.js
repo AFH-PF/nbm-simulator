@@ -3,7 +3,7 @@ import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
 import { formatCell } from '../format.js';
 import {
-  cellRef, fieldName, header, inspector, label, nameOf, num, reviewNote, tx, unitText,
+  cellRef, fieldName, fileError, header, inspector, label, nameOf, num, reviewNote, tx, unitText,
 } from '../parts.js';
 import { comparisonColumns } from './compare.js';
 
@@ -76,7 +76,8 @@ export function studyScreen(ctx) {
           h('button', { type: 'button', 'data-action': 'save', disabled: !can.save }, tx(ctx, 'study.save')),
           h('button', { type: 'button', 'data-action': 'open', disabled: !can.open }, tx(ctx, 'study.open')),
           h('input', { type: 'file', id: 'open-file', hidden: true, accept: '.json,application/json', 'data-action': 'open-file' })),
-        !(can.save && can.open) && h('p', { class: 'note' }, tx(ctx, 'study.notYet')),
-        ctx.ui.fileError && h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'study.fileError'))),
+        h('p', { class: ctx.persistence.status() === 'on' ? 'note' : 'field-error', role: 'status' },
+          tx(ctx, `study.browser.${ctx.persistence.status()}`)),
+        fileError(ctx, 'study')),
       h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx)))), inspector(ctx, 'study')];
 }

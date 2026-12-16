@@ -196,4 +196,5 @@ thead th .bad-mark { margin-left: auto; }
 .wells li.pick label { display: flex; align-items: center; gap: .4rem; min-height: 1.75rem; padding: .1rem .55rem; cursor: pointer; }
 .wells li.pick input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
 button:disabled { color: var(--muted); background: var(--bg); cursor: not-allowed; }
-.file { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; margin-bottom: 1rem; }
+.file { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; font-size: .8rem; margin-bottom: 1rem; }
+.file .note { margin: 0; max-width: 42rem; }

@@ -109,7 +109,7 @@ export function createStore(initial = defaultStudy()) {
         delete s.changes[cell];
       } else {
         if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error('not-finite');
-        s.changes[cell] = value;
+        s.changes[cell] = value + 0; // -0 is 0, as it will be after saving
       }
       changed();
     },

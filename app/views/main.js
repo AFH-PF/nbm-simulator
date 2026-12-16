@@ -55,7 +55,7 @@ async function start() {
     measure: 'C46',
     // texts holds only the fields someone has typed in; the rest show defaults.
     sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {} },
-    fileError: false,
+    fileError: null, // { where, code, params } after a file could not be used
     rejected: new Map(), // input id -> text that could not be read as a number
   };
 
@@ -109,18 +109,20 @@ async function start() {
   }
   store.subscribe(schedule);
 
-  async function withFile(action) {
-    ui.fileError = false;
+  persistence.subscribe(schedule);
+
+  async function withFile(where, action) {
+    ui.fileError = null;
     try {
       await action();
-    } catch {
-      ui.fileError = true;
+    } catch (error) {
+      ui.fileError = { where, code: error?.code, params: error?.params ?? {} };
     }
     schedule();
   }
 
   const onChange = {
-    screen: (el) => { ui.screen = el.value; },
+    screen: (el) => { ui.screen = el.value; ui.fileError = null; },
     role: (el) => { ui.role = el.value; remember('role', ui.role); },
     language: (el) => {
       const target = parseTyped(ui.targetText, 'percent', i18n.locale);
@@ -166,19 +168,31 @@ async function start() {
     'open-file': (el) => {
       const [file] = el.files;
       el.value = '';
-      if (file) withFile(() => persistence.openFile(file));
+      if (!file || !window.confirm(i18n.t('study.confirmOpen', { file: file.name }))) return;
+      withFile('study', async () => {
+        await persistence.openFile(file);
+        // Ids in the opened Study may match old ones without being the same things.
+        Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null });
+        ui.rejected.clear();
+        ui.sweep.texts = {};
+      });
     },
     'import-paradigm': (el) => {
       const [file] = el.files;
       el.value = '';
-      if (file) withFile(() => persistence.importParadigm(file));
+      if (!file) return;
+      withFile('paradigm', async () => {
+        ui.paradigmId = await persistence.importParadigm(file);
+        ui.scenarioId = null;
+      });
     },
   };
 
   const onClick = {
     print: () => window.print(),
-    save: () => withFile(() => persistence.saveFile()),
+    save: () => withFile('study', () => persistence.saveFile()),
     open: () => document.getElementById('open-file').click(),
+    import: () => document.getElementById('import-file').click(),
     'scenario-new': () => {
       const { paradigm, state } = context();
       ui.scenarioId = store.addScenario(paradigm.id, i18n.t('scenario.newName', { n: state.scenarios.length + 1 }));
