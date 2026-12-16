@@ -1,0 +1,15 @@
+# Test fixtures
+
+One file per workbook in `data/workbooks/`, extracted from sheet `NBM`. Cell addresses, names, units and formulas are documented in [`docs/model-spec.md`](../../docs/model-spec.md).
+
+| Key | Contents |
+|---|---|
+| `workbook` | Source file, its SHA-256 and the sheet name |
+| `period` | Accounting year (A5) and price base year (C5, `null` in NBM1). No formula reads them. |
+| `inputs` | The 19 economic inputs, by cell address |
+| `expected` | The 45 numeric formula results as Excel stored them, by cell address |
+| `expectedText` | The 3 formulas with text results (B3, B14, C59). Layout and label text, not model results. |
+
+Numbers are the stored IEEE 754 doubles, unrounded. Evaluating the workbook formulas in JavaScript, with the operation order given in the spec, reproduces every value in `expected` exactly. Money is in NOK, rates and margins are fractions, and C43, C46 and C63 are percentages.
+
+Do not edit these files by hand or adjust them to make a test pass.
