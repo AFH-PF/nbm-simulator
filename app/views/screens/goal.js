@@ -78,5 +78,7 @@ export function goalScreen(ctx) {
         legend: tx(ctx, 'goal.by'), name: 'instrument', value: instrument, className: 'inst',
         options: INSTRUMENTS.map((cell) => ({ id: cell, content: name(cell) })),
       })),
-    result), inspector(ctx, 'goal')];
+    result), inspector(ctx, 'goal', {
+    paradigm, outcome, warned: !outcome.error && warningsForSolution(outcome.solution).length > 0,
+  })];
 }

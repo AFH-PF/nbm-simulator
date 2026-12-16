@@ -33,6 +33,7 @@ export function scenarioScreen(ctx) {
   const { paradigm, scenario } = ctx;
   const scenarios = ctx.state.scenarios.filter((s) => s.paradigmId === paradigm.id);
   const base = evaluate(ctx.store.inputsOf(paradigm.id));
+  const run = scenario ? evaluate(ctx.store.inputsOf(scenario.id)) : null;
 
   const work = [
     header(tx(ctx, 'scenario.kicker'), tx(ctx, 'scenario.title')),
@@ -55,7 +56,6 @@ export function scenarioScreen(ctx) {
   ];
 
   if (scenario) {
-    const run = evaluate(ctx.store.inputsOf(scenario.id));
     work.push(
       h('div', { class: 'field name' },
         h('label', { for: 'scenario-name' }, tx(ctx, 'scenario.name')),
@@ -77,5 +77,5 @@ export function scenarioScreen(ctx) {
             : h('p', { class: 'field-error', role: 'alert' },
               tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs')))));
   }
-  return [h('div', { class: 'work' }, work), inspector(ctx, 'scenario')];
+  return [h('div', { class: 'work' }, work), inspector(ctx, 'scenario', { paradigm, scenario, base, run })];
 }

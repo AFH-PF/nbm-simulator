@@ -204,3 +204,32 @@ button:disabled { color: var(--muted); background: var(--bg); cursor: not-allowe
 .confirm .actions { margin-top: 1.25rem; justify-content: flex-end; }
 .file { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; font-size: .8rem; margin-bottom: 1rem; }
 .file .note { margin: 0; max-width: 42rem; }
+
+/* ---- explanation panel and walkthrough ---- */
+.xp-part { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.xp-part:first-of-type { margin-top: .75rem; }
+.xp-part h4 { margin: 0 0 .35rem; font-size: .7rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+.xp-part p + p { margin-top: .5rem; }
+.xp-part.model p { font-variant-numeric: tabular-nums; }
+.xp-claims { margin-top: 1rem; border: 1px solid var(--line); background: var(--surface); }
+.xp-claims summary { font-size: .82rem; background: transparent; }
+.xp-claims .xp-note { padding: 0 .7rem; font-size: .72rem; color: var(--muted); }
+.xp-claims .xp-part { padding: .6rem .7rem; }
+.xp-claims ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.xp-claims li p { margin: 0; font-size: .84rem; }
+.xp-claims li p + p { margin-top: .3rem; }
+.xp-claims li .cite { font-size: .72rem; color: var(--muted); }
+.xp-claims .cite a { color: var(--accent); display: inline-block; min-height: 1.5rem; }
+.claim-draft { display: inline-block; font-size: .68rem; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 3px; padding: 0 .3rem; }
+.walk { max-width: 42rem; }
+.walk .walk-head { margin: .25rem 0 .75rem; font-size: 1.05rem; text-transform: none; letter-spacing: 0; }
+.walk .walk-head:focus { outline: none; }
+.walk-progress { margin: 0; font-size: .75rem; color: var(--muted); }
+.walk-body p { margin: 0 0 .75rem; }
+.walk-choice { flex-direction: column; align-items: stretch; gap: .5rem; max-width: 28rem; }
+.walk-choice legend { font-size: .95rem; color: var(--ink); margin-bottom: .75rem; line-height: 1.5; }
+.walk-field { max-width: 16rem; margin-bottom: .75rem; }
+.walk-said { margin: 1rem 0; }
+.walk-said:empty { margin: 0; }
+.walk-nav { margin-top: 1.5rem; }
+.walk .xp-claims { margin-top: 1.25rem; }

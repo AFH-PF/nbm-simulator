@@ -1,0 +1,62 @@
+// Every political-economic claim the app makes, and where it comes from. The
+// text of claim X is `claim.X` in the language files. docs/role-content-review.md
+// lists them all for the maintainer, and a test keeps the two in step.
+//
+// `approved` is set to true only on the maintainer's instruction, after they
+// have ticked the claim in the review document. Until then the app marks the
+// claim as a draft.
+//
+// source:
+//   { kind: 'seminar', pages }        Østmoe's seminar note, pages of the PDF edition
+//   { kind: 'report', page }          the NBM report edited by αναρχία.ελ; no seminar page
+//   { kind: 'anarchia', page, href }  a page on αναρχία.ελ; no seminar page. `href` is
+//                                     by language, with `en` as the fallback.
+
+const seminar = (pages) => ({ kind: 'seminar', pages });
+const report = (page) => ({ kind: 'report', page });
+const site = 'https://www.αναρχια.ελ';
+const anarchia = (page, href) => ({ kind: 'anarchia', page, href });
+const plutarchy = (anchor) => anarchia('plutarchy', {
+  en: `${site}/economy/economic-plutarchy-en.html#${anchor}`,
+  nb: `${site}/economy/economic-plutarchy-no.html#${anchor}`,
+});
+const centre = anarchia('centre', {
+  en: `${site}/progressive-centre/#market-economies`,
+  nb: `${site}/progressive-centre/progressive-centre-nb.html#market-economies`,
+});
+
+const sources = {
+  S01: seminar('94'),
+  S02: seminar('95'),
+  S03: seminar('103'),
+  S04: seminar('102'),
+  S05: seminar('103'),
+  S06: seminar('103'),
+  S07: seminar('101'),
+  S08: seminar('104'),
+  S09: seminar('104'),
+  S10: seminar('96'),
+  S11: seminar('103'),
+  S12: seminar('104'),
+  S13: seminar('105'),
+  S14: seminar('104–105'),
+  S15: seminar('105'),
+  S16: seminar('105'),
+  S17: seminar('105'),
+  S18: seminar('94'),
+  R01: report('13'),
+  R02: report('3'),
+  R03: report('3'),
+  R04: report('13'),
+  A01: plutarchy('chapter-1'),
+  A02: plutarchy('chapter-3'),
+  A03: plutarchy('chapter-6'),
+  A04: centre,
+  A05: centre,
+  A06: anarchia('pcpi', { en: `${site}/pcpi/#pcpi-in-brief` }),
+  A07: anarchia('epmap', { en: `${site}/epmap/`, nb: 'https://www.anarchy.no/epmapx.html' }),
+};
+
+export const CLAIMS = Object.freeze(Object.fromEntries(
+  Object.entries(sources).map(([id, source]) => [id, Object.freeze({ id, source, approved: false })]),
+));

@@ -15,11 +15,14 @@ import { paradigmScreen } from './screens/paradigm.js';
 import { scenarioScreen } from './screens/scenario.js';
 import { studyScreen } from './screens/study.js';
 import { sweepScreen } from './screens/sweep.js';
+import { walkthroughScreen } from './screens/walkthrough.js';
+import { canContinue, loweredText, newWalk } from './walkthrough.js';
 
 const SCREENS = {
   paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
-  compare: compareScreen, study: studyScreen,
+  compare: compareScreen, study: studyScreen, walkthrough: walkthroughScreen,
 };
+const available = (screen, role) => screen !== 'walkthrough' || role === 'student';
 
 // Only the role and the language are remembered, on this device. Stored values
 // are untrusted and are used only if they are in the allowed list.
@@ -59,6 +62,7 @@ async function start() {
     fileError: null, // { where, code, params } after a file could not be used
     notice: null, // { key, params } shown on the Paradigm screen until the person moves on
     rejected: new Map(), // input id -> text that could not be read as a number
+    walk: newWalk(), // progress through the Student walkthrough
   };
 
   function context() {
@@ -70,7 +74,7 @@ async function start() {
   }
 
   function page(ctx) {
-    const screens = Object.keys(SCREENS);
+    const screens = Object.keys(SCREENS).filter((id) => available(id, ui.role));
     return h('div', { id: 'app' },
       h('a', { class: 'skip', href: '#main' }, tx(ctx, 'app.skip')),
       h('header', { class: 'top' },
@@ -175,12 +179,18 @@ async function start() {
 
   const onChange = {
     screen: (el) => { ui.screen = el.value; ui.fileError = null; ui.notice = null; },
-    role: (el) => { ui.role = el.value; remember('role', ui.role); },
+    role: (el) => {
+      ui.role = el.value;
+      if (!available(ui.screen, ui.role)) ui.screen = 'paradigm';
+      remember('role', ui.role);
+    },
     language: (el) => {
       const target = parseTyped(ui.targetText, 'percent', i18n.locale);
+      const margin = parseTyped(ui.walk.text, 'fractionAsPercent', i18n.locale);
       language = el.value;
       i18n = languages.translator(language);
       if (target !== null) ui.targetText = editableText('C46', target, i18n.locale);
+      if (margin !== null) ui.walk.text = editableText('A28', margin, i18n.locale);
       ui.sweep.texts = {}; // typed with the other decimal sign
       ui.rejected.clear();
       remember('language', language);
@@ -197,6 +207,9 @@ async function start() {
     column: (el) => store.setComparisonColumn(el.value, el.checked),
     include: (el) => store.setIncluded(el.value, el.checked),
     'goal-target': (el) => { ui.targetText = el.value; },
+    'walk-prediction': (el) => { ui.walk.prediction = el.value; },
+    'walk-answer': (el) => { ui.walk.answer = el.value; },
+    'walk-text': (el) => { ui.walk.text = el.value; },
     'scenario-name': (el) => {
       const { scenario } = context();
       if (el.value.trim() !== '' && el.value !== nameOf(context(), scenario)) {
@@ -240,7 +253,26 @@ async function start() {
     },
   };
 
+  // A new step replaces what was on screen, so focus goes to its heading.
+  function walkTo(change) {
+    change();
+    render();
+    document.querySelector('.walk-head')?.focus();
+  }
+
   const onClick = {
+    'walk-lower': () => { ui.walk.text = loweredText(i18n.locale); },
+    'walk-back': () => walkTo(() => { ui.walk.step = Math.max(0, ui.walk.step - 1); }),
+    'walk-next': () => {
+      if (canContinue(ui.walk, i18n.locale)) walkTo(() => { ui.walk.step += 1; });
+    },
+    'walk-finish': () => walkTo(() => { ui.walk.done = true; }),
+    'walk-restart': () => walkTo(() => { ui.walk = newWalk(); }),
+    'walk-scenario': () => {
+      ui.screen = 'scenario';
+      render();
+      document.getElementById('screen-scenario')?.focus();
+    },
     print: () => window.print(),
     save: () => withFile('study', () => persistence.saveFile()),
     open: () => document.getElementById('open-file').click(),
@@ -262,6 +294,13 @@ async function start() {
     const handler = onChange[event.target.dataset?.action];
     if (!handler) return;
     handler(event.target);
+    schedule();
+  });
+  // The walkthrough answers while the margin is being typed, so that Next is
+  // ready without first having to leave the field.
+  document.addEventListener('input', (event) => {
+    if (event.target.dataset?.action !== 'walk-text') return;
+    ui.walk.text = event.target.value;
     schedule();
   });
   document.addEventListener('click', (event) => {

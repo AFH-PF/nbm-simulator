@@ -99,5 +99,5 @@ export function compareScreen(ctx) {
           value: valueOf(column, ctx.ui.measure), bad: column.bad,
         })), 'compare')));
   }
-  return [h('div', { class: 'work' }, work), inspector(ctx, 'compare')];
+  return [h('div', { class: 'work' }, work), inspector(ctx, 'compare', { columns })];
 }

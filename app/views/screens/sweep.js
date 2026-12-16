@@ -96,13 +96,14 @@ export function sweepScreen(ctx) {
   const run = read.error ? null : evaluateSweep(inputs, read.request);
 
   let result;
+  let points = null;
   if (read.error) {
     result = h('p', { class: 'field-error', role: 'alert' }, tx(ctx, read.error, { max: MAX_VALUES }));
   } else if (!run.ok) {
     result = h('p', { class: 'field-error', role: 'alert' },
       tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs'));
   } else {
-    const points = run.points.map((point) => ({
+    points = run.points.map((point) => ({
       ...point,
       codes: point.error === null ? warningsFor({ ...inputs, [cell]: point.value }, point.results) : [],
     }));
@@ -122,5 +123,5 @@ export function sweepScreen(ctx) {
 
   return [h('div', { class: 'work' },
     header(tx(ctx, 'sweep.kicker', { name: nameOf(ctx, item) }), tx(ctx, 'sweep.title')),
-    controls(ctx, texts), result), inspector(ctx, 'sweep')];
+    controls(ctx, texts), result), inspector(ctx, 'sweep', { paradigm: ctx.paradigm, cell, measure, points })];
 }

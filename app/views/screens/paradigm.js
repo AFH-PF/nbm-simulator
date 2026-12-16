@@ -26,7 +26,7 @@ export function paradigmScreen(ctx) {
 
   if (!run.ok) {
     return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
-      picker, manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm')];
+      picker, manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm', { paradigm, run })];
   }
   const values = { ...run.inputs, ...run.results };
   const row = (cell, op, total) => h('div', { class: total ? 'total' : null },
@@ -67,5 +67,5 @@ export function paradigmScreen(ctx) {
             h('th', { scope: 'row' }, fieldName(ctx, cell)),
             h('td', { class: 'r' }, num(ctx, cell, values[cell])),
             h('td', {}, unit(ctx, cell, paradigm))))))))),
-    h('p', { class: 'note' }, tx(ctx, 'fields.note'))), inspector(ctx, 'paradigm')];
+    h('p', { class: 'note' }, tx(ctx, 'fields.note'))), inspector(ctx, 'paradigm', { paradigm, run })];
 }

@@ -1,6 +1,6 @@
 # Software notes
 
-*In progress (package 11). Covers the app as of package 4.*
+*In progress (package 11). Covers the app as of package 7.*
 
 ## Running it
 The app is static files in `app/`, with no build step. It uses ES modules and loads its language files with `fetch`, so it needs to be served over HTTP (opening `index.html` from disk does not work). Any static server will do:
@@ -53,6 +53,12 @@ Stored data that fails validation is never overwritten by autosave. Only opening
 
 ### CSV
 `csv.js` reads the layout described in the [user guide](user-guide.md#importing-a-paradigm-from-csv). The files in `tests/fixtures/csv/` were saved by LibreOffice from the workbooks in `data/workbooks/`, including one saved "as shown" that must be refused.
+
+## Role content
+- `app/views/explain.js` decides what the explanation panel says for a screen and a role. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it; a test checks.
+- `app/views/claims.js` is the registry of political-economic claims: id, source and whether the maintainer has approved it. The text of claim `X` is `claim.X`. Which panel shows which claim is in `PANEL_CLAIMS` in `explain.js`, and in `STEPS` in `walkthrough.js`.
+- [`role-content-review.md`](role-content-review.md) lists every claim for approval. Tests check that it has the exact text, placement and reference of each one, so update it in the same commit as a claim. `approved: true` is only allowed for a claim whose box is ticked there.
+- `app/views/walkthrough.js` holds the Student walkthrough's steps and logic (no DOM); `screens/walkthrough.js` draws it. It evaluates the built-in `NBM1` and never writes to the store.
 
 ## Languages
 `en.json` is the base: one string per key. In other files each key is one of:
