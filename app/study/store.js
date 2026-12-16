@@ -56,12 +56,11 @@ export function createStore(initial = defaultStudy()) {
     if (!paradigm || state.paradigms.length < 2 || BUILTIN_PARADIGMS.some((p) => p.id === id)) return null;
     const scenarios = state.scenarios.filter((s) => s.paradigmId === id);
     const own = new Set([id, ...scenarios.map((s) => s.id)]);
-    const { columns } = state.comparison;
     return structuredClone({
       paradigm,
       scenarios,
-      // The columns of the Comparison, if it uses this Paradigm and so goes too.
-      comparison: columns.some((column) => own.has(column)) ? columns : null,
+      // The columns that will be removed from the Comparison. Its other columns stay.
+      columns: state.comparison.columns.filter((column) => own.has(column)),
     });
   };
 
@@ -93,15 +92,15 @@ export function createStore(initial = defaultStudy()) {
     },
 
     /**
-     * What deleting this Paradigm would delete: `{ paradigm, scenarios, comparison }`,
+     * What deleting this Paradigm would delete: `{ paradigm, scenarios, columns }`,
      * or null if it cannot be deleted. Show it, then pass it to `removeParadigm`.
      */
     removalOf,
 
     /**
-     * Delete an imported Paradigm, its Scenarios and the Comparison if that uses
-     * them. Takes what the person confirmed, and deletes nothing if that is no
-     * longer exactly what would be deleted.
+     * Delete an imported Paradigm, its Scenarios and their columns in the
+     * Comparison. Takes what the person confirmed, and deletes nothing if that
+     * is no longer exactly what would be deleted.
      */
     removeParadigm(confirmed) {
       const id = confirmed?.paradigm?.id;
@@ -109,10 +108,7 @@ export function createStore(initial = defaultStudy()) {
       if (current === null) throw new Error('not-removable');
       if (JSON.stringify(current) !== JSON.stringify(confirmed)) throw new Error('removal-changed');
       const gone = new Set([id, ...current.scenarios.map((s) => s.id)]);
-      if (current.comparison !== null) {
-        state.comparison.columns = [];
-        gone.add('comparison');
-      }
+      state.comparison.columns = state.comparison.columns.filter((c) => !gone.has(c));
       state.paradigms = state.paradigms.filter((p) => p.id !== id);
       state.scenarios = state.scenarios.filter((s) => s.paradigmId !== id);
       state.study.excluded = state.study.excluded.filter((c) => !gone.has(c));

@@ -25,20 +25,19 @@ describe('what deleting a Paradigm would delete', () => {
     assert.deepEqual(store.removalOf('P1').scenarios.map((s) => s.id), [high, low]);
   });
 
-  it('includes the Comparison, with all its columns, when a Scenario of it is a column', () => {
+  it('lists a column for one of its Scenarios, and no columns from elsewhere', () => {
     const { store, high } = setup();
-    assert.deepEqual(store.removalOf('P1').comparison, ['NBM1', 's1', 's2', 's3', high]);
+    assert.deepEqual(store.removalOf('P1').columns, [high]);
   });
 
-  it('includes the Comparison when the Paradigm itself is a column', () => {
+  it('lists the Paradigm itself when it is a column', () => {
     const { store, high } = setup();
-    store.setComparisonColumn(high, false);
     store.setComparisonColumn('P1', true);
-    assert.ok(store.removalOf('P1').comparison.includes('P1'));
+    assert.deepEqual(store.removalOf('P1').columns, [high, 'P1']);
   });
 
-  it('leaves the Comparison out when it does not use the Paradigm', () => {
-    assert.equal(setup().store.removalOf('P2').comparison, null);
+  it('lists no columns when none are from this Paradigm', () => {
+    assert.deepEqual(setup().store.removalOf('P2').columns, []);
   });
 
   it('asking changes nothing', () => {
@@ -69,13 +68,28 @@ describe('what deleting a Paradigm would delete', () => {
 });
 
 describe('deleting a Paradigm', () => {
-  it('removes it, its Scenarios and the Comparison that used it', () => {
+  it('removes it, its Scenarios and only their columns in the Comparison', () => {
     const { store, other } = setup();
     store.removeParadigm(store.removalOf('P1'));
     const state = store.get();
     assert.deepEqual(state.paradigms.map((p) => p.id), ['NBM1', 'NBM2025', 'NBM2', 'P2']);
     assert.deepEqual(state.scenarios.map((s) => s.id), ['s1', 's2', 's3', other]);
-    assert.deepEqual(state.comparison.columns, []);
+    assert.deepEqual(state.comparison.columns, ['NBM1', 's1', 's2', 's3']);
+  });
+
+  it('keeps the other columns in their order, including another imported Paradigm', () => {
+    const { store, low, other } = setup();
+    for (const id of [other, 'P1', 'NBM2', low, 'P2']) store.setComparisonColumn(id, true);
+    store.removeParadigm(store.removalOf('P1'));
+    assert.deepEqual(store.get().comparison.columns, ['NBM1', 's1', 's2', 's3', other, 'NBM2', 'P2']);
+  });
+
+  it('leaves an empty Comparison when all its columns were from this Paradigm', () => {
+    const { store, high } = setup();
+    for (const id of ['NBM1', 's1', 's2', 's3']) store.setComparisonColumn(id, false);
+    assert.deepEqual(store.get().comparison.columns, [high]);
+    store.removeParadigm(store.removalOf('P1'));
+    assert.deepEqual(store.get().comparison.columns, []);
   });
 
   it('leaves a Comparison that did not use it exactly as it was', () => {
@@ -89,14 +103,7 @@ describe('deleting a Paradigm', () => {
     const { store, high, low } = setup();
     for (const id of ['P1', high, low, 's2', 'comparison']) store.setIncluded(id, false);
     store.removeParadigm(store.removalOf('P1'));
-    assert.deepEqual(store.get().study.excluded, ['s2']);
-  });
-
-  it('keeps the choice to leave out a Comparison that was not deleted', () => {
-    const { store } = setup();
-    store.setIncluded('comparison', false);
-    store.removeParadigm(store.removalOf('P2'));
-    assert.deepEqual(store.get().study.excluded, ['comparison']);
+    assert.deepEqual(store.get().study.excluded, ['s2', 'comparison']);
   });
 
   it('leaves a valid Study', () => {
@@ -127,7 +134,7 @@ describe('nothing is deleted without the matching confirmation', () => {
   it('no confirmation', () => unchangedBy(() => undefined, 'not-removable'));
   it('only an id', () => unchangedBy(() => 'P1', 'not-removable'));
   it('an id without the list', () => unchangedBy(() => ({ paradigm: { id: 'P1' } }), 'removal-changed'));
-  it('a built-in', () => unchangedBy(() => ({ paradigm: BUILTIN_PARADIGMS[0], scenarios: [], comparison: null }), 'not-removable'));
+  it('a built-in', () => unchangedBy(() => ({ paradigm: BUILTIN_PARADIGMS[0], scenarios: [], columns: [] }), 'not-removable'));
   it('a Scenario was added after asking', () => unchangedBy(({ store }, c) => {
     store.addScenario('P1', 'Added in another tab');
     return c;
@@ -140,8 +147,8 @@ describe('nothing is deleted without the matching confirmation', () => {
     store.renameScenario(low, 'Something else');
     return c;
   }, 'removal-changed'));
-  it('a column was added to the Comparison after asking', () => unchangedBy(({ store, other }, c) => {
-    store.setComparisonColumn(other, true);
+  it('one of its columns was added to the Comparison after asking', () => unchangedBy(({ store, low }, c) => {
+    store.setComparisonColumn(low, true);
     return c;
   }, 'removal-changed'));
   it('a different Paradigm now has the id', () => unchangedBy(({ store }, c) => {
@@ -150,6 +157,16 @@ describe('nothing is deleted without the matching confirmation', () => {
     store.replace(state);
     return c;
   }, 'removal-changed'));
+});
+
+describe('changes that do not affect what was confirmed', () => {
+  it('a column from another Paradigm added after asking does not stop it, and is kept', () => {
+    const { store, other } = setup();
+    const confirmed = store.removalOf('P1');
+    store.setComparisonColumn(other, true);
+    store.removeParadigm(confirmed);
+    assert.deepEqual(store.get().comparison.columns, ['NBM1', 's1', 's2', 's3', other]);
+  });
 });
 
 describe('deleting a Paradigm and browser storage', () => {

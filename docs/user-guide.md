@@ -33,7 +33,7 @@ Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV firs
 Open the Paradigm and press **Delete Paradigm**. Before anything happens you are shown what will go with it:
 
 - every Scenario made from this Paradigm,
-- the Comparison, if this Paradigm or one of its Scenarios is a column in it. Paradigms and Scenarios from elsewhere that were columns in it are not deleted, only the Comparison of them.
+- the columns in the Comparison that show this Paradigm or one of its Scenarios. The other columns of the Comparison stay as they are.
 
 Press **Delete Paradigm** again to go ahead, or **Cancel** (or Esc) to keep everything. Deleting also removes it from what is saved in this browser and cannot be undone. Study files you saved earlier still contain it.
 

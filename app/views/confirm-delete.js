@@ -7,18 +7,18 @@ import { label, tx } from './parts.js';
 function contents(ctx, plan, changed) {
   const items = [...ctx.state.paradigms, ...ctx.state.scenarios];
   const list = (entries) => h('ul', {}, entries.map((item) => h('li', {}, label(ctx, item))));
-  const own = new Set([plan.paradigm.id, ...plan.scenarios.map((s) => s.id)]);
+  const othersStay = ctx.state.comparison.columns.some((id) => !plan.columns.includes(id));
   const key = (name) => tx(ctx, `paradigm.delete.${name}`);
   return [
     changed && h('p', { class: 'field-error' }, key('changed')),
     plan.scenarios.length > 0
       ? [h('p', {}, key('scenarios')), list(plan.scenarios)]
       : h('p', {}, key('noScenarios')),
-    plan.comparison === null
-      ? h('p', {}, key('noComparison'))
-      : [h('p', {}, key('comparison')),
-        list(plan.comparison.map((id) => items.find((item) => item.id === id))),
-        plan.comparison.some((id) => !own.has(id)) && h('p', {}, key('comparisonKeeps'))],
+    plan.columns.length === 0
+      ? h('p', {}, key('noColumns'))
+      : [h('p', {}, key('columns')),
+        list(plan.columns.map((id) => items.find((item) => item.id === id))),
+        h('p', {}, key(othersStay ? 'columnsKeep' : 'columnsEmpty'))],
     h('p', {}, h('strong', {}, key('final'))),
   ];
 }
