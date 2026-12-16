@@ -57,6 +57,15 @@ const sources = {
   A07: anarchia('epmap', { en: `${site}/epmap/`, nb: 'https://www.anarchy.no/epmapx.html' }),
 };
 
+// Ticked by the maintainer in the review document. A new claim, or one whose
+// text changes, stays out of this list until it has been approved.
+const approvedIds = new Set([
+  'S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09',
+  'S10', 'S11', 'S12', 'S13', 'S14', 'S15', 'S16', 'S17', 'S18',
+  'R01', 'R02', 'R03', 'R04',
+  'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07',
+]);
+
 export const CLAIMS = Object.freeze(Object.fromEntries(
-  Object.entries(sources).map(([id, source]) => [id, Object.freeze({ id, source, approved: false })]),
+  Object.entries(sources).map(([id, source]) => [id, Object.freeze({ id, source, approved: approvedIds.has(id) })]),
 ));

@@ -2,7 +2,7 @@
 
 Every political-economic claim the app makes is listed here. Nothing else in the explanation panels or the walkthrough is meant to be one: the rest is either a sentence filled in with the current results ("What the model calculates") or a description of how to read or use the screen ("Explanation by the NBM Simulator"). If you find a claim in one of those two, that is a bug.
 
-All claims below are **unapproved**, and the app shows each with the mark "Draft, awaiting approval".
+A claim with a ticked box is **approved**. The app shows a claim whose box is not ticked with the mark "Draft, awaiting approval". The maintainer approved all 29 claims of package 7 on 16 December 2026.
 
 ## How to approve
 1. Read the text and, if you want to check it, the page it cites. Each text is a short paraphrase in the app's words, not a quotation.
@@ -24,7 +24,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Paradigm · Academic; Study · Academic
 - Seminar page: p. 94
-- [ ] Approved
+- [x] Approved
 
 ### S02
 
@@ -32,7 +32,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Paradigm · Academic; Paradigm · Student
 - Seminar page: p. 95
-- [ ] Approved
+- [x] Approved
 
 ### S03
 
@@ -40,7 +40,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Paradigm · Insider; Paradigm · Academic; Walkthrough, step 5 · Student
 - Seminar page: p. 103
-- [ ] Approved
+- [x] Approved
 
 ### S04
 
@@ -48,7 +48,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Sweep · Academic; Walkthrough, step 1 · Student
 - Seminar page: p. 102
-- [ ] Approved
+- [x] Approved
 
 ### S05
 
@@ -56,7 +56,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Sweep · Insider; Sweep · Academic; Sweep · Student; Walkthrough, step 5 · Student
 - Seminar page: p. 103
-- [ ] Approved
+- [x] Approved
 
 ### S06
 
@@ -65,7 +65,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Goal seek · Academic; Goal seek · Student
 - Seminar page: p. 103
 - Note: The page goes on to cite Switzerland and Iceland. I left the countries out.
-- [ ] Approved
+- [x] Approved
 
 ### S07
 
@@ -73,7 +73,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Scenario · Academic; Scenario · Student
 - Seminar page: p. 101
-- [ ] Approved
+- [x] Approved
 
 ### S08
 
@@ -81,7 +81,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Scenario · Academic
 - Seminar page: p. 104
-- [ ] Approved
+- [x] Approved
 
 ### S09
 
@@ -90,7 +90,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Scenario · Public
 - Seminar page: p. 104
 - Note: p. 104 says "bør unngås" in the numbered summary and "bør antakelig generelt unngås" ("should probably generally be avoided") higher on the same page. I used the unhedged one. Say if you want the hedge in.
-- [ ] Approved
+- [x] Approved
 
 ### S10
 
@@ -99,7 +99,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Scenario · Academic
 - Seminar page: p. 96
 - Note: Please read this one closely. The page says it, but the three workbooks calculate with a multiplier of about 1.43 (cell C37), so the app shows this claim beside results that do not follow it.
-- [ ] Approved
+- [x] Approved
 
 ### S11
 
@@ -107,7 +107,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Scenario · Student
 - Seminar page: p. 103
-- [ ] Approved
+- [x] Approved
 
 ### S12
 
@@ -115,7 +115,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Goal seek · Insider; Goal seek · Academic
 - Seminar page: p. 104
-- [ ] Approved
+- [x] Approved
 
 ### S13
 
@@ -124,7 +124,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Goal seek · Academic; Goal seek · Public
 - Seminar page: p. 105
 - Note: The source says "må helst med" ("should preferably take part") and "ikke kun overlates til" ("not be left only to"). Check that "should" and "only" carry that.
-- [ ] Approved
+- [x] Approved
 
 ### S14
 
@@ -133,7 +133,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Scenario · Public; Comparison · Insider; Comparison · Academic; Comparison · Student; Study · Student
 - Seminar page: pp. 104–105
 - Note: The passage starts at the bottom of p. 104 and ends on p. 105.
-- [ ] Approved
+- [x] Approved
 
 ### S15
 
@@ -141,7 +141,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Study · Insider; Study · Academic
 - Seminar page: p. 105
-- [ ] Approved
+- [x] Approved
 
 ### S16
 
@@ -149,7 +149,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Comparison · Academic; Comparison · Public; Walkthrough, step 6 · Student
 - Seminar page: p. 105
-- [ ] Approved
+- [x] Approved
 
 ### S17
 
@@ -158,7 +158,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Study · Public
 - Seminar page: p. 105
 - Note: "as a rule spend a larger share" condenses "har i regelen større konsum- og etterspørsels-tilbøyelighet". Check that it does not say more than the page.
-- [ ] Approved
+- [x] Approved
 
 ### S18
 
@@ -166,7 +166,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Goal seek · Public
 - Seminar page: p. 94
-- [ ] Approved
+- [x] Approved
 
 ## The NBM report, edited by αναρχία.ελ
 
@@ -177,7 +177,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Scenario · Insider; Scenario · Academic
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 13 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
-- [ ] Approved
+- [x] Approved
 
 ### R02
 
@@ -187,7 +187,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 3 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
 - Note: This is the report's reading of the worksheet. It is close to a statement about the formulas, but it is phrased as advice, so it is here for approval.
-- [ ] Approved
+- [x] Approved
 
 ### R03
 
@@ -196,7 +196,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Sweep · Public; Walkthrough, step 6 · Student
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 3 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
-- [ ] Approved
+- [x] Approved
 
 ### R04
 
@@ -205,7 +205,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Paradigm · Public; Comparison · Public; Walkthrough, step 6 · Student
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 13 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
-- [ ] Approved
+- [x] Approved
 
 ## αναρχία.ελ
 
@@ -217,7 +217,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, On “middle-class capitalism” (economic-plutarchy): [English](https://www.αναρχια.ελ/economy/economic-plutarchy-en.html#chapter-1), [Norwegian](https://www.αναρχια.ελ/economy/economic-plutarchy-no.html#chapter-1)
 - Note: The page attributes this definition to the Economic-Political Map and "the theory of programmatic anarchy". I attribute it to αναρχία.ελ as the publisher.
-- [ ] Approved
+- [x] Approved
 
 ### A02
 
@@ -226,7 +226,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Appears in: Sweep · Academic
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, On “middle-class capitalism” (economic-plutarchy): [English](https://www.αναρχια.ελ/economy/economic-plutarchy-en.html#chapter-3), [Norwegian](https://www.αναρχια.ελ/economy/economic-plutarchy-no.html#chapter-3)
-- [ ] Approved
+- [x] Approved
 
 ### A03
 
@@ -236,7 +236,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, On “middle-class capitalism” (economic-plutarchy): [English](https://www.αναρχια.ελ/economy/economic-plutarchy-en.html#chapter-6), [Norwegian](https://www.αναρχια.ελ/economy/economic-plutarchy-no.html#chapter-6)
 - Note: The statement is on the page. Showing it beside a Scenario is my placement.
-- [ ] Approved
+- [x] Approved
 
 ### A04
 
@@ -246,7 +246,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, The Progressive Centre: [English](https://www.αναρχια.ελ/progressive-centre/#market-economies), [Norwegian](https://www.αναρχια.ελ/progressive-centre/progressive-centre-nb.html#market-economies)
 - Note: The statement is on the page. Showing it beside a sweep of the profit margin is my placement.
-- [ ] Approved
+- [x] Approved
 
 ### A05
 
@@ -256,7 +256,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, The Progressive Centre: [English](https://www.αναρχια.ελ/progressive-centre/#market-economies), [Norwegian](https://www.αναρχια.ελ/progressive-centre/progressive-centre-nb.html#market-economies)
 - Note: The statement is on the page. Showing it on Goal seek, under "What would it take?", is my placement.
-- [ ] Approved
+- [x] Approved
 
 ### A06
 
@@ -266,7 +266,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, The People’s Consumer Price Index: [English](https://www.αναρχια.ελ/pcpi/#pcpi-in-brief)
 - Note: Please read this one closely. The pcpi page is an analysis of Greece. I took the general statement from its section "The PCPI in Brief" and it is shown beside Norwegian figures, where it could read as a criticism of those figures.
-- [ ] Approved
+- [x] Approved
 
 ### A07
 
@@ -276,7 +276,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: αναρχία.ελ, The Economic-Political Map: [English app](https://www.αναρχια.ελ/epmap/), [Norwegian app](https://www.anarchy.no/epmapx.html) (the page itself is in English)
 - Note: Please read this one closely. The epmap page is about economic-political systems in general. Putting it on the Goal seek screen, next to the question of who chooses the target, is my connection. The page does not make it.
-- [ ] Approved
+- [x] Approved
 
 ## Norwegian terms taken from αναρχία.ελ
 

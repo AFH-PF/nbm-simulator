@@ -201,9 +201,10 @@ describe('claims', () => {
       }
     });
 
-    it(`${id} is a draft unless its box is ticked in the review document`, () => {
-      if (approved) assert.match(section, /- \[x\] Approved/);
-      else assert.equal(approved, false);
+    it(`${id} is approved in the app exactly when its box is ticked in the review document`, () => {
+      const box = section.match(/^- \[([ xX])\] Approved$/m);
+      assert.ok(box, id);
+      assert.equal(approved, box[1] !== ' ');
     });
 
     it(`${id} names whose claim it is`, () => {
