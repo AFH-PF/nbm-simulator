@@ -213,12 +213,13 @@ describe('claims', () => {
     });
   }
 
-  it('links go only to https pages on αναρχία.ελ', () => {
+  it('links go only to https pages on αναρχία.ελ, except the map link for Norwegian', () => {
+    const allowedElsewhere = ['https://www.anarchy.no/epmapx.html'];
     const host = new URL('https://www.αναρχια.ελ').host;
     for (const { source } of Object.values(CLAIMS).filter((c) => c.source.kind === 'anarchia')) {
       for (const href of Object.values(source.href)) {
         assert.equal(new URL(href).protocol, 'https:');
-        assert.equal(new URL(href).host, host);
+        if (!allowedElsewhere.includes(href)) assert.equal(new URL(href).host, host, href);
       }
     }
   });

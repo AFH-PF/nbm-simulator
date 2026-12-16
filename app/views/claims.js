@@ -54,7 +54,7 @@ const sources = {
   A04: centre,
   A05: centre,
   A06: anarchia('pcpi', { en: `${site}/pcpi/#pcpi-in-brief` }),
-  A07: anarchia('epmap', { en: `${site}/epmap/` }),
+  A07: anarchia('epmap', { en: `${site}/epmap/`, nb: 'https://www.anarchy.no/epmapx.html' }),
 };
 
 export const CLAIMS = Object.freeze(Object.fromEntries(

@@ -274,7 +274,7 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 - Appears in: Goal seek · Academic; Goal seek · Public
 - Seminar page: **none. Unsourced in the seminar note.**
-- Source: αναρχία.ελ, The Economic-Political Map: [English](https://www.αναρχια.ελ/epmap/)
+- Source: αναρχία.ελ, The Economic-Political Map: [English app](https://www.αναρχια.ελ/epmap/), [Norwegian app](https://www.anarchy.no/epmapx.html) (the page itself is in English)
 - Note: Please read this one closely. The epmap page is about economic-political systems in general. Putting it on the Goal seek screen, next to the question of who chooses the target, is my connection. The page does not make it.
 - [ ] Approved
 
@@ -298,4 +298,4 @@ For this package the maintainer asked that the Norwegian versions of the pages b
 | market regulations | markedsreguleringer | [progressive-centre-nb](https://www.αναρχια.ελ/progressive-centre/progressive-centre-nb.html#market-economies) |
 | from below | nedenfra | [progressive-centre-nb](https://www.αναρχια.ελ/progressive-centre/progressive-centre-nb.html#market-economies) |
 
-The pcpi and epmap pages were given in English only, so the Norwegian drafts of A06 and A07 take no terms from them, and their links open the English pages.
+The pcpi and epmap pages are in English, so the Norwegian drafts of A06 and A07 take no terms from them. In Norwegian, A06 links to the same pcpi page and A07 links to the interactive map on anarchy.no, as the maintainer specified.
