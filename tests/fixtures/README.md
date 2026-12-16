@@ -13,3 +13,7 @@ One file per workbook in `data/workbooks/`, extracted from sheet `NBM`. Cell add
 Numbers are the stored IEEE 754 doubles, unrounded. Evaluating the workbook formulas in JavaScript, with the operation order given in the spec, reproduces every value in `expected` exactly. Money is in NOK, rates and margins are fractions, and C43, C46 and C63 are percentages.
 
 Do not edit these files by hand or adjust them to make a test pass.
+
+## `csv/`
+
+Sheet `NBM` of each workbook, saved as CSV by LibreOffice Calc with "Save cell content as shown" switched off (it writes 15 significant digits). `NBM1-as-shown.csv` is the same sheet saved with that option on, which rounds the values. The importer must refuse it.

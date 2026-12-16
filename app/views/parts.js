@@ -1,5 +1,6 @@
 // Pieces that several screens share.
 
+import { FILE_ERROR_CODES } from '../study/file-error.js';
 import { h } from './dom.js';
 import { KIND } from './fields.js';
 import { formatCell } from './format.js';
@@ -78,6 +79,14 @@ export function warnings(ctx, codes) {
     h('div', {},
       h('strong', {}, tx(ctx, `warning.${code}.title`)),
       h('p', {}, tx(ctx, `warning.${code}.text`))))));
+}
+
+/** Why the last file opened or imported on this screen was not used, if it was not. */
+export function fileError(ctx, where) {
+  const error = ctx.ui.fileError;
+  if (error?.where !== where) return false;
+  const code = FILE_ERROR_CODES.includes(error.code) ? error.code : 'generic';
+  return h('p', { class: 'field-error', role: 'alert' }, tx(ctx, `file.error.${code}`, error.params));
 }
 
 export function badMark(ctx) {

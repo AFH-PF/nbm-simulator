@@ -2,7 +2,7 @@ import { evaluate } from '../../study/evaluate.js';
 import { h } from '../dom.js';
 import { GROUPS } from '../fields.js';
 import {
-  cellRef, fieldName, header, inspector, label, num, seg, tx, unit, warnings,
+  cellRef, fieldName, fileError, header, inspector, label, num, seg, tx, unit, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -13,8 +13,11 @@ export function paradigmScreen(ctx) {
     legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
     options: state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
   });
-  const importer = ctx.persistence.can.importParadigm && h('label', { class: 'file' },
-    tx(ctx, 'paradigm.import'), h('input', { type: 'file', 'data-action': 'import-paradigm' }));
+  const importer = ctx.persistence.can.importParadigm && h('div', { class: 'file' },
+    h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
+    h('input', { type: 'file', id: 'import-file', hidden: true, accept: '.csv,text/csv', 'data-action': 'import-paradigm' }),
+    h('p', { class: 'note', id: 'import-hint' }, tx(ctx, 'paradigm.importHint')),
+    fileError(ctx, 'paradigm'));
 
   if (!run.ok) {
     return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),

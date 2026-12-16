@@ -1,11 +1,33 @@
 # User guide
 
-*In progress (package 10). Covers what the app does as of package 6.*
+*In progress (package 10). Covers what the app does as of package 4.*
 
 The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text and the decimal sign. Neither changes any result.
 
 ## 1. Paradigm
 A Paradigm is a complete economy with all its inputs. Choose one of the three built-in Paradigms under **Open Paradigm**. You see the headline results, the three balance checks and the full field list.
+
+### Importing a Paradigm from CSV
+You can add an economy of your own. The file is sheet `NBM` of one of the workbooks, saved as CSV:
+
+1. Open a copy of a workbook from `data/workbooks/` in LibreOffice Calc and put your numbers in the input cells (the rows marked `<--`). Do not add, remove or move rows.
+2. Choose **File > Save As**, file type **Text CSV**, and tick **Edit filter settings**.
+3. In the dialog, **untick "Save cell content as shown"**. This matters: with it ticked, LibreOffice rounds the numbers as they are displayed, and NBM1's profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
+4. In the app, on the Paradigm screen, press **Import a Paradigm from CSV** and choose the file.
+
+The new Paradigm is named after the file and opens straight away. [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv) is a file that imports as it is.
+
+The layout, if you make the file some other way:
+
+- Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
+- The 19 inputs are in rows 6-12, 14, 17-20, 22, 23, 25 and 27-30. Other rows are ignored.
+- Row 5 holds the year in the first column and the price base year in the third (`2025`). If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
+- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in NOK. Rates and margins are fractions: `0.06` is 6%.
+- Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign (not both in one file).
+
+If something is wrong with the file, the app says what and imports nothing. Numbers that are valid but implausible are imported, with the usual warnings.
+
+Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
 
 ## 2. Scenario
 A Scenario is a set of changes to the open Paradigm. Choose one, or press **New Scenario**. Type a new value in any input and leave the field (Tab or click elsewhere): the results update, and the field shows what the Paradigm's value was. Typing the Paradigm's value back removes the change.
@@ -22,7 +44,9 @@ Choose one input to vary, and give either a range (from, to, number of values) o
 Tick the Paradigms and Scenarios to put side by side. The table shows values, or differences from the first column. Results in base-year prices are not subtracted between Paradigms with different base years.
 
 ## 6. Study
-Choose what goes into the report and press **Print or save as PDF**. Saving and opening Study files is not available yet.
+Choose what goes into the report and press **Print or save as PDF**.
+
+**Save Study file** downloads `nbm-study.json`: your Paradigms, Scenarios, Comparison and what is ticked for the report. **Open Study file** opens such a file again, on this device or another, and replaces the Study you have open. A file that is damaged or has invalid values is refused and nothing changes.
 
 ## Norwegian
 Model terms are quoted from the workbooks. Other Norwegian text is a draft until it has been reviewed, and is shown with a dotted underline. Text that has not been translated yet is shown in English, tagged EN.
@@ -37,4 +61,6 @@ The app always shows what the formulas give. It adds a warning when:
 If 1 − (c − b) is zero or very close to it, there is no usable result and the app says so.
 
 ## Your data
-Nothing is sent anywhere. The app remembers your role and language in the browser. Scenarios are not saved yet: they are gone when you reload the page.
+Nothing is sent anywhere. The app saves your Study, role and language in this browser, so they are there when you come back. The Study screen tells you if saving in the browser is not working.
+
+What is saved in the browser stays on this device and is visible to anyone who uses the same browser profile. Clearing the browser's data for the site removes it, and the app then starts again with the built-in examples. To keep a copy, save a Study file.
