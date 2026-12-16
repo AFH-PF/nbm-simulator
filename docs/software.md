@@ -29,7 +29,7 @@ Implement `createPersistence(store)` in `app/study/persistence.js` and set its `
 `en.json` is the base: one string per key. In other files each key is one of:
 
 - `{ "text": "...", "source": "..." }`: quoted from a source. Shown.
-- `{ "text": "...", "source": null, "approved": false }`: a draft with no source. **Not shown**; the English text appears with a dotted underline until the maintainer sets `approved` to `true`.
-- `{ "text": null, "source": null, "approved": false }`: not translated yet.
+- `{ "text": "...", "source": null, "approved": false }`: a draft with no source. Shown with a dotted underline, under the "Norwegian awaiting review" note, until the maintainer sets `approved` to `true`.
+- `{ "text": null, "source": null, "approved": false }`: not translated yet. The English text is shown, tagged `EN`.
 
 To add a language, add its file and list it in `languages.json`.

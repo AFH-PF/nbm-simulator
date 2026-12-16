@@ -47,6 +47,10 @@ export function morph(current, next) {
     else current.append(child);
   });
   before.slice(after.length).forEach((extra) => extra.remove());
+  if (current.nodeName === 'SELECT') {
+    const chosen = [...next.options].find((option) => option.hasAttribute('selected'));
+    if (chosen) current.value = chosen.value;
+  }
   if (current.nodeName === 'INPUT') {
     if (current.type === 'radio' || current.type === 'checkbox') {
       current.checked = next.hasAttribute('checked');

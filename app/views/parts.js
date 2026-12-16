@@ -4,10 +4,21 @@ import { h } from './dom.js';
 import { KIND } from './fields.js';
 import { formatCell } from './format.js';
 
-/** Interface text. Marked with a dotted underline when it falls back to English. */
+/** Interface text, marked when it is draft translation or not translated at all. */
 export function tx(ctx, key, params) {
   const text = ctx.i18n.t(key, params);
-  return ctx.i18n.isFallback(key) ? h('span', { class: 'ux', lang: ctx.i18n.baseLang }, text) : text;
+  switch (ctx.i18n.status(key)) {
+    case 'draft': return h('span', { class: 'unreviewed' }, text);
+    case 'untranslated': return h('span', { class: 'untranslated', lang: ctx.i18n.baseLang, 'data-tag': ctx.i18n.baseLabel }, text);
+    default: return text;
+  }
+}
+
+/** The "awaiting review" note, in the base language and in the chosen one. */
+export function reviewNote(ctx) {
+  const base = ctx.i18n.baseText('notice.review');
+  const own = ctx.i18n.t('notice.review');
+  return h('strong', {}, h('span', { lang: ctx.i18n.baseLang }, base), own !== base && [' · ', own]);
 }
 
 export function fieldName(ctx, cell) {

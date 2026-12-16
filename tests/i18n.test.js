@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { createTranslator, usableText } from '../app/i18n/i18n.js';
+import { createTranslator, readEntry } from '../app/i18n/i18n.js';
 import { GROUPS } from '../app/views/fields.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -48,21 +48,28 @@ describe('language files', () => {
 
 describe('translator', () => {
   const tr = createTranslator(en, no);
-  it('shows sourced Norwegian', () => {
+  it('shows sourced Norwegian, unmarked', () => {
     assert.equal(tr.t('field.A7'), 'ARBEIDSSTYRKEN');
-    assert.equal(tr.isFallback('field.A7'), false);
+    assert.equal(tr.status('field.A7'), 'final');
   });
-  it('shows English for a draft that is not approved', () => {
-    assert.equal(tr.t('screen.goal'), 'Goal seek');
-    assert.equal(tr.isFallback('screen.goal'), true);
+  it('shows a draft that is not approved, marked as awaiting review', () => {
+    assert.equal(tr.t('screen.goal'), 'Målsøking');
+    assert.equal(tr.status('screen.goal'), 'draft');
   });
-  it('shows a draft once it is approved', () => {
-    assert.equal(usableText({ text: 'x', source: null, approved: true }), 'x');
-    assert.equal(usableText({ text: 'x', source: null, approved: 'yes' }), null);
+  it('stops marking a draft only when approved is exactly true', () => {
+    assert.equal(readEntry({ text: 'x', source: null, approved: true }).draft, false);
+    assert.equal(readEntry({ text: 'x', source: null, approved: 'yes' }).draft, true);
+  });
+  it('shows English, marked, where there is no translation', () => {
+    assert.equal(tr.t('explain.draft'), en['explain.draft']);
+    assert.equal(tr.status('explain.draft'), 'untranslated');
+  });
+  it('marks nothing in the base language', () => {
+    assert.equal(createTranslator(en, en).status('screen.goal'), 'final');
   });
   it('fills placeholders and leaves unknown ones', () => {
-    assert.equal(tr.t('paradigm.header', { id: 'NBM1' }), 'Paradigm · NBM1');
-    assert.equal(tr.t('paradigm.header'), 'Paradigm · {id}');
+    assert.equal(tr.t('paradigm.header', { id: 'NBM1' }), 'Paradigme · NBM1');
+    assert.equal(tr.t('paradigm.header'), 'Paradigme · {id}');
   });
   it('fails on a key that does not exist', () => {
     assert.throws(() => tr.t('no.such.key'), /missing-text-key/);

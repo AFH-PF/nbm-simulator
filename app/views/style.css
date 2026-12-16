@@ -178,7 +178,8 @@ thead th .bad-mark { margin-left: auto; }
 
 /* ---- what the app adds to the mock-up ---- */
 #main:focus { outline: none; }
-.ux { text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.unreviewed { text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.untranslated::after { content: attr(data-tag); margin-left: .35em; padding: 0 .25em; border: 1px solid currentcolor; border-radius: 3px; font-size: .65rem; font-style: normal; font-weight: 400; letter-spacing: .04em; vertical-align: .15em; }
 .picker { margin-bottom: 1rem; }
 .manage { margin: .75rem 0; }
 .field.name { max-width: 24rem; margin-top: 1rem; }
@@ -186,6 +187,10 @@ thead th .bad-mark { margin-left: auto; }
 .field-error { display: block; margin: .35rem 0; font-size: .8rem; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 3px; padding: .25rem .5rem; }
 .ctl input[aria-invalid="true"] { border: 2px solid var(--warn-line); }
 .outcome { margin-top: 1rem; }
+.formula select { font: inherit; color: inherit; width: 100%; max-width: 32rem; min-width: 0; min-height: 2.5rem; padding: .4rem .5rem; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); }
+.sweep-fields { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+.sweep-fields.list { grid-template-columns: minmax(0, 32rem); gap: .25rem; }
+.sweep-fields .ctl { max-width: none; }
 .outcome .answer { margin-top: 0; }
 .wells li.pick { padding: 0; }
 .wells li.pick label { display: flex; align-items: center; gap: .4rem; min-height: 1.75rem; padding: .1rem .55rem; cursor: pointer; }

@@ -3,7 +3,7 @@ import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
 import { formatCell } from '../format.js';
 import {
-  cellRef, fieldName, header, inspector, label, nameOf, num, tx, unitText,
+  cellRef, fieldName, header, inspector, label, nameOf, num, reviewNote, tx, unitText,
 } from '../parts.js';
 import { comparisonColumns } from './compare.js';
 
@@ -14,6 +14,7 @@ function sheet(ctx) {
   const body = [
     h('p', { class: 'run' }, tx(ctx, 'app.name'), ' · ', tx(ctx, 'screen.study')),
     h('h3', {}, label(ctx, ctx.state.study)),
+    !ctx.i18n.isBase && h('p', { class: 'print-warn' }, reviewNote(ctx)),
   ];
   if (columns.length === 0) {
     body.push(h('p', {}, tx(ctx, 'study.empty')));

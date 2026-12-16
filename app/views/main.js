@@ -7,15 +7,16 @@ import { createStore } from '../study/store.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
-import { nameOf, seg, tx } from './parts.js';
+import { nameOf, reviewNote, seg, tx } from './parts.js';
 import { compareScreen } from './screens/compare.js';
 import { goalScreen } from './screens/goal.js';
 import { paradigmScreen } from './screens/paradigm.js';
 import { scenarioScreen } from './screens/scenario.js';
 import { studyScreen } from './screens/study.js';
+import { sweepScreen } from './screens/sweep.js';
 
 const SCREENS = {
-  paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen,
+  paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
   compare: compareScreen, study: studyScreen,
 };
 
@@ -52,6 +53,8 @@ async function start() {
     targetText: editableText('C46', 1.5, i18n.locale),
     mode: 'values',
     measure: 'C46',
+    // texts holds only the fields someone has typed in; the rest show defaults.
+    sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {} },
     fileError: false,
     rejected: new Map(), // input id -> text that could not be read as a number
   };
@@ -75,7 +78,7 @@ async function start() {
         seg(ctx, { legend: tx(ctx, 'language.legend'), name: 'language', value: language, className: 'lang',
           options: languages.list.map((l) => ({ id: l.id, content: l.label })) })),
       h('div', {}, !i18n.isBase && h('p', { class: 'no-notice' },
-        h('strong', {}, tx(ctx, 'notice.review')), ' ', tx(ctx, 'notice.detail'))),
+        reviewNote(ctx), ' ', tx(ctx, 'notice.detail'))),
       h('div', { class: 'shell' },
         h('nav', { 'aria-label': i18n.t('screens.label') },
           h('fieldset', { class: 'screens' }, h('legend', { class: 'vh' }, tx(ctx, 'screens.legend')),
@@ -124,6 +127,7 @@ async function start() {
       language = el.value;
       i18n = languages.translator(language);
       if (target !== null) ui.targetText = editableText('C46', target, i18n.locale);
+      ui.sweep.texts = {}; // typed with the other decimal sign
       ui.rejected.clear();
       remember('language', language);
     },
@@ -131,6 +135,10 @@ async function start() {
     scenario: (el) => { ui.scenarioId = el.value; },
     instrument: (el) => { ui.instrument = el.value; },
     mode: (el) => { ui.mode = el.value; },
+    'sweep-cell': (el) => { ui.sweep.cell = el.value; ui.sweep.texts = {}; },
+    'sweep-mode': (el) => { ui.sweep.mode = el.value; },
+    'sweep-measure': (el) => { ui.sweep.measure = el.value; },
+    'sweep-text': (el) => { ui.sweep.texts[el.dataset.key] = el.value; },
     measure: (el) => { ui.measure = el.value; },
     column: (el) => store.setComparisonColumn(el.value, el.checked),
     include: (el) => store.setIncluded(el.value, el.checked),

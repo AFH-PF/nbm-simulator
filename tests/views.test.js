@@ -7,6 +7,8 @@ import { GROUPS, KIND } from '../app/views/fields.js';
 import { editableText, formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
 import { solve } from '../app/views/screens/goal.js';
+import { MAX_VALUES, defaultTexts, readRequest } from '../app/views/screens/sweep.js';
+import { evaluateSweep } from '../app/study/evaluate.js';
 import { warningsFor } from '../app/views/warnings.js';
 
 const en = { decimal: '.', group: ',', million: 'million' };
@@ -120,5 +122,50 @@ describe('comparison units', () => {
     assert.equal(sameUnit('C51', column(1985), column(2025)), false);
     assert.equal(sameUnit('C51', column(2025), column(2025)), true);
     assert.equal(sameUnit('C46', column(1985), column(2025)), true);
+  });
+});
+
+describe('sweep for the screen', () => {
+  const texts = (over) => ({ ...defaultTexts('A28', 0.25, en), ...over });
+  const read = (mode, over, locale = en) => readRequest('A28', mode, texts(over), locale);
+
+  it('starts 20% either side of the current value', () => {
+    assert.deepEqual(texts({}), { from: '20', to: '30', count: '5', list: '20; 25; 30' });
+  });
+  it('reads a range in display units', () => {
+    assert.deepEqual(read('range', {}), { request: { cell: 'A28', from: 0.2, to: 0.3, count: 5 } });
+  });
+  it('reads a list, with a decimal comma in Norwegian', () => {
+    assert.deepEqual(read('list', { list: '25; 29,77; 35' }, no),
+      { request: { cell: 'A28', values: [0.25, 0.2977, 0.35] } });
+  });
+  for (const list of ['', ' ; ', '25; abc', '25, 30', '25; 1e9']) {
+    it(`rejects the list ${JSON.stringify(list)}`, () => {
+      assert.deepEqual(read('list', { list }), { error: 'sweep.invalidList' });
+    });
+  }
+  for (const count of ['', '1', '2.5', '-3', 'many']) {
+    it(`rejects ${JSON.stringify(count)} as a number of values`, () => {
+      assert.deepEqual(read('range', { count }), { error: 'sweep.invalidCount' });
+    });
+  }
+  it('limits the number of values in both modes', () => {
+    assert.deepEqual(read('range', { count: String(MAX_VALUES + 1) }), { error: 'sweep.tooMany' });
+    assert.deepEqual(read('list', { list: Array(MAX_VALUES + 1).fill('1').join(';') }), { error: 'sweep.tooMany' });
+  });
+  it('rejects an unreadable end of a range', () => {
+    assert.deepEqual(read('range', { to: 'x' }), { error: 'input.invalid' });
+  });
+  it('gives the same result at a point as running those inputs alone', () => {
+    const run = evaluateSweep(nbm1, { cell: 'A27', values: [0.0688] });
+    assert.deepEqual(run.points[0].results, evaluate(store.inputsOf('s1')).results);
+  });
+  it('validates the starting inputs first', () => {
+    assert.deepEqual(evaluateSweep({ ...nbm1, A29: 1.4 }, { cell: 'A28', values: [0.1] }),
+      { ok: false, code: 'near-zero-multiplier-divisor', cell: null });
+  });
+  it('marks one bad point without losing the others', () => {
+    const run = evaluateSweep(nbm1, { cell: 'A29', values: [0.7, 1.4] });
+    assert.deepEqual(run.points.map((p) => p.error), [null, 'near-zero-multiplier-divisor']);
   });
 });
