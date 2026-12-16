@@ -1,5 +1,10 @@
 // Language text. One JSON file per language, listed in languages.json: adding
-// a language is a new file and a new entry there.
+// a language is a new file and a new entry there, with no code change.
+//
+// `_meta` describes the language: `lang` (BCP 47), `label` (on the language
+// switch), `decimal` and `group` (number separators) and, in a translated file,
+// `name` and `nameInBase` (what the language is called in itself and in the
+// base language, for the "awaiting review" note).
 //
 // In the base language an entry is a string. In any other language it is
 // { text, source } when the text is quoted from a source, or
@@ -33,21 +38,36 @@ export function createTranslator(base, chosen) {
     // A draft that is letter for letter the base text has nothing to review on screen.
     return { text: own.text, status: own.draft && own.text !== base[key] ? 'draft' : 'final' };
   };
-  const fill = (text, params) => text.replace(/\{(\w+)\}/g,
-    (match, name) => (has(params, name) ? String(params[name]) : match));
+  // The text in pieces, with each {name} replaced by params.name as it is, so a
+  // view can put an element where a text has a placeholder.
+  const parts = (key, params = {}) => lookup(key).text.split(/\{(\w+)\}/)
+    .map((piece, i) => (i % 2 === 0 ? piece : has(params, piece) ? params[piece] : `{${piece}}`));
+
+  const meta = chosen._meta;
+  const named = (text, name) => text.replace('{language}', () => name ?? meta.label);
+  const note = lookup('notice.review');
   return {
-    lang: chosen._meta.lang,
+    lang: meta.lang,
     baseLang: base._meta.lang,
     baseLabel: base._meta.label,
-    baseText: (key) => base[key],
     isBase: chosen === base,
+    /** True until every text in the language is sourced or approved. */
+    awaitingReview: chosen !== base && Object.keys(base).some((key) => key !== '_meta'
+      && (!has(chosen, key) || (readEntry(chosen[key])?.draft ?? true))),
+    /** "Norwegian awaiting review" in the base language, and in the language itself if it has the words. */
+    reviewNote: {
+      base: named(base['notice.review'], meta.nameInBase),
+      own: note.status === 'untranslated' ? null : named(note.text, meta.name),
+      draft: note.status === 'draft',
+    },
     locale: {
-      decimal: chosen._meta.decimal,
-      group: chosen._meta.group,
+      decimal: meta.decimal ?? base._meta.decimal,
+      group: meta.group ?? base._meta.group,
       million: lookup('number.million').text,
     },
     unapprovedNames: chosen === base ? base._meta.unapprovedNames : [],
-    t: (key, params = {}) => fill(lookup(key).text, params),
+    t: (key, params) => parts(key, params).map(String).join(''),
+    parts,
     status: (key) => lookup(key).status,
   };
 }

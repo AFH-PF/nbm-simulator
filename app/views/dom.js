@@ -2,7 +2,7 @@
 // nodes and attributes go in through setAttribute. No HTML parsing.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SVG_TAGS = new Set(['svg', 'g', 'rect', 'line', 'text', 'title', 'defs', 'pattern', 'path']);
+const SVG_TAGS = new Set(['svg', 'g', 'rect', 'line', 'text', 'tspan', 'title', 'defs', 'pattern', 'path']);
 
 /** Create an element. Attributes that are null or false are left out. */
 export function h(tag, attrs = {}, ...children) {

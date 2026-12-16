@@ -1,6 +1,6 @@
 import { h } from '../dom.js';
 import {
-  changeTable, claimList, header, inspector, seg, tx, unitText, valueText,
+  changeTable, claimList, header, inspector, seg, tx, unitLabel, valueText,
 } from '../parts.js';
 import {
   CANDIDATES, PARADIGM, PREDICTIONS, STEPS, UNCHANGED,
@@ -48,12 +48,12 @@ function body(ctx, id, test) {
             h('input', { id: 'walk-margin', type: 'text', inputmode: 'decimal', autocomplete: 'off',
               value: walk.text ?? startText(locale), 'data-action': 'walk-text',
               'aria-invalid': test.state === 'invalid' && 'true' }),
-            h('span', { class: 'unit' }, unitText(ctx, 'A28', PARADIGM)))),
+            h('span', { class: 'unit' }, unitLabel(ctx, 'A28', PARADIGM)))),
         h('div', { class: 'actions' },
           h('button', { type: 'button', 'data-action': 'walk-lower' }, tx(ctx, 'walk.run.lower'))),
         h('div', { class: 'walk-said', role: 'status' }, message),
         test.state === 'ran' && changeTable(ctx, {
-          caption: ctx.i18n.t('walk.run.caption'), rows: TABLE_ROWS, paradigm: PARADIGM,
+          caption: ['walk.run.caption'], rows: TABLE_ROWS, paradigm: PARADIGM,
           before: test.before.results, after: test.after.results,
           heads: [tx(ctx, 'table.before'), tx(ctx, 'table.after'), tx(ctx, 'table.change')],
         })];

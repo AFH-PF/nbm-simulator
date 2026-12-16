@@ -4,7 +4,7 @@ import { h } from '../dom.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitText, warnings,
+  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -22,7 +22,7 @@ function field(ctx, scenario, cell) {
         'data-action': 'input-cell', 'data-cell': cell,
         'aria-invalid': rejected !== undefined && 'true',
         'aria-describedby': rejected !== undefined && `${id}-error` }),
-      h('span', { class: 'unit' }, unitText(ctx, cell, paradigm))),
+      h('span', { class: 'unit' }, unitLabel(ctx, cell, paradigm))),
     rejected !== undefined && h('span', { class: 'field-error', id: `${id}-error`, role: 'alert' }, tx(ctx, 'input.invalid')),
     changed && h('span', { class: 'was' },
       tx(ctx, 'scenario.changed', { paradigm: paradigm.id }), ' ',
@@ -70,7 +70,7 @@ export function scenarioScreen(ctx) {
           h('h3', {}, tx(ctx, 'scenario.results')),
           run.ok && base.ok
             ? changeTable(ctx, {
-              caption: ctx.i18n.t('scenario.caption', { scenario: nameOf(ctx, scenario), paradigm: paradigm.id }),
+              caption: ['scenario.caption', { scenario: nameOf(ctx, scenario), paradigm: paradigm.id }],
               rows: RESULT_ROWS, paradigm, before: base.results, after: run.results,
               heads: [paradigm.id, tx(ctx, 'table.scenario'), tx(ctx, 'table.change')],
             })

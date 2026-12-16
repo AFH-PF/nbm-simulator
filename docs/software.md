@@ -1,6 +1,6 @@
 # Software notes
 
-*In progress (package 11). Covers the app as of package 7.*
+*In progress (package 11). Covers the app as of package 8.*
 
 ## Running it
 The app is static files in `app/`, with no build step. It uses ES modules and loads its language files with `fetch`, so it needs to be served over HTTP (opening `index.html` from disk does not work). Any static server will do:
@@ -16,7 +16,7 @@ Then open <http://127.0.0.1:8000/>.
 |---|---|
 | `app/engine/` | The workbook formulas, validation, goal seek, sweeps. |
 | `app/study/` | `store.js`: state of the open Study. `evaluate.js`: the only place the model is run on user input, always after `validateInputs`. `persistence.js`: saving, opening and importing, on top of `study-file.js` (validation of a Study) and `csv.js` (reading a Paradigm from CSV). `builtin.js`: the three Paradigms. |
-| `app/views/` | One file per screen in `screens/`. `format.js`: numbers to and from text. `warnings.js`: the warning rules. `dom.js`: element building and in-place updates. |
+| `app/views/` | One file per screen in `screens/`. `page.js`: the whole page for one state of the app, which `main.js` puts on screen. `format.js`: numbers to and from text. `warnings.js`: the warning rules. `dom.js`: element building and in-place updates. |
 | `app/i18n/` | One JSON file per language, listed in `languages.json`. |
 
 ## State
@@ -61,10 +61,31 @@ Stored data that fails validation is never overwritten by autosave. Only opening
 - `app/views/walkthrough.js` holds the Student walkthrough's steps and logic (no DOM); `screens/walkthrough.js` draws it. It evaluates the built-in `NBM1` and never writes to the store.
 
 ## Languages
-`en.json` is the base: one string per key. In other files each key is one of:
+`app/i18n/languages.json` lists the language files and names the default. `en.json` is the base: one string per key. Other files have the same keys, and each key is one of:
 
-- `{ "text": "...", "source": "..." }`: quoted from a source. Shown.
-- `{ "text": "...", "source": null, "approved": false }`: a draft with no source. Shown with a dotted underline, under the "Norwegian awaiting review" note, until the maintainer sets `approved` to `true`.
+- `{ "text": "...", "source": "..." }`: quoted from a source. The source is `NBM workbook ..., as recorded in docs/model-spec.md` or `samgrip2.doc, p. N`.
+- `{ "text": "...", "source": null, "approved": false }`: a draft with no source. Shown with a dotted underline until the maintainer sets `approved` to `true`. A draft that is letter for letter the English is not underlined.
 - `{ "text": null, "source": null, "approved": false }`: not translated yet. The English text is shown, tagged `EN`.
 
-To add a language, add its file and list it in `languages.json`.
+While any text of a language is a draft or untranslated, the app shows "*Norwegian* awaiting review" for it, on every screen and on the printed report.
+
+### Text and numbers in views
+- Text on the page goes through `tx` in `app/views/parts.js`, which marks drafts and untranslated text. Inside an SVG `<text>` use `svgTx`, and `txWith` where a placeholder is filled with an element. Plain `i18n.t` is for what cannot hold markup: attributes and `<option>`.
+- Numbers are written by `app/views/format.js`, with the language's `decimal` and `group`, and read back with `parseTyped`. A language that groups digits with a point does not accept a point as the decimal sign.
+- New state that holds text a person has typed must be carried over in `switchLanguage` in `app/views/page.js`, or changing language changes the number it stands for.
+
+`tests/language-switch.test.js` builds every screen in every role, in English and in Norwegian. It fails if a number differs by more than its separators, if text does not come from the language files, or if draft text is not marked. A new screen or state needs a case there.
+
+### Adding a language
+No code changes:
+
+1. Copy `no.json` under a new name, for example `se.json`.
+2. Set `_meta`: `lang` (the BCP 47 tag), `label` (what the language switch says), `decimal` and `group` (number separators), `name` (the language's name in itself) and `nameInBase` (its name in English, for the review note).
+3. Translate the texts. Keep what is in `{braces}` as it is. Use `"text": null` for anything not translated yet.
+4. Add the name of the file, without `.json`, to `files` in `languages.json`.
+
+`tests/add-language.test.js` does this with an invented language.
+
+### Glossary and review
+- [`glossary.md`](glossary.md) has the Norwegian model terms with their sources, and the terms that have none. `tests/glossary.test.js` checks it against `no.json` and the model spec. It does not read `samgrip2.doc`, so a page number is checked by hand when a row is added.
+- [`norwegian-review.md`](norwegian-review.md) is the table of drafts for the maintainer. It is generated: after changing a language file, run `node tests/helpers/review-table.js`. A test fails while it is out of date.
