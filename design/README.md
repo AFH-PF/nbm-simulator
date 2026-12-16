@@ -85,10 +85,10 @@ Each mock-up was run in headless Chrome at 320, 390, 768, 1024 and 1366 px, in e
 
 That is evidence for WCAG 2.2 AA, not a full audit. **Not checked:** screen readers, Safari or Firefox, 200% text spacing, and testing with people. Those belong in packages 6 and 12. The CSS uses `:has()`, so the mock-ups need a browser from 2024 or later.
 
-## Questions the mock-ups raise
+## Questions the mock-ups raised
 
-These need a decision before or during package 6, whichever design is chosen.
+Decided by the maintainer on 2026-12-16, before package 6.
 
-1. **What counts as implausible?** Nothing in the workbooks or the spec defines it. The mock-ups assume two rules: unemployment below zero, and a solved value below zero for something that cannot be negative. The full list of rules is a modelling decision. They would live outside the core formulas.
-2. **Norwegian for the interface itself.** The sources give terms for the model, but none for words like *Goal seek*, *View as* or *Save Study file*. Under the current rule (never invent a term), a large part of the Norwegian UI would stay in English. Interface words may need their own rule, for example: drafted, then approved by the maintainer.
-3. **Number format in Norwegian.** The mock-ups keep `11.30` in both languages. Norwegian convention is `11,30`. The vision says switching language "changes every label and no number"; it should say whether that includes the decimal separator.
+1. **What counts as implausible?** Start with two rules: unemployment below zero, and a solved value below zero for something that cannot be negative. More rules are added as they are found in use. They live outside the core formulas.
+2. **Norwegian for the interface itself.** Interface words with no source are drafted, flagged as unsourced and approved by the maintainer. Model terms stay strictly sourced.
+3. **Number format in Norwegian.** Decimal comma (`11,30`; the mock-ups still show `11.30`). Only the formatting changes, the values do not.
