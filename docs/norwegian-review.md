@@ -1,0 +1,362 @@
+# Norwegian drafts awaiting approval
+
+<!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
+
+Every Norwegian text in the app that has no source and has not been approved yet: 345 texts. No text is waiting to be translated.
+
+Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
+
+## How to review
+1. Read the rows. `{name}`, `{year}` and other words in braces are filled in by the app and stay as they are.
+2. Say which rows are fine, and what the others should say instead. Keys are grouped by where they appear, so a range such as "all of `file.error.*`" works.
+3. An approved text gets `"approved": true` under its key in `app/i18n/no.json`, only on your instruction. It then loses its dotted underline and leaves this table. The "Norwegian awaiting review" note goes away when the table is empty.
+
+## Drafts
+
+| Key | English | Norwegian |
+|---|---|---|
+| `app.name` | NBM Simulator | NBM Simulator |
+| `app.skip` | Skip to content | Hopp til innholdet |
+| `app.loadError` | The app could not be loaded. Reload the page to try again. | Appen kunne ikke lastes. Last siden på nytt for å prøve igjen. |
+| `notice.review` | {language} awaiting review | {language} venter på gjennomgang |
+| `notice.detail` | Model terms are quoted from the workbooks and from Østmoe’s seminar note. Text with a dotted underline is a draft that has not been reviewed yet. Text marked {base} has not been translated yet. | Modelltermer er sitert fra arbeidsbøkene og fra Østmoes seminarnotat. Tekst med prikket understreking er et utkast som ikke er gjennomgått ennå. Tekst merket {base} er ikke oversatt ennå. |
+| `roles.legend` | View as | Vis som |
+| `role.insider` | Insider | Innvidd |
+| `role.academic` | Academic | Akademiker |
+| `role.student` | Student | Student |
+| `role.public` | Public | Allmennheten |
+| `language.legend` | Language | Språk |
+| `screens.label` | Screens | Skjermbilder |
+| `screens.legend` | Screen | Skjermbilde |
+| `screen.paradigm` | Paradigm | Paradigme |
+| `screen.scenario` | Scenario | Scenario |
+| `screen.goal` | Goal seek | Målsøking |
+| `screen.compare` | Comparison | Sammenligning |
+| `screen.study` | Study | Studie |
+| `paradigm.pick` | Open Paradigm | Åpne paradigme |
+| `paradigm.NBM1` | Norway 1990, 1985 prices | Norge 1990, 1985-priser |
+| `paradigm.NBM2025` | Norway 2025 | Norge 2025 |
+| `paradigm.NBM2` | Norway 2026 (preliminary), 2025 prices | Norge 2026 (foreløpig), 2025-priser |
+| `paradigm.header` | Paradigm · {id} | Paradigme · {id} |
+| `paradigm.import` | Import a Paradigm from CSV | Importer et paradigme fra CSV |
+| `checks.title` | Balance checks | Balansekontroller |
+| `checks.expenditure` | 1. Expenditure | 1. Anvendelse |
+| `checks.capacity` | 2. Capacity | 2. Kapasitet |
+| `checks.fullEmployment` | 3. Demand needed for full employment | 3. Etterspørsel som trengs for full sysselsetting |
+| `checks.fullEmploymentNote` | NOK bn of additional direct demand | Mrd. kr i økt direkte etterspørsel |
+| `fields.title` | Field list | Feltliste |
+| `group.inputs` | Inputs | Inndata |
+| `group.consumption` | Consumption, investment, imports | Konsum, investering, import |
+| `group.capacity` | Capacity and full employment | Kapasitet og full sysselsetting |
+| `group.income` | Income and shares | Inntekt og andeler |
+| `fields.note` | 38 results listed. The 7 identity-display cells in rows 71 and 75 repeat results shown above. | 38 resultater er oppført. De 7 cellene i rad 71 og 75 viser to definisjonssammenhenger og gjentar resultater som står ovenfor. |
+| `table.cell` | Cell | Celle |
+| `table.field` | Field | Felt |
+| `table.value` | Value | Verdi |
+| `table.unit` | Unit | Enhet |
+| `table.scenario` | Scenario | Scenario |
+| `table.change` | Change | Endring |
+| `table.before` | Before | Før |
+| `table.after` | After | Etter |
+| `unapprovedName` | English name not yet approved by the maintainer | Det engelske navnet er ikke godkjent av vedlikeholderen ennå |
+| `unit.money` | NOK bn | mrd. kr |
+| `unit.baseMoney` | {year} NOK bn | mrd. {year}-kr |
+| `unit.baseNokPerWorkYear` | {year} NOK / work-year | {year}-kr/årsverk |
+| `unit.baseNokPerResident` | {year} NOK / resident | {year}-kr/person |
+| `unit.fractionAsPercent` | % | % |
+| `unit.percent` | % | % |
+| `unit.ratio` | *(empty)* | *(empty)* |
+| `unit.effect` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
+| `unit.perMillion` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
+| `number.million` | million | millioner |
+| `value.undefined` | not defined | ikke definert |
+| `scenario.kicker` | Scenario editor | Scenarioredigering |
+| `scenario.title` | Change inputs, read results | Endre inndata, les av resultatene |
+| `scenario.pick` | Scenario on {paradigm} | Scenario for {paradigm} |
+| `scenario.none` | This Paradigm has no Scenarios yet. | Dette paradigmet har ingen scenarier ennå. |
+| `scenario.new` | New Scenario | Nytt scenario |
+| `scenario.newName` | New Scenario {n} | Nytt scenario {n} |
+| `scenario.name` | Scenario name | Navn på scenarioet |
+| `scenario.delete` | Delete Scenario | Slett scenario |
+| `scenario.confirmDelete` | Delete “{name}”? This cannot be undone. | Slette «{name}»? Dette kan ikke angres. |
+| `scenario.higherRate` | Higher rate | Høyere rente |
+| `scenario.higherRateInvestment` | Higher rate + investment | Høyere rente + investering |
+| `scenario.investment50` | Investment +50 bn | Investering +50 mrd. |
+| `scenario.changed` | Changed. In {paradigm}: | Endret. I {paradigm}: |
+| `scenario.results` | Results | Resultater |
+| `scenario.caption` | Results, {scenario} against {paradigm} | Resultater, {scenario} målt mot {paradigm} |
+| `input.invalid` | Enter a number, without thousands separators. This value has not been applied. | Skriv et tall, uten tusenskilletegn. Denne verdien er ikke tatt i bruk. |
+| `error.near-zero-multiplier-divisor` | 1 − (c − b) is zero or very close to it, so the demand multiplier has no usable value. Change c (A29) or b (A30) to see results. | 1 − (c − b) er null eller svært nær null, så multiplikatoren har ingen brukbar verdi. Endre c (A29) eller b (A30) for å se resultater. |
+| `error.inputs` | These inputs cannot be calculated. Check the values. | Modellen kan ikke regne med disse inndataene. Kontroller verdiene. |
+| `warning.mark` | Warning | Advarsel |
+| `warning.implausible` | Implausible | Urimelig |
+| `warning.propensities-above-one.title` | Check the propensities: c − b is above 1 | Kontroller tilbøyelighetene: c − b er større enn 1 |
+| `warning.propensities-above-one.text` | The marginal propensity to consume (A29) minus the marginal propensity to import (A30) is larger than 1, so the demand multiplier (C37) is negative. The numbers are shown as calculated. | Den marginale konsumtilbøyeligheten (A29) minus den marginale importtilbøyeligheten (A30) er større enn 1, så multiplikatoren (C37) er negativ. Tallene vises slik de er beregnet. |
+| `warning.unemployment-below-zero.title` | Implausible result: unemployment below zero | Urimelig resultat: arbeidsledighet under null |
+| `warning.unemployment-below-zero.text` | Employment (C44) is larger than the labour force (A7). The workbook formulas have no capacity ceiling. The numbers are shown as calculated, not corrected. | Sysselsettingen (C44) er større enn arbeidsstyrken (A7). Formlene i arbeidsboken har ingen kapasitetsgrense. Tallene vises slik de er beregnet, ikke korrigert. |
+| `warning.negative-wage.title` | Implausible: negative wage | Urimelig: negativ lønn |
+| `warning.negative-wage.text` | The annual labour cost (A9) is below zero. The numbers are shown as calculated. | Arbeidsgodtgjørelsen (A9) er under null. Tallene vises slik de er beregnet. |
+| `warning.negative-investment.title` | Implausible result: negative investment | Urimelig resultat: negativ investering |
+| `warning.negative-investment.text` | The algebra has a solution, but it needs private gross fixed investment (A18) below zero. Gross investment cannot be negative. Try another instrument. | Det finnes en algebraisk løsning, men den krever at den private bruttorealinvesteringen (A18) er under null. Bruttoinvesteringer kan ikke være negative. Prøv et annet virkemiddel. |
+| `warning.negative-imports.title` | Implausible result: negative imports | Urimelig resultat: negativ import |
+| `warning.negative-imports.text` | The algebra has a solution, but it needs fixed imports (A25) below zero. Imports cannot be negative. Try another instrument. | Det finnes en algebraisk løsning, men den krever at den faste importen (A25) er under null. Import kan ikke være negativ. Prøv et annet virkemiddel. |
+| `goal.kicker` | Goal seek · from {name} | Målsøking · fra {name} |
+| `goal.title` | Solve for an input | Løs med hensyn på en inndatavariabel |
+| `goal.set` | Set | Sett |
+| `goal.to` | To | Til |
+| `goal.by` | By changing | Ved å endre |
+| `goal.required` | Required | Nødvendig |
+| `goal.from` | from | fra |
+| `goal.inverse` | Inverse run | Invers beregning |
+| `goal.forward` | Forward run, as a check | Beregning forover, som kontroll |
+| `goal.reproduced` | target reproduced | målet er reprodusert |
+| `goal.table` | Before and after | Før og etter |
+| `goalError.no-effect` | This input cannot move the target from these values. Try another instrument. | Med disse verdiene har denne inndatavariabelen ingen virkning på målet. Prøv et annet virkemiddel. |
+| `goalError.no-solution` | No finite value of this input gives the target. Try another target or instrument. | Ingen endelig verdi av denne inndatavariabelen gir målet. Prøv et annet mål eller virkemiddel. |
+| `goalError.target-undefined` | The target has no value for these inputs. Check the inputs of the Scenario. | Målvariabelen har ingen verdi med disse inndataene. Kontroller inndataene i scenarioet. |
+| `goalError.target-not-reached` | A value was found, but running it forward does not give the target precisely enough, so no answer is shown. | Det ble funnet en verdi, men når den regnes forover, gir den ikke målet nøyaktig nok. Derfor vises ikke noe svar. |
+| `goalError.generic` | No answer could be calculated for this target and instrument. | Det kunne ikke beregnes noe svar for dette målet og virkemiddelet. |
+| `compare.title` | Paradigms and Scenarios side by side | Paradigmer og scenarier side om side |
+| `compare.rows` | Rows | Rader |
+| `compare.columns` | Columns | Kolonner |
+| `compare.mode` | Table shows | Tabellen viser |
+| `compare.values` | Values | Verdier |
+| `compare.difference` | Difference from {name} | Differanse fra {name} |
+| `compare.paradigm` | Paradigm | Paradigme |
+| `compare.scenario` | Scenario on {paradigm} | Scenario for {paradigm} |
+| `compare.inputs` | Inputs that changed | Inndata som er endret |
+| `compare.table` | Comparison table | Sammenligningstabell |
+| `compare.empty` | Choose at least one Paradigm or Scenario under Columns. | Velg minst ett paradigme eller scenario under Kolonner. |
+| `compare.chart` | Chart shows | Diagrammet viser |
+| `chart.label` | Bar chart. The same figures are listed below it. | Stolpediagram. De samme tallene står i en liste under diagrammet. |
+| `study.default` | Norway 1990: the rate and investment | Norge 1990: renten og investeringene |
+| `study.include` | Include in report | Ta med i rapporten |
+| `study.print` | Print or save as PDF | Skriv ut eller lagre som PDF |
+| `study.save` | Save Study file | Lagre studiefil |
+| `study.open` | Open Study file | Åpne studiefil |
+| `study.preview` | Print preview | Forhåndsvisning av utskrift |
+| `study.findings` | Findings | Funn |
+| `study.finding` | {name}: {field} {value} {unit} | {name}: {field} {value} {unit} |
+| `study.table` | Table 1. Comparison | Tabell 1. Sammenligning |
+| `study.figure` | Figure 1 | Figur 1 |
+| `study.warning` | {name}: {warning} | {name}: {warning} |
+| `study.source` | Model: J. H. Østmoe, National Budgeting Model. | Modell: J. H. Østmoe, National Budgeting Model. |
+| `study.workbooks` | Workbooks: {files}. | Arbeidsbøker: {files}. |
+| `study.cells` | Cells refer to sheet NBM. | Celleadressene viser til arket NBM. |
+| `study.empty` | Nothing is included in the report. | Ingenting er tatt med i rapporten. |
+| `screen.sweep` | Sweep | Følsomhetsanalyse |
+| `sweep.kicker` | Sweep · from {name} | Følsomhetsanalyse · fra {name} |
+| `sweep.title` | Run one input over several values | Kjør modellen for flere verdier av én inndatavariabel |
+| `sweep.vary` | Vary | Varier |
+| `sweep.mode` | Values from | Verdier fra |
+| `sweep.range` | A range | Et intervall |
+| `sweep.list` | A list | En liste |
+| `sweep.from` | From | Fra |
+| `sweep.to` | To | Til |
+| `sweep.count` | Number of values | Antall verdier |
+| `sweep.listHint` | Separate the values with semicolons. | Skill verdiene med semikolon. |
+| `sweep.invalidList` | Enter one or more numbers separated by semicolons, without thousands separators. | Skriv ett eller flere tall skilt med semikolon, uten tusenskilletegn. |
+| `sweep.invalidCount` | Enter a whole number of values, 2 or more. | Skriv antall verdier som et heltall, 2 eller høyere. |
+| `sweep.tooMany` | A sweep on this screen can have at most {max} values. | En følsomhetsanalyse på dette skjermbildet kan ha høyst {max} verdier. |
+| `sweep.table` | Results for each value | Resultater for hver verdi |
+| `sweep.nearZero` | No result: 1 − (c − b) is zero or very close to it at this value. | Ikke noe resultat: 1 − (c − b) er null eller svært nær null ved denne verdien. |
+| `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Amounts in NOK. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Beløp i kroner. |
+| `study.confirmOpen` | Open “{file}”? It replaces the Study you have open now. Save that one as a file first if you want to keep it. | Åpne «{file}»? Den erstatter studien du har åpen nå. Lagre den som fil først hvis du vil beholde den. |
+| `study.browser.on` | Changes to this Study are saved in this browser. Save a Study file to keep a copy or move it to another device. | Endringer i denne studien lagres i denne nettleseren. Lagre en studiefil for å beholde en kopi eller flytte den til en annen enhet. |
+| `study.browser.unavailable` | Changes are not being saved in this browser. Save a Study file to keep your work. | Endringer lagres ikke i denne nettleseren. Lagre en studiefil for å beholde arbeidet ditt. |
+| `study.browser.unreadable` | There is a Study saved in this browser that could not be read. It has been left as it is, so your changes are not being saved here. Save a Study file to keep your work. Opening a Study file replaces the unreadable one and turns saving back on. | Det ligger en studie lagret i denne nettleseren som ikke kunne leses. Den har fått stå urørt, så endringene dine lagres ikke her. Lagre en studiefil for å beholde arbeidet ditt. Når du åpner en studiefil, erstatter den studien som ikke kunne leses, og lagringen slås på igjen. |
+| `file.error.generic` | The file could not be used. Nothing was changed. | Filen kunne ikke brukes. Ingenting ble endret. |
+| `file.error.file-unreadable` | The file could not be read. Nothing was changed. | Filen kunne ikke leses. Ingenting ble endret. |
+| `file.error.study-file-type` | Choose a Study file. Its name ends in .json. Nothing was changed. | Velg en studiefil. Navnet slutter på .json. Ingenting ble endret. |
+| `file.error.study-too-large` | This file is larger than a Study file can be (5 MB). Nothing was changed. | Denne filen er større enn en studiefil kan være (5 MB). Ingenting ble endret. |
+| `file.error.study-not-json` | This is not a Study file, or it is damaged. Nothing was changed. | Dette er ikke en studiefil, eller den er skadet. Ingenting ble endret. |
+| `file.error.study-version` | This Study file was saved by a newer version of the NBM Simulator. Nothing was changed. | Denne studiefilen er lagret av en nyere versjon av NBM Simulator. Ingenting ble endret. |
+| `file.error.study-invalid` | This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Denne filen har manglende eller ugyldige verdier, så den er ikke en brukbar studiefil. Ingenting ble endret. |
+| `file.error.csv-file-type` | Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Velg en CSV-fil. Navnet slutter på .csv. Regnearkfiler (.xls, .xlsx) må lagres som CSV først. |
+| `file.error.csv-too-large` | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Denne filen er større enn en paradigmefil kan være (1 MB). Ingenting ble importert. |
+| `file.error.csv-malformed` | The file is not valid CSV: a quotation mark is not closed. Nothing was imported. | Filen er ikke gyldig CSV: et anførselstegn er ikke lukket. Ingenting ble importert. |
+| `file.error.csv-not-nbm` | This CSV file is not in NBM layout: none of the input labels from sheet NBM are in its second column. Nothing was imported. | Denne CSV-filen har ikke NBM-oppsett: ingen av inndataetikettene fra arket NBM står i den andre kolonnen. Ingenting ble importert. |
+| `file.error.csv-wrong-row` | Row {row} should be input {cell}, but its label is not the one from sheet NBM. Check that no rows were added, removed or moved. Nothing was imported. | Rad {row} skulle ha vært inndata {cell}, men etiketten er ikke den samme som i arket NBM. Kontroller at ingen rader er lagt til, fjernet eller flyttet. Ingenting ble importert. |
+| `file.error.csv-as-shown` | The numbers in this file are formatted for display, which rounds them. Save the CSV again with “Save cell content as shown” switched off. Nothing was imported. | Tallene i denne filen er formatert for visning, noe som avrunder dem. Lagre CSV-filen på nytt med «Lagre celleinnholdet som vist» slått av. Ingenting ble importert. |
+| `file.error.csv-missing-value` | Input {cell} has no value. Nothing was imported. | Inndata {cell} har ingen verdi. Ingenting ble importert. |
+| `file.error.csv-not-a-number` | The value of input {cell} is not a plain number. Rates and margins are fractions: write 0.06 for 6%. Nothing was imported. | Verdien for inndata {cell} er ikke et rent tall. Satser og marginer oppgis som desimalbrøk: skriv 0,06 for 6 %. Ingenting ble importert. |
+| `file.error.csv-decimal-comma` | The value of input {cell} has a comma where the rest of the file does not use one as the decimal sign. Use a point, or save with semicolons between columns and commas in all decimals. Nothing was imported. | Verdien for inndata {cell} har et komma der resten av filen ikke bruker komma som desimaltegn. Bruk punktum, eller lagre med semikolon mellom kolonnene og komma i alle desimaltall. Ingenting ble importert. |
+| `file.error.csv-base-year` | The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported. | Basisåret for prisene mangler. Skriv det i celle C5, for eksempel 2025. Ingenting ble importert. |
+| `file.error.csv-near-zero` | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | I denne filen er 1 − (c − b) null eller svært nær null, så modellen har ikke noe brukbart resultat. Kontroller c (A29) og b (A30). Ingenting ble importert. |
+| `file.error.too-many-paradigms` | This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Denne studien har allerede det høyeste antallet paradigmer en studie kan inneholde. Ingenting ble importert. |
+| `paradigm.delete` | Delete Paradigm | Slett paradigme |
+| `paradigm.delete.title` | Delete {name}? | Slette {name}? |
+| `paradigm.delete.quoted` | “{name}” | «{name}» |
+| `paradigm.delete.scenarios` | These Scenarios use this Paradigm and will be deleted too: | Disse scenariene bruker dette paradigmet og blir også slettet: |
+| `paradigm.delete.noScenarios` | No Scenarios use this Paradigm. | Ingen scenarier bruker dette paradigmet. |
+| `paradigm.delete.columns` | These columns will be removed from the Comparison: | Disse kolonnene fjernes fra sammenligningen: |
+| `paradigm.delete.columnsKeep` | The rest of the Comparison is kept. | Resten av sammenligningen beholdes. |
+| `paradigm.delete.columnsEmpty` | The Comparison will have no columns left. | Sammenligningen får ingen kolonner igjen. |
+| `paradigm.delete.noColumns` | This Paradigm has no columns in the Comparison. | Dette paradigmet har ingen kolonner i sammenligningen. |
+| `paradigm.delete.final` | This cannot be undone. Study files you have already saved are not changed. | Dette kan ikke angres. Studiefiler du allerede har lagret, endres ikke. |
+| `paradigm.delete.changed` | This Study has changed since you were asked. Check the list again. | Studien er endret siden du ble spurt. Se over listen på nytt. |
+| `paradigm.delete.cancel` | Cancel | Avbryt |
+| `paradigm.deleted` | “{name}” was deleted. “{next}” is now open. | «{name}» ble slettet. «{next}» er nå åpent. |
+| `paradigm.deletedNotSaved` | “{name}” was deleted here, but what is saved in this browser could not be updated. It may come back when you reload the page. | «{name}» ble slettet her, men det som er lagret i denne nettleseren, kunne ikke oppdateres. Det kan komme tilbake når du laster siden på nytt. |
+| `paradigm.deleteGone` | That Paradigm is no longer in this Study. Nothing was deleted. | Det paradigmet er ikke lenger i denne studien. Ingenting ble slettet. |
+| `xp.kind.model` | What the model calculates | Hva modellen regner ut |
+| `xp.kind.ours` | Explanation by the NBM Simulator | Forklaring fra NBM Simulator |
+| `xp.kind.seminar` | From Østmoe’s seminar note | Fra Østmoes seminarnotat |
+| `xp.kind.report` | From the NBM report, edited by αναρχία.ελ | Fra NBM-rapporten, redigert av αναρχία.ελ |
+| `xp.kind.anarchia` | From αναρχία.ελ, not from Østmoe’s note | Fra αναρχία.ελ, ikke fra Østmoes notat |
+| `xp.sources` | What the sources say ({count}) | Hva kildene sier ({count}) |
+| `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Hvert utsagn er en kort parafrase. Følg henvisningen for kildens egne ord. |
+| `xp.claimDraft` | Draft, awaiting approval | Utkast, venter på godkjenning |
+| `cite.seminar` | Østmoe, Cogripsmodel-Notatet v. 3.4, p. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |
+| `cite.report` | NBM report, 30 November 2026, p. {page}. No page in the seminar note. | NBM-rapporten, 30. november 2026, s. {page}. Ingen tilsvarende side i seminarnotatet. |
+| `cite.plutarchy` | αναρχία.ελ: On “middle-class capitalism” | αναρχία.ελ: Om «middelklassekapitalisme» |
+| `cite.centre` | αναρχία.ελ: The Progressive Centre | αναρχία.ελ: Det progressive sentrum |
+| `cite.pcpi` | αναρχία.ελ: The People’s Consumer Price Index (in English) | αναρχία.ελ: Folkets konsumprisindeks (på engelsk) |
+| `cite.epmap` | αναρχία.ελ: Open the interactive Economic-Political Map (in English) | anarchy.no: Åpne det interaktive økonomisk-politiske kartet (på engelsk) |
+| `cite.newTab` | (opens in a new tab, needs a connection) | (åpnes i ny fane, krever internettforbindelse) |
+| `claim.S01` | Østmoe describes the basic Cogrips model as accounting relations that are practically certain, and the extensions built on top of it as more uncertain and in need of testing. | Østmoe beskriver basis-samgripingsmodellen som regnskapsmessige sammenhenger som er praktisk talt sikre, og overbygningene på den som mer usikre og med behov for etterprøving. |
+| `claim.S02` | Østmoe holds that full employment requires total nominal demand to equal the price level times labour productivity times the labour force, year after year. He calls keeping that balance the knife-edge problem. | Østmoe hevder at full sysselsetting krever at total etterspørsel nominelt er lik prisnivået ganger arbeidsproduktiviteten ganger arbeidsstyrken, år etter år. Å holde den balansen kaller han knivseggsproblemet. |
+| `claim.S03` | Østmoe writes employment as turnover less profit, divided by the full cost of a job: the wage plus interest on the capital each worker uses. | Østmoe skriver sysselsettingen som omsetningen fratrukket profitten, dividert med hele kostnaden per arbeidsplass: lønn pluss rente på kapitalen hver sysselsatt bruker. |
+| `claim.S04` | In Østmoe’s account, the profit margin is the sum of two parts: a market-power coefficient and a scale coefficient. | Hos Østmoe er profittmarginen summen av to deler: en markedsmaktkoeffisient og en skalakoeffisient. |
+| `claim.S05` | Østmoe argues that weaker competition pulls the profit margin up, and that economies of scale pull it down. | Østmoe argumenterer for at svekket konkurranse drar profittmarginen opp, og at stordriftsfordeler drar den ned. |
+| `claim.S06` | Østmoe argues that the so-called natural rate of unemployment is not given by nature. It depends, among other things, on industrial, market-power, competition and incomes policy. | Østmoe argumenterer for at den såkalte naturlige arbeidsledighetsraten ikke er naturgitt. Den avhenger blant annet av nærings-, markedsmakt-, konkurranse- og inntektspolitikken. |
+| `claim.S07` | Østmoe argues that a higher interest rate, taken by itself, raises the price level and inflation, and more so the more capital there is per worker. | Østmoe argumenterer for at økt rente partielt og isolert øker prisnivået og inflasjonen, og mer jo større kapitalintensiviteten er. |
+| `claim.S08` | Østmoe holds that raising the policy rate works two ways. It can weaken demand, and with it margins and prices, and it raises capital costs, and with them prices. Which effect is stronger he calls an empirical question. | Østmoe hevder at økt styringsrente virker i to retninger. Den kan svekke etterspørselen, og dermed marginer og priser, og den øker kapitalkostnadene, og dermed prisene. Hvilken effekt som er sterkest, kaller han et empirisk spørsmål. |
+| `claim.S09` | Østmoe’s view is that a high-interest-rate policy should be avoided. | Østmoes syn er at høyrentepolitikk bør unngås. |
+| `claim.S10` | As a provisional working hypothesis, NØI-INDECO reckons with a multiplier close to one for expansionary measures in Norway, because ripple effects are probably small and public demand may crowd out private demand. | Som en foreløpig arbeidshypotese regner NØI-INDECO med en multiplikator på nær én for Norge ved ekspansive tiltak, fordi ringvirkningene antakelig er små og offentlig etterspørsel kan fortrenge privat. |
+| `claim.S11` | Østmoe argues that a higher profit margin and a higher real interest rate both reduce the real wage. | Østmoe argumenterer for at både økt profittmargin og økt realrente reduserer reallønnen. |
+| `claim.S12` | Østmoe notes that which variables are taken as given and which the model determines can depend on policy. | Østmoe påpeker at hva som er eksogent og endogent i modellen, kan være politikkavhengig. |
+| `claim.S13` | Østmoe argues that municipalities, organisations and the People, experts included, should take part in economic planning, and that steering must not be left only to the state, ministers and parliament. | Østmoe argumenterer for at kommunene, organisasjonene og Folket, ekspertene inkludert, bør delta i den økonomiske planleggingen, og at styringen ikke må overlates til stat, statsråd og storting alene. |
+| `claim.S14` | Østmoe writes that the model can set out possible and probable scenarios, but that estimates of future inputs are uncertain, so one cannot decide with certainty in advance which scenario will happen. | Østmoe skriver at modellen kan brukes til å angi mulige og sannsynlige scenarier, men at anslag på framtidige eksogene variable er usikre, slik at man ikke med sikkerhet kan avgjøre på forhånd hvilket scenario som vil inntreffe. |
+| `claim.S15` | Østmoe proposes that the model be updated continuously with current data and rolling scenarios, so that an approaching crisis can be seen and met with measures. | Østmoe foreslår at modellen oppdateres kontinuerlig med aktuelle data og rullerende scenarier, slik at man kan se når en krise nærmer seg og sette inn tiltak. |
+| `claim.S16` | Østmoe notes that high market power and a high profit margin are in principle compatible with full employment, but that the distribution of income can then become very unequal and be considered unfair. | Østmoe påpeker at stor markedsmakt og høy profittmargin i prinsippet er forenlig med full sysselsetting, men at inntektsfordelingen da kan bli svært skjev og oppfattes som urettferdig. |
+| `claim.S17` | When capacity is idle, Østmoe argues, income transfers to the People can be an effective way to full employment, because the grassroots as a rule spend a larger share than the top of society. | Østmoe argumenterer for at inntektsoverføringer til Folket kan være en effektiv vei til full sysselsetting når det er ledig kapasitet, fordi grasrota som regel har høyere konsumtilbøyelighet enn toppen av pyramiden. |
+| `claim.S18` | Østmoe argues that recessions can only be solved with a broad set of measures on both the demand side and the supply side, democracy included, and that traditional Keynesian fiscal and monetary policy is not enough. | Østmoe argumenterer for at resesjonsproblemet bare kan løses ved et bredt sett av virkemidler på både etterspørselssiden og tilbudssiden, herunder demokrati, og at tradisjonell Keynes-inspirert finans- og pengepolitikk er utilstrekkelig. |
+| `claim.R01` | The NBM worksheet has no estimated rule linking the return on capital to investment, household spending or market power. An analyst who wants those responses has to change the inputs and justify the change. | NBM-regnearket har ingen estimert atferdsrelasjon som knytter avkastningsraten på realkapital til investeringer, husholdningenes konsum eller markedsmakt. Den som vil ta med slike virkninger, må endre inndataene og begrunne endringen. |
+| `claim.R02` | A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if demand in kroner, the wage, the capital charge and the profit margin are held fixed. | En påstand om sysselsetting må si hva som holdes fast. I dette regnearket endrer ikke høyere arbeidsproduktivitet sysselsettingen dersom den nominelle etterspørselen, lønnen, kapitalkostnadene og profittmarginen holdes fast. |
+| `claim.R03` | Turning a competition measure in one sector into a change in the profit margin of the whole economy would take sector weights, cost data and evidence on how far prices follow. | Å oversette et konkurransetiltak i én sektor til en endring i profittmarginen for hele økonomien krever sektorvekter, kostnadsdata og empiri for hvor mye som overveltes i prisene. |
+| `claim.R04` | The workbook gives totals and averages per resident. Saying which households gain or lose takes evidence about distribution from outside the workbook. | Arbeidsboken gir totaler og gjennomsnitt per innbygger. Skal man si hvilke husholdninger som vinner eller taper, trengs det kunnskap om fordelingen, og den finnes ikke i arbeidsboken. |
+| `claim.A01` | αναρχία.ελ defines capitalism as economic plutarchy, meaning significant economic hierarchy and concentration of economic power, and holds that it is not the same as markets, private initiative or entrepreneurship. | αναρχία.ελ definerer kapitalisme som økonomisk plutarki, det vil si betydelig økonomisk hierarki og konsentrasjon av økonomisk makt, og hevder at det ikke er det samme som markeder, privat initiativ eller entreprenørskap. |
+| `claim.A02` | αναρχία.ελ holds that a large concentration of capital can make it easier to concentrate market power and to influence economic policy, but that the size of a firm alone is not a sufficient criterion. | αναρχία.ελ hevder at stor kapitalkonsentrasjon kan legge til rette for konsentrasjon av markedsmakt og for innflytelse på den økonomiske politikken, men at størrelsen på et foretak alene ikke er et tilstrekkelig kriterium. |
+| `claim.A03` | αναρχία.ελ argues for economic development from the grassroots upwards, with the prosperity and purchasing power of the People as driving forces, rather than expecting their prosperity to follow from the top getting richer. | αναρχία.ελ argumenterer for økonomisk utvikling fra grasrota og opp, med Folkets velstand og kjøpekraft som drivkrefter, i stedet for å vente at velstanden skal sive ned til Folket når toppen blir rikere. |
+| `claim.A04` | αναρχία.ελ holds that profits and free competition are compatible with a socialist economy, provided economic concentration does not lead to undesirable monopolies and oligopolies. | αναρχία.ελ hevder at fortjeneste og frikonkurranse er forenlige med en sosialistisk økonomi, så lenge økonomisk konsentrasjon ikke fører til uønskede monopoler og oligopoler. |
+| `claim.A05` | αναρχία.ελ holds that market regulations should be decided from below by the people concerned, rather than imposed from above through hierarchical government. | αναρχία.ελ hevder at markedsreguleringer bør bestemmes nedenfra av de berørte, ikke påtvinges ovenfra gjennom hierarkisk styring. |
+| `claim.A06` | αναρχία.ελ argues that an official consumer price index, being an average over the whole population, does not necessarily show the inflation experienced by the People, whose budgets are heavily tied up in necessities. | αναρχία.ελ argumenterer for at en offisiell konsumprisindeks, som er et gjennomsnitt for hele befolkningen, ikke nødvendigvis viser inflasjonen slik Folket opplever den, siden en stor del av Folkets budsjett går til nødvendighetsvarer. |
+| `claim.A07` | αναρχία.ελ places economic and political systems on a map of economic democracy and political-administrative autonomy, and describes anarchism as real democracy, from the People, the grassroots, and upwards. | αναρχία.ελ plasserer økonomiske og politiske systemer på et kart over økonomisk demokrati og politisk-administrativ autonomi, og beskriver anarkisme som reelt demokrati, fra Folket, grasrota, og opp. |
+| `fact.noResult` | With these inputs the model has no result to explain. The message on the screen says why. | Med disse inndataene har modellen ikke noe resultat å forklare. Meldingen på skjermen sier hvorfor. |
+| `fact.overCapacity` | With these inputs the model calculates more employment than there is labour force, which cannot happen in practice. See the warning. | Med disse inndataene gir modellen en sysselsetting som er høyere enn arbeidsstyrken, noe som ikke kan skje i praksis. Se advarselen. |
+| `fact.hasWarning` | At least one of these results has a warning. Read it before you use the number. | Minst ett av disse resultatene har en advarsel. Les den før du bruker tallet. |
+| `fact.paradigm.insider` | Employment (C44) {C44}. Unemployment rate (C46) {C46}. Demand multiplier (C37) {C37}. | Sysselsetting (C44) {C44}. Arbeidsledighetsrate (C46) {C46}. Multiplikator (C37) {C37}. |
+| `fact.paradigm.academic` | Here nominal net product is {C50}, the profit margin {A28} and the labour cost {A9}. With the return on capital, that gives employment of {C44} against a labour force of {A7}. | Her er det nominelle nettoproduktet {C50}, profittmarginen {A28} og arbeidsgodtgjørelsen {A9}. Sammen med avkastningsraten på realkapital gir det en sysselsetting på {C44}, mot en arbeidsstyrke på {A7}. |
+| `fact.paradigm.student` | In this economy {C44} are worked, out of {A7} available. That makes unemployment {C46}. | I denne økonomien utføres det {C44}, av {A7} som er tilgjengelige. Det gir en arbeidsledighet på {C46}. |
+| `fact.paradigm.public` | Unemployment is {C46}. That is {C45} of labour not being used. | Arbeidsledigheten er {C46}. Det er {C45} arbeidskraft som ikke blir brukt. |
+| `fact.scenario.none` | This Paradigm has no Scenario yet, so there is nothing to compare with. | Dette paradigmet har ikke noe scenario ennå, så det er ikke noe å sammenligne med. |
+| `fact.scenario.insider` | Inputs changed: {count}. Unemployment rate (C46): {before} → {after}. | Endrede inndata: {count}. Arbeidsledighetsrate (C46): {before} → {after}. |
+| `fact.scenario.academic` | Employment: {jobsBefore} in the Paradigm, {jobsAfter} in the Scenario. Nominal net product: {productBefore} in the Paradigm, {productAfter} in the Scenario. | Sysselsetting: {jobsBefore} i paradigmet, {jobsAfter} i scenarioet. Nominelt nettoprodukt: {productBefore} i paradigmet, {productAfter} i scenarioet. |
+| `fact.scenario.up` | With these changes unemployment is higher: {before} before, {after} after. | Med disse endringene er arbeidsledigheten høyere: {before} før, {after} etter. |
+| `fact.scenario.down` | With these changes unemployment is lower: {before} before, {after} after. | Med disse endringene er arbeidsledigheten lavere: {before} før, {after} etter. |
+| `fact.scenario.same` | With these changes unemployment is about the same: {before} before, {after} after. | Med disse endringene er arbeidsledigheten omtrent den samme: {before} før, {after} etter. |
+| `fact.goal.none` | There is no answer to explain for this target and instrument. The message on the screen says why. | Det finnes ikke noe svar å forklare for dette målet og virkemiddelet. Meldingen på skjermen sier hvorfor. |
+| `fact.goal.insider` | {field}: {from} → {to}. | {field}: {from} → {to}. |
+| `fact.goal.other` | For unemployment to be {target}, with everything else unchanged, “{field}” would have to be {to}. Today it is {from}. | For at arbeidsledigheten skulle bli {target}, med alt annet uendret, måtte «{field}» være {to}. I dag er den {from}. |
+| `fact.sweep.none` | There are not two results to compare yet. | Det finnes ikke to resultater å sammenligne ennå. |
+| `fact.sweep.insider` | Values with a result: {count}. {measure}: {y0} at the first, {y1} at the last. | Verdier med resultat: {count}. {measure}: {y0} ved den første, {y1} ved den siste. |
+| `fact.sweep.other` | With “{field}” at {x0}, “{measure}” is {y0}. At {x1} it is {y1}. | Når «{field}» er {x0}, er «{measure}» {y0}. Ved {x1} er den {y1}. |
+| `fact.compare.none` | No column with a result is selected. | Ingen kolonne med resultat er valgt. |
+| `fact.compare.one` | Only one column has a result: {name}, with unemployment at {value}. | Bare én kolonne har et resultat: {name}, med en arbeidsledighet på {value}. |
+| `fact.compare.insider` | Columns with a result: {count}. Lowest C46: {name}, {value}. | Kolonner med resultat: {count}. Lavest C46: {name}, {value}. |
+| `fact.compare.range` | Among these columns, unemployment is lowest in {low}, at {lowValue}, and highest in {high}, at {highValue}. | Blant disse kolonnene er arbeidsledigheten lavest i {low}, med {lowValue}, og høyest i {high}, med {highValue}. |
+| `fact.study.none` | Nothing is selected for the report yet. | Ingenting er valgt til rapporten ennå. |
+| `fact.study.count` | Columns in the report: {count}. Every number in it is calculated from the saved inputs when the report is shown. | Kolonner i rapporten: {count}. Hvert tall i den regnes ut fra de lagrede inndataene når rapporten vises. |
+| `xp.paradigm.insider.title` | Replication | Replikering |
+| `xp.paradigm.insider.own` | Cell references are shown throughout. A built-in Paradigm holds the stored workbook values; an imported one holds the values from its file. | Cellereferanser vises overalt. Et innebygd paradigme har de lagrede verdiene fra arbeidsboken; et importert har verdiene fra filen sin. |
+| `xp.paradigm.academic.title` | The employment relation | Sysselsettings-relasjonen |
+| `xp.paradigm.academic.own` | Read from the inputs down. Employment is calculated from nominal net product, the profit margin, the return on real capital and the labour cost per work-year. | Les fra inndataene og nedover. Sysselsettingen regnes ut fra det nominelle nettoproduktet, profittmarginen, avkastningsraten på realkapital og arbeidsgodtgjørelsen per årsverk. |
+| `xp.paradigm.student.title` | Start here | Start her |
+| `xp.paradigm.student.own` | A Paradigm is one economy with all its numbers filled in. When you have looked around, open Walkthrough for a complete experiment, step by step. | Et paradigme er én økonomi med alle tallene fylt inn. Når du har sett deg om, åpner du Gjennomgang for et helt eksperiment, steg for steg. |
+| `xp.paradigm.public.title` | In short | Kort sagt |
+| `xp.paradigm.public.own` | These are the headline numbers for one economy, as this model calculates them. A work-year is one person working full time for a year. | Dette er hovedtallene for én økonomi, slik denne modellen regner dem ut. Et årsverk er én person i full jobb i ett år. |
+| `xp.scenario.insider.title` | Diff against the Paradigm | Avvik fra paradigmet |
+| `xp.scenario.insider.own` | Only the inputs marked as changed differ from the Paradigm. | Bare inndataene som er merket som endret, avviker fra paradigmet. |
+| `xp.scenario.academic.title` | What a Scenario isolates | Hva et scenario isolerer |
+| `xp.scenario.academic.own` | Every input you leave alone is held at the Paradigm’s value, so the difference in the results is the model’s response to the changed inputs taken together. | Alle inndata du ikke rører, holdes på paradigmets verdier. Forskjellen i resultatene er derfor modellens respons på de endrede inndataene sett under ett. |
+| `xp.scenario.student.title` | Try it | Prøv selv |
+| `xp.scenario.student.own` | Change one input at a time. Before you look at the results, say what you think will happen. Then check. | Endre én ting om gangen. Si hva du tror vil skje før du ser på resultatene. Sjekk etterpå. |
+| `xp.scenario.public.title` | What if? | Hva om? |
+| `xp.scenario.public.own` | A Scenario changes some numbers and shows what the model says would follow. It is a calculation, not a forecast. | Et scenario endrer noen tall og viser hva som ville følge, ifølge modellen. Det er en utregning, ikke en prognose. |
+| `xp.goal.insider.title` | Solver | Ligningsløser |
+| `xp.goal.insider.own` | One target, one instrument, all other inputs fixed. The answer is run forward again as a check. | Ett mål, ett virkemiddel, alle andre inndata holdes fast. Svaret kontrolleres ved å regne forover igjen. |
+| `xp.goal.academic.title` | Targets and instruments | Mål og virkemidler |
+| `xp.goal.academic.own` | The algebra finds the value of the instrument that hits the target. It does not say whether that value is feasible, or who should choose the target. | Algebraen finner verdien av virkemiddelet som treffer målet. Den sier ikke om verdien er gjennomførbar, eller hvem som bør velge målet. |
+| `xp.goal.student.title` | Working backwards | Regne baklengs |
+| `xp.goal.student.own` | Usually you change an input and read the result. Goal seek does the reverse: you choose the result, and it finds the input. | Vanligvis endrer du en inndataverdi og leser av resultatet. Målsøking gjør det motsatte: du velger resultatet, og den finner inndataverdien. |
+| `xp.goal.public.title` | What would it take? | Hva skal til? |
+| `xp.goal.public.own` | Pick the unemployment rate you want, and see what one number would have to be for the model to get there. | Velg den arbeidsledigheten du ønsker deg, og se hva ett tall måtte være for at modellen skulle komme dit. |
+| `xp.sweep.insider.title` | Sweep | Følsomhetsanalyse |
+| `xp.sweep.insider.own` | One input varies and all others are held at their values in the selected Scenario. Each value is validated before it is run. | Én inndatavariabel varieres, og alle andre holdes på verdiene i det valgte scenarioet. Hver verdi valideres før modellen kjøres. |
+| `xp.sweep.academic.title` | Sensitivity | Følsomhet |
+| `xp.sweep.academic.own` | A sweep shows how a result responds to one assumption with the others fixed. It says nothing about which value of the assumption is right. | En følsomhetsanalyse viser hvordan et resultat reagerer på én forutsetning når de andre holdes fast. Den sier ingenting om hvilken verdi av forutsetningen som er riktig. |
+| `xp.sweep.student.title` | One dial at a time | Skru på én ting om gangen |
+| `xp.sweep.student.own` | Pick one input and give it several values. Look first at the direction of the effect, then at how big it is. | Velg én ting og gi den flere verdier. Se først på hvilken vei effekten går, deretter på hvor stor den er. |
+| `xp.sweep.public.title` | How much does it matter? | Hvor mye betyr det? |
+| `xp.sweep.public.own` | This asks the same “what if” several times, with a different number each time, so you can see how much that number matters. | Her stilles det samme «hva om»-spørsmålet flere ganger, med et nytt tall hver gang, så du kan se hvor mye det tallet betyr. |
+| `xp.compare.insider.title` | Columns | Kolonner |
+| `xp.compare.insider.own` | Differences are calculated from unrounded values, against the first column. | Differansene regnes ut fra uavrundede verdier, i forhold til den første kolonnen. |
+| `xp.compare.academic.title` | Reading the table | Slik leser du tabellen |
+| `xp.compare.academic.own` | Two columns that share a change differ only by their other changes. Real amounts from Paradigms with different price base years cannot be compared directly. | To kolonner som har en endring felles, skiller seg bare ved de andre endringene. Beløp i faste priser fra paradigmer med ulike basisår kan ikke sammenlignes direkte. |
+| `xp.compare.student.title` | Side by side | Side om side |
+| `xp.compare.student.own` | Find one row that is the same in two columns and one that is not. Then look at the last row to see which inputs changed. | Finn én rad som er lik i to kolonner og én som ikke er det. Se så på den siste raden for å se hvilke inndata som er endret. |
+| `xp.compare.public.title` | Before you quote this | Før du siterer dette |
+| `xp.compare.public.own` | Quote a number together with the economy and the year it is for, and say that it comes from a model calculation. | Siter et tall sammen med økonomien og året det gjelder, og si at det kommer fra en modellberegning. |
+| `xp.study.insider.title` | File | Fil |
+| `xp.study.insider.own` | A Study file holds inputs only. Every number is recalculated when the file is opened. | En studiefil inneholder bare inndata. Alle tall regnes ut på nytt når filen åpnes. |
+| `xp.study.academic.title` | Report contents | Innholdet i rapporten |
+| `xp.study.academic.own` | The printed report keeps cell addresses, so a reader can check each figure against the workbook. | Den utskrevne rapporten beholder celleadressene, så en leser kan kontrollere hvert tall mot arbeidsboken. |
+| `xp.study.student.title` | Write it up | Skriv det ned |
+| `xp.study.student.own` | Print your result and write two sentences under it: what you changed, and what the model assumed. | Skriv ut resultatet og skriv to setninger under: hva du endret, og hva modellen forutsatte. |
+| `xp.study.public.title` | To share | Til deling |
+| `xp.study.public.own` | The printed report uses rounded numbers and leaves out cell addresses. | Den utskrevne rapporten bruker avrundede tall og utelater celleadresser. |
+| `xp.walkthrough.student.title` | How this works | Slik virker det |
+| `xp.walkthrough.student.own` | Nothing you do here changes your Study. The walkthrough calculates on its own copy of the built-in economy, and you can go back a step at any time. | Ingenting du gjør her, endrer studien din. Gjennomgangen regner på sin egen kopi av den innebygde økonomien, og du kan gå et steg tilbake når som helst. |
+| `screen.walkthrough` | Walkthrough | Gjennomgang |
+| `walk.kicker` | Student walkthrough | Gjennomgang for studenter |
+| `walk.title` | The {year} competition test | Konkurransetesten for {year} |
+| `walk.progress` | Step {n} of {total} | Steg {n} av {total} |
+| `walk.back` | Back | Tilbake |
+| `walk.next` | Next | Neste |
+| `walk.finish` | Finish | Fullfør |
+| `walk.restart` | Start again | Start på nytt |
+| `walk.toScenario` | Open the Scenario screen | Åpne scenarioskjermen |
+| `walk.meet.title` | Meet the economy | Bli kjent med økonomien |
+| `walk.meet.text` | This is Norway in {year}, as the first of Østmoe’s workbooks describes it. You will change one number in it and find out what the model says happens to jobs. | Dette er Norge i {year}, slik den første av Østmoes arbeidsbøker beskriver det. Du skal endre ett tall og finne ut hva som ifølge modellen skjer med arbeidsplassene. |
+| `walk.meet.fact` | There are {A7} of labour available and {C44} are worked, so unemployment is {C46}. The profit margin is {A28}. | Det er {A7} tilgjengelig arbeidskraft, og det utføres {C44}, så arbeidsledigheten er {C46}. Profittmarginen er {A28}. |
+| `walk.meet.term` | The profit margin is the share of the price that is left when the average cost of labour and capital has been paid. | Profittmarginen er den delen av prisen som er igjen når gjennomsnittskostnaden for arbeid og kapital er betalt. |
+| `walk.predict.title` | Make a prediction | Gjett først |
+| `walk.predict.question` | Suppose stronger competition brings the profit margin down by one percentage point, and nothing else changes. What do you think the model says happens to unemployment? | Anta at sterkere konkurranse får profittmarginen ned med ett prosentpoeng, og at ingenting annet endres. Hva tror du modellen sier skjer med arbeidsledigheten? |
+| `walk.predict.down` | It goes down | Den går ned |
+| `walk.predict.same` | It stays the same | Den blir den samme |
+| `walk.predict.up` | It goes up | Den går opp |
+| `walk.run.title` | Run the test | Kjør testen |
+| `walk.run.text` | Lower the margin and read the results. Use the button, or type a margin of your own. | Senk marginen og les av resultatene. Bruk knappen, eller skriv inn en margin selv. |
+| `walk.run.field` | Profit margin for this test | Profittmargin i denne testen |
+| `walk.run.lower` | Lower it by one percentage point | Senk den med ett prosentpoeng |
+| `walk.run.untouched` | This is the margin the economy already has. Change it to see what happens. | Dette er marginen økonomien allerede har. Endre den for å se hva som skjer. |
+| `walk.run.invalid` | The model cannot run that. Type a number, for example {example}. | Det kan ikke modellen regne med. Skriv et tall, for eksempel {example}. |
+| `walk.run.down` | Unemployment went down: {before} before, {after} now. | Arbeidsledigheten gikk ned: {before} før, {after} nå. |
+| `walk.run.same` | Unemployment did not move: {before} before, {after} now. | Arbeidsledigheten endret seg ikke: {before} før, {after} nå. |
+| `walk.run.up` | Unemployment went up: {before} before, {after} now. | Arbeidsledigheten gikk opp: {before} før, {after} nå. |
+| `walk.run.match` | Your prediction was “{prediction}”. The model agrees. | Du gjettet «{prediction}». Modellen er enig. |
+| `walk.run.miss` | Your prediction was “{prediction}”. The model says otherwise, and the next two steps show why. If you typed a margin of your own, try the button too. | Du gjettet «{prediction}». Modellen sier noe annet, og de to neste stegene viser hvorfor. Hvis du skrev inn en margin selv, prøv knappen også. |
+| `walk.run.caption` | Before and after | Før og etter |
+| `walk.same.title` | What stayed the same? | Hva forble uendret? |
+| `walk.same.question` | One of these three did not move at all. Which one? | Én av disse tre størrelsene endret seg ikke i det hele tatt. Hvilken? |
+| `walk.same.right` | Yes. “{field}” is {value}, before and after. The profit margin is not part of how the model calculates it. | Ja. «{field}» er {value} både før og etter. Profittmarginen inngår ikke når modellen regner den ut. |
+| `walk.same.wrong` | Not that one. “{field}” was {before} and is now {after}. Try another. | Ikke den. «{field}» var {before} og er nå {after}. Prøv en annen. |
+| `walk.why.title` | Where did the jobs come from? | Hvor kom arbeidsplassene fra? |
+| `walk.why.less` | Nominal net product is still {product}, but firms now keep {amount} less of it as profit. That money pays for labour instead. At a labour cost of {wage}, it pays for {jobs} more. | Det nominelle nettoproduktet er fortsatt {product}, men bedriftene beholder nå {amount} mindre av det som profitt. De pengene går i stedet til å betale for arbeid. Med en arbeidsgodtgjørelse på {wage} rekker de til {jobs} ekstra. |
+| `walk.why.more` | Nominal net product is still {product}, but firms now keep {amount} more of it as profit. That leaves less to pay for labour. At a labour cost of {wage}, it means {jobs} fewer. | Det nominelle nettoproduktet er fortsatt {product}, men bedriftene beholder nå {amount} mer av det som profitt. Da blir det mindre igjen til å betale for arbeid. Med en arbeidsgodtgjørelse på {wage} betyr det {jobs} færre. |
+| `walk.limits.title` | What this does not tell you | Hva dette ikke forteller deg |
+| `walk.limits.text` | You changed one number and held every other input still. The model tells you what follows from that. It does not tell you how to get the margin down, what else would change on the way, or who would gain. Read what the sources add before you finish. | Du endret ett tall og holdt alle andre inndata fast. Modellen forteller deg hva som følger av det. Den forteller ikke hvordan man får marginen ned, hva annet som ville endre seg på veien, eller hvem som ville tjene på det. Les hva kildene legger til før du fullfører. |
+| `walk.done.title` | You have finished the {year} competition test | Du har fullført konkurransetesten for {year} |
+| `walk.done.text` | You made a prediction, ran the model, found what stayed fixed and traced where the jobs came from. You can run the same test on any economy from the Scenario screen. | Du gjettet, kjørte modellen, fant ut hva som lå fast, og sporet hvor arbeidsplassene kom fra. Du kan kjøre den samme testen på hvilken som helst økonomi fra scenarioskjermen. |
+| `cite.seminarRange` | Østmoe, Cogripsmodel-Notatet v. 3.4, pp. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |

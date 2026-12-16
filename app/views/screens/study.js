@@ -1,9 +1,8 @@
 import { chart } from '../chart.js';
 import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
-import { formatCell } from '../format.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, nameOf, num, reviewNote, tx, unitText,
+  cellRef, fieldName, fileError, header, inspector, label, nameOf, num, reviewNote, svgLabel, tx, txWith, unitLabel,
 } from '../parts.js';
 import { comparisonColumns } from './compare.js';
 
@@ -14,18 +13,18 @@ function sheet(ctx) {
   const body = [
     h('p', { class: 'run' }, tx(ctx, 'app.name'), ' · ', tx(ctx, 'screen.study')),
     h('h3', {}, label(ctx, ctx.state.study)),
-    !ctx.i18n.isBase && h('p', { class: 'print-warn' }, reviewNote(ctx)),
+    ctx.i18n.awaitingReview && h('p', { class: 'print-warn' }, reviewNote(ctx)),
   ];
   if (columns.length === 0) {
     body.push(h('p', {}, tx(ctx, 'study.empty')));
   } else {
     body.push(
       h('h4', {}, tx(ctx, 'study.findings')),
-      columns.map((column) => h('p', {}, ctx.i18n.t('study.finding', {
-        name: nameOf(ctx, column.item),
-        field: ctx.i18n.t('field.C46'),
-        value: formatCell('C46', column.results.C46 ?? null, ctx.role, ctx.i18n.locale) ?? ctx.i18n.t('value.undefined'),
-        unit: unitText(ctx, 'C46', column.paradigm),
+      columns.map((column) => h('p', {}, txWith(ctx, 'study.finding', {
+        name: label(ctx, column.item),
+        field: tx(ctx, 'field.C46'),
+        value: num(ctx, 'C46', column.results.C46 ?? null),
+        unit: unitLabel(ctx, 'C46', column.paradigm),
       }))));
     if (!excluded.includes('comparison')) {
       body.push(
@@ -40,10 +39,10 @@ function sheet(ctx) {
     }
     body.push(columns.flatMap((column) => column.codes.map((code) => h('p', { class: 'print-warn' },
       h('span', { 'aria-hidden': 'true' }, '⚠'), ' ',
-      ctx.i18n.t('study.warning', { name: nameOf(ctx, column.item), warning: ctx.i18n.t(`warning.${code}.title`) })))));
+      txWith(ctx, 'study.warning', { name: label(ctx, column.item), warning: tx(ctx, `warning.${code}.title`) })))));
     if (!excluded.includes('comparison')) {
       body.push(h('h4', {}, tx(ctx, 'study.figure')), chart(ctx, 'C46', columns[0].paradigm, columns.map((column) => ({
-        name: nameOf(ctx, column.item), label: label(ctx, column.item),
+        name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
         value: column.results.C46 ?? null, bad: column.bad,
       })), 'print'));
     }

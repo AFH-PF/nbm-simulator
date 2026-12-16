@@ -5,7 +5,7 @@ import { h } from '../dom.js';
 import { GOAL_ROWS, KIND } from '../fields.js';
 import { editableText, formatCell, parseTyped } from '../format.js';
 import {
-  badMark, cellRef, fieldName, header, inspector, nameOf, num, seg, tx, unit, unitText, warnings,
+  badMark, cellRef, fieldName, header, inspector, nameOf, num, seg, svgNum, svgTx, tx, unit, unitLabel, unitText, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -56,11 +56,11 @@ function controls(ctx, texts) {
       options: ['range', 'list'].map((id) => ({ id, content: tx(ctx, `sweep.${id}`) })),
     }),
     mode === 'list'
-      ? h('div', { class: 'sweep-fields list' }, box('list', 'text', unitText(ctx, cell, ctx.paradigm)),
+      ? h('div', { class: 'sweep-fields list' }, box('list', 'text', unitLabel(ctx, cell, ctx.paradigm)),
         h('p', { class: 'note' }, tx(ctx, 'sweep.listHint')))
       : h('div', { class: 'sweep-fields' },
-        box('from', 'decimal', unitText(ctx, cell, ctx.paradigm)),
-        box('to', 'decimal', unitText(ctx, cell, ctx.paradigm)),
+        box('from', 'decimal', unitLabel(ctx, cell, ctx.paradigm)),
+        box('to', 'decimal', unitLabel(ctx, cell, ctx.paradigm)),
         box('count', 'numeric', null)));
 }
 
@@ -116,8 +116,12 @@ export function sweepScreen(ctx) {
           options: GOAL_ROWS.map((id) => ({ id, content: fieldName(ctx, id) })),
         }),
         chart(ctx, measure, ctx.paradigm, points.filter((point) => point.error === null).map((point) => {
-          const text = `${formatCell(cell, point.value, ctx.role, ctx.i18n.locale)} ${unitText(ctx, cell, ctx.paradigm)}`.trim();
-          return { name: text, label: text, value: point.results[measure], bad: point.codes.length > 0 };
+          return {
+            name: `${formatCell(cell, point.value, ctx.role, ctx.i18n.locale)} ${unitText(ctx, cell, ctx.paradigm)}`.trim(),
+            label: [num(ctx, cell, point.value), ' ', unitLabel(ctx, cell, ctx.paradigm)],
+            svg: [svgNum(ctx, cell, point.value), ' ', svgTx(ctx, `unit.${KIND[cell]}`, { year: ctx.paradigm.baseYear })],
+            value: point.results[measure], bad: point.codes.length > 0,
+          };
         }), 'sweep')));
   }
 

@@ -4,7 +4,7 @@ import { h } from '../dom.js';
 import { GOAL_ROWS } from '../fields.js';
 import { parseTyped } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, nameOf, num, seg, tx, unit, unitText, warnings,
+  cellRef, changeTable, fieldName, header, inspector, nameOf, num, seg, tx, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsForSolution } from '../warnings.js';
 
@@ -58,7 +58,7 @@ export function goalScreen(ctx) {
             fieldName(ctx, TARGET), ' ', amount(TARGET, solution.after.results[TARGET]), ' ',
             h('span', { class: 'ok' }, '✓ ', tx(ctx, 'goal.reproduced'))))),
       changeTable(ctx, {
-        caption: ctx.i18n.t('goal.table'), rows: GOAL_ROWS, paradigm,
+        caption: ['goal.table'], rows: GOAL_ROWS, paradigm,
         before: solution.before.results, after: solution.after.results,
         heads: [tx(ctx, 'table.before'), tx(ctx, 'table.after'), tx(ctx, 'table.change')],
       }));
@@ -73,7 +73,7 @@ export function goalScreen(ctx) {
         h('span', { class: 'ctl' },
           h('input', { id: 'goal-target', type: 'text', inputmode: 'decimal', autocomplete: 'off',
             value: targetText, 'data-action': 'goal-target' }),
-          h('span', { class: 'unit' }, unitText(ctx, TARGET, paradigm)))),
+          h('span', { class: 'unit' }, unitLabel(ctx, TARGET, paradigm)))),
       seg(ctx, {
         legend: tx(ctx, 'goal.by'), name: 'instrument', value: instrument, className: 'inst',
         options: INSTRUMENTS.map((cell) => ({ id: cell, content: name(cell) })),

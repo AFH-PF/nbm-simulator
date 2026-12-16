@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator, readEntry } from '../app/i18n/i18n.js';
 import { GROUPS } from '../app/views/fields.js';
+import { reviewTable } from './helpers/review-table.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const index = JSON.parse(read('../app/i18n/languages.json'));
@@ -31,9 +32,20 @@ describe('language files', () => {
     }
   });
 
+  const workbookSource = /^NBM workbook (label for|label in|unit in) [A-E]\d+, as recorded in docs\/model-spec\.md$/;
+  const seminarSource = /^samgrip2\.doc, p\. \d+$/;
+  const sourced = keys(no).filter((k) => no[k].source);
+
+  it('every sourced Norwegian term names a workbook cell or a page of samgrip2.doc', () => {
+    for (const key of sourced) {
+      assert.ok(workbookSource.test(no[key].source) || seminarSource.test(no[key].source), `${key}: ${no[key].source}`);
+    }
+  });
+
+  // Terms from samgrip2.doc are checked against the glossary, in glossary.test.js.
   it('every Norwegian term marked as sourced is in the model spec, word for word', () => {
     const spec = read('../docs/model-spec.md');
-    for (const key of keys(no).filter((k) => no[k].source)) {
+    for (const key of sourced.filter((k) => !seminarSource.test(no[k].source))) {
       assert.ok(spec.includes(no[key].text), `${key}: ${no[key].text}`);
     }
   });
@@ -43,6 +55,27 @@ describe('language files', () => {
     for (const key of keys(no).filter((k) => typeof no[k].text === 'string')) {
       assert.deepEqual(holes(no[key].text), holes(en[key]), key);
     }
+  });
+});
+
+describe('the review table for the maintainer', () => {
+  it('is up to date (if not: node tests/helpers/review-table.js)', () => {
+    assert.equal(read('../docs/norwegian-review.md'), reviewTable(en, no));
+  });
+
+  it('has one row for each draft that is not approved, and none for anything else', () => {
+    const rows = [...reviewTable(en, no).matchAll(/^\| `([^`]+)` \|/gm)].map((m) => m[1]).sort();
+    assert.deepEqual(rows, keys(no).filter((k) => !no[k].source && no[k].approved !== true));
+  });
+
+  it('drops a text once it is approved', () => {
+    const one = { ...no, 'screen.goal': { ...no['screen.goal'], approved: true } };
+    assert.doesNotMatch(reviewTable(en, one), /`screen\.goal`/);
+  });
+
+  it('keeps a text with a pipe in it inside its cell', () => {
+    const one = { ...no, 'screen.goal': { text: 'a | b', source: null, approved: false } };
+    assert.ok(reviewTable(en, one).includes('| `screen.goal` | Goal seek | a \\| b |'));
   });
 });
 
@@ -65,6 +98,32 @@ describe('translator', () => {
     const partial = createTranslator(en, { ...no, 'screen.goal': { text: null } });
     assert.equal(partial.t('screen.goal'), en['screen.goal']);
     assert.equal(partial.status('screen.goal'), 'untranslated');
+  });
+  it('does not mark a draft that is letter for letter the English', () => {
+    assert.equal(no['role.student'].text, en['role.student']);
+    assert.equal(tr.status('role.student'), 'final');
+  });
+  it('names the language in the review note, in English and in itself', () => {
+    assert.deepEqual(tr.reviewNote, { base: 'Norwegian awaiting review', own: 'Norsk venter på gjennomgang', draft: true });
+  });
+  it('gives the review note in English only, if the language has no words for it', () => {
+    const silent = createTranslator(en, { ...no, 'notice.review': { text: null } });
+    assert.deepEqual(silent.reviewNote, { base: 'Norwegian awaiting review', own: null, draft: false });
+  });
+  it('awaits review until every text is sourced or approved', () => {
+    assert.equal(tr.awaitingReview, true);
+    const approved = Object.fromEntries(Object.entries(no).map(([key, entry]) => (
+      [key, key === '_meta' || entry.source ? entry : { ...entry, approved: true }])));
+    assert.equal(createTranslator(en, approved).awaitingReview, false);
+    assert.equal(createTranslator(en, { ...approved, 'screen.goal': { text: null } }).awaitingReview, true);
+    const missing = { ...approved };
+    delete missing['screen.goal'];
+    assert.equal(createTranslator(en, missing).awaitingReview, true);
+    assert.equal(createTranslator(en, en).awaitingReview, false);
+  });
+  it('splits a text around its placeholders and leaves what is put in them as it is', () => {
+    const element = { an: 'element' };
+    assert.deepEqual(tr.parts('paradigm.header', { id: element }), ['Paradigme · ', element, '']);
   });
   it('marks nothing in the base language', () => {
     assert.equal(createTranslator(en, en).status('screen.goal'), 'final');

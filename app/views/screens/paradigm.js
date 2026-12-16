@@ -44,10 +44,10 @@ export function paradigmScreen(ctx) {
       h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
     h('h3', {}, tx(ctx, 'checks.title')),
     h('ul', { class: 'checks' },
-      check('checks.expenditure', ctx.i18n.t('unit.money'), [
+      check('checks.expenditure', tx(ctx, 'unit.money'), [
         row('C58', '', false), row('A21', '+', false), row('A23', '+', false), row('C54', '−', false), row('C50', '=', true),
       ]),
-      check('checks.capacity', ctx.i18n.t('unit.baseMoney', { year: paradigm.baseYear }), [
+      check('checks.capacity', tx(ctx, 'unit.baseMoney', { year: paradigm.baseYear }), [
         row('C51', '', false), row('C48', '+', false), row('C47', '=', true),
       ]),
       check('checks.fullEmployment', tx(ctx, 'checks.fullEmploymentNote'), [row('C57', null, true)])),

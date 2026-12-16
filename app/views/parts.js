@@ -7,21 +7,34 @@ import { explanation } from './explain.js';
 import { KIND } from './fields.js';
 import { formatCell } from './format.js';
 
-/** Interface text, marked when it is draft translation or not translated at all. */
-export function tx(ctx, key, params) {
-  const text = ctx.i18n.t(key, params);
+function marked(ctx, tag, key, content) {
   switch (ctx.i18n.status(key)) {
-    case 'draft': return h('span', { class: 'unreviewed' }, text);
-    case 'untranslated': return h('span', { class: 'untranslated', lang: ctx.i18n.baseLang, 'data-tag': ctx.i18n.baseLabel }, text);
-    default: return text;
+    case 'draft': return h(tag, { class: 'unreviewed' }, content);
+    case 'untranslated': return h(tag, { class: 'untranslated', lang: ctx.i18n.baseLang, 'data-tag': ctx.i18n.baseLabel }, content);
+    default: return content;
   }
 }
 
-/** The "awaiting review" note, in the base language and in the chosen one. */
+/** Interface text, marked when it is draft translation or not translated at all. */
+export function tx(ctx, key, params) {
+  return marked(ctx, 'span', key, ctx.i18n.t(key, params));
+}
+
+/** As `tx`, where the placeholders are filled with elements, which keep their own marks. */
+export function txWith(ctx, key, params) {
+  return marked(ctx, 'span', key, ctx.i18n.parts(key, params));
+}
+
+/** As `tx`, for text inside an SVG <text>. */
+export function svgTx(ctx, key, params) {
+  return marked(ctx, 'tspan', key, ctx.i18n.t(key, params));
+}
+
+/** The "awaiting review" note, in the base language and in the chosen one if it has the words. */
 export function reviewNote(ctx) {
-  const base = ctx.i18n.baseText('notice.review');
-  const own = ctx.i18n.t('notice.review');
-  return h('strong', {}, h('span', { lang: ctx.i18n.baseLang }, base), own !== base && [' · ', own]);
+  const { base, own, draft } = ctx.i18n.reviewNote;
+  return h('strong', {}, h('span', { lang: ctx.i18n.baseLang }, base),
+    own !== null && own !== base && [' · ', draft ? h('span', { class: 'unreviewed' }, own) : own]);
 }
 
 export function fieldName(ctx, cell) {
@@ -36,17 +49,35 @@ export function cellRef(ctx, cell) {
   return (ctx.role === 'insider' || ctx.role === 'academic') && [' ', h('code', { class: 'cell' }, cell)];
 }
 
+/** The unit of a cell as plain text, for places that cannot hold markup. */
 export function unitText(ctx, cell, paradigm) {
   return ctx.i18n.t(`unit.${KIND[cell]}`, { year: paradigm.baseYear });
 }
 
+/** The unit of a cell as it is shown on the page. */
+export function unitLabel(ctx, cell, paradigm) {
+  return tx(ctx, `unit.${KIND[cell]}`, { year: paradigm.baseYear });
+}
+
 export function unit(ctx, cell, paradigm) {
-  return h('small', { class: 'unit' }, unitText(ctx, cell, paradigm));
+  return h('small', { class: 'unit' }, unitLabel(ctx, cell, paradigm));
+}
+
+// A large number can end in the word for million, which is text from the
+// language file and is marked like other text.
+function withMillion(ctx, text, show) {
+  const word = ` ${ctx.i18n.locale.million}`;
+  return text.endsWith(word) ? [text.slice(0, -word.length), ' ', show(ctx, 'number.million')] : text;
 }
 
 export function num(ctx, cell, value, options) {
   const text = formatCell(cell, value, ctx.role, ctx.i18n.locale, options);
-  return h('span', { class: 'n' }, text ?? tx(ctx, 'value.undefined'));
+  return h('span', { class: 'n' }, text === null ? tx(ctx, 'value.undefined') : withMillion(ctx, text, tx));
+}
+
+/** As `num`, for text inside an SVG <text>, and for a value that is known to be a number. */
+export function svgNum(ctx, cell, value) {
+  return withMillion(ctx, formatCell(cell, value, ctx.role, ctx.i18n.locale), svgTx);
 }
 
 export function difference(a, b) {
@@ -59,6 +90,10 @@ export function nameOf(ctx, item) {
 
 export function label(ctx, item) {
   return item.nameKey ? tx(ctx, item.nameKey) : item.name;
+}
+
+export function svgLabel(ctx, item) {
+  return item.nameKey ? svgTx(ctx, item.nameKey) : item.name;
 }
 
 /** A segmented control of radio buttons, as in the mock-up. */
@@ -160,11 +195,11 @@ export function inspector(ctx, screen, data) {
     claimList(ctx, content.claims)));
 }
 
-/** Before / after / change for a list of result cells. */
-export function changeTable(ctx, { caption, rows, paradigm, before, after, heads }) {
-  return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': caption },
+/** Before / after / change for a list of result cells. `caption` is [key, params]. */
+export function changeTable(ctx, { caption: [key, params], rows, paradigm, before, after, heads }) {
+  return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t(key, params) },
     h('table', { class: 'res' },
-      h('caption', {}, caption),
+      h('caption', {}, tx(ctx, key, params)),
       h('thead', {}, h('tr', {}, h('td'), heads.map((head) => h('th', { scope: 'col' }, head)))),
       h('tbody', {}, rows.map((cell) => {
         const bad = cell === 'C46' && after[cell] !== null && after[cell] < 0;

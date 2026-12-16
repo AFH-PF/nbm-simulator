@@ -8,21 +8,9 @@ import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
-import { nameOf, reviewNote, seg, tx } from './parts.js';
-import { compareScreen } from './screens/compare.js';
-import { goalScreen } from './screens/goal.js';
-import { paradigmScreen } from './screens/paradigm.js';
-import { scenarioScreen } from './screens/scenario.js';
-import { studyScreen } from './screens/study.js';
-import { sweepScreen } from './screens/sweep.js';
-import { walkthroughScreen } from './screens/walkthrough.js';
+import { available, page, switchLanguage } from './page.js';
+import { nameOf } from './parts.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
-
-const SCREENS = {
-  paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
-  compare: compareScreen, study: studyScreen, walkthrough: walkthroughScreen,
-};
-const available = (screen, role) => screen !== 'walkthrough' || role === 'student';
 
 // Only the role and the language are remembered, on this device. Stored values
 // are untrusted and are used only if they are in the allowed list.
@@ -73,33 +61,10 @@ async function start() {
     return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
   }
 
-  function page(ctx) {
-    const screens = Object.keys(SCREENS).filter((id) => available(id, ui.role));
-    return h('div', { id: 'app' },
-      h('a', { class: 'skip', href: '#main' }, tx(ctx, 'app.skip')),
-      h('header', { class: 'top' },
-        h('h1', {}, tx(ctx, 'app.name')),
-        seg(ctx, { legend: tx(ctx, 'roles.legend'), name: 'role', value: ui.role, className: 'roles',
-          options: ROLES.map((role) => ({ id: role, content: tx(ctx, `role.${role}`) })) }),
-        seg(ctx, { legend: tx(ctx, 'language.legend'), name: 'language', value: language, className: 'lang',
-          options: languages.list.map((l) => ({ id: l.id, content: l.label })) })),
-      h('div', {}, !i18n.isBase && h('p', { class: 'no-notice' },
-        reviewNote(ctx), ' ', tx(ctx, 'notice.detail'))),
-      h('div', { class: 'shell' },
-        h('nav', { 'aria-label': i18n.t('screens.label') },
-          h('fieldset', { class: 'screens' }, h('legend', { class: 'vh' }, tx(ctx, 'screens.legend')),
-            screens.map((id, n) => h('label', {},
-              h('input', { type: 'radio', name: 'screen', id: `screen-${id}`, value: id, 'data-action': 'screen', checked: id === ui.screen }),
-              h('span', { class: 'num', 'aria-hidden': 'true' }, n + 1),
-              h('span', { class: 'txt' }, tx(ctx, `screen.${id}`)))))),
-        h('main', { id: 'main', tabindex: -1 },
-          h('section', { class: 'screen', id: ui.screen }, SCREENS[ui.screen](ctx)))));
-  }
-
   function render() {
     document.documentElement.lang = i18n.lang;
     document.title = i18n.t('app.name');
-    morph(document.getElementById('app'), page(context()));
+    morph(document.getElementById('app'), page(context(), languages.list, language));
   }
 
   // Rendering waits until the current event has finished, so that leaving a
@@ -185,14 +150,10 @@ async function start() {
       remember('role', ui.role);
     },
     language: (el) => {
-      const target = parseTyped(ui.targetText, 'percent', i18n.locale);
-      const margin = parseTyped(ui.walk.text, 'fractionAsPercent', i18n.locale);
+      const from = i18n.locale;
       language = el.value;
       i18n = languages.translator(language);
-      if (target !== null) ui.targetText = editableText('C46', target, i18n.locale);
-      if (margin !== null) ui.walk.text = editableText('A28', margin, i18n.locale);
-      ui.sweep.texts = {}; // typed with the other decimal sign
-      ui.rejected.clear();
+      switchLanguage(ui, from, i18n.locale);
       remember('language', language);
     },
     paradigm: (el) => { ui.paradigmId = el.value; ui.scenarioId = null; ui.notice = null; },

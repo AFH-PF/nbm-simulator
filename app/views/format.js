@@ -81,12 +81,23 @@ export function editableText(cell, value, locale) {
 export function parseTyped(text, kind, locale) {
   if (typeof text !== 'string' || text.length > 64) return null;
   let plain = text.replace(/\s/g, '').replace(MINUS, '-');
-  if (locale.decimal === ',') {
-    if (plain.includes(',') && plain.includes('.')) return null;
-    plain = plain.replace(',', '.');
+  if (locale.decimal !== '.') {
+    // A point is read as the decimal sign too, unless the language groups digits with it.
+    if (plain.includes('.') && (plain.includes(locale.decimal) || locale.group === '.')) return null;
+    plain = plain.replace(locale.decimal, '.');
   }
   if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(plain)) return null;
   // Shifting the exponent in the text rounds once: 6.88% is exactly 0.0688.
   const value = Number(`${plain}e${SHIFT[kind] ?? 0}`);
   return Number.isFinite(value) ? value : null;
+}
+
+/**
+ * What a person typed, as it is written in another language. Only the decimal
+ * sign changes, so it reads as exactly the same number. Text that is not a
+ * number is returned as it is.
+ */
+export function relocalise(text, from, to) {
+  if (parseTyped(text, 'ratio', from) === null) return text;
+  return text.replace(from.decimal, '.').replace('.', to.decimal);
 }

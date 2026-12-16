@@ -1,10 +1,14 @@
 // Horizontal bar chart from mock-up A, with the values listed underneath.
 
 import { h } from './dom.js';
-import { cellRef, fieldName, num, unit } from './parts.js';
+import { cellRef, fieldName, num, svgTx, unit } from './parts.js';
 import { formatCell } from './format.js';
 
-/** @param {Array<{name: string, label, value: number|null, bad: boolean}>} items */
+/**
+ * @param {Array<{name: string, label, svg, value: number|null, bad: boolean}>} items
+ *   `name` is plain text. `label` and `svg` are the same name as it is shown in
+ *   the list and in the drawing, with the marks for draft text.
+ */
 export function chart(ctx, cell, paradigm, items, idSuffix) {
   const values = items.map((item) => item.value ?? 0);
   const low = Math.min(0, ...values);
@@ -24,7 +28,7 @@ export function chart(ctx, cell, paradigm, items, idSuffix) {
           const box = { x: pc(at(Math.min(0, value))), y: i * 58 + 25, width: pc((Math.abs(value) / span) * 100), height: 18, rx: 4 };
           return h('g', { class: item.bad ? 'bad' : null },
             h('text', { x: 0, y: i * 58 + 16, class: 'lab' },
-              item.bad ? `${item.name} — ⚠ ${ctx.i18n.t('warning.implausible')}` : item.name),
+              item.bad ? [item.svg, ' — ⚠ ', svgTx(ctx, 'warning.implausible')] : item.svg),
             h('rect', { ...box, class: 'bar' },
               h('title', {}, `${item.name}: ${formatCell(cell, item.value, ctx.role, ctx.i18n.locale) ?? ctx.i18n.t('value.undefined')}`)),
             item.bad && h('rect', { ...box, fill: `url(#${hatchId})`, 'aria-hidden': 'true' }));

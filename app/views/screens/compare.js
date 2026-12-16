@@ -4,7 +4,7 @@ import { chart } from '../chart.js';
 import { h } from '../dom.js';
 import { CHART_CELLS, COMPARISON_ROWS, KIND } from '../fields.js';
 import {
-  badMark, cellRef, difference, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, warnings,
+  badMark, cellRef, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -30,7 +30,7 @@ export function sameUnit(cell, a, b) {
 function pivot(ctx, columns) {
   const [first] = columns;
   const diff = ctx.ui.mode === 'difference';
-  const caption = diff ? ctx.i18n.t('compare.difference', { name: nameOf(ctx, first.item) }) : ctx.i18n.t('compare.values');
+  const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, first.item) }) : tx(ctx, 'compare.values');
   const td = (column, ...content) => h('td', { class: column.bad ? 'bad' : null }, content);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
     h('table', { class: 'pivot' },
@@ -95,7 +95,7 @@ export function compareScreen(ctx) {
           options: CHART_CELLS.map((cell) => ({ id: cell, content: fieldName(ctx, cell) })),
         }),
         chart(ctx, ctx.ui.measure, columns[0].paradigm, columns.map((column) => ({
-          name: nameOf(ctx, column.item), label: label(ctx, column.item),
+          name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
           value: valueOf(column, ctx.ui.measure), bad: column.bad,
         })), 'compare')));
   }

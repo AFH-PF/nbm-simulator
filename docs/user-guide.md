@@ -1,8 +1,8 @@
 # User guide
 
-*In progress (package 10). Covers what the app does as of package 7.*
+*In progress (package 10). Covers what the app does as of package 8.*
 
-The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text and the decimal sign. Neither changes any result.
+The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text, the decimal sign and how digits are grouped. Neither changes any result.
 
 ## Explanations
 Beside every screen (below it on a phone) there is an explanation, written for the role chosen under **View as**. It keeps four things apart:
@@ -73,8 +73,17 @@ Choose what goes into the report and press **Print or save as PDF**.
 
 **Save Study file** downloads `nbm-study.json`: your Paradigms, Scenarios, Comparison and what is ticked for the report. **Open Study file** opens such a file again, on this device or another, and replaces the Study you have open. A file that is damaged or has invalid values is refused and nothing changes.
 
-## Norwegian
-Model terms are quoted from the workbooks. Other Norwegian text is a draft until it has been reviewed, and is shown with a dotted underline. Text that has not been translated yet is shown in English, tagged EN.
+## Languages
+Choose **EN** or **NO** under **Language**, at the top of the page. Labels, explanations, units and messages change. No number does: the same results are written with a decimal comma and a space between groups of digits, so `1,899,918` becomes `1 899 918` and `11.30` becomes `11,30`. A number you have typed stays the same number, with the other decimal sign. Names you have given to Scenarios are not translated.
+
+### About the Norwegian
+The Norwegian has not been reviewed yet. While that is so, the app says **Norwegian awaiting review** at the top of every screen and on the printed report.
+
+- The names of inputs and results are the labels from Østmoe's workbooks, written as they are there, capital letters included. They and a few other terms quoted from the workbooks or from Østmoe's seminar note have no underline.
+- Other Norwegian text is a draft until it has been reviewed, and has a dotted underline. A draft sentence can contain terms that are quoted.
+- Text that has not been translated at all is shown in English, tagged **EN**.
+
+The [glossary](glossary.md) lists the Norwegian terms and where each one comes from, or why it was chosen if it has no source. The drafts are listed for review in [norwegian-review.md](norwegian-review.md).
 
 ## Warnings
 The app always shows what the formulas give. It adds a warning when:
