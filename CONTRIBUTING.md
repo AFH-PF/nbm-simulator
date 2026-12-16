@@ -6,7 +6,7 @@ Thank you for helping with the NBM Simulator. Please read the [Code of Conduct](
 
 1. Open an issue first for anything larger than a small fix.
 2. Create a branch from `main`. All changes go through a pull request; nobody pushes to `main` directly.
-3. Run `node --run test` and `node --run lint` (Node.js 22; there is nothing to install).
+3. Run `npm ci` once, then `node --run test` and `node --run lint` (Node.js 22.13 or later). The only packages installed are for linting; the app itself has no dependencies.
 4. Open a pull request that says what changed, why, and how you checked it. The maintainer reviews every pull request before it is merged.
 
 ## Rules
