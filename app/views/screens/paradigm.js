@@ -1,0 +1,63 @@
+import { evaluate } from '../../study/evaluate.js';
+import { h } from '../dom.js';
+import { GROUPS } from '../fields.js';
+import {
+  cellRef, fieldName, header, inspector, label, num, seg, tx, unit, warnings,
+} from '../parts.js';
+import { warningsFor } from '../warnings.js';
+
+export function paradigmScreen(ctx) {
+  const { paradigm, state } = ctx;
+  const run = evaluate(ctx.store.inputsOf(paradigm.id));
+  const picker = seg(ctx, {
+    legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
+    options: state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
+  });
+  const importer = ctx.persistence.can.importParadigm && h('label', { class: 'file' },
+    tx(ctx, 'paradigm.import'), h('input', { type: 'file', 'data-action': 'import-paradigm' }));
+
+  if (!run.ok) {
+    return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
+      picker, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm')];
+  }
+  const values = { ...run.inputs, ...run.results };
+  const row = (cell, op, total) => h('div', { class: total ? 'total' : null },
+    h('dt', {}, op !== null && [h('span', { class: 'op' }, op), ' '], fieldName(ctx, cell), cellRef(ctx, cell)),
+    h('dd', {}, num(ctx, cell, values[cell])));
+  const check = (key, note, rows) => h('li', {},
+    h('h4', {}, tx(ctx, key)), h('dl', { class: 'sum' }, rows), h('p', { class: 'note' }, note));
+
+  return [h('div', { class: 'work' },
+    header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
+    picker, importer,
+    warnings(ctx, warningsFor(run.inputs, run.results)),
+    h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
+      h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
+      h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
+    h('h3', {}, tx(ctx, 'checks.title')),
+    h('ul', { class: 'checks' },
+      check('checks.expenditure', ctx.i18n.t('unit.money'), [
+        row('C58', '', false), row('A21', '+', false), row('A23', '+', false), row('C54', '−', false), row('C50', '=', true),
+      ]),
+      check('checks.capacity', ctx.i18n.t('unit.baseMoney', { year: paradigm.baseYear }), [
+        row('C51', '', false), row('C48', '+', false), row('C47', '=', true),
+      ]),
+      check('checks.fullEmployment', tx(ctx, 'checks.fullEmploymentNote'), [row('C57', null, true)])),
+    h('h3', {}, tx(ctx, 'fields.title')),
+    GROUPS.map((group) => h('details', { open: group.open },
+      h('summary', {}, tx(ctx, `group.${group.key}`), ' ', h('span', { class: 'count' }, group.cells.length)),
+      h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t(`group.${group.key}`) },
+        h('table', { class: 'fields' },
+          h('caption', { class: 'vh' }, tx(ctx, `group.${group.key}`)),
+          h('thead', {}, h('tr', {},
+            (ctx.role === 'insider' || ctx.role === 'academic') && h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
+            h('th', { scope: 'col' }, tx(ctx, 'table.field')),
+            h('th', { scope: 'col', class: 'r' }, tx(ctx, 'table.value')),
+            h('th', { scope: 'col' }, tx(ctx, 'table.unit')))),
+          h('tbody', {}, group.cells.map((cell) => h('tr', {},
+            (ctx.role === 'insider' || ctx.role === 'academic') && h('td', {}, h('code', {}, cell)),
+            h('th', { scope: 'row' }, fieldName(ctx, cell)),
+            h('td', { class: 'r' }, num(ctx, cell, values[cell])),
+            h('td', {}, unit(ctx, cell, paradigm))))))))),
+    h('p', { class: 'note' }, tx(ctx, 'fields.note'))), inspector(ctx, 'paradigm')];
+}
