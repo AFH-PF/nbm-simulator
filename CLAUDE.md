@@ -58,7 +58,7 @@ Follow the [OpenSSF Security-Focused Guide for AI Code Assistant Instructions](h
 
 ## Workflow
 - Every change goes through a PR from its own branch. Never push to `main`. The maintainer reviews and merges.
-- Never merge a PR or push to main; only Perry merges.
+- Never merge a PR or push to main; only PF merges.
 - Before opening a PR, run `node --run test` and `node --run lint` and report the results as they are.
 
 ## Sources that stay local

@@ -1,6 +1,6 @@
 # NBM usages: how researchers use the model (for the vision and the building phase)
 
-Collected 2026-12-16 from NBM_Economic_Report.pdf (notes/) and four research reports Perry named. Each usage is a job the simulator must support. Page numbers refer to NBM_Economic_Report.pdf.
+Collected 2026-12-16 from NBM_Economic_Report.pdf (notes/) and four research reports PF named. Each usage is a job the simulator must support. Page numbers refer to NBM_Economic_Report.pdf.
 
 ## Usages in NBM_Economic_Report.pdf
 | # | Usage | Workbook | What the researcher does | Source |
