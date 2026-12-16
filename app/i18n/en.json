@@ -408,5 +408,10 @@
   "walk.limits.text": "You changed one number and held every other input still. The model tells you what follows from that. It does not tell you how to get the margin down, what else would change on the way, or who would gain. Read what the sources add before you finish.",
   "walk.done.title": "You have finished the {year} competition test",
   "walk.done.text": "You made a prediction, ran the model, found what stayed fixed and traced where the jobs came from. You can run the same test on any economy from the Scenario screen.",
-  "cite.seminarRange": "Østmoe, Cogripsmodel-Notatet v. 3.4, pp. {pages}"
+  "cite.seminarRange": "Østmoe, Cogripsmodel-Notatet v. 3.4, pp. {pages}",
+  "guide.made.title": "How this was made",
+  "guide.made.built": "The simulator was built by PF with Claude Code, Anthropic’s AI coding assistant.",
+  "guide.made.review": "Every change was reviewed and merged by PF.",
+  "guide.made.core": "The model core is tested against J. H. Østmoe’s three workbooks.",
+  "guide.made.claims": "The political-economic claims in the app were approved by PF."
 }

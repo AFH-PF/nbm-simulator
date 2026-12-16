@@ -1,6 +1,6 @@
 # Software notes
 
-*In progress (package 11). Covers the app as of package 9.*
+*In progress (package 11). Covers the app as of package 10.*
 
 ## Running it
 The app is static files in `app/`, with no build step. It uses ES modules and loads its language files with `fetch`, so it needs to be served over HTTP (opening `index.html` from disk does not work). Any static server will do:
@@ -101,3 +101,11 @@ No code changes:
 ### Glossary and review
 - [`glossary.md`](glossary.md) has the Norwegian model terms with their sources, and the terms that have none. A term with no source is translated from the terminology of the subject (Frisch's and Østmoe's usage first, then Statistics Norway's) and listed with the reason for the choice. `tests/glossary.test.js` checks it against `no.json` and the model spec. It does not read `samgrip2.doc`, so a page number is checked by hand when a row is added.
 - [`norwegian-review.md`](norwegian-review.md) is the table of drafts for the maintainer. It is generated: after changing a language file, run `node tests/helpers/review-table.js`. A test fails while it is out of date.
+
+## The user guide
+[`user-guide.md`](user-guide.md) is for people who use the app. `tests/user-guide.test.js` compares it with the app, so a change to the app can fail a test until the guide has been changed too:
+
+- A word in bold in the guide is a word on the screen. It has to be a text in `en.json`, or one of the exceptions listed in the test (LibreOffice, the browser's print dialog, names the reader has typed).
+- Every warning has a row in the guide. Every message about a file, goal seek, a sweep or saving is quoted there as the app says it, so a new message needs a row.
+- The worked tasks are rendered again, and the numbers in their tables compared with what the screens show. The steps themselves are not tested: after a change to how a screen is used, follow the tasks by hand.
+- *How this was made* is in both languages. Its texts are the `guide.made.*` keys in the language files, so that the Norwegian is reviewed like other drafts. The app does not show them.

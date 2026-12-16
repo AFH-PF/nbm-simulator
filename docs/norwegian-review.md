@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 346 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 351 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -361,3 +361,8 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `walk.done.title` | You have finished the {year} competition test | Du har fullført konkurransetesten for {year} |
 | `walk.done.text` | You made a prediction, ran the model, found what stayed fixed and traced where the jobs came from. You can run the same test on any economy from the Scenario screen. | Du gjettet, kjørte modellen, fant ut hva som lå fast, og sporet hvor arbeidsplassene kom fra. Du kan kjøre den samme testen på hvilken som helst økonomi fra scenarioskjermen. |
 | `cite.seminarRange` | Østmoe, Cogripsmodel-Notatet v. 3.4, pp. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |
+| `guide.made.title` | How this was made | Hvordan dette ble laget |
+| `guide.made.built` | The simulator was built by PF with Claude Code, Anthropic’s AI coding assistant. | Simulatoren er laget av PF med Claude Code, Anthropics KI-assistent for programmering. |
+| `guide.made.review` | Every change was reviewed and merged by PF. | Hver endring er gjennomgått og flettet inn av PF. |
+| `guide.made.core` | The model core is tested against J. H. Østmoe’s three workbooks. | Modellkjernen er testet mot J. H. Østmoes tre arbeidsbøker. |
+| `guide.made.claims` | The political-economic claims in the app were approved by PF. | De politisk-økonomiske påstandene i appen er godkjent av PF. |
