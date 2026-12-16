@@ -1,6 +1,6 @@
 # Software notes
 
-*In progress (package 11). Covers the app as of package 8.*
+*In progress (package 11). Covers the app as of package 9.*
 
 ## Running it
 The app is static files in `app/`, with no build step. It uses ES modules and loads its language files with `fetch`, so it needs to be served over HTTP (opening `index.html` from disk does not work). Any static server will do:
@@ -53,6 +53,18 @@ Stored data that fails validation is never overwritten by autosave. Only opening
 
 ### CSV
 `csv.js` reads the layout described in the [user guide](user-guide.md#importing-a-paradigm-from-csv). The files in `tests/fixtures/csv/` were saved by LibreOffice from the workbooks in `data/workbooks/`, including one saved "as shown" that must be refused.
+
+## The printed report
+The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.
+
+When you add something to the report:
+
+- Nothing may scroll. What is scrolled out of view is left out of the print, which is why the table is split into parts of `COLUMNS_PER_TABLE` columns.
+- Names can be 200 characters long with no spaces. They have to wrap, so they are HTML text: text in an SVG does not wrap. The figure is one small SVG per bar for the same reason, and because a drawing taller than a page is cut.
+- A page must not end inside a finding and its warnings, a part of the table or a bar, or right after a heading. Such blocks have `break-inside: avoid`, and `section` puts a heading in one block with the first thing under it.
+- Write numbers with `num`, as the screens do. `tests/report.test.js` compares them with the Comparison, Paradigm and Scenario screens in every role and language.
+
+The tests cannot see where a page ends. After a change to the report, print it to PDF with many Scenarios, long names and warnings, in both languages.
 
 ## Role content
 - `app/views/explain.js` decides what the explanation panel says for a screen and a role. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it; a test checks.

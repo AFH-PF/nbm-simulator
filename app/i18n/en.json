@@ -186,6 +186,7 @@
   "study.findings": "Findings",
   "study.finding": "{name}: {field} {value} {unit}",
   "study.table": "Table 1. Comparison",
+  "study.part": "Part {n} of {total}",
   "study.figure": "Figure 1",
   "study.warning": "{name}: {warning}",
   "study.source": "Model: J. H. Østmoe, National Budgeting Model.",
