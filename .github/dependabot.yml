@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # eslint and @eslint/js have to stay compatible, so update them together.
+      eslint:
+        patterns:
+          - eslint
+          - "@eslint/*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

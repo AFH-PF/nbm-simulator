@@ -9,6 +9,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "lint": "git ls-files -z --cached --others --exclude-standard -- '*.js' '*.mjs' '*.cjs' | xargs -0 -r -n1 node --check"
+    "lint": "eslint --max-warnings 0 ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0"
   }
 }
