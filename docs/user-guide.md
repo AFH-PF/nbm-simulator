@@ -29,6 +29,16 @@ If something is wrong with the file, the app says what and imports nothing. Numb
 
 Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
 
+### Deleting an imported Paradigm
+Open the Paradigm and press **Delete Paradigm**. Before anything happens you are shown what will go with it:
+
+- every Scenario made from this Paradigm,
+- the columns in the Comparison that show this Paradigm or one of its Scenarios. The other columns of the Comparison stay as they are.
+
+Press **Delete Paradigm** again to go ahead, or **Cancel** (or Esc) to keep everything. Deleting also removes it from what is saved in this browser and cannot be undone. Study files you saved earlier still contain it.
+
+The three built-in Paradigms cannot be deleted.
+
 ## 2. Scenario
 A Scenario is a set of changes to the open Paradigm. Choose one, or press **New Scenario**. Type a new value in any input and leave the field (Tab or click elsewhere): the results update, and the field shows what the Paradigm's value was. Typing the Paradigm's value back removes the change.
 

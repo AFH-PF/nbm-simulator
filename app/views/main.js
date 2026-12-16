@@ -4,6 +4,7 @@
 import { loadLanguages } from '../i18n/i18n.js';
 import { createPersistence } from '../study/persistence.js';
 import { createStore } from '../study/store.js';
+import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
@@ -56,6 +57,7 @@ async function start() {
     // texts holds only the fields someone has typed in; the rest show defaults.
     sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {} },
     fileError: null, // { where, code, params } after a file could not be used
+    notice: null, // { key, params } shown on the Paradigm screen until the person moves on
     rejected: new Map(), // input id -> text that could not be read as a number
   };
 
@@ -111,6 +113,56 @@ async function start() {
 
   persistence.subscribe(schedule);
 
+  // Outside #app and never re-rendered: a live region has to exist before its
+  // text changes, or screen readers do not announce it.
+  const announcer = h('p', { class: 'vh', id: 'announcer', role: 'status' });
+  document.body.append(announcer);
+  function announce(key, params) {
+    announcer.textContent = '';
+    setTimeout(() => { announcer.textContent = i18n.t(key, params); }, 100);
+  }
+
+  async function deleteParadigm() {
+    const asked = store.removalOf(context().paradigm.id);
+    if (asked === null) return;
+    const { id, name } = asked.paradigm;
+    let changed = false;
+    for (;;) {
+      const plan = store.removalOf(id);
+      // Another tab may have deleted it, or put a different one under this id.
+      if (JSON.stringify(plan?.paradigm) !== JSON.stringify(asked.paradigm)) {
+        ui.notice = { key: 'paradigm.deleteGone' };
+        render();
+        document.getElementById(`paradigm-${context().paradigm.id}`)?.focus();
+        announce(ui.notice.key);
+        return;
+      }
+      if (!(await confirmDelete(context(), plan, changed))) {
+        document.getElementById('paradigm-delete')?.focus();
+        return;
+      }
+      const index = store.get().paradigms.findIndex((p) => p.id === id);
+      let saved;
+      try {
+        saved = persistence.removeParadigm(plan);
+      } catch (error) {
+        if (!['removal-changed', 'not-removable'].includes(error.message)) throw error;
+        changed = true;
+        continue; // ask again, with what would be deleted now
+      }
+      const { paradigms } = store.get();
+      const next = paradigms[Math.min(Math.max(index - 1, 0), paradigms.length - 1)];
+      Object.assign(ui, { paradigmId: next.id, scenarioId: null, fileError: null,
+        notice: saved ? null : { key: 'paradigm.deletedNotSaved', params: { name } } });
+      ui.rejected.clear();
+      render();
+      document.getElementById(`paradigm-${next.id}`)?.focus();
+      announce(saved ? 'paradigm.deleted' : 'paradigm.deletedNotSaved',
+        { name, next: nameOf(context(), next) });
+      return;
+    }
+  }
+
   async function withFile(where, action) {
     ui.fileError = null;
     try {
@@ -122,7 +174,7 @@ async function start() {
   }
 
   const onChange = {
-    screen: (el) => { ui.screen = el.value; ui.fileError = null; },
+    screen: (el) => { ui.screen = el.value; ui.fileError = null; ui.notice = null; },
     role: (el) => { ui.role = el.value; remember('role', ui.role); },
     language: (el) => {
       const target = parseTyped(ui.targetText, 'percent', i18n.locale);
@@ -133,7 +185,7 @@ async function start() {
       ui.rejected.clear();
       remember('language', language);
     },
-    paradigm: (el) => { ui.paradigmId = el.value; ui.scenarioId = null; },
+    paradigm: (el) => { ui.paradigmId = el.value; ui.scenarioId = null; ui.notice = null; },
     scenario: (el) => { ui.scenarioId = el.value; },
     instrument: (el) => { ui.instrument = el.value; },
     mode: (el) => { ui.mode = el.value; },
@@ -193,6 +245,7 @@ async function start() {
     save: () => withFile('study', () => persistence.saveFile()),
     open: () => document.getElementById('open-file').click(),
     import: () => document.getElementById('import-file').click(),
+    'paradigm-delete': () => { deleteParadigm(); },
     'scenario-new': () => {
       const { paradigm, state } = context();
       ui.scenarioId = store.addScenario(paradigm.id, i18n.t('scenario.newName', { n: state.scenarios.length + 1 }));

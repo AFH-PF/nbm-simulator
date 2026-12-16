@@ -280,5 +280,20 @@
   "file.error.csv-decimal-comma": {"text": "Verdien for inndata {cell} har et komma der resten av filen ikke bruker komma som desimaltegn. Bruk punktum, eller lagre med semikolon mellom kolonnene og komma i alle desimaltall. Ingenting ble importert.", "source": null, "approved": false},
   "file.error.csv-base-year": {"text": "Basisåret for priser mangler. Skriv det i celle C5, for eksempel 2025. Ingenting ble importert.", "source": null, "approved": false},
   "file.error.csv-near-zero": {"text": "I denne filen er 1 − (c − b) null eller svært nær null, så modellen har ikke noe brukbart resultat. Kontroller c (A29) og b (A30). Ingenting ble importert.", "source": null, "approved": false},
-  "file.error.too-many-paradigms": {"text": "Denne studien har allerede så mange paradigmer som en studie kan inneholde. Ingenting ble importert.", "source": null, "approved": false}
+  "file.error.too-many-paradigms": {"text": "Denne studien har allerede så mange paradigmer som en studie kan inneholde. Ingenting ble importert.", "source": null, "approved": false},
+  "paradigm.delete": {"text": "Slett paradigme", "source": null, "approved": false},
+  "paradigm.delete.title": {"text": "Slette {name}?", "source": null, "approved": false},
+  "paradigm.delete.quoted": {"text": "«{name}»", "source": null, "approved": false},
+  "paradigm.delete.scenarios": {"text": "Disse scenarioene bruker dette paradigmet og blir også slettet:", "source": null, "approved": false},
+  "paradigm.delete.noScenarios": {"text": "Ingen scenarioer bruker dette paradigmet.", "source": null, "approved": false},
+  "paradigm.delete.columns": {"text": "Disse kolonnene fjernes fra sammenligningen:", "source": null, "approved": false},
+  "paradigm.delete.columnsKeep": {"text": "Resten av sammenligningen beholdes.", "source": null, "approved": false},
+  "paradigm.delete.columnsEmpty": {"text": "Sammenligningen får ingen kolonner igjen.", "source": null, "approved": false},
+  "paradigm.delete.noColumns": {"text": "Dette paradigmet har ingen kolonner i sammenligningen.", "source": null, "approved": false},
+  "paradigm.delete.final": {"text": "Dette kan ikke angres. Studiefiler du allerede har lagret, endres ikke.", "source": null, "approved": false},
+  "paradigm.delete.changed": {"text": "Studien er endret siden du ble spurt. Se over listen på nytt.", "source": null, "approved": false},
+  "paradigm.delete.cancel": {"text": "Avbryt", "source": null, "approved": false},
+  "paradigm.deleted": {"text": "«{name}» ble slettet. «{next}» er nå åpent.", "source": null, "approved": false},
+  "paradigm.deletedNotSaved": {"text": "«{name}» ble slettet her, men det som er lagret i denne nettleseren kunne ikke oppdateres. Det kan komme tilbake når du laster siden på nytt.", "source": null, "approved": false},
+  "paradigm.deleteGone": {"text": "Det paradigmet er ikke lenger i denne studien. Ingenting ble slettet.", "source": null, "approved": false}
 }

@@ -280,5 +280,20 @@
   "file.error.csv-decimal-comma": "The value of input {cell} has a comma where the rest of the file does not use one as the decimal sign. Use a point, or save with semicolons between columns and commas in all decimals. Nothing was imported.",
   "file.error.csv-base-year": "The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported.",
   "file.error.csv-near-zero": "In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported.",
-  "file.error.too-many-paradigms": "This Study already has as many Paradigms as a Study can hold. Nothing was imported."
+  "file.error.too-many-paradigms": "This Study already has as many Paradigms as a Study can hold. Nothing was imported.",
+  "paradigm.delete": "Delete Paradigm",
+  "paradigm.delete.title": "Delete {name}?",
+  "paradigm.delete.quoted": "“{name}”",
+  "paradigm.delete.scenarios": "These Scenarios use this Paradigm and will be deleted too:",
+  "paradigm.delete.noScenarios": "No Scenarios use this Paradigm.",
+  "paradigm.delete.columns": "These columns will be removed from the Comparison:",
+  "paradigm.delete.columnsKeep": "The rest of the Comparison is kept.",
+  "paradigm.delete.columnsEmpty": "The Comparison will have no columns left.",
+  "paradigm.delete.noColumns": "This Paradigm has no columns in the Comparison.",
+  "paradigm.delete.final": "This cannot be undone. Study files you have already saved are not changed.",
+  "paradigm.delete.changed": "This Study has changed since you were asked. Check the list again.",
+  "paradigm.delete.cancel": "Cancel",
+  "paradigm.deleted": "“{name}” was deleted. “{next}” is now open.",
+  "paradigm.deletedNotSaved": "“{name}” was deleted here, but what is saved in this browser could not be updated. It may come back when you reload the page.",
+  "paradigm.deleteGone": "That Paradigm is no longer in this Study. Nothing was deleted."
 }

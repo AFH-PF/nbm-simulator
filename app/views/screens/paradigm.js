@@ -13,6 +13,11 @@ export function paradigmScreen(ctx) {
     legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
     options: state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
   });
+  // Always rendered, empty for a Paradigm that cannot be deleted.
+  const manage = h('div', { id: 'paradigm-manage' },
+    ctx.store.removalOf(paradigm.id) !== null && h('div', { class: 'actions manage' },
+      h('button', { type: 'button', id: 'paradigm-delete', 'data-action': 'paradigm-delete' }, tx(ctx, 'paradigm.delete'))),
+    ctx.ui.notice && h('p', { class: 'field-error' }, tx(ctx, ctx.ui.notice.key, ctx.ui.notice.params)));
   const importer = ctx.persistence.can.importParadigm && h('div', { class: 'file' },
     h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
     h('input', { type: 'file', id: 'import-file', hidden: true, accept: '.csv,text/csv', 'data-action': 'import-paradigm' }),
@@ -21,7 +26,7 @@ export function paradigmScreen(ctx) {
 
   if (!run.ok) {
     return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
-      picker, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm')];
+      picker, manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm')];
   }
   const values = { ...run.inputs, ...run.results };
   const row = (cell, op, total) => h('div', { class: total ? 'total' : null },
@@ -32,7 +37,7 @@ export function paradigmScreen(ctx) {
 
   return [h('div', { class: 'work' },
     header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
-    picker, importer,
+    picker, manage, importer,
     warnings(ctx, warningsFor(run.inputs, run.results)),
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
