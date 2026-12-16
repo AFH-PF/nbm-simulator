@@ -143,6 +143,22 @@ export function createPersistence(store, {
       store.replace(state);
     },
 
+    /**
+     * Delete a Paradigm as confirmed (see `store.removeParadigm`).
+     * @returns {boolean} false if what is saved in this browser could not be
+     *   brought up to date, so the Paradigm may come back on the next visit
+     */
+    removeParadigm(confirmed) {
+      store.removeParadigm(confirmed); // autosave runs as part of this
+      if (!storage) return true;
+      try {
+        const saved = storage.getItem(STORAGE_KEY);
+        return saved === null || saved === JSON.stringify(store.get());
+      } catch {
+        return false;
+      }
+    },
+
     /** @returns {Promise<string>} the id of the new Paradigm */
     async importParadigm(file) {
       const read = readParadigmCsv(await readText(file, '.csv', MAX_CSV_BYTES, 'csv'));

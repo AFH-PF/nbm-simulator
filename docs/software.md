@@ -25,6 +25,8 @@ Views read state with `store.get()` and change it through the store's methods; t
 ## Saving, opening and importing
 The views use only `createPersistence(store)` from `app/study/persistence.js`: `saveFile()`, `openFile(file)`, `importParadigm(file)`, and `status()` for whether changes are being saved in the browser. A file that cannot be used rejects with a `FileError`; the views show `file.error.<code>` from the language files.
 
+Deleting a Paradigm takes two steps: `store.removalOf(id)` returns what would be deleted, the view shows it, and `persistence.removeParadigm(plan)` deletes it only if that is still exactly what would be deleted (another tab may have changed the Study in between).
+
 `store.replace()` and `store.addParadigm()` do not validate. Anything from a file or from storage goes through `validateStudy` or `readParadigmCsv` first.
 
 ### Study format
