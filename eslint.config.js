@@ -10,7 +10,7 @@ const browser = readonly([
   'EventTarget', 'File', 'FileReader', 'FormData', 'HTMLElement', 'Intl', 'Node',
   'TextDecoder', 'TextEncoder', 'URL', 'URLSearchParams',
   'cancelAnimationFrame', 'clearInterval', 'clearTimeout', 'console', 'document',
-  'history', 'indexedDB', 'localStorage', 'location', 'matchMedia', 'navigator',
+  'fetch', 'history', 'indexedDB', 'localStorage', 'location', 'matchMedia', 'navigator',
   'queueMicrotask', 'requestAnimationFrame', 'sessionStorage', 'setInterval',
   'setTimeout', 'structuredClone', 'window',
 ]);

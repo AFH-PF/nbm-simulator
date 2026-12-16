@@ -1,0 +1,81 @@
+import { INPUT_CELLS } from '../../engine/nbm.js';
+import { evaluate } from '../../study/evaluate.js';
+import { h } from '../dom.js';
+import { RESULT_ROWS } from '../fields.js';
+import { editableText } from '../format.js';
+import {
+  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitText, warnings,
+} from '../parts.js';
+import { warningsFor } from '../warnings.js';
+
+function field(ctx, scenario, cell) {
+  const { paradigm } = ctx;
+  const id = `in-${scenario.id}-${cell}`;
+  const changed = Object.hasOwn(scenario.changes, cell);
+  const rejected = ctx.ui.rejected.get(id);
+  const value = changed ? scenario.changes[cell] : paradigm.inputs[cell];
+  return h('div', { class: `field${changed ? ' changed' : ''}` },
+    h('label', { for: id }, fieldName(ctx, cell), cellRef(ctx, cell)),
+    h('span', { class: 'ctl' },
+      h('input', { id, type: 'text', inputmode: 'decimal', autocomplete: 'off',
+        value: rejected ?? editableText(cell, value, ctx.i18n.locale),
+        'data-action': 'input-cell', 'data-cell': cell,
+        'aria-invalid': rejected !== undefined && 'true',
+        'aria-describedby': rejected !== undefined && `${id}-error` }),
+      h('span', { class: 'unit' }, unitText(ctx, cell, paradigm))),
+    rejected !== undefined && h('span', { class: 'field-error', id: `${id}-error`, role: 'alert' }, tx(ctx, 'input.invalid')),
+    changed && h('span', { class: 'was' },
+      tx(ctx, 'scenario.changed', { paradigm: paradigm.id }), ' ',
+      num(ctx, cell, paradigm.inputs[cell]), ' ', unit(ctx, cell, paradigm)));
+}
+
+export function scenarioScreen(ctx) {
+  const { paradigm, scenario } = ctx;
+  const scenarios = ctx.state.scenarios.filter((s) => s.paradigmId === paradigm.id);
+  const base = evaluate(ctx.store.inputsOf(paradigm.id));
+
+  const work = [
+    header(tx(ctx, 'scenario.kicker'), tx(ctx, 'scenario.title')),
+    seg(ctx, {
+      legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
+      options: ctx.state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
+    }),
+    scenarios.length > 0 ? seg(ctx, {
+      legend: tx(ctx, 'scenario.pick', { paradigm: paradigm.id }), name: 'scenario', value: scenario.id, className: 'scn',
+      options: scenarios.map((s) => {
+        const run = evaluate(ctx.store.inputsOf(s.id));
+        const flagged = run.ok && warningsFor(run.inputs, run.results).length > 0;
+        return { id: s.id, content: [label(ctx, s),
+          flagged && [' ', h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', { class: 'vh' }, ctx.i18n.t('warning.mark'))]] };
+      }),
+    }) : h('p', {}, tx(ctx, 'scenario.none')),
+    h('div', { class: 'actions manage' },
+      h('button', { type: 'button', 'data-action': 'scenario-new' }, tx(ctx, 'scenario.new')),
+      scenario && h('button', { type: 'button', 'data-action': 'scenario-delete' }, tx(ctx, 'scenario.delete'))),
+  ];
+
+  if (scenario) {
+    const run = evaluate(ctx.store.inputsOf(scenario.id));
+    work.push(
+      h('div', { class: 'field name' },
+        h('label', { for: 'scenario-name' }, tx(ctx, 'scenario.name')),
+        h('span', { class: 'ctl' }, h('input', { id: 'scenario-name', type: 'text', maxlength: 200,
+          value: nameOf(ctx, scenario), 'data-action': 'scenario-name' }))),
+      warnings(ctx, run.ok ? warningsFor(run.inputs, run.results) : []),
+      h('div', { class: 'split' },
+        h('div', {},
+          h('h3', {}, tx(ctx, 'group.inputs'), ' ', h('span', { class: 'count' }, INPUT_CELLS.length)),
+          h('div', { class: 'grid-in' }, INPUT_CELLS.map((cell) => field(ctx, scenario, cell)))),
+        h('div', { class: 'live' },
+          h('h3', {}, tx(ctx, 'scenario.results')),
+          run.ok && base.ok
+            ? changeTable(ctx, {
+              caption: ctx.i18n.t('scenario.caption', { scenario: nameOf(ctx, scenario), paradigm: paradigm.id }),
+              rows: RESULT_ROWS, paradigm, before: base.results, after: run.results,
+              heads: [paradigm.id, tx(ctx, 'table.scenario'), tx(ctx, 'table.change')],
+            })
+            : h('p', { class: 'field-error', role: 'alert' },
+              tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs')))));
+  }
+  return [h('div', { class: 'work' }, work), inspector(ctx, 'scenario')];
+}

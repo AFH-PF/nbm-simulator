@@ -38,7 +38,7 @@ Four roles: **Insider**, **Academic**, **Student**, **Public**. They are not acc
 - All user-facing text lives in the language files in `app/i18n/`, including errors, chart labels, tooltips and accessibility labels. No hard-coded UI strings.
 - English and Norwegian in version 1. Adding a language must not require a code change.
 - Norwegian model terms are taken word for word from the seminar note and the workbook labels, with page or cell references. Flag anything unsourced; never invent a model term.
-- Norwegian for interface words that are not model terms (for example *Goal seek*, *Save Study file*) may be drafted, flagged as unsourced, and is used once the maintainer has approved it.
+- Norwegian for interface words that are not model terms (for example *Goal seek*, *Save Study file*) may be drafted and flagged as unsourced. Drafts are shown, marked "Norwegian awaiting review", until the maintainer has approved them.
 - Numbers in Norwegian use a decimal comma (`11,30`). Only the formatting changes, never the value.
 - The UI shows "Norwegian awaiting review" until the maintainer has checked it.
 

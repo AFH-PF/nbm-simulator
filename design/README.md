@@ -90,5 +90,5 @@ That is evidence for WCAG 2.2 AA, not a full audit. **Not checked:** screen read
 Decided by the maintainer on 2026-12-16, before package 6.
 
 1. **What counts as implausible?** Start with two rules: unemployment below zero, and a solved value below zero for something that cannot be negative. More rules are added as they are found in use. They live outside the core formulas.
-2. **Norwegian for the interface itself.** Interface words with no source are drafted, flagged as unsourced and approved by the maintainer. Model terms stay strictly sourced.
+2. **Norwegian for the interface itself.** Interface words with no source are drafted, flagged as unsourced and approved by the maintainer. Until approved they are shown, marked "Norwegian awaiting review". Model terms stay strictly sourced.
 3. **Number format in Norwegian.** Decimal comma (`11,30`; the mock-ups still show `11.30`). Only the formatting changes, the values do not.
