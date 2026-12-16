@@ -1,3 +1,29 @@
 # Seminar source: kept locally, must never be committed (contains private correspondence)
 /sources/Cogrips_Seminar_Source.pdf
 /sources/samgrip2.doc
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local files
+.env
+.env.*
+*.local
+*.log
+.cache/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.~lock.*#
+~$*
+.DS_Store
+Thumbs.db

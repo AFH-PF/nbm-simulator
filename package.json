@@ -1,0 +1,14 @@
+{
+  "name": "nbm-simulator",
+  "private": true,
+  "description": "Run J. H. Østmoe's National Budgeting Model in the browser",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "git ls-files -z --cached --others --exclude-standard -- '*.js' '*.mjs' '*.cjs' | xargs -0 -r -n1 node --check"
+  }
+}
