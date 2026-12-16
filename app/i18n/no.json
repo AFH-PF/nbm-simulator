@@ -408,5 +408,10 @@
   "walk.limits.text": {"text": "Du endret ett tall og holdt alle andre inndata fast. Modellen forteller deg hva som følger av det. Den forteller ikke hvordan man får marginen ned, hva annet som ville endre seg på veien, eller hvem som ville tjene på det. Les hva kildene legger til før du fullfører.", "source": null, "approved": false},
   "walk.done.title": {"text": "Du har fullført konkurransetesten for {year}", "source": null, "approved": false},
   "walk.done.text": {"text": "Du gjettet, kjørte modellen, fant ut hva som lå fast, og sporet hvor arbeidsplassene kom fra. Du kan kjøre den samme testen på hvilken som helst økonomi fra scenarioskjermen.", "source": null, "approved": false},
-  "cite.seminarRange": {"text": "Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages}", "source": null, "approved": false}
+  "cite.seminarRange": {"text": "Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages}", "source": null, "approved": false},
+  "guide.made.title": {"text": "Slik ble dette laget", "source": null, "approved": false},
+  "guide.made.built": {"text": "Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.", "source": null, "approved": false},
+  "guide.made.review": {"text": "PF har kontrollert og flettet inn hver eneste endring.", "source": null, "approved": false},
+  "guide.made.core": {"text": "Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark.", "source": null, "approved": false},
+  "guide.made.claims": {"text": "De politisk-økonomiske påstandene i appen er godkjent av PF.", "source": null, "approved": false}
 }

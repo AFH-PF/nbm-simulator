@@ -362,6 +362,7 @@ describe('text on screen comes from the language files', () => {
       'walk.run.same', // needs a margin that leaves unemployment exactly where it was
       'xp.claimDraft', // every claim is approved
       'unapprovedName', // only English names can be unapproved
+      ...Object.keys(en).filter((key) => key.startsWith('guide.')), // in docs/user-guide.md, not in the app
     ];
     const missing = Object.keys(en).filter((key) => key !== '_meta' && !seen.has(key));
     assert.deepEqual(missing.sort(), elsewhere.sort());

@@ -1,108 +1,502 @@
 # User guide
 
-*In progress (package 10). Covers what the app does as of package 9.*
+Welcome to the NBM Simulator!
 
-The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text, the decimal sign and how digits are grouped. Neither changes any result.
+Here you can analyse the economy yourself. J. H. Østmoe argued that the steering of an economy must not be left only to the state, the ministers and parliament. The municipalities, the organisations and the People, experts included, should take part in the planning (Østmoe, Cogripsmodel-Notatet v. 3.4, p. 105). But if the People are to take part, the People must be able to do the sums.
 
-## Explanations
-Beside every screen (below it on a phone) there is an explanation, written for the role chosen under **View as**. It keeps four things apart:
+So do them! This app runs Østmoe's National Budgeting Model in your own web browser. Take a measure, for example 50 billion kroner more public investment in Norway, and see for yourself what it does to jobs, prices and trade, for the economy as a whole. From the bottom up.
 
-- **What the model calculates**: a sentence or two with the numbers from what you have on screen now. It changes when you change the inputs.
-- **Explanation by the NBM Simulator**: how to read or use the screen. This is the app's own wording.
-- **From Østmoe's seminar note**, under *What the sources say*: what J. H. Østmoe argues, paraphrased, each with its page in the seminar note.
-- **From the NBM report** or **From αναρχία.ελ**, also under *What the sources say*: claims that are not from the seminar note, each with the report page or a link to the web page. The links open in a new tab and need a connection. The rest of the app works offline.
+You do not need to be an economist. First read the four short sections below. Then take the [task for your role](#analyse-it-yourself-four-tasks). The rest of the guide is there for when you need it.
 
-A claim marked **Draft, awaiting approval** has not been approved by the maintainer yet.
+Words in **bold** are words you see on the screen. Text in `this style` is something you type, or the name of a file.
 
-The role changes the wording and how many digits are shown. It never changes a result.
+## Contents
+- [Open the app](#open-the-app)
+- [What the model does](#what-the-model-does)
+- [Four words](#four-words)
+- [Find your way around](#find-your-way-around)
+- [Analyse it yourself: four tasks](#analyse-it-yourself-four-tasks)
+  - [Public: what would more public investment do?](#public-what-would-more-public-investment-do)
+  - [Student: does stronger competition give more jobs?](#student-does-stronger-competition-give-more-jobs)
+  - [Academic: how much does the return on capital matter?](#academic-how-much-does-the-return-on-capital-matter)
+  - [Insider: can you reproduce a result from the NBM report?](#insider-can-you-reproduce-a-result-from-the-nbm-report)
+- [The screens](#the-screens)
+  - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv)
+  - [2. Scenario](#2-scenario), with [the 19 inputs](#the-19-inputs) and [the main results](#the-main-results)
+  - [3. Goal seek](#3-goal-seek)
+  - [4. Sweep](#4-sweep)
+  - [5. Comparison](#5-comparison)
+  - [6. Study](#6-study), with [printing](#print-or-save-as-pdf) and [saving and opening](#save-and-open)
+  - [7. Walkthrough](#7-walkthrough)
+- [Explanations and sources](#explanations-and-sources)
+- [Warnings](#warnings)
+- [Other messages](#other-messages)
+- [Languages](#languages)
+- [Your data](#your-data)
+- [How this was made](#how-this-was-made) · [Slik ble dette laget](#slik-ble-dette-laget)
 
-## Walkthrough
-Choose **View as: Student** and open **Walkthrough**, the seventh screen. It takes you through the 1990 competition test in six steps: predict what a lower profit margin does to unemployment, run it, find what stayed the same, and see where the new jobs came from. It calculates on its own copy of the built-in 1990 economy, so nothing you do there changes your Study. Progress is not kept when you reload the page.
+## Open the app
+The app has no address on the web yet, so you run it yourself, on your own machine. All you need is Python 3 and a current web browser. Here is how you do it:
 
-## 1. Paradigm
-A Paradigm is a complete economy with all its inputs. Choose one of the three built-in Paradigms under **Open Paradigm**. You see the headline results, the three balance checks and the full field list.
+1. First, get the files. On [github.com/AFH-PF/nbm-simulator](https://github.com/AFH-PF/nbm-simulator), press Code, then Download ZIP, and unzip what you get.
+2. Then, open a terminal in the unzipped folder and run:
 
-### Importing a Paradigm from CSV
-You can add an economy of your own. The file is sheet `NBM` of one of the workbooks, saved as CSV:
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory app
+   ```
 
-1. Open a copy of a workbook from `data/workbooks/` in LibreOffice Calc and put your numbers in the input cells (the rows marked `<--`). Do not add, remove or move rows.
-2. Choose **File > Save As**, file type **Text CSV**, and tick **Edit filter settings**.
-3. In the dialog, **untick "Save cell content as shown"**. This matters: with it ticked, LibreOffice rounds the numbers as they are displayed, and NBM1's profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
-4. In the app, on the Paradigm screen, press **Import a Paradigm from CSV** and choose the file.
+3. Finally, open <http://127.0.0.1:8000/> in your browser. That's it!
 
-The new Paradigm is named after the file and opens straight away. [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv) is a file that imports as it is.
+Leave the terminal open while you use the app. When you are done, press Ctrl+C in it.
 
-The layout, if you make the file some other way:
+NB! Double-clicking `index.html` does not work. The page stays blank, because a browser does not let a page opened from disk load the rest of the app.
+
+Once the page has loaded, you can pull out the network cable. The app works without the internet.
+
+## What the model does
+The model bakes a cake and shares it out. The cake is what the economy produces in one year. 19 numbers, called the inputs, describe the economy, and everything else the model calculates from them. It is four simple questions:
+
+1. First: how big is the cake? Consumption, net investment and exports, less imports, give the **Nominal net product**: the value in kroner of what the economy produces in the year, after wear on its capital. What people earn they partly spend again, some of it at home and some of it on goods from abroad. With the numbers that come with the app, one krone more of exports therefore adds about 1.43 kroner to the net product. That factor is the **Demand multiplier**.
+2. Second: who gets which slice? Profit takes one slice. The return on the capital in use takes another. What is left of the cake pays for work. Divide it by the **Annual labour cost**, and you have **Employment**, in work-years. A work-year is one person working full time for a year.
+3. Third: how many are left without a job? **Unemployment** is the **Labour force** minus employment.
+4. Fourth: what happens to prices? Employment times **Net labour productivity** is the same cake measured in volume, in goods and services instead of kroner. Value divided by volume is the price level, which the app calls the **Net product deflator**.
+
+So if the cake stays the same size, and profit or capital takes a bigger slice, there is less left for work, and the model gives fewer jobs. Remember that, and you have understood the heart of the model!
+
+NB! The model tells you what follows from a set of numbers, given these relations. It is not a forecast, and it does not tell you how to bring a number about. If you want to check the sums, every formula is set out cell by cell in the [model specification](model-spec.md).
+
+## Four words
+There are only four words you have to learn. The app uses them the same way every time, and so do we.
+
+- **Paradigm**: a complete baseline economy with all its inputs. Norway in 2025 is a Paradigm.
+- **Scenario**: a set of changes applied to one Paradigm, in other words your measures. "Norway in 2025, but with 50 billion kroner more public investment" is a Scenario. The Paradigm itself stays as it was, so try what you like.
+- **Comparison**: a side-by-side view of two or more Paradigms or Scenarios, for example before and after a measure.
+- **Study**: a saved bundle of Paradigms, Scenarios and Comparisons that can be printed as a report. Everything you make in the app is part of the Study you have open. In this version a Study has one Comparison.
+
+Three Paradigms come with the app. Each holds the numbers from one of Østmoe's workbooks:
+
+| Paradigm | Workbook | Prices of |
+|---|---|---|
+| **Norway 1990, 1985 prices** | `NBM1.xls` | 1985 |
+| **Norway 2025** | `NBM2025.xls` | 2025 |
+| **Norway 2026 (preliminary), 2025 prices** | `NBM2.xls` | 2025 |
+
+The app opens with a Study that already has three Scenarios on Norway 1990, so you can start analysing straight away.
+
+## Find your way around
+- The six screens are on the left: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison** and **Study**. On a phone they are in a row across the top, which you can slide sideways.
+- **View as**, at the top, is where you say who you are today: **Insider**, **Academic**, **Student** or **Public**. No role is above another. A role is not an account and locks nothing. It changes how many digits you see and how the numbers are explained to you, but it never changes a result. The numbers are the same for the top and for the grassroots.
+- **Language**, also at the top, switches between **EN** and **NO**. That does not change a single result either.
+- Beside each screen we explain what you are looking at. If the window is narrow, the explanation is below the screen.
+- A value you type is used when you press Enter or move to another field. Type it without thousands separators: `1130.5`, not `1,130.5`.
+
+Here is the same unemployment rate, seen in the four roles:
+
+| Role | Norway 1990 reads | Cell addresses such as C46 |
+|---|---|---|
+| **Insider** | 11.3017 % | Shown |
+| **Academic** | 11.30 % | Shown |
+| **Student** | 11.30 % | Hidden |
+| **Public** | 11.3 % | Hidden |
+
+A cell address tells you where the number is on sheet `NBM` of Østmoe's workbooks, so you can go there and check it.
+
+## Analyse it yourself: four tasks
+Enough reading. Now analyse for yourself! Each task starts with a simple question and ends with an answer, and you need nothing but what comes with the app. Take the one for your role, or do all four, in any order.
+
+### Public: what would more public investment do?
+The question is simple: if the public sector had invested 50 billion kroner more in 2025, what would the People have got out of it, according to the model? Here is how you find out.
+
+1. Under **View as**, choose **Public**.
+2. Open **Paradigm**. Under **Open Paradigm**, choose **Norway 2025**. This is the economy as it is, before you have done anything: unemployment is 4.5 %.
+3. Now for the measure. Open **Scenario** and press **New Scenario**.
+4. In **Scenario name**, replace the name with `More public investment` and press Enter.
+5. In **Public gross fixed investment**, replace 305 with `355` and press Enter. The unit is **NOK bn**, billions of kroner, so you have just invested 50 billion more, on the People's behalf.
+6. Read the **Results**. Here are four of them:
+
+   | | Norway 2025 | Your Scenario | Change |
+   |---|---:|---:|---:|
+   | **Unemployment rate** | 4.5 % | 2.5 % | −2.0 percentage points |
+   | **Employment** | 2.64 million work-years | 2.69 million work-years | +56,000 |
+   | **Imports** | 1,861 NOK bn | 1,890 NOK bn | +29 |
+   | **Net financial investment abroad** | 804 NOK bn | 776 NOK bn | −29 |
+
+   The main findings are these. First, there is work for more people: 56,000 more work-years, and unemployment down from 4.5 to 2.5 %. Second, imports rise by 29 billion kroner, because part of the new income is spent on goods from abroad. Third, there is 29 billion kroner less left over to invest abroad.
+7. Now see it before and after. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** and **More public investment**. The table and the chart show you the two side by side.
+8. Finally, open **Study** and press **Print or save as PDF**. Choose to save as PDF in the dialog that opens. You now have your own report. Send it to a friend, your union, your local paper or your member of parliament!
+
+NB! When you quote a number from it, say which year it is for, and that it comes from a model calculation.
+
+### Student: does stronger competition give more jobs?
+The question is simple: if stronger competition cuts the slice of the cake that goes to profit, do more people get work? Guess first. Then test whether you are right.
+
+1. Under **View as**, choose **Student**. A seventh screen appears in the list.
+2. Open **Walkthrough**. You are at **Step 1 of 6**, **Meet the economy**: Norway in 1990, with a lot of people out of work. Read it and press **Next**.
+3. **Make a prediction**. What do you think happens to unemployment if the profit margin falls by one percentage point? Choose. **Next** is grey until you have. Then press it.
+4. **Run the test**. Press **Lower it by one percentage point**. See what happened, and whether you guessed right. Press **Next**.
+5. **What stayed the same?** One of the three results did not move at all. Which one? If you pick another, the app shows you how much that one moved, and you can try again. Press **Next**.
+6. **Where did the jobs come from?** Read the explanation. It has your own numbers in it. Press **Next**.
+7. **What this does not tell you**. Read it, open **What the sources say**, and press **Finish**.
+8. Now do it again, without us holding your hand. Press **Open the Scenario screen**. Check that **Norway 1990, 1985 prices** is chosen under **Open Paradigm**, and press **New Scenario**.
+9. In **Scenario name**, replace the name with `My competition test` and press Enter. In **Aggregate profit margin**, replace 8.74576 with `7.74576` and press Enter.
+10. Compare your **Results** with the walkthrough. You should have:
+
+    | | Norway 1990 | Your Scenario | Change |
+    |---|---:|---:|---:|
+    | **Unemployment rate** | 11.30 % | 9.92 % | −1.38 percentage points |
+    | **Employment** | 1,899,918 work-years | 1,929,561 work-years | +29,643 |
+    | **Nominal net product** | 567.7 NOK bn | 567.7 NOK bn | 0 |
+
+    There it is: the same cake, a thinner slice to profit, and almost 30,000 more work-years for the People.
+
+11. Finally, write two sentences underneath: what you changed, and what the model held still to get this answer. If you can write both, nobody can fool you with this number.
+
+### Academic: how much does the return on capital matter?
+From 2025 to 2026 the return on capital falls and employment rises. So was it the return on capital that did it? The question is simple: how much does the model attribute to the rate alone, and how steep is the response?
+
+1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, so you can check us against the workbooks.
+2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against.
+3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that changed** lists 16 inputs, so this table cannot tell you what the rate did by itself.
+4. So change only the rate. Open **Scenario**, choose **Norway 2025** under **Open Paradigm**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
+5. In **Nominal annual return on capital**, replace 4.29 with `4.23` and press Enter. The other 18 inputs stay at their 2025 values, so what you see now is the model's response to the rate, and to nothing else:
+
+   | | Norway 2025 | Your Scenario | Change |
+   |---|---:|---:|---:|
+   | **Unemployment rate** | 4.51 % | 4.07 % | −0.44 percentage points |
+   | **Employment** | 2,635,571 work-years | 2,647,688 work-years | +12,117 |
+
+   There is your answer: the rate alone gives 12,117 work-years. For the rest, you have to look at the other inputs that changed.
+6. What does Østmoe say about it? In the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
+7. And how steep is it? Open **Sweep**. It starts from the Scenario you just made. Under **Vary**, choose **Nominal annual return on capital (A27)**. Under **Values from**, choose **A list**. Replace the values with `3.5; 4; 4.23; 4.29; 4.5; 5` and press Enter.
+8. Read the table. It has six results for each value. Here are the first two:
+
+   | Return on capital (A27) | Unemployment rate (C46) | Employment (C44) |
+   |---:|---:|---:|
+   | 3.50 % | −1.27 % | 2,795,113 work-years |
+   | 4.00 % | 2.39 % | 2,694,137 work-years |
+   | 4.23 % | 4.07 % | 2,647,688 work-years |
+   | 4.29 % | 4.51 % | 2,635,571 work-years |
+   | 4.50 % | 6.04 % | 2,593,160 work-years |
+   | 5.00 % | 9.70 % | 2,492,184 work-years |
+
+9. Finally, look at the first row. It is marked **Implausible**: at 3.5 % the formulas put more people to work than there are. Employment is linear in the rate in this model, and nothing in the formulas stops it at full employment. Use the series by all means, but say where it stops being usable!
+
+### Insider: can you reproduce a result from the NBM report?
+The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 2026 economy, sets the return on capital to 4.44577614 %, and finds the private investment that brings unemployment down to 1.5 %. You do not have to take the report's word for it, or ours. The question is simple: do you get the same? Here is how you check.
+
+1. Under **View as**, choose **Insider**.
+2. Open **Paradigm** and choose **Norway 2026 (preliminary), 2025 prices**. These are the stored values of `NBM2.xls`, the economy before you have touched it: **Unemployment rate** (C46) is 4.3897 %.
+3. First, the higher return. Open **Scenario** and press **New Scenario**. In **Scenario name**, type `2027 proposal` and press Enter. In **Nominal annual return on capital** (A27), replace 4.23 with `4.44577614` and press Enter. Unemployment rises to 5.9357 %. So far the measure costs jobs.
+4. Then, the investment. Open **Goal seek**. Above the title it says **Goal seek · from 2027 proposal**. Under **To** you want `1.5`, and under **By changing** you want **Private gross fixed investment**. Both are already set, unless you have changed them on this visit.
+5. Read **Required**: 1,130.990339 NOK bn, which is 115.990339 more than the Paradigm has. You do not have to believe that either: under **Forward run, as a check**, the app has run that value through the model and got 1.5 % back.
+6. Goal seek changes nothing in your Study. To keep the answer, open **Scenario** again and type it into **Private gross fixed investment** (A18): `1130.990339`, without the comma. Press Enter.
+7. Now compare the **Results** with the report:
+
+   | | Cell | In the app | In the report |
+   |---|---|---:|---:|
+   | **Unemployment rate** | C46 | 1.5000 % | 1.5000 % |
+   | **Employment** | C44 | 2,759,970.000 work-years | 2,759,970 work-years |
+   | **Unemployment** | C45 | 42,030.000 work-years | 42,030 work-years |
+   | **Net product deflator** | C53 | 1.029433 | 1.029433 |
+   | **Net financial investment abroad** | C56 | 753.632806 NOK bn | 753.63 NOK bn |
+
+   They agree, to every digit the report prints!
+8. Open **Comparison**. Untick everything that is ticked, then tick **Norway 2026 (preliminary), 2025 prices** and **2027 proposal**, in that order. **Inputs that changed** should show A18 and A27 and nothing else. Those two changes are the whole proposal.
+9. Finally, open **Study** and press **Save Study file**. You get `nbm-study.json`, with the inputs behind all of the above. Send it to anybody who doubts you. When they open it with **Open Study file**, they get the same results, because the app calculates them again.
+
+## The screens
+
+### 1. Paradigm
+This is the economy as it is, before anybody has taken any measures. Choose which one under **Open Paradigm**. From the top, you see:
+
+- Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Net product deflator**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
+- **Balance checks**: three sums that show you how it all hangs together. The first adds consumption, net investment and exports, less imports, up to the nominal net product. The second adds production and unused capacity up to production capacity. The third is how much more direct demand it would take to give everybody in the labour force a job.
+- **Field list**: all 19 inputs and 38 results, in six groups. Press the heading of a group to open or close it.
+
+A ⚑ after a name means that the maintainer has not approved that English name yet.
+
+You cannot change the numbers of a Paradigm. To try a measure, make a [Scenario](#2-scenario). To analyse an economy that does not come with the app, Norway in another year for example, import it.
+
+#### Importing a Paradigm from CSV
+The file is sheet `NBM` of one of the workbooks, saved as CSV. Here is how you make it with LibreOffice Calc, which is free:
+
+1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows.
+2. Open the sheet called `NBM`. Choose **File** > **Save As**, choose the file type **Text CSV (.csv)**, and tick **Edit filter settings**.
+3. Press Save. In the dialog that opens, untick **Save cell content as shown**. NB! This matters. With it ticked, LibreOffice rounds the numbers to what is displayed, and a profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
+4. Finally, in the app, open **Paradigm**, press **Import a Paradigm from CSV** and choose the file.
+
+The new Paradigm is named after the file and opens straight away. Want to try it before you make a file of your own? Import [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv).
+
+If something is wrong with the file, the app tells you what, and imports nothing: see [the messages](#when-a-csv-file-is-not-imported). Numbers that are valid but implausible are imported, with the usual [warnings](#warnings). Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
+
+If you make the file some other way, this is the layout:
 
 - Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
-- The 19 inputs are in rows 6-12, 14, 17-20, 22, 23, 25 and 27-30. Other rows are ignored.
-- Row 5 holds the year in the first column and the price base year in the third (`2025`). If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
-- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in NOK. Rates and margins are fractions: `0.06` is 6%.
-- Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign (not both in one file).
+- The 19 inputs are in rows 6–12, 14, 17–20, 22, 23, 25 and 27–30. Other rows are ignored.
+- Row 5 holds the year in the first column and the price base year in the third, for example `2025`. If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
+- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, not billions. Rates and margins are fractions: `0.06` is 6 %.
+- Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
 
-If something is wrong with the file, the app says what and imports nothing. Numbers that are valid but implausible are imported, with the usual warnings.
+#### Deleting an imported Paradigm
+1. Open the Paradigm and press **Delete Paradigm**.
+2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. The other columns stay as they are.
+3. Press **Delete Paradigm** again if you mean it, or **Cancel** (or Esc) to keep everything.
 
-Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
+NB! Deleting cannot be undone. Study files you saved earlier still contain the Paradigm. The three Paradigms that come with the app cannot be deleted.
 
-### Deleting an imported Paradigm
-Open the Paradigm and press **Delete Paradigm**. Before anything happens you are shown what will go with it:
+### 2. Scenario
+This is where you take your measures, and see what comes of them. Here is how:
 
-- every Scenario made from this Paradigm,
-- the columns in the Comparison that show this Paradigm or one of its Scenarios. The other columns of the Comparison stay as they are.
+1. First, choose the economy you want to start from, under **Open Paradigm**. Its Scenarios are listed below.
+2. Then, choose a Scenario, or press **New Scenario**. A new Scenario starts with no changes. To rename it, edit **Scenario name** and press Enter.
+3. Type a new value in any input and press Enter. The **Results** answer at once: the Paradigm's value, the Scenario's value and the change between them.
+4. An input you have changed is marked, with the Paradigm's value under it, for example **Changed. In NBM2025:** 305. Changed your mind? Type that value back.
 
-Press **Delete Paradigm** again to go ahead, or **Cancel** (or Esc) to keep everything. Deleting also removes it from what is saved in this browser and cannot be undone. Study files you saved earlier still contain it.
+**Delete Scenario** removes the Scenario you have selected, after asking you. One Scenario never touches another, and none of them touches the Paradigm.
 
-The three built-in Paradigms cannot be deleted.
+#### The 19 inputs
+Here they are, all 19, in plain words.
 
-## 2. Scenario
-A Scenario is a set of changes to the open Paradigm. Choose one, or press **New Scenario**. Type a new value in any input and leave the field (Tab or click elsewhere): the results update, and the field shows what the Paradigm's value was. Typing the Paradigm's value back removes the change.
+| Input | Cell | You type it in | What it is |
+|---|---|---|---|
+| **Population** | A6 | persons | Everybody who lives in the country. Used for the results per resident. |
+| **Labour force** | A7 | work-years | The work that would be done in a year if nobody was unemployed. |
+| **Net labour productivity** | A8 | NOK per work-year, at base-year prices | What one work-year produces, after wear on capital. |
+| **Annual labour cost** | A9 | NOK per work-year | What one work-year costs the employer. |
+| **Net external transfers, interest and similar flows** | A10 | NOK bn | Interest, transfers and the like from abroad, less what the country pays abroad. |
+| **Public disposable income (T)** | A11 | NOK bn | Taxes and duties, less what is paid back out as transfers and subsidies. |
+| **Public consumption** | A12 | NOK bn | Goods and services that the public sector uses up in the year. |
+| **Fixed private consumption** | A14 | NOK bn | The part of private consumption that is given as a fixed amount. |
+| **Public gross fixed investment** | A17 | NOK bn | New public buildings, roads, equipment and the like, before wear. |
+| **Private gross fixed investment** | A18 | NOK bn | The same for private owners. |
+| **Inventory accumulation** | A19 | NOK bn | The change in stocks. Negative when stocks are run down. |
+| **Depreciation** | A20 | NOK bn | Wear on capital during the year. |
+| **Real capital stock, at money value** | A22 | NOK bn | Land, plant, buildings, equipment and the like, valued in kroner. |
+| **Exports** | A23 | NOK bn | What the country sells abroad. |
+| **Fixed imports** | A25 | NOK bn | The part of imports that is given as a fixed amount. |
+| **Nominal annual return on capital** | A27 | % a year | What the real capital has to earn. The workbook's label also calls it the interest rate. |
+| **Aggregate profit margin** | A28 | % | Profit's slice of the cake: the share of the nominal net product that is left as profit when work and the return on capital have been paid for. |
+| **Marginal propensity to consume (c)** | A29 | a ratio, such as 0.7 | Of one more krone of net product, how much is spent on consumption. |
+| **Marginal propensity to import (b)** | A30 | a ratio, such as 0.4 | Of one more krone of net product, how much is spent on imports. |
 
-Type numbers without thousands separators (spaces are fine): `4249817`, `6.88`. In Norwegian you can write `6,88`.
+#### The main results
+And here is what you get back.
 
-## 3. Goal seek
-Choose the unemployment rate you want and the input that may change. The app shows the value that input would need, and runs it forward again as a check. Goal seek starts from the Scenario that is selected on the Scenario screen.
+| Result | Cell | What it is |
+|---|---|---|
+| **Unemployment rate** | C46 | How large a share of the labour force is without work, in per cent. |
+| **Employment** | C44 | The work that gets done in the year, in work-years. |
+| **Unemployment** | C45 | The work that does not get done, because people are without a job: the labour force minus employment, in work-years. |
+| **Nominal net product** | C50 | The cake in kroner: the value of the year's production after wear on capital, at that year's prices. |
+| **Real net product** | C51 | The same cake in goods and services: the volume of that production, at base-year prices. |
+| **Net product deflator** | C53 | The price level: the nominal net product divided by the real one. 1 means the prices of the base year. |
+| **Imports** | C54 | What the country buys from abroad. |
+| **Net financial investment abroad** | C56 | What the country has left to invest abroad: exports minus imports, plus net external transfers. |
+| **Real net product per resident** | C61 | The cake per head: the real net product divided by the population. Shown on the Comparison screen. |
 
-## 4. Sweep
-Choose one input to vary, and give either a range (from, to, number of values) or a list of values separated by semicolons, such as `25; 29.77; 35`. You get a table with the results for each value and a chart of the result you pick. All other inputs stay as they are in the Scenario that is selected on the Scenario screen. Up to 50 values.
+The rest are in the **Field list** on the Paradigm screen, and in the [model specification](model-spec.md).
 
-## 5. Comparison
-Tick the Paradigms and Scenarios to put side by side. The table shows values, or differences from the first column. Results in base-year prices are not subtracted between Paradigms with different base years.
+### 3. Goal seek
+Usually you take a measure and see what it gives. Goal seek turns the question around. You start by saying how low unemployment should be, and then you ask the model: what will it take?
 
-## 6. Study
-Tick what goes into the report under **Include in report**. **Print preview** shows the report, and nothing but what is ticked is in it.
+1. First, check where it starts from. Above the title it says, for example, **Goal seek · from Higher rate**. That is the Scenario selected on the Scenario screen. If the Paradigm has no Scenarios, it is the Paradigm.
+2. Under **To**, type the unemployment rate you want, in per cent, and press Enter.
+3. Under **By changing**, choose the input that may change: **Private gross fixed investment**, **Fixed imports** or **Annual labour cost**. All other inputs stay as they are.
+4. Finally, read the answer:
+   - **Required** is what it will take: the value the input would need, and how far that is from the value it has now.
+   - **Inverse run** is the sum done backwards, from the unemployment rate to the input.
+   - **Forward run, as a check** puts the answer back into the model, so you can see for yourself that it gives the rate you asked for.
+   - **Before and after** shows what else changes.
 
-- Each ticked Paradigm and Scenario gets a finding with its unemployment rate. A warning about its results, or the reason it has no result, is printed directly under the finding.
-- **Comparison** adds a table and a figure of the ticked Paradigms and Scenarios. The table has four side by side, and continues in numbered parts if there are more.
-- You can choose between the Paradigms and Scenarios that are ticked on the Comparison screen. Tick one there first if it is missing.
+Goal seek never changes your Study. Like the answer? Type it into the Scenario.
 
-The numbers are the ones on the other screens, in the role and language you have chosen, so set those before you print.
+To start from a Paradigm's own numbers when it already has Scenarios, press **New Scenario** on the Scenario screen and change nothing in it.
 
-To print, press **Print or save as PDF**. Your browser's print dialog opens with the report on A4 pages. For a PDF file, choose **Save as PDF** as the printer (**Save to PDF** in Firefox). You do not need to turn on background graphics.
+NB! Algebra will happily give you an answer that is impossible in real life, such as imports below zero. The app shows you such an answer, with a [warning](#warnings).
 
-**Save Study file** downloads `nbm-study.json`: your Paradigms, Scenarios, Comparison and what is ticked for the report. **Open Study file** opens such a file again, on this device or another, and replaces the Study you have open. A file that is damaged or has invalid values is refused and nothing changes.
+### 4. Sweep
+One answer is good. A whole row of answers is better. A sweep gives one input several values in turn and shows you the results for each, so you can see how much of a measure it takes.
 
-## Languages
-Choose **EN** or **NO** under **Language**, at the top of the page. Labels, explanations, units and messages change. No number does: the same results are written with a decimal comma and a space between groups of digits, so `1,899,918` becomes `1 899 918` and `11.30` becomes `11,30`. A number you have typed stays the same number, with the other decimal sign. Names you have given to Scenarios are not translated.
+1. First, check where it starts from. It is the same Scenario as for goal seek, and it is named above the title. All inputs except the one you vary stay as they are there.
+2. Under **Vary**, choose the input. Any of the 19 will do.
+3. Under **Values from**, choose how to give the values:
+   - **A range**: fill in **From**, **To** and **Number of values**. The fields start at 20 % below and 20 % above the value the input has now, with five values.
+   - **A list**: type the values with semicolons between them, for example `25; 29.77; 35`.
+4. Finally, read **Results for each value**: one row per value, with six results. Under **Chart shows**, choose which of the six the chart draws.
 
-### About the Norwegian
-The Norwegian has not been reviewed yet. While that is so, the app says **Norwegian awaiting review** at the top of every screen and on the printed report.
+A sweep can have at most 50 values. It does not change your Study, so sweep away.
 
-- The names of inputs and results are the labels from Østmoe's workbooks, written as they are there, capital letters included. They and a few other terms quoted from the workbooks or from Østmoe's seminar note have no underline.
-- Other Norwegian text is a draft until it has been reviewed, and has a dotted underline. A draft sentence can contain terms that are quoted.
-- Text that has not been translated at all is shown in English, tagged **EN**.
+### 5. Comparison
+In the old days you printed out the NBM spreadsheet, made your changes, printed it out again and laid the two printouts side by side. Then you could see the consequences of the measure. This screen does it for you.
 
-The [glossary](glossary.md) lists the Norwegian terms and where each one comes from, or why it was chosen if it has no source. The drafts are listed for review in [norwegian-review.md](norwegian-review.md).
+1. Under **Columns**, tick the Paradigms and Scenarios to put side by side. They become columns in the order you tick them.
+2. Read the table. It has the nine results listed under **Rows**.
+3. Under **Table shows**, choose **Values**, or the differences from the first column. To measure from another column, untick the columns before it and tick them again, so that it comes first.
+4. The last row, **Inputs that changed**, lists for each column the inputs that differ from the first column. That is where you see which measures are behind the numbers.
+5. Under **Chart shows**, choose **Unemployment rate** or **Net financial investment abroad** for the chart.
+
+Amounts in base-year prices cannot be subtracted when two Paradigms have different base years: a 1985 krone and a 2025 krone are not the same krone. The table then shows a dash in place of the difference, and under **Values** it writes the other base year beside the number.
+
+### 6. Study
+Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
+
+#### Choose what goes into the report
+**Include in report** lists the Paradigms and Scenarios that are ticked on the Comparison screen, and the Comparison itself. Is one you want missing? Tick it on the Comparison screen first.
+
+**Print preview** shows you the report as it will be printed:
+
+- **Findings**: the unemployment rate of each Paradigm and Scenario you have ticked. A warning about its results, or the reason it has no result, is printed directly under it. The bad news comes with the good.
+- **Table 1. Comparison**: unemployment rate, employment and net product deflator, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
+- **Figure 1**: the unemployment rates as bars.
+- A last line that names the model and the workbooks the numbers come from, so your reader can check you.
+
+The table and the figure are included while **Comparison** is ticked. The heading of the report is the name of the Study. There is no way to change that name in the app yet.
+
+#### Print or save as PDF
+1. First, choose **View as** and **Language**. The report has the digits, the cell addresses and the language you have chosen.
+2. Then, press **Print or save as PDF**. Your browser's print dialog opens, with the report on A4 pages.
+3. For paper, choose your printer. For a PDF file, choose **Save as PDF** as the destination (in Firefox, **Save to PDF**). And then send it to whoever ought to read it!
+
+You do not need to turn on background graphics.
+
+#### Save and open
+The app saves your Study in this browser as you work. A Study file is a copy that is yours, to keep or to pass on.
+
+- **Save Study file** downloads `nbm-study.json`, with your Paradigms, your Scenarios, the Comparison and what is ticked for the report. It holds inputs only. Results are calculated again when the file is opened.
+- **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes.
+
+A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
+
+### 7. Walkthrough
+Never done anything like this before? Start here. This screen is there when **View as** is **Student**, and it takes you through one experiment on the 1990 economy in six steps, as in the [Student task](#student-does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning.
+
+It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place is kept while you visit other screens, and lost if you reload the page.
+
+## Explanations and sources
+We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen, written for your role under **View as**, has these parts:
+
+- **What the model calculates**: a sentence or two with the numbers you have on the screen now. Change the inputs, and it changes.
+- **Explanation by the NBM Simulator**: how to read or use the screen, in our own words.
+- **What the sources say**, which you press to open. Each statement in it is a short paraphrase, under the name of its source:
+  - **From Østmoe’s seminar note**: what J. H. Østmoe argues, with the page in the seminar note, so you can look it up.
+  - **From the NBM report, edited by αναρχία.ελ**: with the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
+  - **From αναρχία.ελ, not from Østmoe’s note**: with a link to the web page. The links open in a new tab and need a connection.
+
+What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**.
 
 ## Warnings
-The app always shows what the formulas give. It adds a warning when:
-- unemployment is below zero (employment is larger than the labour force),
-- the wage is below zero,
-- goal seek needs imports, investment or the wage to be below zero,
-- c − b is above 1, which makes the demand multiplier negative.
+The model does as it is told, also when the answer is *riv ruskende galt*, as the Norwegians say: utterly wrong. We do not hide that, and we do not tidy up the numbers. The app always shows what the formulas give. But when that is unlikely to make sense, it says so. A warning stops nothing and corrects nothing. A Scenario, a column or a row with a warning is also marked **Implausible** or ⚠, and in a report the warning is printed under the finding.
 
-If 1 − (c − b) is zero or very close to it, there is no usable result and the app says so.
+There are five.
+
+| Warning | What it means | What you can do | To see it |
+|---|---|---|---|
+| **Implausible result: unemployment below zero** | The model has put more people to work than there are: employment has come out larger than the labour force. The formulas have no capacity ceiling, so they go on creating jobs when there is nobody left to take them. | Take a smaller measure. Read the results as "more than full employment", not as a number of jobs. | Open **Scenario**. On **Norway 1990, 1985 prices**, choose **Investment +50 bn**. |
+| **Check the propensities: c − b is above 1** | Of one more krone, more than a krone is spent at home. The **Demand multiplier** turns negative, so that more spending gives a smaller cake. | Check **Marginal propensity to consume (c)** and **Marginal propensity to import (b)**. One of them is probably mistyped. | In a new Scenario on **Norway 1990, 1985 prices**, type `1.5` as the propensity to consume. |
+| **Implausible: negative wage** | The **Annual labour cost** is below zero, as if people paid to go to work. | Look for a minus sign. If the number came from goal seek, the target cannot be reached through the wage in any realistic way. | In a new Scenario, type `-1` as the **Annual labour cost**. |
+| **Implausible result: negative investment** | Goal seek found an answer, but it takes **Private gross fixed investment** below zero. Even if the private owners did not invest a single krone, the economy would not get to the unemployment rate you asked for. | Choose another target, or another input under **By changing**. | On **Goal seek**, from **Higher rate**, choose **Private gross fixed investment** under **By changing** and type `60` under **To**. |
+| **Implausible result: negative imports** | Goal seek found an answer, but it takes **Fixed imports** below zero. Even if the fixed imports were cut to nothing, the economy would not get to the unemployment rate you asked for. | Choose another target, or another input under **By changing**. | On **Goal seek**, from **Higher rate**, choose **Fixed imports** under **By changing** and type `1.5` under **To**. |
+
+NB! The last two are checked on goal seek's answers only. If you type a negative investment or negative imports into a Scenario yourself, the app calculates with it and shows no warning.
+
+## Other messages
+Sometimes the app cannot calculate something, or cannot use a file. Then it tells you so. Here is what it says, and what you do about it.
+
+### When a number is missing or not accepted
+| The app says | What to do |
+|---|---|
+| Enter a number, without thousands separators. This value has not been applied. | Type `1234.5` and not `1,234.5`. In Norwegian, type `1234,5`. Until you do, the results are those for the last number that was accepted. |
+| 1 − (c − b) is zero or very close to it, so the demand multiplier has no usable value. Change c (A29) or b (A30) to see results. | The model divides by 1 − (c − b), and nobody can divide by zero. So there is no result when **Marginal propensity to consume (c)** is 1 more than **Marginal propensity to import (b)**. Change one of the two. |
+| **not defined**, where a number should be | That result would mean dividing by zero. There is no **Unemployment rate** when the **Labour force** is 0, for example. Check the inputs. |
+| These inputs cannot be calculated. Check the values. | This is rare. Check the inputs of the Scenario, starting with the last one you changed. |
+
+### When goal seek has no answer
+| The app says | What to do |
+|---|---|
+| This input cannot move the target from these values. Try another instrument. | That measure does not bite here. Choose another input under **By changing**. |
+| No finite value of this input gives the target. Try another target or instrument. | No amount of it will do the job. Choose another unemployment rate, or another input. |
+| The target has no value for these inputs. Check the inputs of the Scenario. | The Scenario has no unemployment rate to start from, for example because its labour force is 0. |
+| A value was found, but running it forward does not give the target precisely enough, so no answer is shown. | We would rather give you no answer than a wrong one. Choose another unemployment rate, or another input. |
+| No answer could be calculated for this target and instrument. | Choose another unemployment rate, or another input. |
+
+### When a sweep does not run
+| The app says | What to do |
+|---|---|
+| Enter one or more numbers separated by semicolons, without thousands separators. | Write the list like this: `3.5; 4; 4.5`. |
+| Enter a whole number of values, 2 or more. | Change **Number of values**. |
+| A sweep on this screen can have at most 50 values. | Use fewer values, or run the sweep in two parts. |
+| No result: 1 − (c − b) is zero or very close to it at this value. | This is about one row of the table only. The other values have been calculated. |
+
+### When a Study file is not opened
+| The app says | What to do |
+|---|---|
+| Choose a Study file. Its name ends in .json. Nothing was changed. | Choose the `.json` file. |
+| This file is larger than a Study file can be (5 MB). Nothing was changed. | Check that it is the right file. |
+| This is not a Study file, or it is damaged. Nothing was changed. | Get the file again from where it was saved. |
+| This Study file was saved by a newer version of the NBM Simulator. Nothing was changed. | Get the newest version of the app. |
+| This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Somebody has probably edited the file outside the app. Get an unedited copy. |
+| The file could not be read. Nothing was changed. | Choose the file again. Check that it is still where it was. |
+| The file could not be used. Nothing was changed. | Try again, or try another copy of the file. |
+
+### When a CSV file is not imported
+*N* stands for the number of the row or cell that the app names.
+
+| The app says | What to do |
+|---|---|
+| Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Save sheet `NBM` as CSV, as described under [importing](#importing-a-paradigm-from-csv). |
+| The numbers in this file are formatted for display, which rounds them. Save the CSV again with “Save cell content as shown” switched off. Nothing was imported. | Save the file again, and untick that option this time. |
+| The file is not valid CSV: a quotation mark is not closed. Nothing was imported. | Save the file again from the spreadsheet. |
+| This CSV file is not in NBM layout: none of the input labels from sheet NBM are in its second column. Nothing was imported. | Check that it was sheet `NBM` you saved, and not one of the other sheets. |
+| Row *N* should be input A*N*, but its label is not the one from sheet NBM. Check that no rows were added, removed or moved. Nothing was imported. | Start again from a fresh copy of the workbook, and change nothing but the numbers. |
+| Input A*N* has no value. Nothing was imported. | Fill in that cell. |
+| The value of input A*N* is not a plain number. Rates and margins are fractions: write 0.06 for 6%. Nothing was imported. | Take any unit, `%` sign or thousands separator out of that cell. |
+| The value of input A*N* has a comma where the rest of the file does not use one as the decimal sign. Use a point, or save with semicolons between columns and commas in all decimals. Nothing was imported. | Use the same decimal sign in the whole file. |
+| The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported. | Type the year that the fixed prices are from in cell C5. |
+| In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
+| This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Check that it is the right file. |
+| This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete an imported Paradigm that you no longer need. |
+
+### When something is not saved, deleted or loaded
+The **Study** screen always tells you whether your work is being saved in the browser.
+
+| The app says | What to do |
+|---|---|
+| Changes to this Study are saved in this browser. Save a Study file to keep a copy or move it to another device. | Nothing. All is well. |
+| Changes are not being saved in this browser. Save a Study file to keep your work. | The browser will not let the app store anything. Save a Study file before you close the page! |
+| There is a Study saved in this browser that could not be read. It has been left as it is, so your changes are not being saved here. Save a Study file to keep your work. Opening a Study file replaces the unreadable one and turns saving back on. | If you have made anything now, save a Study file first. Then open a Study file, when you no longer need the unreadable one. |
+| “*name*” was deleted here, but what is saved in this browser could not be updated. It may come back when you reload the page. | Reload the page. If the Paradigm is back, delete it again. |
+| That Paradigm is no longer in this Study. Nothing was deleted. | It has been deleted already, in another tab for example. |
+| The app could not be loaded. Reload the page to try again. | Reload the page. If it happens again, check that the terminal from [Open the app](#open-the-app) is still running. |
+
+## Languages
+Norsk or English? Choose **NO** or **EN** under **Language**. Labels, explanations, units and messages change. The numbers do not: the same results are written with a decimal comma and a space between groups of digits, so `1,899,918.005` becomes `1 899 918,005`. A number you have typed stays the same number. Names you have given to Scenarios are not translated.
+
+NB! The Norwegian has not been reviewed yet. Until it has, the app says **Norwegian awaiting review** at the top of every screen and on the printed report.
+
+- The names of inputs and results are Østmoe's own: the labels from the workbooks, written as they are there, capital letters and all. They, and a few other terms quoted from the workbooks or from the seminar note, have no underline.
+- Other Norwegian text is a draft until it has been reviewed, and has a dotted underline.
+- Text that has not been translated at all is shown in English, tagged **EN**.
+
+The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md). This guide is in English, apart from [Slik ble dette laget](#slik-ble-dette-laget).
 
 ## Your data
-Nothing is sent anywhere. The app saves your Study, role and language in this browser, so they are there when you come back. The Study screen tells you if saving in the browser is not working.
+What you calculate is your own business.
 
-What is saved in the browser stays on this device and is visible to anyone who uses the same browser profile. Clearing the browser's data for the site removes it, and the app then starts again with the built-in examples. To keep a copy, save a Study file.
+- Nothing is sent anywhere: not to us, not to the top, not to anybody. There are no accounts and no tracking.
+- Your Study, your role and your language are saved in this browser, so they are there when you come back.
+- What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
+- If you clear the browser's data for the site, it is gone, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
+
+## How this was made
+- PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.
+- PF has reviewed and merged every single change.
+- We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks.
+- The political-economic claims in the app are approved by PF.
+
+## Slik ble dette laget
+*Norwegian awaiting review · Norsk venter på gjennomgang*
+
+- Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.
+- PF har kontrollert og flettet inn hver eneste endring.
+- Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark.
+- De politisk-økonomiske påstandene i appen er godkjent av PF.
