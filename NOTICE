@@ -1,0 +1,15 @@
+NBM Simulator
+
+The National Budgeting Model (NBM), its logic and its data, including the
+workbooks in data/workbooks/, are the work of J. H. Østmoe (NØI-INDECO).
+They are published in this project under the GNU Affero General Public License
+version 3, with the permission of J. H. Østmoe.
+
+The NBM Simulator web app is an implementation of that model, maintained by
+Periklis Feresiadis for αναρχία.ελ, and is licensed under the GNU Affero
+General Public License version 3. See LICENSE.
+
+The reports in sources/ are edited by αναρχία.ελ. See sources/README.md.
+
+The Cogrips seminar note by Jens Hermundstad Østmoe is cited by this project
+but is not distributed with it and is not covered by this license grant.
