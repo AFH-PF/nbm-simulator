@@ -83,7 +83,7 @@ The Norwegian has not been reviewed yet. While that is so, the app says **Norweg
 - Other Norwegian text is a draft until it has been reviewed, and has a dotted underline. A draft sentence can contain terms that are quoted.
 - Text that has not been translated at all is shown in English, tagged **EN**.
 
-The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md).
+The [glossary](glossary.md) lists the Norwegian terms and where each one comes from, or why it was chosen if it has no source. The drafts are listed for review in [norwegian-review.md](norwegian-review.md).
 
 ## Warnings
 The app always shows what the formulas give. It adds a warning when:

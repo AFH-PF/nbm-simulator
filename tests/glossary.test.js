@@ -29,10 +29,8 @@ const units = table('## Headings and units').map(([key, norwegian, english, cell
   { key: code(key), norwegian: code(norwegian), english, cell, reads: code(reads) }));
 const seminar = table('## Terms from the seminar note').map(([term, english, source, used]) => (
   { term: code(term), english, page: Number(source.match(/^`samgrip2\.doc`, p\. (\d+)$/)?.[1]), used: codes(used) }));
-const unsourced = [
-  ...table('### Model terms in another form than the source').map(([term, , , example]) => ({ term: codes(term)[0], example: code(example) })),
-  ...table('### Words with no source').map(([term, , , , example]) => ({ term: codes(term)[0], example: code(example) })),
-];
+const unsourced = [...table('### Model and economic terms'), ...table('### Words of the app')]
+  .map(([term, , , example]) => ({ term: code(term), example: code(example) }));
 
 const fromNote = (entry) => entry.source?.startsWith('samgrip2.doc');
 const sourced = Object.keys(no).filter((key) => key !== '_meta' && no[key].source);

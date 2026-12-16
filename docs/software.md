@@ -87,5 +87,5 @@ No code changes:
 `tests/add-language.test.js` does this with an invented language.
 
 ### Glossary and review
-- [`glossary.md`](glossary.md) has the Norwegian model terms with their sources, and the terms that have none. `tests/glossary.test.js` checks it against `no.json` and the model spec. It does not read `samgrip2.doc`, so a page number is checked by hand when a row is added.
+- [`glossary.md`](glossary.md) has the Norwegian model terms with their sources, and the terms that have none. A term with no source is translated from the terminology of the subject (Frisch's and Østmoe's usage first, then Statistics Norway's) and listed with the reason for the choice. `tests/glossary.test.js` checks it against `no.json` and the model spec. It does not read `samgrip2.doc`, so a page number is checked by hand when a row is added.
 - [`norwegian-review.md`](norwegian-review.md) is the table of drafts for the maintainer. It is generated: after changing a language file, run `node tests/helpers/review-table.js`. A test fails while it is out of date.

@@ -1,6 +1,6 @@
 # Glossary
 
-Where the Norwegian in the app comes from: each Norwegian model term, its English name, and its source as a workbook cell or a page of `samgrip2.doc`. Words that have no source are in their own section at the end: [Unsourced terms](#unsourced-terms).
+Where the Norwegian in the app comes from: each Norwegian model term, its English name, and its source as a workbook cell or a page of `samgrip2.doc`. Words that have no source are in their own section at the end, with the reason for each translation: [Unsourced terms](#unsourced-terms).
 
 Sentences, buttons and explanations are draft Norwegian, even where they contain terms from this list. They are listed for review in [`norwegian-review.md`](norwegian-review.md).
 
@@ -102,16 +102,18 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `arbeidshypotese` | working hypothesis | `samgrip2.doc`, p. 96 | `claim.S10` |
 | `arbeidskraft` | labour | `samgrip2.doc`, p. 100 | `fact.paradigm.public`, `walk.meet.fact` |
 | `arbeidsledigheten` | unemployment | `samgrip2.doc`, p. 95 | `fact.paradigm.public`, `fact.scenario.up`, `fact.scenario.down`, `fact.scenario.same`, `fact.goal.other`, `fact.compare.range`, `xp.goal.public.own`, `walk.meet.fact`, `walk.predict.question`, `walk.run.down`, `walk.run.same`, `walk.run.up` |
-| `arbeidsledighetsraten` | the rate of unemployment | `samgrip2.doc`, p. 103 | `claim.S06` |
+| `arbeidsledighetsrate` | rate of unemployment | `samgrip2.doc`, p. 103 | `claim.S06`, `fact.paradigm.insider`, `fact.scenario.insider` |
 | `arbeidsplass` | job, workplace | `samgrip2.doc`, p. 103 | `claim.S03`, `walk.meet.text`, `walk.why.title`, `walk.done.text` |
 | `arbeidsproduktivitet` | labour productivity | `samgrip2.doc`, p. 95 | `claim.S02`, `claim.R02` |
 | `arbeidsstyrke` | labour force | `samgrip2.doc`, p. 95 | `warning.unemployment-below-zero.text`, `claim.S02`, `fact.overCapacity`, `fact.paradigm.academic` |
 | `autonomi` | autonomy | `samgrip2.doc`, p. 30 | `claim.A07` |
 | `basis-samgripingsmodellen` | the basic Cogrips model | `samgrip2.doc`, p. 105 | `claim.S01` |
+| `bruttorealinvestering` | gross real investment | `samgrip2.doc`, p. 96 | `warning.negative-investment.text` |
 | `eksogene` | exogenous (variables) | `samgrip2.doc`, p. 104 | `claim.S14` |
 | `eksogent og endogent` | exogenous and endogenous | `samgrip2.doc`, p. 104 | `claim.S12` |
 | `etterspørselen` | demand | `samgrip2.doc`, p. 98 | `claim.S08`, `claim.R02` |
 | `etterspørselssiden` | the demand side | `samgrip2.doc`, p. 104 | `claim.S18` |
+| `faste priser` | constant prices | `samgrip2.doc`, p. 183 | `xp.compare.academic.own` |
 | `finans- og pengepolitikk` | fiscal and monetary policy | `samgrip2.doc`, p. 94 | `claim.S18` |
 | `fortjeneste` | profits | `samgrip2.doc`, p. 194 | `claim.A04` |
 | `fortrenge` | crowd out | `samgrip2.doc`, p. 96 | `claim.S10` |
@@ -140,6 +142,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `oligopoler` | oligopolies | `samgrip2.doc`, p. 194 | `claim.A04` |
 | `omsetningen` | turnover | `samgrip2.doc`, p. 103 | `claim.S03` |
 | `overbygningene` | the extensions built on the basic model | `samgrip2.doc`, p. 94 | `claim.S01` |
+| `overveltes` | be passed on in prices | `samgrip2.doc`, p. 101 | `claim.R03` |
 | `plutarki` | plutarchy | `samgrip2.doc`, p. 29 | `claim.A01` |
 | `prisnivået` | the price level | `samgrip2.doc`, p. 95 | `claim.S02`, `claim.S07` |
 | `profitt` | profit | `samgrip2.doc`, p. 103 | `claim.S03`, `walk.why.less`, `walk.why.more` |
@@ -152,6 +155,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `rente` | interest rate | `samgrip2.doc`, p. 101 | `scenario.higherRate`, `scenario.higherRateInvestment`, `study.default`, `claim.S03`, `claim.S07` |
 | `resesjonsproblemet` | the recession problem | `samgrip2.doc`, p. 94 | `claim.S18` |
 | `ringvirkningene` | ripple effects | `samgrip2.doc`, p. 96 | `claim.S10` |
+| `scenarier` | scenarios | `samgrip2.doc`, p. 97 | `compare.title`, `scenario.none`, `paradigm.delete.noScenarios`, `claim.S14`, `claim.S15` |
 | `skalakoeffisient` | scale coefficient | `samgrip2.doc`, p. 102 | `claim.S04` |
 | `stordriftsfordeler` | economies of scale | `samgrip2.doc`, p. 103 | `claim.S05` |
 | `styringsrente` | policy rate | `samgrip2.doc`, p. 104 | `claim.S08` |
@@ -165,56 +169,73 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `økonomisk demokrati` | economic democracy | `samgrip2.doc`, p. 93 | `claim.A07` |
 
 ## Unsourced terms
-For the maintainer. These are words the app needs that are not word for word in either source. None of them is marked as sourced: each is part of a draft in `no.json` and shows with a dotted underline. Where a word is wrong, say what it should be.
+Words the app needs that are not word for word in a workbook or in the seminar note. Each is translated from the terminology of the subject: Frisch's and Østmoe's usage first, then Statistics Norway's and other standard Norwegian usage, and the etymology where that is what decides. They appear in draft text, with a dotted underline until that text is approved.
 
-### Model terms in another form than the source
-| Norwegian in the app | English | Nearest source wording | For example in |
+References for the choices:
+- Petter Jakob Bjerve, [The influence of Ragnar Frisch on macroeconomic planning and policy in Norway](https://www.ssb.no/histstat/doc/doc_199510.pdf), Statistics Norway, Documents 95/10
+- [Ragnar Frisch](https://snl.no/Ragnar_Frisch), Store norske leksikon
+- [Begreper i nasjonalregnskapet](https://www.ssb.no/nasjonalregnskap-og-konjunkturer/metoder-og-dokumentasjon/begreper-i-nasjonalregnskapet), Statistics Norway
+- [Bruk Målsøking](https://support.microsoft.com/nb-no/excel/use-goal-seek-to-find-the-result-you-want-by-adjusting-an-input-value), Microsoft Excel help in Norwegian
+- [Eksport av tekstfiler](https://help.libreoffice.org/latest/nb/text/shared/00/00000207.html), LibreOffice help in Norwegian
+
+### Model and economic terms
+| Norwegian in the app | English | Why this word | For example in |
 |---|---|---|---|
-| `nettoproduktet (verdi)` | nominal net product | `Nettoprodukt (verdi):` (cell A50) and `nettoproduktet` (cell A53). Neither source has a word for *nominal* here. Not in the note. | `xp.paradigm.academic.own` |
-| `arbeidsgodtgjørelsen` | the labour cost | `ARBEIDSGODTGJØRELSE` (cell B9), in capitals and without the article. Not in the note, which says *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.academic` |
-| `avkastningsraten på realkapital` | the return on real capital | `AVKASTNINGSRATE PÅ REALKAPITAL` (cell B27), in capitals and without the article. Not in the note, which says *renten* (p. 101). | `claim.R01` |
-| `marginal konsumtilbøyelighet` | marginal propensity to consume | `MARGINAL KONSUMTILBØYELIGHET` (cell B29), in capitals. The note has *konsumtilbøyelighet* without *marginal* (p. 99). | `warning.propensities-above-one.text` |
-| `marginal importtilbøyelighet` | marginal propensity to import | `MARGINAL IMPORTTILBØYELIGHET` (cell B30), in capitals. Not in the note. | `warning.propensities-above-one.text` |
-| `tilbøyelighetene` | the propensities | The note has *tilbøyelighet*, singular (p. 105). | `warning.propensities-above-one.title` |
-| `fast import` | fixed imports | `FAST IMPORT` (cell B25), in capitals. Not in the note. | `warning.negative-imports.text` |
-| `årsverk` | work-year | In the workbooks (cell B7 and others). Not in the note. Sourced as a unit; listed here because it also appears in draft sentences. | `xp.paradigm.public.own` |
-| `basisår for priser` | price base year | `Basisår` (cell B5 in NBM2). *for priser* is added. Not in the note. | `xp.compare.academic.own` |
-| `virkemiddel` | instrument | The note has the plural *virkemidler* (p. 94), for policy measures. The app also uses it for the input that goal seek may change. | `goalError.no-effect` |
+| `nominelle nettoproduktet` | nominal net product | The workbook's `Nettoprodukt (verdi)` (A50), as it is said in a sentence. Østmoe: *nominelt* means *i løpende priser*, at current prices (p. 96). | `xp.paradigm.academic.own` |
+| `arbeidsgodtgjørelsen` | the labour cost | The workbook's term (B9), with the article. Østmoe writes *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.academic` |
+| `avkastningsraten på realkapital` | the return on real capital | The workbook's term (B27), with the article. Østmoe writes *renten* (p. 101). | `claim.R01` |
+| `marginale konsumtilbøyeligheten` | the marginal propensity to consume | The workbook's term (B29), inflected. Østmoe has *konsumtilbøyelighet* (p. 99). *Tilbøyelighet* is a leaning towards something, the same image as Latin *propensio*. | `warning.propensities-above-one.text` |
+| `marginale importtilbøyeligheten` | the marginal propensity to import | The workbook's term (B30), inflected, and formed like the one above. | `warning.propensities-above-one.text` |
+| `faste importen` | fixed imports | The workbook's term (B25), inflected. Keynesian texts also say *autonom import*. | `warning.negative-imports.text` |
+| `virkemiddel` | instrument | Frisch's own word: *Prinsipiell diskusjon om makroøkonomiske virkemidler* (1962, listed in Bjerve). Østmoe has it too (p. 94). | `goalError.no-effect` |
+| `målvariabelen` | the target variable | The counterpart of *virkemiddel* in the theory of economic policy. Frisch wrote of *målsettingsfunksjoner*, objective functions. | `goalError.target-undefined` |
+| `inndatavariabel` | input variable | *Inndata* is input, as in Excel's Norwegian. An *inndatavariabel* is the quantity that can vary; an *inndataverdi* is one value of it. | `sweep.title` |
+| `definisjonssammenhenger` | identities | Statistics Norway's word for relations that are true by definition. Østmoe: *definisjons- og regnskapsmessige sammenhenger*. Frisch's *økosirk* system is built of them. | `fields.note` |
+| `atferdsrelasjon` | behavioural relation | The econometric counterpart of an identity: how people or firms react, which has to be estimated and can be wrong. Standard in Norwegian macro modelling. | `claim.R01` |
+| `anvendelse` | expenditure | The national-accounts word for what the product is used on, as in BNP *fra anvendelsessiden*. *Utgifter* would read as somebody's expenses. | `checks.expenditure` |
+| `basisåret for prisene` | the price base year | The workbook's `Basisår` (NBM2, B5), with *for prisene* to say what it is the base of. | `file.error.csv-base-year` |
+| `kapasitetsgrense` | capacity ceiling | The standard word for a level that production cannot pass. | `warning.unemployment-below-zero.text` |
+| `økt direkte etterspørsel` | additional direct demand | What closes the workbook's `Direkte etterspørselssvikt` (A57), the direct demand shortfall. | `checks.fullEmploymentNote` |
+| `husholdningenes konsum` | household spending | National accounts say *konsum i husholdninger*. *Forbruk* is the everyday word. | `claim.R01` |
+| `konkurransetiltak` | competition measure | *Tiltak*, an intervention, because that is what the NBM report means. *Mål* would be a measurement. | `claim.R03` |
+| `sektorvekter` | sector weights | Index-number terminology: the weight each sector has in the total. | `claim.R03` |
+| `kostnadsdata` | cost data | Standard compound. | `claim.R03` |
+| `kapitalkonsentrasjon` | concentration of capital | Standard in Norwegian political economy. | `claim.A02` |
+| `markedsreguleringer` | market regulations | Standard compound. | `claim.A05` |
+| `nødvendighetsvarer` | necessities | Consumer theory's term for goods that take a smaller share of income as income rises, as opposed to luxury goods. | `claim.A06` |
+| `økonomisk plutarki` | economic plutarchy | Greek *ploutos*, wealth, and *-archia*, rule. Østmoe has *plutarki* (p. 29). *Plutokrati*, from *kratos*, is more common, but the source says plutarchy. | `claim.A01` |
+| `politisk-administrativ autonomi` | political-administrative autonomy | Greek *autonomia*, self-rule. Østmoe has *autonomi* (p. 30). | `claim.A07` |
 
-### Words with no source
-| Norwegian in the app | English | Used for | What the sources have | For example in |
-|---|---|---|---|---|
-| `paradigme` | Paradigm | The app's word for a baseline economy | The note has it only in *paradigme-skifte* (p. 25). | `screen.paradigm` |
-| `scenario` | Scenario | The app's word for a set of changes | The note has *scenario* (p. 105), for a possible course of events rather than a set of changes. | `screen.scenario` |
-| `sammenligning` | Comparison | The app's word for a side-by-side view | The note has it as an ordinary word (p. 321), not as this. | `screen.compare` |
-| `studie` | Study | The app's word for a saved bundle | Not found. | `screen.study` |
-| `målsøking` | Goal seek | Screen name | Not found. | `screen.goal` |
-| `følsomhet`, `følsomhetsanalyse` | Sweep, sensitivity | Screen name and explanations | Not found. | `screen.sweep` |
-| `balansekontroller` | Balance checks | Heading | Not found. | `checks.title` |
-| `inndata`, `inndataverdi` | inputs, input value | Headings and sentences | Not found. The note says *eksogene* (p. 104) of variables given from outside. The workbooks mark inputs with `<--` and have no word for them. | `group.inputs` |
-| `feltliste` | field list | Heading | Not found. | `fields.title` |
-| `identitetscellene` | identity-display cells | Note under the field list | Not found. | `fields.note` |
-| `invers kjøring`, `kjøring forover` | inverse run, forward run | Goal seek | Not found. | `goal.inverse` |
-| `mrd. kr` | NOK bn | Unit of money on screen | The abbreviation is not found. The note writes *milliarder kr* (p. 106), the workbooks `Kr`. | `unit.money` |
-| `{year}-kr` | {year} NOK | Unit of amounts in base-year prices | The workbooks write `BasisårKr`. | `unit.baseMoney` |
-| `som merket, se funn 1 i spesifikasjonen` | as labelled, see spec finding 1 | Unit of C39 and C40, whose workbook units are in question | The workbooks write `Årsverk/BasisårKr direkte endring` (D39) and `Årsverk/Mill.BasisårKr` (D40). | `unit.effect` |
-| `økt direkte etterspørsel` | additional direct demand | Balance check 3 | The workbooks have the shortfall, `Direkte etterspørselssvikt` (cell A57). Not in the note. | `checks.fullEmploymentNote` |
-| `tak for sysselsettingen` | capacity ceiling | A warning | Neither source names this. | `warning.unemployment-below-zero.text` |
-| `reelle beløp` | real amounts | An explanation | The phrase is not found. | `xp.compare.academic.own` |
-| `konkurransetesten` | the competition test | The app's name for the walkthrough | Not found. | `walk.title` |
-| `konkurransetiltak`, `sektorvekter`, `kostnadsdata` | competition measure, sector weights, cost data | A claim from the NBM report | Not found. | `claim.R03` |
-| `husholdningenes forbruk` | household spending | A claim from the NBM report | The phrase is not found. | `claim.R01` |
-| `økonomisk plutarki` | economic plutarchy | A term of αναρχία.ελ | The note has *plutarki* (p. 29), not the phrase. | `claim.A01` |
-| `kapitalkonsentrasjon` | concentration of capital | A term of αναρχία.ελ | Not found. | `claim.A02` |
-| `markedsreguleringer` | market regulations | A term of αναρχία.ελ | Not found. | `claim.A05` |
-| `politisk-administrativ autonomi` | political-administrative autonomy | A term of αναρχία.ελ | The note has *autonomi* (p. 30), not the phrase. | `claim.A07` |
+### Words of the app
+| Norwegian in the app | English | Why this word | For example in |
+|---|---|---|---|
+| `paradigme` | Paradigm | Greek *paradeigma*, a pattern or model case. Østmoe has *paradigme-skifte* (p. 25). | `screen.paradigm` |
+| `scenario` | Scenario | Italian, from Latin *scaena*, stage. The plural is *scenarier*, as Østmoe writes it. | `screen.scenario` |
+| `sammenligning` | Comparison | *Sammen* and *ligne*, to liken together. Built like Latin *comparatio*, from *com-* and *par*, equal. | `screen.compare` |
+| `studie` | Study | Latin *studium*. In Norwegian, an investigation that is written up. | `screen.study` |
+| `målsøking` | Goal seek | What Microsoft Excel calls the same function in Norwegian. | `screen.goal` |
+| `følsomhetsanalyse` | Sweep, sensitivity analysis | The term for varying one assumption and reading off how the results respond. Norwegian has no word for *sweep* in this sense. | `screen.sweep` |
+| `invers beregning` | inverse run | The inverse problem: from the result back to the input. | `goal.inverse` |
+| `beregning forover` | forward run | The forward problem: from the input to the result. | `goal.forward` |
+| `ligningsløser` | solver | *Ligning*, equation, in Østmoe's spelling, and *løser*, solver. | `xp.goal.insider.title` |
+| `balansekontroller` | Balance checks | Checks that the two sides of an account balance. | `checks.title` |
+| `inndata` | inputs | Standard, and Excel's Norwegian. | `group.inputs` |
+| `feltliste` | field list | Standard compound. | `fields.title` |
+| `mrd. kr` | NOK bn | The usual abbreviation. Østmoe writes *milliarder kr* (p. 106). | `unit.money` |
+| `{year}-kr` | {year} NOK | Kroner at that year's prices. The workbooks write `BasisårKr`. | `unit.baseMoney` |
+| `som oppgitt, se funn 1 i spesifikasjonen` | as labelled, see spec finding 1 | *Som oppgitt*, as stated: the workbook's own unit, which may itself be wrong. | `unit.effect` |
+| `konkurransetesten` | the competition test | From the NBM report's *competition experiment*. | `walk.title` |
+| `Lagre celleinnholdet som vist` | Save cell content as shown | Not ours to translate: the name of the option in LibreOffice's Norwegian export dialog, so that a reader can find it. | `paradigm.importHint` |
 
 ### Where the two languages name a result differently
-The Norwegian is the workbook's label and the English is from the NBM report or the model spec, so neither has been changed here. You may want to look at them together.
+The Norwegian is the workbook's label and the English is from the NBM report or the model spec.
+
+C52 is one quantity said two ways: `Arbeidsledighetens kostnad`, the cost of unemployment, and *Value of unused capacity*. The maintainer confirmed this on 16 December 2026, and both names stay.
+
+The others have not been discussed:
 
 | Cell | Norwegian label | Literally | English name in the app |
 |---|---|---|---|
-| C52 | `Arbeidsledighetens kostnad` | The cost of unemployment | Value of unused capacity (report p. 4) |
 | C57 | `Direkte etterspørselssvikt` | Direct demand shortfall | Direct demand needed for full employment (report p. 8) |
 | C58 | `Totalt konsum` | Total consumption | Private and public consumption (report p. 4) |
 | C60 | `Realinntekt pr capita` | Real income per capita | Income per resident (labelled “real”, computed nominal) ⚑. See finding 2 in [`model-spec.md`](model-spec.md#findings-for-review). |
