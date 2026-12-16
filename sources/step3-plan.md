@@ -1,15 +1,15 @@
-# Step 3: Build plan for the NBM Simulator (approved by Perry, 2026-12-16)
+# Step 3: Build plan for the NBM Simulator (approved by PF, 2026-12-16)
 
 Builds on [step1-project.md](step1-project.md) and the approved [step2-vision.md](step2-vision.md). Usages: [../sources/nbm-cogrips/usages.md](../sources/nbm-cogrips/usages.md).
 
 ## How we work
-- One Claude Code CLI session per package. Each session works on its own branch and ends with a pull request (PR). Perry reviews every PR before it is merged.
-- Phases end at a checkpoint. Work continues only after Perry says "go".
+- One Claude Code CLI session per package. Each session works on its own branch and ends with a pull request (PR). PF reviews every PR before it is merged.
+- Phases end at a checkpoint. Work continues only after PF says "go".
 - Claude Code reads `CLAUDE.md` in the repository at the start of every session, so the project rules are written there once (package 0).
-- Sources are published with the code (Perry confirmed 2026-12-16): the three workbooks in `data/workbooks/`, and the seminar, notes PDFs and plan files in `sources/`.
+- Sources are published with the code (PF confirmed 2026-12-16): the three workbooks in `data/workbooks/`, and the seminar, notes PDFs and plan files in `sources/`.
 
 ## Who does what
-| # | Package | Who | Perry's part |
+| # | Package | Who | PF's part |
 |---|---|---|---|
 | 0 | Setup | Together | Create the GitHub repo and its settings |
 | 1 | Model spec | Together | Approve the spec (with Østmoe if possible) |
@@ -24,18 +24,18 @@ Builds on [step1-project.md](step1-project.md) and the approved [step2-vision.md
 | 10 | User guide | Together | Check tone matches anarchy.no and indeco.no |
 | 11 | Software docs | Claude | Skim |
 | 12 | Checks | Together | Find one tester per role |
-| 13 | Launch | Perry | Turn on Pages, add links on αναρχία.ελ and indeco.no |
+| 13 | Launch | PF | Turn on Pages, add links on αναρχία.ελ and indeco.no |
 
 ## Phases and checkpoints
-| Phase | Packages | Checkpoint (Perry says "go") |
+| Phase | Packages | Checkpoint (PF says "go") |
 |---|---|---|
 | 1 Foundations | 0, 1 | Model spec approved |
 | 2 Engine | 2, 3 | All 45 results per workbook and both goal-seek figures match |
 | 3 Design | 5 | Mock-up chosen |
 | 4 Build | 4, 6, 7, 8, 9 (10, 11 alongside) | Role content and its arguments approved |
-| 5 Check and launch | 12, 13 | Four role testers pass, then Perry publishes |
+| 5 Check and launch | 12, 13 | Four role testers pass, then PF publishes |
 
-## Before the first session (Perry)
+## Before the first session (PF)
 1. Create an empty public GitHub repository, for example `nbm-simulator`, and clone it.
 2. In the clone, create `data/workbooks/` and copy NBM1.xls, NBM2.xls, NBM2025.xls into it.
 3. Create `sources/` and copy the seminar (Cogrips_Seminar_Source.pdf, samgrip2.doc), the notes PDFs and `usages.md` into it, plus `step1-project.md`, `step2-vision.md` and this plan.
@@ -63,7 +63,7 @@ Use sources/NBM_Economic_Report.pdf (p. 16 variable table) and the seminar samgr
 Write docs/model-spec.md (equations in plain notation, one section per formula, with seminar page refs) and test fixtures in tests/fixtures/ (inputs and expected results per workbook, JSON).
 Report any formula that differs between the three workbooks. Open a PR.
 ```
-CHECKPOINT: Perry approves docs/model-spec.md.
+CHECKPOINT: PF approves docs/model-spec.md.
 
 ### Package 2: Engine
 ```
@@ -82,7 +82,7 @@ CHECKPOINT: all engine tests pass.
 ```
 Read CLAUDE.md and sources/step2-vision.md. Design the UI before building it. Make three static, clickable HTML mock-ups of the main screens: Paradigm view with field list, Scenario editor, Comparison (pivot-style table and chart), Study and print. Include the role switcher and language switch, responsive from phone to desktop, minimalist, WCAG 2.2 AA. Use only the NBM1 numbers. Put them in design/ and explain the differences. Open a PR.
 ```
-CHECKPOINT: Perry chooses a mock-up.
+CHECKPOINT: PF chooses a mock-up.
 
 ### Packages 4, 6-11 (Build)
 Run one at a time, each in a new session, starting with:
@@ -94,7 +94,7 @@ Extra lines per package:
 - 7 Role content: "Draft explanations from the seminar and the reports with page references. Mark every political-economic claim for my approval."
 - 8 Languages: "English and Norwegian language files. Norwegian terms word for word from samgrip2.doc and the workbook labels, with a glossary of sources. Flag unsourced terms. Show 'Norwegian awaiting review'."
 - 9 PDF report: "Print a Study to PDF through the browser's print, with a print stylesheet; numbers identical to the screen."
-CHECKPOINT: Perry approves the role content.
+CHECKPOINT: PF approves the role content.
 
 ### Package 12: Checks
 ```
@@ -102,7 +102,7 @@ Read CLAUDE.md and sources/step2-vision.md, section "How we will know version 1 
 ```
 CHECKPOINT: four role testers pass.
 
-### Package 13: Launch (Perry)
+### Package 13: Launch (PF)
 Turn on GitHub Pages for the main branch, tag version 1.0, and add the links on αναρχία.ελ and indeco.no. After launch, check the Norwegian language file.
 
 ## Next

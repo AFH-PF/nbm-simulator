@@ -1,4 +1,4 @@
-# Step 2: Vision for the NBM Simulator (approved by Perry, 2026-12-16)
+# Step 2: Vision for the NBM Simulator (approved by PF, 2026-12-16)
 
 Builds on [step1-project.md](step1-project.md). Usages behind this vision: [../sources/nbm-cogrips/usages.md](../sources/nbm-cogrips/usages.md).
 
@@ -53,7 +53,7 @@ Accounts, servers or cloud storage; several people editing one Study; automatic 
 7. The repository passes OpenSSF Scorecard checks, and the screens meet WCAG 2.2 AA.
 
 ## Where it lives
-The code is in a public GitHub repository under AGPL, with a reference copy on GitHub Pages. αναρχία.ελ and indeco.no link to it or embed it. Perry maintains it and accepts contributions. There is no deadline for version 1.
+The code is in a public GitHub repository under AGPL, with a reference copy on GitHub Pages. αναρχία.ελ and indeco.no link to it or embed it. PF maintains it and accepts contributions. There is no deadline for version 1.
 
 ## Next
-Step 3: break the work into tasks, decide which are Perry's, Claude's or shared, and write the plan, with copy-paste prompts for Claude Code CLI.
+Step 3: break the work into tasks, decide which are PF's, Claude's or shared, and write the plan, with copy-paste prompts for Claude Code CLI.
