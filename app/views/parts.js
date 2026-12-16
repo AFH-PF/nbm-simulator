@@ -1,7 +1,9 @@
 // Pieces that several screens share.
 
 import { FILE_ERROR_CODES } from '../study/file-error.js';
+import { CLAIMS } from './claims.js';
 import { h } from './dom.js';
+import { explanation } from './explain.js';
 import { KIND } from './fields.js';
 import { formatCell } from './format.js';
 
@@ -97,12 +99,65 @@ export function header(kicker, title) {
   return h('header', { class: 'sh' }, h('p', {}, kicker), h('h2', {}, title));
 }
 
-export function inspector(ctx, screen) {
-  const key = `explain.${screen}.${ctx.role}`;
-  return h('div', { class: 'inspector' }, h('aside', { class: 'xp' },
-    h('h3', {}, tx(ctx, `${key}.title`)),
-    h('p', {}, tx(ctx, `${key}.text`)),
-    h('p', { class: 'draft' }, tx(ctx, 'explain.draft'))));
+/** A value from the current results as text, with its unit. */
+export function valueText(ctx, cell, value, paradigm) {
+  const text = formatCell(cell, value, ctx.role, ctx.i18n.locale);
+  return text === null ? ctx.i18n.t('value.undefined') : `${text} ${unitText(ctx, cell, paradigm)}`.trim();
+}
+
+function factText(ctx, fact, paradigm) {
+  const params = Object.fromEntries(Object.entries(fact.values).map(([name, v]) => {
+    if (v.item) return [name, nameOf(ctx, v.item)];
+    if (v.field) return [name, ctx.i18n.t(`field.${v.field}`)];
+    if (v.count !== undefined) return [name, String(v.count)];
+    return [name, valueText(ctx, v.cell, v.value, paradigm)];
+  }));
+  return tx(ctx, fact.key, params);
+}
+
+function citation(ctx, source) {
+  switch (source.kind) {
+    case 'seminar': return tx(ctx, source.pages.includes('–') ? 'cite.seminarRange' : 'cite.seminar', { pages: source.pages });
+    case 'report': return tx(ctx, 'cite.report', { page: source.page });
+    default: return h('a', { href: source.href[ctx.i18n.lang] ?? source.href.en, target: '_blank', rel: 'noopener noreferrer' },
+      tx(ctx, `cite.${source.page}`), h('span', { class: 'vh' }, ' ', ctx.i18n.t('cite.newTab')),
+      h('span', { 'aria-hidden': 'true' }, ' ↗'));
+  }
+}
+
+/** Claims from the sources, grouped by whose they are, each with its reference. */
+export function claimList(ctx, ids) {
+  if (ids.length === 0) return false;
+  const draftMark = () => h('span', { class: 'claim-draft' }, tx(ctx, 'xp.claimDraft'));
+  return h('details', { class: 'xp-claims' },
+    h('summary', {}, tx(ctx, 'xp.sources', { count: String(ids.length) }),
+      ids.some((id) => !CLAIMS[id].approved) && [' ', draftMark()]),
+    h('p', { class: 'xp-note' }, tx(ctx, 'xp.sourcesNote')),
+    ['seminar', 'report', 'anarchia'].map((kind) => {
+      const own = ids.filter((id) => CLAIMS[id].source.kind === kind);
+      return own.length > 0 && h('section', { class: 'xp-part' },
+        h('h4', {}, tx(ctx, `xp.kind.${kind}`)),
+        h('ul', {}, own.map((id) => h('li', { 'data-claim': id },
+          h('p', {}, tx(ctx, `claim.${id}`)),
+          h('p', { class: 'cite' }, citation(ctx, CLAIMS[id].source)),
+          !CLAIMS[id].approved && h('p', {}, draftMark())))));
+    }));
+}
+
+/**
+ * The explanation beside a screen. `data` is what the screen has already
+ * calculated; see explain.js.
+ */
+export function inspector(ctx, screen, data) {
+  const content = explanation(screen, ctx.role, data);
+  const paradigm = data.paradigm ?? data.columns?.[0]?.paradigm ?? ctx.paradigm;
+  const part = (kind, body) => h('section', { class: `xp-part ${kind}` },
+    h('h4', {}, tx(ctx, `xp.kind.${kind}`)), body);
+  return h('div', { class: 'inspector' }, h('aside', { class: 'xp', 'aria-labelledby': 'xp-title' },
+    h('h3', { id: 'xp-title' }, tx(ctx, content.title)),
+    content.facts.length > 0 && part('model', content.facts.map((f) => h('p', {}, factText(ctx, f, paradigm)))),
+    part('ours', h('p', {}, tx(ctx, content.own))),
+    claimList(ctx, content.claims)));
 }
 
 /** Before / after / change for a list of result cells. */

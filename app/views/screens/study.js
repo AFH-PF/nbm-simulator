@@ -79,5 +79,6 @@ export function studyScreen(ctx) {
         h('p', { class: ctx.persistence.status() === 'on' ? 'note' : 'field-error', role: 'status' },
           tx(ctx, `study.browser.${ctx.persistence.status()}`)),
         fileError(ctx, 'study')),
-      h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx)))), inspector(ctx, 'study')];
+      h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx)))),
+  inspector(ctx, 'study', { count: columns.filter((column) => included(column.id)).length })];
 }

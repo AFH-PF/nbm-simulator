@@ -1,8 +1,23 @@
 # User guide
 
-*In progress (package 10). Covers what the app does as of package 4.*
+*In progress (package 10). Covers what the app does as of package 7.*
 
 The NBM Simulator has six screens, listed down the left side (across the top on a phone). **View as** changes how precisely numbers are shown and how they are explained. **Language** changes the text and the decimal sign. Neither changes any result.
+
+## Explanations
+Beside every screen (below it on a phone) there is an explanation, written for the role chosen under **View as**. It keeps four things apart:
+
+- **What the model calculates**: a sentence or two with the numbers from what you have on screen now. It changes when you change the inputs.
+- **Explanation by the NBM Simulator**: how to read or use the screen. This is the app's own wording.
+- **From Østmoe's seminar note**, under *What the sources say*: what J. H. Østmoe argues, paraphrased, each with its page in the seminar note.
+- **From the NBM report** or **From αναρχία.ελ**, also under *What the sources say*: claims that are not from the seminar note, each with the report page or a link to the web page. The links open in a new tab and need a connection. The rest of the app works offline.
+
+A claim marked **Draft, awaiting approval** has not been approved by the maintainer yet.
+
+The role changes the wording and how many digits are shown. It never changes a result.
+
+## Walkthrough
+Choose **View as: Student** and open **Walkthrough**, the seventh screen. It takes you through the 1990 competition test in six steps: predict what a lower profit margin does to unemployment, run it, find what stayed the same, and see where the new jobs came from. It calculates on its own copy of the built-in 1990 economy, so nothing you do there changes your Study. Progress is not kept when you reload the page.
 
 ## 1. Paradigm
 A Paradigm is a complete economy with all its inputs. Choose one of the three built-in Paradigms under **Open Paradigm**. You see the headline results, the three balance checks and the full field list.

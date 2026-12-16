@@ -61,8 +61,10 @@ describe('translator', () => {
     assert.equal(readEntry({ text: 'x', source: null, approved: 'yes' }).draft, true);
   });
   it('shows English, marked, where there is no translation', () => {
-    assert.equal(tr.t('explain.draft'), en['explain.draft']);
-    assert.equal(tr.status('explain.draft'), 'untranslated');
+    // Every key has a Norwegian draft today, so take one away to see the fallback.
+    const partial = createTranslator(en, { ...no, 'screen.goal': { text: null } });
+    assert.equal(partial.t('screen.goal'), en['screen.goal']);
+    assert.equal(partial.status('screen.goal'), 'untranslated');
   });
   it('marks nothing in the base language', () => {
     assert.equal(createTranslator(en, en).status('screen.goal'), 'final');
