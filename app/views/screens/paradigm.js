@@ -1,10 +1,39 @@
 import { evaluate } from '../../study/evaluate.js';
 import { h } from '../dom.js';
+import { FORMULAS } from '../equations-data.js';
+import { equation, equationRow } from '../equations.js';
 import { GROUPS } from '../fields.js';
 import {
   cellRef, fieldName, fileError, header, inspector, label, num, seg, tx, txMoney, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
+
+// The formulas that are in none of the groups of fields: the cells of the
+// workbook's two identity rows, each of which shows another cell again, and the
+// three formulas that return text. For the Academic role, which gets every formula.
+function otherFormulas(ctx, values) {
+  const listed = new Set(GROUPS.flatMap((group) => group.cells));
+  const others = FORMULAS.filter((formula) => !listed.has(formula.cell));
+  const repeats = others.filter((formula) => formula.tree !== null);
+  return h('details', {},
+    h('summary', {}, tx(ctx, 'eqn.group'), ' ', h('span', { class: 'count' }, others.length)),
+    h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('eqn.group') },
+      h('table', { class: 'fields' },
+        h('caption', { class: 'vh' }, tx(ctx, 'eqn.group')),
+        h('thead', {}, h('tr', {},
+          h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
+          h('th', { scope: 'col' }, tx(ctx, 'table.field')),
+          h('th', { scope: 'col', class: 'r' }, tx(ctx, 'table.value')),
+          h('th', { scope: 'col' }, tx(ctx, 'table.unit')))),
+        // The formula of such a cell is the address of the cell it shows again.
+        h('tbody', {}, repeats.map(({ cell, tree }) => [h('tr', {},
+          h('td', {}, h('code', {}, cell)),
+          h('th', { scope: 'row' }, fieldName(ctx, tree)),
+          h('td', { class: 'r' }, num(ctx, tree, values[cell])),
+          h('td', {}, unit(ctx, tree, ctx.paradigm))), equationRow(ctx, cell, 4)])))),
+    others.filter((formula) => formula.tree === null).map(({ cell }) => h('div', { class: 'eqn-text' },
+      h('p', { class: 'eqn-of' }, h('code', {}, cell)), equation(ctx, cell))));
+}
 
 export function paradigmScreen(ctx) {
   const { paradigm, state } = ctx;
@@ -63,10 +92,11 @@ export function paradigmScreen(ctx) {
             h('th', { scope: 'col' }, tx(ctx, 'table.field')),
             h('th', { scope: 'col', class: 'r' }, tx(ctx, 'table.value')),
             h('th', { scope: 'col' }, tx(ctx, 'table.unit')))),
-          h('tbody', {}, group.cells.map((cell) => h('tr', {},
+          h('tbody', {}, group.cells.map((cell) => [h('tr', {},
             (ctx.role === 'insider' || ctx.role === 'academic') && h('td', {}, h('code', {}, cell)),
             h('th', { scope: 'row' }, fieldName(ctx, cell)),
             h('td', { class: 'r' }, num(ctx, cell, values[cell])),
-            h('td', {}, unit(ctx, cell, paradigm))))))))),
+            h('td', {}, unit(ctx, cell, paradigm))), equationRow(ctx, cell, 4)])))))),
+    ctx.role === 'academic' && otherFormulas(ctx, values),
     h('p', { class: 'note' }, tx(ctx, 'fields.note'))), inspector(ctx, 'paradigm', { paradigm, run })];
 }

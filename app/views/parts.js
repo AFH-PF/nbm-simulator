@@ -231,18 +231,21 @@ export function inspector(ctx, screen, data) {
     claimList(ctx, content.claims)));
 }
 
-/** Before / after / change for a list of result cells. `caption` is [key, params]. */
-export function changeTable(ctx, { caption: [key, params], rows, paradigm, before, after, heads }) {
+/**
+ * Before / after / change for a list of result cells. `caption` is [key, params].
+ * `below` gives what goes under the row of a cell, if anything.
+ */
+export function changeTable(ctx, { caption: [key, params], rows, paradigm, before, after, heads, below = () => false }) {
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t(key, params) },
     h('table', { class: 'res' },
       h('caption', {}, tx(ctx, key, params)),
       h('thead', {}, h('tr', {}, h('td'), heads.map((head) => h('th', { scope: 'col' }, head)))),
       h('tbody', {}, rows.map((cell) => {
         const bad = cell === 'C46' && after[cell] !== null && after[cell] < 0;
-        return h('tr', {},
+        return [h('tr', {},
           h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, paradigm), bad && badMark(ctx)),
           h('td', {}, num(ctx, cell, before[cell])),
           h('td', { class: bad ? 'bad' : null }, num(ctx, cell, after[cell])),
-          h('td', {}, num(ctx, cell, difference(before[cell], after[cell]), { signed: true })));
+          h('td', {}, num(ctx, cell, difference(before[cell], after[cell]), { signed: true }))), below(cell)];
       }))));
 }

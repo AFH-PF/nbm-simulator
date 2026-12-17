@@ -1,6 +1,7 @@
 import { GoalSeekError, goalSeek } from '../../engine/goal-seek.js';
 import { evaluate } from '../../study/evaluate.js';
 import { h } from '../dom.js';
+import { equationRow } from '../equations.js';
 import { GOAL_ROWS } from '../fields.js';
 import { parseTyped } from '../format.js';
 import {
@@ -64,6 +65,7 @@ export function goalScreen(ctx) {
         caption: ['goal.table'], rows: GOAL_ROWS, paradigm,
         before: solution.before.results, after: solution.after.results,
         heads: [tx(ctx, 'table.before'), tx(ctx, 'table.after'), tx(ctx, 'table.change')],
+        below: (cell) => equationRow(ctx, cell, 4),
       }));
   }
 

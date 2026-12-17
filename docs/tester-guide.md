@@ -94,7 +94,7 @@ What does one percentage point less profit margin do to employment? You can get 
 
 1. Under **View as**, choose **Academic**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
 2. In **Aggregate profit margin** (A28), replace 8.74576 with `7.74576` and press Enter.
-3. Now work it through. The app does not show the equations, so here they are, from the [model specification](model-spec.md), with the numbers for 1990 in them. Amounts are in kroner, and bn is billions.
+3. Now work it through. You don’t have to take the equations from us: in the **Results**, under **Employment**, open **Equation**. At the top is the equation, with the page of the report it is from. Under it is the workbook’s own formula, with its cells under the workbook’s own labels. Open the others the same way. Here is the whole chain, with the numbers for 1990 in it. Amounts are in kroner, and bn is billions.
 
 ```text
 C50 = (A16 + A21 + A23 − A26) / (1 − (A29 − A30))
@@ -134,10 +134,22 @@ Notice where A28 is, and where it is not. It is not in the first line, so the no
 | **Price level of the net product** | C53 | 1.24962 | 1.2496 |
 | **Imports**, NOK bn | C54 | 245.391 | 245.391 |
 
-The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. The report has 65.093 %.
+The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. Its equation is on **Paradigm**, under **Income and shares**. The report has 65.093 %.
+
+5. Last, the equations themselves. Open **Equation** under each of these, in the **Results**, and see that it says where it is from:
+
+|  | Cell | Beside **Equation** |
+|---|---|---|
+| **Unemployment rate** | C46 | from the workbook formula |
+| **Employment** | C44 | NBM report, p. 3 |
+| **Nominal net product** | C50 | NBM report, p. 2 |
+| **Imports** | C54 | NBM report, p. 2 |
+
+Then lay the report beside you. Is the equation for **Employment** the one printed on p. 3? Are the cells under the workbook’s formula called what the workbook calls them? **Imports** is one that the report writes with other terms than the workbook does, and the app should tell you so. If you use a screen reader, have it read you the equation for **Employment**. Could you follow it?
 
 - [ ] I got to the end without help
 - [ ] Every number was as in the table
+- [ ] Every equation was from where the table says
 
 Browser and date: ____________
 

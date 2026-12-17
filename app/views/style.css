@@ -130,7 +130,6 @@ thead th .bad-mark { margin-left: auto; }
 .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
 .checks h4 { margin: 0 0 .25rem; font-size: .9rem; }
 .note, .draft { font-size: .75rem; color: var(--muted); margin: .25rem 0 0; }
-.eq { display: block; font-family: ui-serif, Georgia, serif; font-style: italic; font-size: 1.1em; margin: .5rem 0; }
 .chart { margin: 1rem 0 0; }
 .chart figcaption { font-weight: 600; margin-bottom: .5rem; font-size: .9rem; }
 .plot { padding: 0 2px; }
@@ -260,3 +259,33 @@ button:disabled, button[aria-disabled="true"] { color: var(--muted); background:
 .walk-said:empty { margin: 0; }
 .walk-nav { margin-top: 1.5rem; }
 .walk .xp-claims { margin-top: 1.25rem; }
+
+/* ---- equations, in the Academic role ---- */
+tr:has(+ tr.eqn-row) > * { border-bottom: 0; }
+/* Over the fonts and the right alignment that cells of numbers have. */
+table tr.eqn-row > td { padding: 0 .6rem .3rem; text-align: left !important; font-family: inherit; }
+/* An equation can be wider than its table. It scrolls in its own box and does not widen the columns.
+   It is as wide as what can be seen of the table, and stays there when the table is scrolled sideways. */
+.scroll:has(.eqn-row) { container-type: inline-size; }
+details.eqn { border: 0; contain: inline-size; }
+tr.eqn-row details.eqn { position: sticky; left: .6rem; max-width: calc(100cqi - 1.2rem); }
+.eqn > summary { min-height: 1.75rem; padding: .2rem 0; background: transparent; font-weight: 500; font-size: .75rem; color: var(--accent); }
+.eqn-src { color: var(--muted); font-weight: 400; margin-left: .35rem; }
+.eqn-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; margin: .1rem 0 .6rem; padding: .6rem .75rem; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; font-size: .8rem; }
+.eqn-body p, .eqn-cells { margin: 0; }
+.eqn-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+.eqn-one + .eqn-one { margin-top: .5rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.eqn-from { color: var(--muted); }
+.eqn-math { position: relative; overflow-x: auto; padding: .5rem .25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.eqn-math math { width: max-content; margin: 0; font-size: .95rem; }
+.eqn-math mtext { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .9em; }
+.eqn-body .eqn-head { margin-top: .4rem; font-weight: 600; }
+.eqn-stored code { overflow-wrap: anywhere; }
+.eqn-cells { display: grid; gap: .3rem; }
+.eqn-cells > div { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .5rem; }
+.eqn-cells dt code { font-weight: 600; }
+.eqn-cells dd { margin: 0; overflow-wrap: anywhere; }
+.eqn-at { color: var(--muted); }
+.eqn-of { margin: .6rem 0 0; font-size: .83rem; font-weight: 500; }
+.eqn-text { padding: 0 .6rem .3rem; }
+.eqn-list { max-width: 46rem; }
