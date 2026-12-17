@@ -42,6 +42,7 @@ export function paradigmScreen(ctx) {
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
       h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
+    ctx.role === 'academic' && h('p', { class: 'note' }, tx(ctx, 'paradigm.economistsTerm')),
     h('h3', {}, tx(ctx, 'checks.title')),
     h('ul', { class: 'checks' },
       check('checks.expenditure', unitLabel(ctx, 'C50', paradigm), [

@@ -24,26 +24,23 @@ export function comparisonColumns(ctx) {
 const valueOf = (column, cell) => column.results[cell] ?? null;
 
 /**
- * Whether a cell is in the same unit in two columns. If not, the two values
- * cannot share a scale. That goes for amounts in different currencies, for
- * amounts in the prices of different base years, and for price indexes that
- * differ in either.
+ * What keeps a cell from being in the same unit in two columns: 'currency',
+ * 'baseYear', 'both', or null if nothing does. Amounts have a currency, amounts
+ * in base-year prices have a price base year too, and so does the price index,
+ * which has both.
  */
-export function sameUnit(cell, a, b) {
+export function unitMismatch(cell, a, b) {
   const index = cell === PRICE_INDEX;
-  if ((isMoney(cell) || index) && a.paradigm.currency !== b.paradigm.currency) return false;
-  const baseYearBound = KIND[cell].startsWith('base') || index;
-  return !baseYearBound || a.paradigm.baseYear === b.paradigm.baseYear;
+  const currency = (isMoney(cell) || index) && a.paradigm.currency !== b.paradigm.currency;
+  const baseYear = (KIND[cell].startsWith('base') || index) && a.paradigm.baseYear !== b.paradigm.baseYear;
+  if (currency && baseYear) return 'both';
+  if (currency) return 'currency';
+  return baseYear ? 'baseYear' : null;
 }
 
-/**
- * Whether the difference between a cell in two columns means anything. It does
- * where they share a unit. It also does for price indexes of two currencies
- * with the same base year: each says how much prices have grown since that
- * year, so the difference compares price growth, though not price levels.
- */
-export function canSubtract(cell, a, b) {
-  return cell === PRICE_INDEX ? a.paradigm.baseYear === b.paradigm.baseYear : sameUnit(cell, a, b);
+/** Whether a cell is in the same unit in two columns. Only then can the two be subtracted, or share a scale. */
+export function sameUnit(cell, a, b) {
+  return unitMismatch(cell, a, b) === null;
 }
 
 function pivot(ctx, columns) {
@@ -52,10 +49,6 @@ function pivot(ctx, columns) {
   const diff = ctx.ui.mode === 'difference';
   const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, first.item) }) : tx(ctx, 'compare.values');
   const td = (column, ...content) => h('td', { class: column.bad ? 'bad' : null }, content);
-  // Said only when such a difference is on the screen: it is easily read as one between price levels.
-  const priceGrowth = diff && columns.some((column) => column.paradigm.currency !== first.paradigm.currency
-    && canSubtract(PRICE_INDEX, first, column)
-    && difference(valueOf(first, PRICE_INDEX), valueOf(column, PRICE_INDEX)) !== null);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
     h('table', { class: 'pivot' },
       h('caption', {}, caption),
@@ -65,15 +58,15 @@ function pivot(ctx, columns) {
         label(ctx, column.item), column.bad && badMark(ctx))))),
       h('tbody', {},
         COMPARISON_ROWS.map((cell) => h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms),
-            cell === PRICE_INDEX && priceGrowth
-              && h('small', { class: 'row-note' }, tx(ctx, 'compare.priceGrowth', { year: first.paradigm.baseYear }))),
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms)),
           columns.map((column, i) => {
             if (!diff) {
               return td(column, num(ctx, cell, valueOf(column, cell)),
                 !sameUnit(cell, first, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
             }
-            if (i === 0 || !canSubtract(cell, first, column)) return td(column, '—');
+            if (i === 0) return td(column, '—');
+            const mismatch = unitMismatch(cell, first, column);
+            if (mismatch) return td(column, '—', h('small', { class: 'dash-reason' }, tx(ctx, `compare.dash.${mismatch}`)));
             return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));
           }))),
         h('tr', {},

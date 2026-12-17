@@ -65,7 +65,7 @@ The name of every input and result on screen. Norwegian is the workbook's label 
 | `field.C57` | `Direkte etterspørselssvikt` | Direct demand needed for full employment | A57 | – |
 | `field.C50` | `Nettoprodukt (verdi)` | Nominal net product | A50 | – |
 | `field.C51` | `Nettoprodukt (volum)` | Real net product | A51 | – |
-| `field.C53` | `Prisnivå for nettoproduktet` | Net product deflator | A53 | p. 95 *Prisnivået* (of GDP there) |
+| `field.C53` | `Prisnivå for nettoproduktet` | Price level of the net product | A53 | p. 95 *Prisnivået* (of GDP there) |
 | `field.C54` | `Import` | Imports | A54 | p. 96 *Import* |
 | `field.C55` | `Handelsbalanse` | Trade balance | A55 | – |
 | `field.C56` | `Netto finansinvestering` | Net financial investment abroad | A56 | – |
@@ -198,7 +198,7 @@ References for the choices:
 | `økt direkte etterspørsel` | additional direct demand | What closes the workbook's `Direkte etterspørselssvikt` (A57), the direct demand shortfall. | `checks.fullEmploymentNote` |
 | `husholdningenes konsum` | household spending | National accounts say *konsum i husholdninger*. *Forbruk* is the everyday word. | `claim.R01` |
 | `konkurransetiltak` | competition measure | *Tiltak*, an intervention, because that is what the NBM report means. *Mål* would be a measurement. | `claim.R03` |
-| `prisveksten` | price growth | The everyday and statistical word for how much prices have risen, here since the base year. *Inflasjon* is usually the rate per year. | `compare.priceGrowth` |
+| `sysselsettingsformelen` | the employment formula | The formula in the workbook’s cell for `Sysselsetting` (C44). *Formel*, because that is what a reader finds in the cell; *relasjon* is the same thing as a relation in the theory. | `claim.R02` |
 | `sektorvekter` | sector weights | Index-number terminology: the weight each sector has in the total. | `claim.R03` |
 | `kostnadsdata` | cost data | Standard compound. | `claim.R03` |
 | `kapitalkonsentrasjon` | concentration of capital | Standard in Norwegian political economy. | `claim.A02` |

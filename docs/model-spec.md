@@ -117,7 +117,7 @@ All 48 formula cells in sheet order. For A-column cells the label is in column B
 | [C50](#c50) | `R_REAL` | `Nettoprodukt (verdi):` (A50) | Nominal net product | R p. 4 | `Kr ` | NOK | 567722000000.0001 | 4703782000000 | 4472038000000 |
 | [C51](#c51) | `R_VOL` | `Nettoprodukt (volum):` (A51) | Real net product | R p. 4 | `BasisårKr` | base-year NOK | 447335694293.48413 | 4591484566127.743 | 4472328656708.542 |
 | [C52](#c52) |  | `Arbeidsledighetens kostnad:` (A52) | Value of unused capacity | R p. 4 | `Kr (Etterspørselssvikt, cet.par)` | NOK | 72337476648.76648 | 215963065915.97656 | 211131980928.93652 |
-| [C53](#c53) | `PRIS` | `Prisnivå for nettoproduktet:` (A53) | Net product deflator | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
+| [C53](#c53) | `PRIS` | `Prisnivå for nettoproduktet:` (A53) | Price level of the net product | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
 | [C54](#c54) | `B_STOR` | `Import:` (A54) | Imports | R p. 4 | `Kr` | NOK | 245391000000.00006 | 1954849000000 | 1861448000000 |
 | [C55](#c55) |  | `Handelsbalanse:` (A55) | Trade balance | R p. 4 | `Kr` | NOK | 46009999999.99994 | 644913000000 | 650399000000 |
 | [C56](#c56) |  | `Netto finansinvestering:` (A56) | Net financial investment abroad | R p. 4 | `Kr` | NOK | 20577999999.99994 | 819913000000 | 804399000000 |
@@ -134,7 +134,7 @@ All 48 formula cells in sheet order. For A-column cells the label is in column B
 | [C67](#c67) |  | `Privat konsum pr capita:` (A67) | Nominal private consumption per resident | R p. 5 | `Kr/person` | NOK per resident | 79439.8911764907 | 434167.9646017699 | 415929.203539823 |
 | [A71](#a71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Employment (identity display) | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635570.549491719 |
 | [C71](#c71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Nominal net product (identity display) | R p. 4 | `Kr i alt` | NOK | 567722000000.0001 | 4703782000000 | 4472038000000 |
-| [D71](#d71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Net product deflator (identity display) | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
+| [D71](#d71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Price level of the net product (identity display) | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
 | [E71](#e71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Net labour productivity (identity display) | R p. 14 | `BasisårKr/Sysselsatt` | base-year NOK per work-year | 235450 | 1713880 | 1696911 |
 | [A75](#a75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Unemployment (identity display) | R p. 4 | `Årsverk` | work-years | 242081.99493105058 | 122999.97308578016 | 124429.45050828112 |
 | [C75](#c75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Labour force (identity display) | R p. 14 | `Årsverk` | work-years | 2142000 | 2802000 | 2760000 |
@@ -305,7 +305,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 
 **Employment effect** ⚑
 
-> Employment effect = 1 / (Net labour productivity × (1 − (c − b))) / Net product deflator
+> Employment effect = 1 / (Net labour productivity × (1 − (c − b))) / Price level of the net product
 
 - Cells: `C39 = ((1 / (A8 × (1 − A31))) / C53)`
 - As stored: `=((1/($A$8*(1-$A$31)))/$C$53)`
@@ -405,7 +405,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 
 **Unused capacity (volume)**
 
-> Unused capacity (volume) = Production capacity (volume) − Nominal net product / Net product deflator
+> Unused capacity (volume) = Production capacity (volume) − Nominal net product / Price level of the net product
 
 - Cells: `C48 = C47 − (C50 / C53)`
 - As stored: `=$C$47-($C$50/$C$53)`
@@ -417,12 +417,12 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 
 **Production capacity (value)** ⚑
 
-> Production capacity (value) = Net product deflator × Net labour productivity × Labour force
+> Production capacity (value) = Price level of the net product × Net labour productivity × Labour force
 
 - Cells: `C49 = C53 × A8 × A7`
 - As stored: `=$C$53*$A$8*$A$7`
 - Unit: NOK
-- Seminar: p. 95, eq. (2): demand for full employment = price level × productivity × labour force. The workbook applies it to net product, at the current deflator.
+- Seminar: p. 95, eq. (2): demand for full employment = price level × productivity × labour force. The workbook applies it to net product, at the current price level.
 - Report: R p. 4
 
 ### C50
@@ -453,20 +453,20 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 
 **Value of unused capacity**
 
-> Value of unused capacity = Production capacity (volume) × Net product deflator − Nominal net product
+> Value of unused capacity = Production capacity (volume) × Price level of the net product − Nominal net product
 
 - Cells: `C52 = (C47 × C53) − C50`
 - As stored: `=($C$47*$C$53)-$C$50`
 - Unit: NOK
 - Seminar: Related to eq. (2), p. 95: full-employment demand at the current price level, less actual.
 - Report: R p. 4
-- Note: Measured at the current deflator. It is a different quantity from C57, which lets the deflator adjust.
+- Note: Measured at the current price level. It is a different quantity from C57, which lets the price level adjust.
 
 ### C53
 
-**Net product deflator**
+**Price level of the net product**
 
-> Net product deflator = Nominal net product / (Net labour productivity × Employment)
+> Price level of the net product = Nominal net product / (Net labour productivity × Employment)
 
 - Cells: `C53 = C50 / (A8 × C44)`
 - As stored: `=$C$50/($A$8*$C$44)`
@@ -563,7 +563,7 @@ A fixed row of `-` characters.
 
 **Real net product per resident**
 
-> Real net product per resident = Nominal net product / (Net product deflator × Population)
+> Real net product per resident = Nominal net product / (Price level of the net product × Population)
 
 - Cells: `C61 = (C50) / (C53 × A6)`
 - As stored: `=($C$50)/($C$53*$A$6)`
@@ -671,9 +671,9 @@ A fixed row of `-` characters.
 
 ### D71
 
-**Net product deflator (identity display)**
+**Price level of the net product (identity display)**
 
-> Net product deflator = Net product deflator
+> Price level of the net product = Price level of the net product
 
 - Cells: `D71 = C53`
 - As stored: `=$C$53`
@@ -758,7 +758,7 @@ The workbook does no input validation. These expressions must be non-zero for th
 | `A9` (labour cost) | C44, and everything downstream of C44 |
 | `C44` (employment) | C35, C53 |
 | `C50` (nominal net product) | C63 |
-| `C53` (deflator) | C39, C48, C61 |
+| `C53` (price level) | C39, C48, C61 |
 
 ## Differences between the three workbooks
 
@@ -780,7 +780,7 @@ These are places where a workbook looks wrong or could mislead. **Nothing has be
 
 ### 1. C39 is not the employment effect that the model itself produces
 
-C39 `Sysselsettingseffekt:` computes `multiplier / (productivity × deflator)`. But in this model employment is set by C44, so the effect of one more krone of autonomous demand is `multiplier × (1 − profit margin) / labour cost`. Raising public consumption (A12) by NOK 1 billion and recalculating each workbook gives:
+C39 `Sysselsettingseffekt:` computes `multiplier / (productivity × price level)`. But in this model employment is set by C44, so the effect of one more krone of autonomous demand is `multiplier × (1 − profit margin) / labour cost`. Raising public consumption (A12) by NOK 1 billion and recalculating each workbook gives:
 
 | | NBM1 | NBM2 | NBM2025 |
 |---|---:|---:|---:|

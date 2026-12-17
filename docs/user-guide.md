@@ -59,7 +59,7 @@ The model bakes a cake and shares it out. The cake is what the economy produces 
 1. First: how big is the cake? Consumption, net investment and exports, less imports, give the **Nominal net product**: the value in kroner of what the economy produces in the year, after wear on its capital. What people earn they partly spend again, some of it at home and some of it on goods from abroad. With the numbers that come with the app, one krone more of exports therefore adds about 1.43 kroner to the net product. That factor is the **Demand multiplier**.
 2. Second: who gets which slice? Profit takes one slice. The return on the capital in use takes another. What is left of the cake pays for work. Divide it by the **Annual labour cost**, and you have **Employment**, in work-years. A work-year is one person working full time for a year.
 3. Third: how many are left without a job? **Unemployment** is the **Labour force** minus employment.
-4. Fourth: what happens to prices? Employment times **Net labour productivity** is the same cake measured in volume, in goods and services instead of kroner. Value divided by volume is the price level, which the app calls the **Net product deflator**.
+4. Fourth: what happens to prices? Employment times **Net labour productivity** is the same cake measured in volume, in goods and services instead of kroner. Value divided by volume is the price level. The app calls it what the workbook calls it: **Price level of the net product**.
 
 So if the cake stays the same size, and profit or capital takes a bigger slice, there is less left for work, and the model gives fewer jobs. Remember that, and you have understood the heart of the model!
 
@@ -197,7 +197,7 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
    | **Unemployment rate** | C46 | 1.5000 % | 1.5000 % |
    | **Employment** | C44 | 2,759,970.000 work-years | 2,759,970 work-years |
    | **Unemployment** | C45 | 42,030.000 work-years | 42,030 work-years |
-   | **Net product deflator** | C53 | 1.029433 | 1.029433 |
+   | **Price level of the net product** | C53 | 1.029433 | 1.029433 |
    | **Net financial investment abroad** | C56 | 753.632806 NOK bn | 753.63 NOK bn |
 
    They agree, to every digit the report prints!
@@ -209,7 +209,7 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
 ### 1. Paradigm
 This is the economy as it is, before anybody has taken any measures. Choose which one under **Open Paradigm**. From the top, you see:
 
-- Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Net product deflator**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
+- Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Price level of the net product**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
 - **Balance checks**: three sums that show you how it all hangs together. The first adds consumption, net investment and exports, less imports, up to the nominal net product. The second adds production and unused capacity up to production capacity. The third is how much more direct demand it would take to give everybody in the labour force a job.
 - **Field list**: all 19 inputs and 38 results, in six groups. Press the heading of a group to open or close it.
 
@@ -294,7 +294,7 @@ And here is what you get back.
 | **Unemployment** | C45 | The work that does not get done, because people are without a job: the labour force minus employment, in work-years. |
 | **Nominal net product** | C50 | The cake in kroner: the value of the year's production after wear on capital, at that year's prices. |
 | **Real net product** | C51 | The same cake in goods and services: the volume of that production, at base-year prices. |
-| **Net product deflator** | C53 | The price level: the nominal net product divided by the real one. 1 means the prices of the base year. |
+| **Price level of the net product** | C53 | The nominal net product divided by the real one. 1 means the prices of the base year. |
 | **Imports** | C54 | What the country buys from abroad. |
 | **Net financial investment abroad** | C56 | What the country has left to invest abroad: exports minus imports, plus net external transfers. |
 | **Real net product per resident** | C61 | The cake per head: the real net product divided by the population. Shown on the Comparison screen. |
@@ -340,15 +340,15 @@ In the old days you printed out the NBM spreadsheet, made your changes, printed 
 4. The last row, **Inputs that changed**, lists for each column the inputs that differ from the first column. That is where you see which measures are behind the numbers.
 5. Under **Chart shows**, choose **Unemployment rate** or **Net financial investment abroad** for the chart.
 
-Amounts in base-year prices cannot be subtracted when two Paradigms have different base years: a 1985 krone and a 2025 krone are not the same krone. The table then shows a dash in place of the difference, and under **Values** it writes the other base year beside the number.
+You only get a difference when the two numbers are in the same unit: the same currency, and for amounts in base-year prices and for the price level also the same price base year. Otherwise you get a dash, with the reason under it: **Different currency**, **Different price base year** or **Different currency and price base year**.
 
-The same goes for the price level. The **Net product deflator** is 1 in the base year, so a deflator counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
+Take the base years first. A 1985 krone and a 2025 krone are not the same krone, so an amount in 1985 prices cannot be subtracted from an amount in 2025 prices. Under **Values**, the app writes the other base year beside the number.
 
-And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts, under **Values** the other currency is written beside the number, and above the table the app tells you why. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
+The same goes for the **Price level of the net product**. It is 1 in the base year, so a price level counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
+
+And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts and between two price levels, also when the price levels count from the same year. Under **Values** the other currency is written beside the number, `SEK, 2025 = 1` for a price level, and above the table the app tells you why nothing is converted. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
 
 But there is no currency in unemployment or employment, so for those you still get your differences, straight across the border. A person without a job is without a job in Oslo and in Stockholm.
-
-The **Net product deflator** you can subtract too, as long as both economies count from the same base year. Each deflator says how much prices have grown since that year, in its own money, so the difference tells you where they have grown the most. NB! It does not tell you where things cost more. The app reminds you of that beside the difference: price growth, not price levels. And each deflator says its currency, `SEK, 1985 = 1` for example. With different base years it is a dash, as before.
 
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
@@ -359,7 +359,7 @@ Here you turn your analysis into a report that you can put in other people's han
 **Print preview** shows you the report as it will be printed:
 
 - **Findings**: the unemployment rate of each Paradigm and Scenario you have ticked. A warning about its results, or the reason it has no result, is printed directly under it. The bad news comes with the good.
-- **Table 1. Comparison**: unemployment rate, employment and net product deflator, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
+- **Table 1. Comparison**: unemployment rate, employment and price level of the net product, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
 - **Figure 1**: the unemployment rates as bars.
 - A last line that names the model and the workbooks the numbers come from, so your reader can check you.
 

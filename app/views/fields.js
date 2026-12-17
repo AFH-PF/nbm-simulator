@@ -28,7 +28,7 @@ const MONEY = new Set(['money', 'baseMoney', 'baseNokPerWorkYear', 'nokPerWorkYe
 /** Whether a cell is an amount of money, and so is in the currency of its Paradigm. */
 export const isMoney = (cell) => MONEY.has(KIND[cell]);
 
-/** The net product deflator: 1 in the Paradigm's base year, so it compares only with indexes from the same year. */
+/** The price level of the net product: an index, 1 in the Paradigm's base year, so it compares only with indexes from the same year. */
 export const PRICE_INDEX = 'C53';
 
 export const GROUPS = [

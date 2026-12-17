@@ -181,13 +181,13 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 ### R02
 
-> A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if nominal demand (in the Paradigm’s currency), the wage, the capital charge and the profit margin are held fixed.
+> A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if nominal demand (in the Paradigm’s currency), the wage, the capital charge and the profit margin are held fixed. The reason is the employment formula (C44): employment is nominal net product, less profit and the capital charge, divided by the wage. Productivity does not enter it.
 
 - Appears in: Sweep · Academic
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 3 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
 - Note: This is the report's reading of the worksheet. It is close to a statement about the formulas, but it is phrased as advice, so it is here for approval.
-- Reworded on 17 December 2026, because a Paradigm can now be in another currency than kroner. “demand in kroner” became “nominal demand (in the Paradigm’s currency)”. In the Norwegian, “den nominelle etterspørselen” became “den nominelle etterspørselen (i paradigmets valuta)”. Nothing else in either text has changed.
+- Reworded on 17 December 2026, in two places. “demand in kroner” became “nominal demand (in the Paradigm’s currency)”, because a Paradigm can now be in another currency than kroner. And the text from “The reason is” to the end is new: it cites the employment formula, [C44 in the model spec](model-spec.md#c44), as the reason. The Norwegian has the same two changes, except that it already said nominal demand.
 - [ ] Approved
 
 ### R03

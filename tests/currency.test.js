@@ -15,7 +15,7 @@ import { MAX_PARADIGMS, VERSION, parseStudy } from '../app/study/study-file.js';
 import { askCurrency } from '../app/views/ask-currency.js';
 import { COMPARISON_ROWS } from '../app/views/fields.js';
 import { ROLES } from '../app/views/format.js';
-import { canSubtract, sameUnit } from '../app/views/screens/compare.js';
+import { sameUnit, unitMismatch } from '../app/views/screens/compare.js';
 import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
@@ -378,19 +378,27 @@ describe('a Comparison with more than one currency', () => {
     assert.equal(sameUnit('C50', column('SEK', 2000), column('SEK', 2025)), true);
   });
 
-  for (const cell of ['C50', 'C51', 'C54', 'C56', 'C61']) {
-    it(`${cell} cannot be subtracted across currencies, even with the same base year`, () => {
-      assert.equal(canSubtract(cell, column('NOK'), column('SEK')), false);
+  const units = [
+    // [cell, first column, other column, what keeps them apart]
+    ['C53', column('NOK', 1985), column('NOK', 1985), null],
+    ['C53', column('SEK', 1985), column('SEK', 1985), null],
+    ['C53', column('NOK', 1985), column('SEK', 1985), 'currency'],
+    ['C53', column('SEK', 2000), column('SEK', 2025), 'baseYear'],
+    ['C53', column('NOK', 1985), column('SEK', 2025), 'both'],
+    ['C51', column('NOK', 1985), column('SEK', 1985), 'currency'],
+    ['C51', column('SEK', 2000), column('SEK', 2025), 'baseYear'],
+    ['C61', column('NOK', 1985), column('SEK', 2025), 'both'],
+    ['C50', column('SEK', 2000), column('SEK', 2025), null], // current prices: no base year in the unit
+    ['C50', column('NOK', 1985), column('SEK', 2025), 'currency'],
+    ['C46', column('NOK', 1985), column('SEK', 2025), null],
+  ];
+  for (const [cell, a, b, expected] of units) {
+    const name = (c) => `${c.paradigm.currency} ${c.paradigm.baseYear}`;
+    it(`${cell} in ${name(a)} and in ${name(b)}: ${expected ?? 'the same unit'}`, () => {
+      assert.equal(unitMismatch(cell, a, b), expected);
+      assert.equal(sameUnit(cell, a, b), expected === null);
     });
   }
-  it('the net product deflator can be, when the base year is the same', () => {
-    assert.equal(canSubtract('C53', column('NOK'), column('SEK')), true);
-    assert.equal(canSubtract('C53', column('SEK'), column('SEK')), true);
-  });
-  it('and not when it is not, in one currency or in two', () => {
-    assert.equal(canSubtract('C53', column('NOK', 1985), column('SEK', 2025)), false);
-    assert.equal(canSubtract('C53', column('SEK', 2000), column('SEK', 2025)), false);
-  });
 
   /** The cells of each row of results, as text, in the Comparison of these columns. */
   function rows(columns, mode) {
@@ -404,9 +412,13 @@ describe('a Comparison with more than one currency', () => {
 
   describe('differences', () => {
     const table = rows(['NBM1', 'P1', 's9'], 'difference');
-    for (const cell of ['C50', 'C51', 'C54', 'C56', 'C61']) {
-      it(`${cell} has a dash in both columns that are in kronor`, () => {
-        assert.deepEqual(table[cell], ['—', '—', '—']);
+    // NBM1 has 1985 as its base year and P1 has 2000, so constant prices and the price index differ in both.
+    for (const [cell, key] of [
+      ['C50', 'currency'], ['C54', 'currency'], ['C56', 'currency'], ['C51', 'both'], ['C53', 'both'], ['C61', 'both'],
+    ]) {
+      it(`${cell} has a dash in both columns that are in kronor, with the reason`, () => {
+        const dash = `—${en[`compare.dash.${key}`]}`;
+        assert.deepEqual(table[cell], ['—', dash, dash]);
       });
     }
     for (const cell of ['C46', 'C44', 'C45']) {
@@ -417,83 +429,68 @@ describe('a Comparison with more than one currency', () => {
     }
     it('the dash is for the columns in another currency than the first, wherever they stand', () => {
       const amounts = rows(['P1', 'NBM1', 's9'], 'difference').C50;
-      assert.equal(amounts[1], '—');
-      assert.notEqual(amounts[2], '—');
+      assert.equal(amounts[1], `—${en['compare.dash.currency']}`);
+      assert.equal(amounts[2], '0'); // in kronor like the first column is, and the same amount
     });
     it('a Scenario has all its differences from its own Paradigm', () => {
       const own = rows(['P1', 's9'], 'difference');
-      for (const cell of COMPARISON_ROWS) assert.notEqual(own[cell][1], '—', cell);
+      for (const cell of COMPARISON_ROWS) assert.doesNotMatch(own[cell][1], /—/, cell);
     });
   });
 
-  describe('the difference in the net product deflator', () => {
+  describe('the difference in the price level of the net product', () => {
     // NBM1 is in kroner with 1985 as its base year. P1 has that base year too, and another profit margin.
     function shown(columns, { mode = 'difference', currency = 'SEK', i18n = english } = {}) {
       const study = (s) => {
         s.paradigms.push(
           imported('P1', currency, { baseYear: 1985, inputs: { ...nbm1.inputs, A28: 0.12 } }),
-          imported('P2', 'SEK', { baseYear: 2000 }),
-          imported('P3', 'SEK', { baseYear: 1985, inputs: { ...nbm1.inputs, A29: 1.4 } }), // no result
+          imported('P2', 'NOK', { baseYear: 2000 }),
+          imported('P3', 'SEK', { baseYear: 2000 }),
         );
         s.comparison.columns = columns;
       };
       const root = render(makeApp({ study, ui: { screen: 'compare', role: 'insider', mode } }, i18n.locale), i18n);
       const body = elements(withClass(root, 'pivot')[0]).filter((e) => e.tag === 'tr');
-      const row = (cell) => body.find((tr) => textOf(tr).startsWith(i18n.t(`field.${cell}`)));
-      const tds = (cell) => row(cell).children.filter((child) => child.tag === 'td').map(textOf);
+      const row = body.find((tr) => textOf(tr).startsWith(i18n.t('field.C53')));
+      const tds = row.children.filter((child) => child.tag === 'td');
       return {
-        deflator: tds('C53'),
-        amount: tds('C50'),
-        notes: withClass(row('C53'), 'row-note').map(textOf),
-        notesInAll: withClass(root, 'row-note').length,
+        cells: tds.map(textOf),
+        reasons: tds.map((td) => withClass(td, 'dash-reason').map(textOf).join()),
+        reasonsInAll: withClass(root, 'dash-reason').length,
       };
     }
-    const note = en['compare.priceGrowth'].replace('{year}', '1985');
+    const number = /^[+−]\d+\.\d+$/;
 
-    it('is shown across currencies when the base years match', () => {
-      assert.match(shown(['NBM1', 'P1']).deflator[1], /^[+−]\d/);
+    it('is shown when the currency and the price base year are the same', () => {
+      const same = shown(['NBM1', 'P1'], { currency: 'NOK' });
+      assert.match(same.cells[1], number);
+      assert.equal(same.reasonsInAll, 0);
     });
-    it('is the same number as if both had been in kroner', () => {
-      assert.equal(shown(['NBM1', 'P1']).deflator[1], shown(['NBM1', 'P1'], { currency: 'NOK' }).deflator[1]);
+    it('is a dash in another currency, also with the same base year', () => {
+      assert.deepEqual(shown(['NBM1', 'P1']).cells, ['—', '—Different currency']);
     });
-    it('comes with a note that it compares price growth, not price levels', () => {
-      assert.deepEqual(shown(['NBM1', 'P1']).notes, [note]);
-      assert.match(note, /price growth since 1985, not price levels/);
+    it('is a dash with another base year, also in the same currency', () => {
+      assert.deepEqual(shown(['NBM1', 'P2']).cells, ['—', '—Different price base year']);
     });
-    it('has the note on its own row and no other', () => {
-      assert.equal(shown(['NBM1', 'P1']).notesInAll, 1);
+    it('is a dash that gives both reasons when both differ', () => {
+      assert.deepEqual(shown(['NBM1', 'P3']).cells, ['—', '—Different currency and price base year']);
     });
-    it('has the note in Norwegian', () => {
-      assert.deepEqual(shown(['NBM1', 'P1'], { i18n: norwegian }).notes,
-        [texts.no['compare.priceGrowth'].text.replace('{year}', '1985')]);
+    it('has the reason whichever of the two currencies comes first', () => {
+      assert.deepEqual(shown(['P1', 'NBM1']).cells, ['—', '—Different currency']);
     });
-    it('is shown whichever of the two currencies comes first', () => {
-      const other = shown(['P1', 'NBM1']);
-      assert.match(other.deflator[1], /^[+−]\d/);
-      assert.deepEqual(other.notes, [note]);
+    it('gives each column its own reason', () => {
+      assert.deepEqual(shown(['NBM1', 'P2', 'P1', 'P3']).reasons,
+        ['', en['compare.dash.baseYear'], en['compare.dash.currency'], en['compare.dash.both']]);
     });
-    it('does not let an amount be subtracted', () => {
-      assert.deepEqual(shown(['NBM1', 'P1']).amount, ['—', '—']);
+    it('has the reasons in Norwegian', () => {
+      assert.deepEqual(shown(['NBM1', 'P2', 'P1', 'P3'], { i18n: norwegian }).reasons,
+        ['', ...['baseYear', 'currency', 'both'].map((key) => texts.no[`compare.dash.${key}`].text)]);
     });
-    it('is a dash when the base years differ, with no note', () => {
-      const other = shown(['NBM1', 'P2']);
-      assert.deepEqual(other.deflator, ['—', '—']);
-      assert.equal(other.notesInAll, 0);
+    it('gives no reason under Values, where nothing is subtracted', () => {
+      assert.equal(shown(['NBM1', 'P2', 'P1', 'P3'], { mode: 'values' }).reasonsInAll, 0);
     });
-    it('is a dash in the column with another base year, beside one that has its difference', () => {
-      const both = shown(['NBM1', 'P2', 'P1']);
-      assert.equal(both.deflator[1], '—');
-      assert.match(both.deflator[2], /^[+−]\d/);
-      assert.deepEqual(both.notes, [note]);
-    });
-    it('has no note when both columns are in kroner', () => {
-      assert.equal(shown(['NBM1', 'P1'], { currency: 'NOK' }).notesInAll, 0);
-    });
-    it('has no note under Values, where nothing is subtracted', () => {
-      assert.equal(shown(['NBM1', 'P1'], { mode: 'values' }).notesInAll, 0);
-    });
-    it('has no note when the column in kronor has no result to subtract', () => {
-      assert.equal(shown(['NBM1', 'P3']).notesInAll, 0);
+    it('has no note about price growth left in either language', () => {
+      for (const file of [texts.en, texts.no]) assert.ok(!Object.hasOwn(file, 'compare.priceGrowth'));
     });
   });
 
