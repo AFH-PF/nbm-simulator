@@ -59,7 +59,7 @@ The model bakes a cake and shares it out. The cake is what the economy produces 
 1. First: how big is the cake? Consumption, net investment and exports, less imports, give the **Nominal net product**: the value in kroner of what the economy produces in the year, after wear on its capital. What people earn they partly spend again, some of it at home and some of it on goods from abroad. With the numbers that come with the app, one krone more of exports therefore adds about 1.43 kroner to the net product. That factor is the **Demand multiplier**.
 2. Second: who gets which slice? Profit takes one slice. The return on the capital in use takes another. What is left of the cake pays for work. Divide it by the **Annual labour cost**, and you have **Employment**, in work-years. A work-year is one person working full time for a year.
 3. Third: how many are left without a job? **Unemployment** is the **Labour force** minus employment.
-4. Fourth: what happens to prices? Employment times **Net labour productivity** is the same cake measured in volume, in goods and services instead of kroner. Value divided by volume is the price level, which the app calls the **Net product deflator**.
+4. Fourth: what happens to prices? Employment times **Net labour productivity** is the same cake measured in volume, in goods and services instead of kroner. Value divided by volume is the price level. The app calls it what the workbook calls it: **Price level of the net product**.
 
 So if the cake stays the same size, and profit or capital takes a bigger slice, there is less left for work, and the model gives fewer jobs. Remember that, and you have understood the heart of the model!
 
@@ -197,7 +197,7 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
    | **Unemployment rate** | C46 | 1.5000 % | 1.5000 % |
    | **Employment** | C44 | 2,759,970.000 work-years | 2,759,970 work-years |
    | **Unemployment** | C45 | 42,030.000 work-years | 42,030 work-years |
-   | **Net product deflator** | C53 | 1.029433 | 1.029433 |
+   | **Price level of the net product** | C53 | 1.029433 | 1.029433 |
    | **Net financial investment abroad** | C56 | 753.632806 NOK bn | 753.63 NOK bn |
 
    They agree, to every digit the report prints!
@@ -209,7 +209,7 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
 ### 1. Paradigm
 This is the economy as it is, before anybody has taken any measures. Choose which one under **Open Paradigm**. From the top, you see:
 
-- Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Net product deflator**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
+- Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Price level of the net product**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
 - **Balance checks**: three sums that show you how it all hangs together. The first adds consumption, net investment and exports, less imports, up to the nominal net product. The second adds production and unused capacity up to production capacity. The third is how much more direct demand it would take to give everybody in the labour force a job.
 - **Field list**: all 19 inputs and 38 results, in six groups. Press the heading of a group to open or close it.
 
@@ -220,12 +220,16 @@ You cannot change the numbers of a Paradigm. To try a measure, make a [Scenario]
 #### Importing a Paradigm from CSV
 The file is sheet `NBM` of one of the workbooks, saved as CSV. Here is how you make it with LibreOffice Calc, which is free:
 
-1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows.
+1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows. Then write which currency your amounts are in, as its three-letter code, in cell D5: `NOK` for Norwegian kroner, `SEK` for Swedish kronor, `EUR` for euro.
 2. Open the sheet called `NBM`. Choose **File** > **Save As**, choose the file type **Text CSV (.csv)**, and tick **Edit filter settings**.
 3. Press Save. In the dialog that opens, untick **Save cell content as shown**. NB! This matters. With it ticked, LibreOffice rounds the numbers to what is displayed, and a profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
 4. Finally, in the app, open **Paradigm**, press **Import a Paradigm from CSV** and choose the file.
 
 The new Paradigm is named after the file and opens straight away. Want to try it before you make a file of your own? Import [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv).
+
+Forgot D5? No harm done. When a file does not say which currency it is in, the app asks you: **Which currency are the amounts in?** Choose the code under **Currency** and press **Import**, or press **Cancel** and nothing is imported. We will not guess for you. Østmoe's sums are the same in kroner, in euro and in drachmas, so nothing in the numbers says which it is.
+
+From then on, every amount in that Paradigm and in its Scenarios is shown in its currency: `SEK bn`, `SEK / work-year` and so on. NB! Nothing is converted. No exchange rate touches your numbers, and a billion kronor stays a billion kronor. Is the code wrong? Delete the Paradigm, put D5 right or leave it empty, and import the file again.
 
 If something is wrong with the file, the app tells you what, and imports nothing: see [the messages](#when-a-csv-file-is-not-imported). Numbers that are valid but implausible are imported, with the usual [warnings](#warnings). Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
 
@@ -234,12 +238,13 @@ If you make the file some other way, this is the layout:
 - Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
 - The 19 inputs are in rows 6–12, 14, 17–20, 22, 23, 25 and 27–30. Other rows are ignored.
 - Row 5 holds the year in the first column and the price base year in the third, for example `2025`. If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
-- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, not billions. Rates and margins are fractions: `0.06` is 6 %.
+- The fourth column of row 5, cell D5, holds the currency as an ISO 4217 code, for example `SEK`. If it is empty, or holds something that is not such a code, the app asks you.
+- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, kronor, euro or whatever your currency is, not in billions of them. Rates and margins are fractions: `0.06` is 6 %.
 - Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
 
 #### Deleting an imported Paradigm
 1. Open the Paradigm and press **Delete Paradigm**.
-2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. The other columns stay as they are.
+2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. Only those columns go. The rest of your Comparison stays as you built it, in the same order. Is one of them the first column, the one your differences are counted from? Then the app also tells you which column they will be counted from afterwards.
 3. Press **Delete Paradigm** again if you mean it, or **Cancel** (or Esc) to keep everything.
 
 NB! Deleting cannot be undone. Study files you saved earlier still contain the Paradigm. The three Paradigms that come with the app cannot be deleted.
@@ -255,7 +260,7 @@ This is where you take your measures, and see what comes of them. Here is how:
 **Delete Scenario** removes the Scenario you have selected, after asking you. One Scenario never touches another, and none of them touches the Paradigm.
 
 #### The 19 inputs
-Here they are, all 19, in plain words.
+Here they are, all 19, in plain words. The units are those of the Paradigms that come with the app. In a Paradigm of your own in another currency, you see its code where it says NOK here.
 
 | Input | Cell | You type it in | What it is |
 |---|---|---|---|
@@ -289,7 +294,7 @@ And here is what you get back.
 | **Unemployment** | C45 | The work that does not get done, because people are without a job: the labour force minus employment, in work-years. |
 | **Nominal net product** | C50 | The cake in kroner: the value of the year's production after wear on capital, at that year's prices. |
 | **Real net product** | C51 | The same cake in goods and services: the volume of that production, at base-year prices. |
-| **Net product deflator** | C53 | The price level: the nominal net product divided by the real one. 1 means the prices of the base year. |
+| **Price level of the net product** | C53 | The nominal net product divided by the real one. 1 means the prices of the base year. |
 | **Imports** | C54 | What the country buys from abroad. |
 | **Net financial investment abroad** | C56 | What the country has left to invest abroad: exports minus imports, plus net external transfers. |
 | **Real net product per resident** | C61 | The cake per head: the real net product divided by the population. Shown on the Comparison screen. |
@@ -335,9 +340,15 @@ In the old days you printed out the NBM spreadsheet, made your changes, printed 
 4. The last row, **Inputs that changed**, lists for each column the inputs that differ from the first column. That is where you see which measures are behind the numbers.
 5. Under **Chart shows**, choose **Unemployment rate** or **Net financial investment abroad** for the chart.
 
-Amounts in base-year prices cannot be subtracted when two Paradigms have different base years: a 1985 krone and a 2025 krone are not the same krone. The table then shows a dash in place of the difference, and under **Values** it writes the other base year beside the number.
+You only get a difference when the two numbers are in the same unit: the same currency, and for amounts in base-year prices and for the price level also the same price base year. Otherwise you get a dash, with the reason under it: **Different currency**, **Different price base year** or **Different currency and price base year**.
 
-The same goes for the price level. The **Net product deflator** is 1 in the base year, so a deflator counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
+Take the base years first. A 1985 krone and a 2025 krone are not the same krone, so an amount in 1985 prices cannot be subtracted from an amount in 2025 prices. Under **Values**, the app writes the other base year beside the number.
+
+The same goes for the **Price level of the net product**. It is 1 in the base year, so a price level counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
+
+And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts and between two price levels, also when the price levels count from the same year. Under **Values** the other currency is written beside the number, `SEK, 2025 = 1` for a price level, and above the table the app tells you why nothing is converted. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
+
+But there is no currency in unemployment or employment, so for those you still get your differences, straight across the border. A person without a job is without a job in Oslo and in Stockholm.
 
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
@@ -348,7 +359,7 @@ Here you turn your analysis into a report that you can put in other people's han
 **Print preview** shows you the report as it will be printed:
 
 - **Findings**: the unemployment rate of each Paradigm and Scenario you have ticked. A warning about its results, or the reason it has no result, is printed directly under it. The bad news comes with the good.
-- **Table 1. Comparison**: unemployment rate, employment and net product deflator, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
+- **Table 1. Comparison**: unemployment rate, employment and price level of the net product, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
 - **Figure 1**: the unemployment rates as bars.
 - A last line that names the model and the workbooks the numbers come from, so your reader can check you.
 
@@ -365,7 +376,7 @@ You do not need to turn on background graphics.
 The app saves your Study in this browser as you work. A Study file is a copy that is yours, to keep or to pass on.
 
 - **Save Study file** downloads `nbm-study.json`, with your Paradigms, your Scenarios, the Comparison and what is ticked for the report. It holds inputs only. Results are calculated again when the file is opened.
-- **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes.
+- **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes. A file from before the app knew about currencies still opens, with all of it in Norwegian kroner.
 
 A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
 
@@ -457,6 +468,14 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
 | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Check that it is the right file. |
 | This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete an imported Paradigm that you no longer need. |
+
+A file that does not say which currency it is in is not refused. The app asks you, and here is what it can say:
+
+| The app says | What to do |
+|---|---|
+| The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Choose the code under **Currency** and press **Import**. |
+| Cell D5 is where a file says its currency, and what is written there is not a currency code we know. Choose the currency the amounts are in, and the Paradigm will be imported. | The same. Next time, write only the three letters in D5: `SEK`, not `kronor`. |
+| Choose a currency first, or press Cancel. | You pressed **Import** before you had chosen a code. |
 
 ### When something is not saved, deleted or loaded
 The **Study** screen always tells you whether your work is being saved in the browser.

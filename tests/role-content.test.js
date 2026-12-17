@@ -214,6 +214,11 @@ describe('claims', () => {
     });
   }
 
+  it('R02 cites the employment formula as its reason, in both languages', () => {
+    assert.match(en['claim.R02'], /The reason is the employment formula \(C44\)/);
+    assert.match(no['claim.R02'].text, /Grunnen er sysselsettingsformelen \(C44\)/);
+  });
+
   it('links go only to https pages on αναρχία.ελ, except the map link for Norwegian', () => {
     const allowedElsewhere = ['https://www.anarchy.no/epmapx.html'];
     const host = new URL('https://www.αναρχια.ελ').host;

@@ -10,6 +10,7 @@
 // translate. A file that is rejected changes nothing.
 
 import { readParadigmCsv } from './csv.js';
+import { isCurrency } from './currency.js';
 import { FileError } from './file-error.js';
 import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
 
@@ -172,16 +173,34 @@ export function createPersistence(store, {
       }
     },
 
-    /** @returns {Promise<string>} the id of the new Paradigm */
-    async importParadigm(file) {
-      const read = readParadigmCsv(await readText(file, '.csv', MAX_CSV_BYTES, 'csv'));
+    /**
+     * @param {File} file
+     * @param {(question: {unknown: boolean}) => Promise<string|null>} askCurrency
+     *   called if the file does not say which currency its amounts are in.
+     *   `unknown` is true if it says something that is not a code the app knows.
+     *   Resolves to the code the person chose, or to null to import nothing.
+     * @returns {Promise<string|null>} the id of the new Paradigm, or null if the
+     *   person chose not to import the file
+     */
+    async importParadigm(file, askCurrency) {
+      const { currency: stated, unknownCurrency = false, ...read } = readParadigmCsv(
+        await readText(file, '.csv', MAX_CSV_BYTES, 'csv'),
+      );
+      const checkRoom = (state) => {
+        if (state.paradigms.length >= MAX_PARADIGMS) throw new FileError('too-many-paradigms');
+      };
+      checkRoom(store.get()); // before asking anything
+      const currency = stated ?? await askCurrency({ unknown: unknownCurrency });
+      if (currency === null) return null;
+      if (!isCurrency(currency)) throw new Error('unknown-currency');
+      // Read now: the question can stay open for as long as another tab likes.
       const state = store.get();
-      if (state.paradigms.length >= MAX_PARADIGMS) throw new FileError('too-many-paradigms');
+      checkRoom(state);
       const taken = new Set([...state.paradigms, ...state.scenarios].map((item) => item.id));
       let n = 1;
       while (taken.has(`P${n}`)) n += 1;
       const id = `P${n}`;
-      store.addParadigm({ id, name: nameFromFile(file.name) || id, ...read });
+      store.addParadigm({ id, name: nameFromFile(file.name) || id, ...read, currency });
       return id;
     },
   };

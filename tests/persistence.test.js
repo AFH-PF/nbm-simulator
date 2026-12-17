@@ -11,7 +11,7 @@ import {
   MAX_CSV_BYTES, MAX_STUDY_BYTES, STORAGE_KEY, createPersistence, nameFromFile,
 } from '../app/study/persistence.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
-import { MAX_PARADIGMS, MAX_SCENARIOS, parseStudy, validateStudy } from '../app/study/study-file.js';
+import { MAX_PARADIGMS, MAX_SCENARIOS, VERSION, parseStudy, validateStudy } from '../app/study/study-file.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const fixture = (id) => JSON.parse(read(`./fixtures/${id}.json`)).inputs;
@@ -41,7 +41,7 @@ const csvFile = (text, name = 'Greece 2025.csv') => new File([text], name);
 /** A Study with everything in it that the app can produce. */
 async function workedOn() {
   const app = setup();
-  const id = await app.persistence.importParadigm(csvFile(read('./fixtures/csv/NBM2.csv')));
+  const id = await app.persistence.importParadigm(csvFile(read('./fixtures/csv/NBM2.csv')), async () => 'SEK');
   const scenario = app.store.addScenario(id, 'Høyere rente «test»');
   app.store.setChange(scenario, 'A27', 0.0512345678901234);
   app.store.setChange(scenario, 'A10', -0);
@@ -172,17 +172,18 @@ describe('Study file: rejected', () => {
     change(state);
     return JSON.stringify(state);
   };
-  const custom = (over = {}) => ({ id: 'P1', name: 'X', baseYear: 2025, inputs: fixture('NBM2'), ...over });
+  const custom = (over = {}) => ({ id: 'P1', name: 'X', baseYear: 2025, currency: 'SEK', inputs: fixture('NBM2'), ...over });
   const cases = {
     'not JSON': ['{ nope', 'study-not-json'],
     'empty': ['', 'study-not-json'],
     'null': ['null', 'study-invalid'],
     'an array': ['[]', 'study-invalid'],
-    'a newer version': [edited((s) => { s.version = 2; }), 'study-version'],
+    'a newer version': [edited((s) => { s.version = VERSION + 1; }), 'study-version'],
+    'version 0': [edited((s) => { s.version = 0; }), 'study-invalid'],
     'no version': [edited((s) => { delete s.version; }), 'study-invalid'],
     'version as text': [edited((s) => { s.version = '1'; }), 'study-invalid'],
     'an unknown top-level key': [edited((s) => { s.extra = 1; }), 'study-invalid'],
-    '__proto__ as a key': ['{"__proto__": {}, "version": 1}', 'study-invalid'],
+    '__proto__ as a key': [`{"__proto__": {}, "version": ${VERSION}}`, 'study-invalid'],
     'no Paradigms': [edited((s) => { s.paradigms = []; s.scenarios = []; s.comparison.columns = []; }), 'study-invalid'],
     'too many Paradigms': [edited((s) => {
       s.paradigms = Array.from({ length: MAX_PARADIGMS + 1 }, (_, i) => custom({ id: `P${i}` }));
@@ -257,8 +258,8 @@ describe('CSV import', () => {
   };
   const margin = (value) => withRow(28, `${value},<-- PROFITTMARGIN,`);
 
-  it('the example file gives exactly the inputs of NBM1', () => {
-    assert.deepStrictEqual(readParadigmCsv(example), { inputs: fixture('NBM1'), baseYear: 1985, year: 1990 });
+  it('the example file gives exactly the inputs of NBM1, in kroner', () => {
+    assert.deepStrictEqual(readParadigmCsv(example), { inputs: fixture('NBM1'), baseYear: 1985, year: 1990, currency: 'NOK' });
   });
 
   // Saved by LibreOffice from the workbooks in data/workbooks/, "as shown" off.
@@ -285,8 +286,8 @@ describe('CSV import', () => {
   });
 
   const semicolons = example.split('\n').map((line) => {
-    const [, value, label] = /^([^,]*),("[^"]*"|[^,]*),$/.exec(line) ?? [null, '', ''];
-    return `${value};${label};`;
+    const [, value, label, rest] = /^([^,]*),("[^"]*"|[^,]*),(.*)$/.exec(line) ?? [null, '', '', ''];
+    return `${value};${label};${rest.replaceAll(',', ';')}`;
   }).join('\n');
   it('reads a semicolon file', () => {
     assert.deepStrictEqual(readParadigmCsv(semicolons).inputs, fixture('NBM1'));
@@ -339,8 +340,9 @@ describe('CSV import', () => {
 describe('importing a Paradigm', () => {
   it('adds it under a new id, named after the file', async () => {
     const app = setup();
-    assert.equal(await app.persistence.importParadigm(csvFile(example, 'Norge 1990.CSV')), 'P1');
-    assert.equal(await app.persistence.importParadigm(csvFile(example, 'again.csv')), 'P2');
+    const ask = () => assert.fail('the file says which currency it is in');
+    assert.equal(await app.persistence.importParadigm(csvFile(example, 'Norge 1990.CSV'), ask), 'P1');
+    assert.equal(await app.persistence.importParadigm(csvFile(example, 'again.csv'), ask), 'P2');
     assert.deepEqual(app.store.get().paradigms.slice(3).map((p) => p.name), ['Norge 1990', 'again']);
   });
 
@@ -362,7 +364,7 @@ describe('importing a Paradigm', () => {
     const app = setup();
     const state = app.store.get();
     while (state.paradigms.length < MAX_PARADIGMS) {
-      state.paradigms.push({ id: `X${state.paradigms.length}`, name: 'x', baseYear: 2025, inputs: fixture('NBM2') });
+      state.paradigms.push({ id: `X${state.paradigms.length}`, name: 'x', baseYear: 2025, currency: 'NOK', inputs: fixture('NBM2') });
     }
     app.store.replace(state);
     await assert.rejects(app.persistence.importParadigm(csvFile(example)), { code: 'too-many-paradigms' });
@@ -387,7 +389,7 @@ describe('saving in the browser', () => {
     assert.equal(second.persistence.status(), 'on');
   });
 
-  for (const [what, text] of [['garbage', 'garbage'], ['a newer version', '{"version": 2}'], ['an invalid Study', '{"version": 1}']]) {
+  for (const [what, text] of [['garbage', 'garbage'], ['a newer version', `{"version": ${VERSION + 1}}`], ['an invalid Study', `{"version": ${VERSION}}`]]) {
     it(`leaves ${what} in storage untouched, and says so`, () => {
       const app = setup({ storage: fakeStorage({ [STORAGE_KEY]: text }) });
       assert.equal(app.persistence.status(), 'unreadable');

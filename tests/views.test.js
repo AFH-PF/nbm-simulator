@@ -8,7 +8,7 @@ import { createStore } from '../app/study/store.js';
 import { MAX_SCENARIOS } from '../app/study/study-file.js';
 import { elements, installDom, makeApp, render, textOf } from './helpers/page.js';
 import { GROUPS, KIND } from '../app/views/fields.js';
-import { editableText, formatCell, parseTyped } from '../app/views/format.js';
+import { ROLES, editableText, formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
 import { solve } from '../app/views/screens/goal.js';
 import { MAX_VALUES, defaultTexts, readRequest } from '../app/views/screens/sweep.js';
@@ -160,8 +160,8 @@ describe('comparison units', () => {
     assert.equal(sameUnit('C53', column(2025), column(2025)), true);
   });
 
-  /** The row of the deflator on the Comparison screen: its heading, and its cell in each column. */
-  function deflator(columns, mode) {
+  /** The row of C53 on the Comparison screen: its heading, and its cell in each column. */
+  function priceLevel(columns, mode) {
     const root = render(makeApp({
       study: (study) => { study.comparison.columns = columns; },
       ui: { screen: 'compare', mode },
@@ -173,27 +173,58 @@ describe('comparison units', () => {
     };
   }
   const signed = /^[+−]\d+\.\d+$/;
+  const dash = `—${texts['compare.dash.baseYear']}`;
 
-  it('the deflator has a dash for a difference across base years, and a number within one', () => {
-    const { cells } = deflator(['NBM1', 's1', 'NBM2025'], 'difference');
+  it('the price level has a dash for a difference across base years, with the reason, and a number within one', () => {
+    const { cells } = priceLevel(['NBM1', 's1', 'NBM2025'], 'difference');
     assert.equal(cells.length, 3);
     assert.match(cells[1], signed);
-    assert.equal(cells[2], '—');
+    assert.equal(cells[2], dash);
   });
   it('the dash is for the columns with another base year than the first, wherever they stand', () => {
-    const { cells } = deflator(['NBM2025', 'NBM1', 'NBM2'], 'difference');
-    assert.equal(cells[1], '—');
+    const { cells } = priceLevel(['NBM2025', 'NBM1', 'NBM2'], 'difference');
+    assert.equal(cells[1], dash);
     assert.match(cells[2], signed);
   });
-  it('the deflator says which year is 1, where the columns have different base years', () => {
-    const { head, cells } = deflator(['NBM1', 's1', 'NBM2025'], 'values');
+  it('the price level says which year is 1, where the columns have different base years', () => {
+    const { head, cells } = priceLevel(['NBM1', 's1', 'NBM2025'], 'values');
     assert.match(head, /1985\s=\s1$/);
     assert.deepEqual(cells.map((text) => text.match(/(\d{4})\s=\s1$/)?.[1]), [undefined, undefined, '2025']);
   });
   it('and says nothing about it where they share one', () => {
-    const { head, cells } = deflator(['NBM1', 's1', 's2'], 'values');
+    const { head, cells } = priceLevel(['NBM1', 's1', 's2'], 'values');
     assert.doesNotMatch([head, ...cells].join(' '), /=\s1/);
   });
+});
+
+describe('what C53 is called', () => {
+  const norwegianTexts = JSON.parse(readFileSync(new URL('../app/i18n/no.json', import.meta.url), 'utf8'));
+  const languages = [
+    ['English', english, texts['paradigm.economistsTerm']],
+    ['Norwegian', createTranslator(texts, norwegianTexts), norwegianTexts['paradigm.economistsTerm'].text],
+  ];
+
+  it('the label of the workbook, in Norwegian and translated', () => {
+    assert.equal(norwegianTexts['field.C53'].text, 'Prisnivå for nettoproduktet');
+    assert.equal(texts['field.C53'], 'Price level of the net product');
+  });
+  it('no text in the app says deflator, except the line for the Academic role', () => {
+    const all = [
+      ...Object.entries(texts).map(([key, text]) => [key, text]),
+      ...Object.entries(norwegianTexts).map(([key, entry]) => [key, entry.text]),
+    ].filter(([key, text]) => key !== '_meta' && typeof text === 'string');
+    const saying = all.filter(([, text]) => /deflat/i.test(text)).map(([key]) => key);
+    assert.deepEqual(saying, ['paradigm.economistsTerm', 'paradigm.economistsTerm']);
+  });
+  for (const [language, i18n, line] of languages) {
+    for (const role of ROLES) {
+      const shown = role === 'academic';
+      it(`${language}, ${role}: ${shown ? 'says' : 'does not say'} what economists would call it`, () => {
+        const root = render(makeApp({ ui: { screen: 'paradigm', role } }, i18n.locale), i18n);
+        assert.equal(textOf(root).includes(line), shown);
+      });
+    }
+  }
 });
 
 describe('the Scenario screen of a Study with as many Scenarios as it can hold', () => {

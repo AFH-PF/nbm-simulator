@@ -3,10 +3,12 @@
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
+import { WORKBOOK_CURRENCY, isCurrency } from './currency.js';
 import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
 
-export const VERSION = 1;
+/** Version 2 gave every Paradigm a `currency`. Version 1 is still read, and everything in it is in NOK. */
+export const VERSION = 2;
 export const MAX_PARADIGMS = 200;
 export const MAX_SCENARIOS = 10_000;
 const MAX_NAME = 200;
@@ -37,23 +39,28 @@ function readName(value, allowedKeys) {
   return { nameKey: value.nameKey };
 }
 
-function readParadigm(value) {
+function readParadigm(value, version) {
   need(isObject(value) && isId(value.id));
+  // Version 1 has no `currency`, and may not have one.
+  const added = version === 1 ? [] : ['currency'];
   const builtin = BUILTIN_PARADIGMS.find((p) => p.id === value.id);
   if (builtin) {
-    // A file may not pass off other numbers as one of the workbooks.
-    need(hasOnly(value, Object.keys(builtin)) && hasOnly(value.inputs, INPUT_CELLS));
-    need(['nameKey', 'workbook', 'year', 'baseYear'].every((k) => value[k] === builtin[k]));
+    // A file may not pass off other numbers, or another currency, as one of the workbooks.
+    const same = ['nameKey', 'workbook', 'year', 'baseYear', ...added];
+    need(hasOnly(value, ['id', 'inputs', ...same]) && hasOnly(value.inputs, INPUT_CELLS));
+    need(same.every((k) => value[k] === builtin[k]));
     need(INPUT_CELLS.every((cell) => value.inputs[cell] === builtin.inputs[cell]));
     return structuredClone(builtin);
   }
-  need(hasOnly(value, ['id', 'name', 'baseYear', 'year', 'inputs']));
+  need(hasOnly(value, ['id', 'name', 'baseYear', 'year', 'inputs', ...added]));
   need(isName(value.name) && isYear(value.baseYear));
   need(!Object.hasOwn(value, 'year') || isYear(value.year));
+  const currency = version === 1 ? WORKBOOK_CURRENCY : value.currency;
+  need(isCurrency(currency));
   const run = evaluate(value.inputs);
   need(run.ok);
   return {
-    id: value.id, name: value.name, baseYear: value.baseYear,
+    id: value.id, name: value.name, baseYear: value.baseYear, currency,
     ...(Object.hasOwn(value, 'year') && { year: value.year }),
     inputs: run.inputs,
   };
@@ -88,11 +95,11 @@ function readIds(value, allowed) {
 export function validateStudy(data) {
   need(isObject(data));
   if (Number.isInteger(data.version) && data.version > VERSION) throw new FileError('study-version');
-  need(data.version === VERSION);
+  need(data.version === 1 || data.version === VERSION);
   need(hasOnly(data, ['version', 'paradigms', 'scenarios', 'comparison', 'study']));
 
   need(Array.isArray(data.paradigms) && data.paradigms.length >= 1 && data.paradigms.length <= MAX_PARADIGMS);
-  const paradigms = data.paradigms.map(readParadigm);
+  const paradigms = data.paradigms.map((p) => readParadigm(p, data.version));
   const paradigmIds = new Set(paradigms.map((p) => p.id));
 
   need(Array.isArray(data.scenarios) && data.scenarios.length <= MAX_SCENARIOS);

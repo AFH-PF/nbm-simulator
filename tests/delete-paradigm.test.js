@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { STORAGE_KEY, createPersistence } from '../app/study/persistence.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
-import { validateStudy } from '../app/study/study-file.js';
+import { VERSION, validateStudy } from '../app/study/study-file.js';
+import { confirmDelete } from '../app/views/confirm-delete.js';
+import { contextFor, elements, installDom, makeApp, render, textOf } from './helpers/page.js';
 
-const imported = (id, name) => ({ id, name, baseYear: 2025, inputs: { ...BUILTIN_PARADIGMS[1].inputs } });
+const imported = (id, name) => ({ id, name, baseYear: 2025, currency: 'NOK', inputs: { ...BUILTIN_PARADIGMS[1].inputs } });
 
 /** The default Study plus two imported Paradigms; P1 has two Scenarios, P2 has one. */
 function setup() {
@@ -60,7 +64,7 @@ describe('what deleting a Paradigm would delete', () => {
 
   it('the only Paradigm of a Study cannot be deleted', () => {
     const store = createStore({
-      version: 1, paradigms: [imported('P1', 'Alone')], scenarios: [],
+      version: VERSION, paradigms: [imported('P1', 'Alone')], scenarios: [],
       comparison: { columns: [] }, study: { name: 'x', excluded: [] },
     });
     assert.equal(store.removalOf('P1'), null);
@@ -118,6 +122,83 @@ describe('deleting a Paradigm', () => {
     store.subscribe(() => { calls += 1; });
     store.removeParadigm(store.removalOf('P1'));
     assert.equal(calls, 1);
+  });
+});
+
+describe('what the question says about the Comparison', () => {
+  installDom();
+  const read = (name) => JSON.parse(readFileSync(new URL(`../app/i18n/${name}.json`, import.meta.url), 'utf8'));
+  const [en, no] = [read('en'), read('no')];
+  const english = createTranslator(en, en);
+
+  /** An app with P1 imported, one Scenario of it (s9), and these columns in the Comparison. */
+  const app = (columns) => makeApp({
+    study: (study) => {
+      study.paradigms.push(imported('P1', 'Greece 2025'));
+      study.scenarios.push({ id: 's9', paradigmId: 'P1', name: 'High rate', changes: {} });
+      study.comparison.columns = columns;
+    },
+    ui: { paradigmId: 'P1', screen: 'compare', mode: 'difference' },
+  });
+
+  /** The paragraphs and the list items of the question, in order. */
+  function asked(columns, i18n = english) {
+    const state = app(columns);
+    confirmDelete(contextFor(state, i18n), state.store.removalOf('P1'), false);
+    const body = elements(globalThis.document.body.children.at(-1)).find((e) => e.attrs.id === 'confirm-text');
+    return elements(body).filter((e) => e.tag === 'p' || e.tag === 'li').map(textOf);
+  }
+  const scenarios = [en['paradigm.delete.scenarios'], 'High rate'];
+  const kept = 'The other columns stay in the Comparison, in the same order.';
+  const final = en['paradigm.delete.final'];
+
+  it('names its columns as the only ones that go, and says that the others stay', () => {
+    assert.deepEqual(asked(['NBM1', 'P1', 's1', 's9', 'NBM2']), [...scenarios,
+      'Only these columns will be removed from the Comparison:', 'Greece 2025', 'High rate', kept, final]);
+  });
+
+  it('says which column differences will be counted from, when the first column goes', () => {
+    assert.deepEqual(asked(['P1', 'NBM2', 's1']), [...scenarios,
+      'Only these columns will be removed from the Comparison:', 'Greece 2025', kept,
+      'Your differences are counted from the first column, which is one of these. '
+        + 'After this, they will be counted from “Norway 2026 (preliminary), 2025 prices”.', final]);
+  });
+
+  it('that is the first column that stays, also when several in front of it go', () => {
+    const lines = asked(['s9', 'P1', 's1', 'NBM1']);
+    assert.ok(lines.some((line) => line.endsWith(`counted from “${en['scenario.higherRate']}”.`)), lines.join(' | '));
+  });
+
+  it('and it is the column that the Comparison then counts from', () => {
+    const state = app(['s9', 'P1', 's1', 'NBM1']);
+    state.store.removeParadigm(state.store.removalOf('P1'));
+    state.ui.paradigmId = 'NBM1';
+    const caption = elements(render(state, english)).find((e) => e.tag === 'caption');
+    assert.equal(textOf(caption), `Difference from ${en['scenario.higherRate']}`);
+  });
+
+  it('says nothing about differences when the first column stays', () => {
+    const lines = asked(['NBM1', 's9']);
+    assert.ok(lines.includes(kept));
+    assert.ok(!lines.some((line) => /counted from/.test(line)), lines.join(' | '));
+  });
+
+  it('says that the Comparison will be empty when every column goes', () => {
+    assert.deepEqual(asked(['P1', 's9']), [...scenarios,
+      'Only these columns will be removed from the Comparison:', 'Greece 2025', 'High rate',
+      'The Comparison will have no columns left.', final]);
+  });
+
+  it('says so when it has no columns at all', () => {
+    assert.deepEqual(asked(['NBM1', 's1']), [...scenarios, 'This Paradigm has no columns in the Comparison.', final]);
+  });
+
+  it('says it in Norwegian too', () => {
+    const lines = asked(['P1', 'NBM2'], createTranslator(en, no));
+    assert.ok(lines.includes(no['paradigm.delete.columns'].text));
+    assert.ok(lines.includes(no['paradigm.delete.columnsKeep'].text));
+    assert.ok(lines.includes('Differansene dine regnes fra den første kolonnen, som er en av disse. '
+      + `Etter dette regnes de fra «${no['paradigm.NBM2'].text}».`), lines.join(' | '));
   });
 });
 

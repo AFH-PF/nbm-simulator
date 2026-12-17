@@ -65,7 +65,7 @@ The name of every input and result on screen. Norwegian is the workbook's label 
 | `field.C57` | `Direkte etterspørselssvikt` | Direct demand needed for full employment | A57 | – |
 | `field.C50` | `Nettoprodukt (verdi)` | Nominal net product | A50 | – |
 | `field.C51` | `Nettoprodukt (volum)` | Real net product | A51 | – |
-| `field.C53` | `Prisnivå for nettoproduktet` | Net product deflator | A53 | p. 95 *Prisnivået* (of GDP there) |
+| `field.C53` | `Prisnivå for nettoproduktet` | Price level of the net product | A53 | p. 95 *Prisnivået* (of GDP there) |
 | `field.C54` | `Import` | Imports | A54 | p. 96 *Import* |
 | `field.C55` | `Handelsbalanse` | Trade balance | A55 | – |
 | `field.C56` | `Netto finansinvestering` | Net financial investment abroad | A56 | – |
@@ -134,7 +134,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `konsumprisindeks` | consumer price index | `samgrip2.doc`, p. 101 | `claim.A06` |
 | `konsumtilbøyelighet` | propensity to consume | `samgrip2.doc`, p. 99 | `warning.propensities-above-one.text`, `claim.S17` |
 | `ledig kapasitet` | idle capacity | `samgrip2.doc`, p. 104 | `claim.S17` |
-| `lønn` | wage | `samgrip2.doc`, p. 101 | `warning.negative-wage.title`, `claim.S03`, `claim.R02` |
+| `lønn` | wage | `samgrip2.doc`, p. 101 | `warning.negative-wage.title`, `claim.S03` |
 | `markedsmakt` | market power | `samgrip2.doc`, p. 102 | `claim.S04`, `claim.S06`, `claim.S16`, `claim.R01`, `claim.A02` |
 | `markedsmaktkoeffisient` | market-power coefficient | `samgrip2.doc`, p. 102 | `claim.S04` |
 | `monopoler` | monopolies | `samgrip2.doc`, p. 194 | `claim.A04` |
@@ -183,6 +183,7 @@ References for the choices:
 |---|---|---|---|
 | `nominelle nettoproduktet` | nominal net product | The workbook's `Nettoprodukt (verdi)` (A50), as it is said in a sentence. Østmoe: *nominelt* means *i løpende priser*, at current prices (p. 96). | `xp.paradigm.academic.own` |
 | `arbeidsgodtgjørelsen` | the labour cost | The workbook's term (B9), with the article. Østmoe writes *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.academic` |
+| `lønnskostnaden per årsverk` | the annual labour cost | The maintainer's wording for the workbook's term (B9) in a sentence. Østmoe has *lønnskostnader* (p. 101), and *per årsverk* says that it is the cost of one work-year. | `claim.R02` |
 | `avkastningsraten på realkapital` | the return on real capital | The workbook's term (B27), with the article. Østmoe writes *renten* (p. 101). | `claim.R01` |
 | `marginale konsumtilbøyeligheten` | the marginal propensity to consume | The workbook's term (B29), inflected. Østmoe has *konsumtilbøyelighet* (p. 99). *Tilbøyelighet* is a leaning towards something, the same image as Latin *propensio*. | `warning.propensities-above-one.text` |
 | `marginale importtilbøyeligheten` | the marginal propensity to import | The workbook's term (B30), inflected, and formed like the one above. | `warning.propensities-above-one.text` |
@@ -198,6 +199,7 @@ References for the choices:
 | `økt direkte etterspørsel` | additional direct demand | What closes the workbook's `Direkte etterspørselssvikt` (A57), the direct demand shortfall. | `checks.fullEmploymentNote` |
 | `husholdningenes konsum` | household spending | National accounts say *konsum i husholdninger*. *Forbruk* is the everyday word. | `claim.R01` |
 | `konkurransetiltak` | competition measure | *Tiltak*, an intervention, because that is what the NBM report means. *Mål* would be a measurement. | `claim.R03` |
+| `sysselsettingsformelen` | the employment formula | The formula in the workbook’s cell for `Sysselsetting` (C44). *Formel*, because that is what a reader finds in the cell; *relasjon* is the same thing as a relation in the theory. | `claim.R02` |
 | `sektorvekter` | sector weights | Index-number terminology: the weight each sector has in the total. | `claim.R03` |
 | `kostnadsdata` | cost data | Standard compound. | `claim.R03` |
 | `kapitalkonsentrasjon` | concentration of capital | Standard in Norwegian political economy. | `claim.A02` |
@@ -220,6 +222,7 @@ References for the choices:
 | `ligningsløser` | solver | *Ligning*, equation, in Østmoe's spelling, and *løser*, solver. | `xp.goal.insider.title` |
 | `balansekontroller` | Balance checks | Checks that the two sides of an account balance. | `checks.title` |
 | `inndata` | inputs | Standard, and Excel's Norwegian. | `group.inputs` |
+| `valuta` | currency | The standard word for the money of a country, from Italian *valuta*, value. *Myntenhet* is the unit that coins and notes are counted in. | `currency.label` |
 | `feltliste` | field list | Standard compound. | `fields.title` |
 | `mrd. kr` | NOK bn | The usual abbreviation. Østmoe writes *milliarder kr* (p. 106). | `unit.money` |
 | `{year}-kr` | {year} NOK | Kroner at that year's prices. The workbooks write `BasisårKr`. | `unit.baseMoney` |

@@ -2,7 +2,7 @@ import { evaluate } from '../../study/evaluate.js';
 import { h } from '../dom.js';
 import { GROUPS } from '../fields.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, num, seg, tx, unit, warnings,
+  cellRef, fieldName, fileError, header, inspector, label, num, seg, tx, txMoney, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -42,15 +42,16 @@ export function paradigmScreen(ctx) {
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
       h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
+    ctx.role === 'academic' && h('p', { class: 'note' }, tx(ctx, 'paradigm.economistsTerm')),
     h('h3', {}, tx(ctx, 'checks.title')),
     h('ul', { class: 'checks' },
-      check('checks.expenditure', tx(ctx, 'unit.money'), [
+      check('checks.expenditure', unitLabel(ctx, 'C50', paradigm), [
         row('C58', '', false), row('A21', '+', false), row('A23', '+', false), row('C54', '−', false), row('C50', '=', true),
       ]),
-      check('checks.capacity', tx(ctx, 'unit.baseMoney', { year: paradigm.baseYear }), [
+      check('checks.capacity', unitLabel(ctx, 'C51', paradigm), [
         row('C51', '', false), row('C48', '+', false), row('C47', '=', true),
       ]),
-      check('checks.fullEmployment', tx(ctx, 'checks.fullEmploymentNote'), [row('C57', null, true)])),
+      check('checks.fullEmployment', txMoney(ctx, 'checks.fullEmploymentNote', paradigm), [row('C57', null, true)])),
     h('h3', {}, tx(ctx, 'fields.title')),
     GROUPS.map((group) => h('details', { open: group.open },
       h('summary', {}, tx(ctx, `group.${group.key}`), ' ', h('span', { class: 'count' }, group.cells.length)),

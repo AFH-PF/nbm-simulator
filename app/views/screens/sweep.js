@@ -5,7 +5,8 @@ import { h } from '../dom.js';
 import { GOAL_ROWS, KIND } from '../fields.js';
 import { editableText, formatCell, parseTyped } from '../format.js';
 import {
-  badMark, cellRef, fieldName, header, inspector, nameOf, num, seg, svgNum, svgTx, tx, unit, unitLabel, unitText, warnings,
+  badMark, cellRef, fieldName, header, inspector, nameOf, num, seg, svgNum, svgTx, tx, unit, unitLabel, unitOf, unitText,
+  warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -119,7 +120,7 @@ export function sweepScreen(ctx) {
           return {
             name: `${formatCell(cell, point.value, ctx.role, ctx.i18n.locale)} ${unitText(ctx, cell, ctx.paradigm)}`.trim(),
             label: [num(ctx, cell, point.value), ' ', unitLabel(ctx, cell, ctx.paradigm)],
-            svg: [svgNum(ctx, cell, point.value), ' ', svgTx(ctx, `unit.${KIND[cell]}`, { year: ctx.paradigm.baseYear })],
+            svg: [svgNum(ctx, cell, point.value), ' ', svgTx(ctx, ...unitOf(cell, ctx.paradigm))],
             value: point.results[measure], bad: point.codes.length > 0,
           };
         }), 'sweep')));

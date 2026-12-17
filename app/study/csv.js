@@ -3,6 +3,7 @@
 // the value of input A<N> in the first column and its label in the second.
 
 import { INPUT_CELLS } from '../engine/nbm.js';
+import { isCurrency } from './currency.js';
 import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
 
@@ -81,9 +82,21 @@ function readYear(text) {
   return /^[1-9]\d{3}$/.test(trimmed) ? Number(trimmed) : null;
 }
 
+// The workbooks do not say which currency they are in. A file says it in D5,
+// which they leave empty. A file that says nothing the app knows is not
+// refused: the person is asked instead.
+function readCurrency(text) {
+  const code = (text ?? '').trim().toUpperCase();
+  if (code === '') return { currency: null };
+  return isCurrency(code) ? { currency: code } : { currency: null, unknownCurrency: true };
+}
+
 /**
  * @param {string} text the contents of the file
- * @returns {{inputs: Object<string, number>, baseYear: number, year?: number}}
+ * @returns {{inputs: Object<string, number>, baseYear: number, year?: number,
+ *   currency: string|null, unknownCurrency?: true}} `currency` is null if the
+ *   file does not say which one, and `unknownCurrency` is there if D5 has
+ *   something in it that is not a currency code the app knows
  * @throws {FileError} with a `csv-*` code
  */
 export function readParadigmCsv(text) {
@@ -137,5 +150,5 @@ export function readParadigmCsv(text) {
   const baseYear = readYear(heading[2]) ?? (inLabel ? Number(inLabel[1]) : null);
   if (baseYear === null) throw new FileError('csv-base-year');
   const year = readYear(heading[0]);
-  return { inputs: run.inputs, baseYear, ...(year !== null && { year }) };
+  return { inputs: run.inputs, baseYear, ...(year !== null && { year }), ...readCurrency(heading[3]) };
 }

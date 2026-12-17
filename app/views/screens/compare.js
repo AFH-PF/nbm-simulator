@@ -1,8 +1,8 @@
 import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
-import { chart } from '../chart.js';
+import { chart, valuesByCurrency } from '../chart.js';
 import { h } from '../dom.js';
-import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX } from '../fields.js';
+import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX, isMoney } from '../fields.js';
 import {
   badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit,
   warnings,
@@ -23,10 +23,24 @@ export function comparisonColumns(ctx) {
 
 const valueOf = (column, cell) => column.results[cell] ?? null;
 
-/** Base-year prices of different years cannot be subtracted or share a unit, and nor can price indexes. */
+/**
+ * What keeps a cell from being in the same unit in two columns: 'currency',
+ * 'baseYear', 'both', or null if nothing does. Amounts have a currency, amounts
+ * in base-year prices have a price base year too, and so does the price index,
+ * which has both.
+ */
+export function unitMismatch(cell, a, b) {
+  const index = cell === PRICE_INDEX;
+  const currency = (isMoney(cell) || index) && a.paradigm.currency !== b.paradigm.currency;
+  const baseYear = (KIND[cell].startsWith('base') || index) && a.paradigm.baseYear !== b.paradigm.baseYear;
+  if (currency && baseYear) return 'both';
+  if (currency) return 'currency';
+  return baseYear ? 'baseYear' : null;
+}
+
+/** Whether a cell is in the same unit in two columns. Only then can the two be subtracted, or share a scale. */
 export function sameUnit(cell, a, b) {
-  const baseYearBound = KIND[cell].startsWith('base') || cell === PRICE_INDEX;
-  return !baseYearBound || a.paradigm.baseYear === b.paradigm.baseYear;
+  return unitMismatch(cell, a, b) === null;
 }
 
 function pivot(ctx, columns) {
@@ -50,7 +64,9 @@ function pivot(ctx, columns) {
               return td(column, num(ctx, cell, valueOf(column, cell)),
                 !sameUnit(cell, first, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
             }
-            if (i === 0 || !sameUnit(cell, first, column)) return td(column, '—');
+            if (i === 0) return td(column, '—');
+            const mismatch = unitMismatch(cell, first, column);
+            if (mismatch) return td(column, '—', h('small', { class: 'dash-reason' }, tx(ctx, `compare.dash.${mismatch}`)));
             return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));
           }))),
         h('tr', {},
@@ -58,7 +74,9 @@ function pivot(ctx, columns) {
           columns.map((column, i) => {
             const own = ctx.store.inputsOf(column.id);
             const reference = ctx.store.inputsOf(first.id);
-            const cells = i === 0 ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell]);
+            // The same digits in another currency are another amount. Nothing is the same in all of them.
+            const otherMoney = (cell) => isMoney(cell) && own[cell] !== 0 && column.paradigm.currency !== first.paradigm.currency;
+            const cells = i === 0 ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell] || otherMoney(cell));
             return td(column, cells.length === 0 ? '—' : cells.map((cell) => h('span', { class: 'chg' },
               fieldName(ctx, cell), cellRef(ctx, cell), ' ', num(ctx, cell, own[cell]), ' ', unit(ctx, cell, column.paradigm))));
           })))));
@@ -82,8 +100,16 @@ export function compareScreen(ctx) {
   if (columns.length === 0) {
     work.push(h('p', {}, tx(ctx, 'compare.empty')));
   } else {
+    const mixed = columns.some((column) => column.paradigm.currency !== columns[0].paradigm.currency);
+    const { measure } = ctx.ui;
+    const bars = columns.map((column) => ({
+      name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
+      value: valueOf(column, measure), bad: column.bad, paradigm: column.paradigm,
+    }));
     work.push(
       warnings(ctx, codes),
+      // Always rendered, empty while the columns share a currency, so the live region exists.
+      h('div', { role: 'status' }, mixed && h('p', { class: 'currencies' }, tx(ctx, 'compare.currencies'))),
       seg(ctx, {
         legend: tx(ctx, 'compare.mode'), name: 'mode', value: ctx.ui.mode, className: 'mode',
         options: [
@@ -94,13 +120,12 @@ export function compareScreen(ctx) {
       pivot(ctx, columns),
       h('div', { class: 'chartbox' },
         seg(ctx, {
-          legend: tx(ctx, 'compare.chart'), name: 'measure', value: ctx.ui.measure, className: 'measure',
+          legend: tx(ctx, 'compare.chart'), name: 'measure', value: measure, className: 'measure',
           options: CHART_CELLS.map((cell) => ({ id: cell, content: fieldName(ctx, cell) })),
         }),
-        chart(ctx, ctx.ui.measure, columns[0].paradigm, columns.map((column) => ({
-          name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
-          value: valueOf(column, ctx.ui.measure), bad: column.bad,
-        })), 'compare')));
+        columns.every((column) => sameUnit(measure, columns[0], column))
+          ? chart(ctx, measure, columns[0].paradigm, bars, 'compare')
+          : valuesByCurrency(ctx, measure, bars)));
   }
   return [h('div', { class: 'work' }, work), inspector(ctx, 'compare', { columns })];
 }

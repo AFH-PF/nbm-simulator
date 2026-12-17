@@ -1,9 +1,10 @@
 // The three built-in Paradigms: the inputs of the workbooks in data/workbooks/,
 // as stored doubles. tests/study.test.js checks them against tests/fixtures/.
+// The workbooks are in Norwegian kroner.
 
 export const BUILTIN_PARADIGMS = [
   {
-    id: 'NBM1', nameKey: 'paradigm.NBM1', workbook: 'NBM1.xls', year: 1990, baseYear: 1985,
+    id: 'NBM1', nameKey: 'paradigm.NBM1', workbook: 'NBM1.xls', year: 1990, baseYear: 1985, currency: 'NOK',
     inputs: {
       A6: 4249817,
       A7: 2142000,
@@ -27,7 +28,7 @@ export const BUILTIN_PARADIGMS = [
     },
   },
   {
-    id: 'NBM2025', nameKey: 'paradigm.NBM2025', workbook: 'NBM2025.xls', year: 2025, baseYear: 2025,
+    id: 'NBM2025', nameKey: 'paradigm.NBM2025', workbook: 'NBM2025.xls', year: 2025, baseYear: 2025, currency: 'NOK',
     inputs: {
       A6: 5627400,
       A7: 2760000,
@@ -51,7 +52,7 @@ export const BUILTIN_PARADIGMS = [
     },
   },
   {
-    id: 'NBM2', nameKey: 'paradigm.NBM2', workbook: 'NBM2.xls', year: 2026, baseYear: 2025,
+    id: 'NBM2', nameKey: 'paradigm.NBM2', workbook: 'NBM2.xls', year: 2026, baseYear: 2025, currency: 'NOK',
     inputs: {
       A6: 5650000,
       A7: 2802000,

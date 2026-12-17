@@ -68,7 +68,8 @@ What each test file is there to catch:
 | `engine-sweep.test.js` | A sweep gives other results or accepts a request it should refuse. |
 | `study.test.js` | A built-in Paradigm differs from its workbook, or the store misbehaves. |
 | `persistence.test.js` | Saving and reopening changes a Study, or an invalid file or CSV gets in. |
-| `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed. |
+| `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
+| `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
 | `role-content.test.js` | A role changes a number, or a claim and its approval disagree. |
@@ -120,7 +121,7 @@ Four rules hold this together:
 ## The engine
 Four modules in `app/engine/`. They have no dependencies and run in a browser or in Node.
 
-Inputs and results are keyed by their cell address on sheet `NBM` of the workbooks. Money is in kroner (not billions) and rates are fractions (0.06 is 6 %), except C43, C46 and C63, which are percentages. What each cell means and how it is calculated is in the [model specification](model-spec.md#equations-one-section-per-formula).
+Inputs and results are keyed by their cell address on sheet `NBM` of the workbooks. Money is in units of the currency, not in billions, and the engine does not know which currency (the workbooks are in kroner). Rates are fractions (0.06 is 6 %), except C43, C46 and C63, which are percentages. What each cell means and how it is calculated is in the [model specification](model-spec.md#equations-one-section-per-formula).
 
 To try it, save this as `try.mjs` in the root of the repository and run `node try.mjs`:
 
@@ -193,8 +194,8 @@ Not part of the engine, but this is what the screens call instead of it.
 
 ```text
 {
-  version: 1,
-  paradigms:  [{ id, nameKey | name, inputs, baseYear, year?, workbook? }],
+  version: 2,
+  paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
   scenarios:  [{ id, paradigmId, nameKey | name, changes }],
   comparison: { columns: [id, ...] },
   study:      { nameKey | name, excluded: [id | 'comparison', ...] },
@@ -202,6 +203,8 @@ Not part of the engine, but this is what the screens call instead of it.
 ```
 
 A Scenario holds only the inputs it changes. `nameKey` is a key in the language files, for the names the app comes with, so that they change with the language. Whatever a person has named has `name`.
+
+`currency` is an ISO 4217 code from `CURRENCIES` in `app/study/currency.js`. It says what the Paradigm's amounts are amounts of, and nothing more: no amount is ever converted. A Scenario is in the currency of its Paradigm.
 
 | Method | |
 |---|---|
@@ -232,7 +235,7 @@ The role, the language, the open screen and what has been typed on the goal seek
 |---|---|
 | `saveFile()` | Downloads the Study as `nbm-study.json`: indented, or without indentation if only that is small enough to open again. Rejects if neither is. |
 | `openFile(file)` | Replaces the Study with the one in a `File`, if all of it is valid. |
-| `importParadigm(file)` | Adds a Paradigm from a CSV `File` and returns its id. |
+| `importParadigm(file, askCurrency)` | Adds a Paradigm from a CSV `File` and returns its id. If the file does not say which currency it is in, it calls `askCurrency({ unknown })` first, which resolves to a code, or to `null` to import nothing. Then it returns `null`. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
 | `status()` | `'on'`: changes are being saved in the browser. `'unavailable'`: the browser will not store them. `'unreadable'`: there is a saved Study that does not validate. It is left untouched, and nothing is saved until a Study file is opened. |
 | `subscribe(listener)` | Calls `listener` when `status()` changes. |
@@ -246,12 +249,13 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "paradigms": [
     {
       "id": "P1",
       "name": "Norway 1990, my copy",
       "baseYear": 1985,
+      "currency": "NOK",
       "year": 1990,
       "inputs": {
         "A6": 4249817, "A7": 2142000, "A8": 235450, "A9": 191519,
@@ -272,18 +276,18 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 
 `validateStudy` in `app/study/study-file.js` checks all of it, and refuses the whole file if any part is wrong:
 
-- `version` is `1`. A higher number gets its own message, which says that the file is from a newer version of the app.
+- `version` is `2`. A higher number gets its own message, which says that the file is from a newer version of the app. Version 1, from before Paradigms had a currency, is still read: it has no `currency` anywhere, and every Paradigm in it is in NOK.
 - There are 1 to 200 Paradigms and at most 10,000 Scenarios.
 - The file's name ends in `.json`, and the file is at most 5 MB. `saveFile` applies the same limit, so that the app does not write a file it will not open.
 - An `id` is up to 64 letters, digits, `_` or `-`, is not `comparison`, and is used once.
 - A name is not blank and is at most 200 characters. `nameKey` is accepted only for the names the app itself uses.
-- An imported Paradigm has `id`, `name`, `baseYear`, `inputs` and optionally `year`. Its inputs must pass `validateInputs`.
+- An imported Paradigm has `id`, `name`, `baseYear`, `currency`, `inputs` and optionally `year`. Its inputs must pass `validateInputs`, and its `currency` must be one of the codes in `app/study/currency.js`.
 - A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must be exactly as it is in `builtin.js`, so that a file cannot show other numbers under a workbook's name.
 - A Scenario's `changes` are finite numbers for input cells. They are not run through the model: a person can type inputs that have no result, and that Scenario must still reopen.
 - `comparison.columns` and `study.excluded` hold ids from the same file, without repeats. `excluded` can also hold `"comparison"`.
 - There are no other keys.
 
-Study files, and the Studies saved in people's browsers, outlive the code that wrote them. A change to the format that older code cannot read needs a new `VERSION`, and the new code still has to read version 1.
+Study files, and the Studies saved in people's browsers, outlive the code that wrote them. A change to the format that older code cannot read needs a new `VERSION`, and the new code still has to read every version before it.
 
 ## The CSV layout
 A Paradigm can be imported from sheet `NBM` of a workbook, saved as CSV. How to save one is in the [user guide](user-guide.md#importing-a-paradigm-from-csv), and [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv) is a file that works.
@@ -313,9 +317,10 @@ Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the f
 | A30 | 30 | `MARGINAL IMPORTTILB` |
 
 - Before a label is compared, a leading `<--` and a prefix like `(c)` or `(1)` are dropped. Case does not matter.
-- Row 5 has the year in the first column (optional) and the price base year in the third (required). If the third column is empty, the base year is read from the label, as in `<-- PERIODE (Basisår 1985)`.
+- Row 5 has the year in the first column (optional), the price base year in the third (required) and the currency in the fourth (optional). If the third column is empty, the base year is read from the label, as in `<-- PERIODE (Basisår 1985)`.
+- The currency is an ISO 4217 code, in capitals or not. Where the fourth column is empty, as it is in the workbooks, or has something else in it, the person is asked. It is never guessed from the labels, which say `Kr` whatever the numbers are.
 - All other rows are ignored.
-- Values are as in the workbook: money in kroner, rates and margins as fractions. They are plain numbers, with no thousands separators, no `%` and no exponent.
+- Values are as in the workbook: money in units of the currency (not billions), rates and margins as fractions. They are plain numbers, with no thousands separators, no `%` and no exponent.
 - Columns are separated by commas or by semicolons. A decimal comma is accepted only in a semicolon file that has no decimal points.
 - A file whose numbers look formatted for display is refused, because the spreadsheet will have rounded them.
 - The file's name ends in `.csv`, and the file is at most 1 MB.
@@ -334,7 +339,8 @@ A screen only draws. To react to something, give the element a `data-action` and
 - Write numbers with `num(ctx, cell, value)`. The role chooses the precision and the language the separators, in `app/views/format.js`. What kind of number each cell is, and which cells each table shows, is in `app/views/fields.js`.
 - Read typed numbers with `parseTyped`. If you keep what was typed in `ui`, carry it over in `switchLanguage` in `page.js`, or changing language changes the number it stands for.
 - Fill an input field with `editableText`, not with `String`: `String` writes small numbers with an exponent, which `parseTyped` does not read.
-- Amounts in base-year prices and the net product deflator compare only between Paradigms with the same base year. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` before subtracting, and take the unit from `columnUnit` in `app/views/parts.js`.
+- Take the unit of a cell from `unitLabel` or `unitText` in `app/views/parts.js`, with the Paradigm the value belongs to. A unit with money in it is two texts: the key itself says kroner, and `<key>.other` has `{currency}` in it for every other currency.
+- Two values can be subtracted, or put on one scale, only if they are in the identical unit. Amounts need the same currency. Amounts in base-year prices need the same price base year too, and the price level of the net product (C53) needs both. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` first, or `unitMismatch` in the same file if you also have to say why not, and take the unit from `columnUnit` in `app/views/parts.js`.
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
 
 ## The printed report
@@ -400,6 +406,7 @@ Where to start, for the usual changes:
 | What a file is refused for | `app/study/study-file.js` or `app/study/csv.js` | A new reason needs a code in `app/study/file-error.js`, a text `file.error.<code>`, a row in the user guide and a test with a file that is refused. |
 | How precise a number is, or its unit | `app/views/format.js` and `app/views/fields.js` | `tests/views.test.js` |
 | Which results a table shows | `app/views/fields.js` | |
+| Which currencies a Paradigm can be in | `app/study/currency.js` | Only add to the list. A code that is taken out makes the Study files that use it invalid. |
 | What is explained beside a screen | `app/views/explain.js` | See [Role content](#role-content). |
 | A formula | Nowhere. | The core is the workbooks as they are, including what looks wrong. Report it instead. The known cases are under [Findings for review](model-spec.md#findings-for-review). |
 
@@ -523,6 +530,7 @@ The app itself:
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.
 - Paradigms can be imported from CSV only. CSV saved from Excel has not been tested.
+- Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again.
 - The screens offer less than the engine can do. Goal seek on screen targets the unemployment rate, with three instruments to choose from, and a sweep on screen has at most 50 values.
 - The Norwegian, apart from the terms quoted from the workbooks and the seminar note, is drafted and has not been reviewed.
 

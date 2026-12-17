@@ -2,12 +2,14 @@
 // #app so that re-rendering the page does not touch it.
 
 import { h } from './dom.js';
-import { label, tx } from './parts.js';
+import { label, tx, txWith } from './parts.js';
 
 function contents(ctx, plan, changed) {
   const items = [...ctx.state.paradigms, ...ctx.state.scenarios];
-  const list = (entries) => h('ul', {}, entries.map((item) => h('li', {}, label(ctx, item))));
-  const othersStay = ctx.state.comparison.columns.some((id) => !plan.columns.includes(id));
+  const item = (id) => items.find((candidate) => candidate.id === id);
+  const list = (entries) => h('ul', {}, entries.map((entry) => h('li', {}, label(ctx, entry))));
+  const { columns } = ctx.state.comparison;
+  const staying = columns.filter((id) => !plan.columns.includes(id));
   const key = (name) => tx(ctx, `paradigm.delete.${name}`);
   return [
     changed && h('p', { class: 'field-error' }, key('changed')),
@@ -17,8 +19,11 @@ function contents(ctx, plan, changed) {
     plan.columns.length === 0
       ? h('p', {}, key('noColumns'))
       : [h('p', {}, key('columns')),
-        list(plan.columns.map((id) => items.find((item) => item.id === id))),
-        h('p', {}, key(othersStay ? 'columnsKeep' : 'columnsEmpty'))],
+        list(plan.columns.map(item)),
+        h('p', {}, key(staying.length > 0 ? 'columnsKeep' : 'columnsEmpty')),
+        // Differences are counted from the first column, so they change with it.
+        staying.length > 0 && staying[0] !== columns[0]
+          && h('p', {}, txWith(ctx, 'paradigm.delete.columnsFirst', { name: label(ctx, item(staying[0])) }))],
     h('p', {}, h('strong', {}, key('final'))),
   ];
 }
