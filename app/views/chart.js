@@ -2,7 +2,7 @@
 // the values listed underneath. `reportBars` is the one in the printed report.
 
 import { h } from './dom.js';
-import { badMark, cellRef, fieldName, num, svgTx, unit } from './parts.js';
+import { badMark, cellRef, fieldName, num, svgTx, tx, unit } from './parts.js';
 import { formatCell } from './format.js';
 
 /** Where the bars go, as percentages of the chart's width. All of `items` share one scale. */
@@ -46,6 +46,21 @@ export function chart(ctx, cell, paradigm, items, idSuffix) {
         }))),
     h('ul', { class: 'chart-values' }, items.map((item) => h('li', { class: item.bad ? 'bad' : null },
       h('span', {}, item.label), ' ', h('b', {}, num(ctx, cell, item.value))))));
+}
+
+/**
+ * In place of `chart` when the amounts are in different currencies, which have
+ * no scale in common: the values alone, each with its own unit.
+ *
+ * @param {Array<{label, value: number|null, bad: boolean, paradigm: object}>} items
+ */
+export function valuesByCurrency(ctx, cell, items) {
+  return h('figure', { class: 'chart' },
+    h('figcaption', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
+    h('p', { class: 'note' }, tx(ctx, 'chart.currencies')),
+    h('ul', { class: 'chart-values' }, items.map((item) => h('li', { class: item.bad ? 'bad' : null },
+      h('span', {}, item.label, item.bad && badMark(ctx)), ' ',
+      h('b', {}, num(ctx, cell, item.value), item.value !== null && [' ', unit(ctx, cell, item.paradigm)])))));
 }
 
 /**

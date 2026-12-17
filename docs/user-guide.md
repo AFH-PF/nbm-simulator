@@ -220,12 +220,16 @@ You cannot change the numbers of a Paradigm. To try a measure, make a [Scenario]
 #### Importing a Paradigm from CSV
 The file is sheet `NBM` of one of the workbooks, saved as CSV. Here is how you make it with LibreOffice Calc, which is free:
 
-1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows.
+1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows. Then write which currency your amounts are in, as its three-letter code, in cell D5: `NOK` for Norwegian kroner, `SEK` for Swedish kronor, `EUR` for euro.
 2. Open the sheet called `NBM`. Choose **File** > **Save As**, choose the file type **Text CSV (.csv)**, and tick **Edit filter settings**.
 3. Press Save. In the dialog that opens, untick **Save cell content as shown**. NB! This matters. With it ticked, LibreOffice rounds the numbers to what is displayed, and a profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
 4. Finally, in the app, open **Paradigm**, press **Import a Paradigm from CSV** and choose the file.
 
 The new Paradigm is named after the file and opens straight away. Want to try it before you make a file of your own? Import [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv).
+
+Forgot D5? No harm done. When a file does not say which currency it is in, the app asks you: **Which currency are the amounts in?** Choose the code under **Currency** and press **Import**, or press **Cancel** and nothing is imported. We will not guess for you. Østmoe's sums are the same in kroner, in euro and in drachmas, so nothing in the numbers says which it is.
+
+From then on, every amount in that Paradigm and in its Scenarios is shown in its currency: `SEK bn`, `SEK / work-year` and so on. NB! Nothing is converted. No exchange rate touches your numbers, and a billion kronor stays a billion kronor. Is the code wrong? Delete the Paradigm, put D5 right or leave it empty, and import the file again.
 
 If something is wrong with the file, the app tells you what, and imports nothing: see [the messages](#when-a-csv-file-is-not-imported). Numbers that are valid but implausible are imported, with the usual [warnings](#warnings). Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
 
@@ -234,12 +238,13 @@ If you make the file some other way, this is the layout:
 - Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
 - The 19 inputs are in rows 6–12, 14, 17–20, 22, 23, 25 and 27–30. Other rows are ignored.
 - Row 5 holds the year in the first column and the price base year in the third, for example `2025`. If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
-- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, not billions. Rates and margins are fractions: `0.06` is 6 %.
+- The fourth column of row 5, cell D5, holds the currency as an ISO 4217 code, for example `SEK`. If it is empty, or holds something that is not such a code, the app asks you.
+- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, kronor, euro or whatever your currency is, not in billions of them. Rates and margins are fractions: `0.06` is 6 %.
 - Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
 
 #### Deleting an imported Paradigm
 1. Open the Paradigm and press **Delete Paradigm**.
-2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. The other columns stay as they are.
+2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. Only those columns go. The rest of your Comparison stays as you built it, in the same order. Is one of them the first column, the one your differences are counted from? Then the app also tells you which column they will be counted from afterwards.
 3. Press **Delete Paradigm** again if you mean it, or **Cancel** (or Esc) to keep everything.
 
 NB! Deleting cannot be undone. Study files you saved earlier still contain the Paradigm. The three Paradigms that come with the app cannot be deleted.
@@ -255,7 +260,7 @@ This is where you take your measures, and see what comes of them. Here is how:
 **Delete Scenario** removes the Scenario you have selected, after asking you. One Scenario never touches another, and none of them touches the Paradigm.
 
 #### The 19 inputs
-Here they are, all 19, in plain words.
+Here they are, all 19, in plain words. The units are those of the Paradigms that come with the app. In a Paradigm of your own in another currency, you see its code where it says NOK here.
 
 | Input | Cell | You type it in | What it is |
 |---|---|---|---|
@@ -339,6 +344,10 @@ Amounts in base-year prices cannot be subtracted when two Paradigms have differe
 
 The same goes for the price level. The **Net product deflator** is 1 in the base year, so a deflator counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
 
+And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts and between two price levels, under **Values** the other currency is written beside the number, and above the table the app tells you why. The price levels say their currency too: `SEK, 2025 = 1`. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
+
+But there is no currency in unemployment or employment, so for those you still get your differences, straight across the border. A person without a job is without a job in Oslo and in Stockholm.
+
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
 
@@ -365,7 +374,7 @@ You do not need to turn on background graphics.
 The app saves your Study in this browser as you work. A Study file is a copy that is yours, to keep or to pass on.
 
 - **Save Study file** downloads `nbm-study.json`, with your Paradigms, your Scenarios, the Comparison and what is ticked for the report. It holds inputs only. Results are calculated again when the file is opened.
-- **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes.
+- **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes. A file from before the app knew about currencies still opens, with all of it in Norwegian kroner.
 
 A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
 
@@ -457,6 +466,14 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
 | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Check that it is the right file. |
 | This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete an imported Paradigm that you no longer need. |
+
+A file that does not say which currency it is in is not refused. The app asks you, and here is what it can say:
+
+| The app says | What to do |
+|---|---|
+| The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Choose the code under **Currency** and press **Import**. |
+| Cell D5 is where a file says its currency, and what is written there is not a currency code we know. Choose the currency the amounts are in, and the Paradigm will be imported. | The same. Next time, write only the three letters in D5: `SEK`, not `kronor`. |
+| Choose a currency first, or press Cancel. | You pressed **Import** before you had chosen a code. |
 
 ### When something is not saved, deleted or loaded
 The **Study** screen always tells you whether your work is being saved in the browser.

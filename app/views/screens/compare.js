@@ -1,8 +1,8 @@
 import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
-import { chart } from '../chart.js';
+import { chart, valuesByCurrency } from '../chart.js';
 import { h } from '../dom.js';
-import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX } from '../fields.js';
+import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX, isMoney } from '../fields.js';
 import {
   badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit,
   warnings,
@@ -23,9 +23,16 @@ export function comparisonColumns(ctx) {
 
 const valueOf = (column, cell) => column.results[cell] ?? null;
 
-/** Base-year prices of different years cannot be subtracted or share a unit, and nor can price indexes. */
+/**
+ * Whether a cell is in the same unit in two columns. If not, the two values
+ * cannot be subtracted or share a scale. That goes for amounts in different
+ * currencies, for amounts in the prices of different base years, and for price
+ * indexes that differ in either.
+ */
 export function sameUnit(cell, a, b) {
-  const baseYearBound = KIND[cell].startsWith('base') || cell === PRICE_INDEX;
+  const index = cell === PRICE_INDEX;
+  if ((isMoney(cell) || index) && a.paradigm.currency !== b.paradigm.currency) return false;
+  const baseYearBound = KIND[cell].startsWith('base') || index;
   return !baseYearBound || a.paradigm.baseYear === b.paradigm.baseYear;
 }
 
@@ -58,7 +65,9 @@ function pivot(ctx, columns) {
           columns.map((column, i) => {
             const own = ctx.store.inputsOf(column.id);
             const reference = ctx.store.inputsOf(first.id);
-            const cells = i === 0 ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell]);
+            // The same digits in another currency are another amount. Nothing is the same in all of them.
+            const otherMoney = (cell) => isMoney(cell) && own[cell] !== 0 && column.paradigm.currency !== first.paradigm.currency;
+            const cells = i === 0 ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell] || otherMoney(cell));
             return td(column, cells.length === 0 ? '—' : cells.map((cell) => h('span', { class: 'chg' },
               fieldName(ctx, cell), cellRef(ctx, cell), ' ', num(ctx, cell, own[cell]), ' ', unit(ctx, cell, column.paradigm))));
           })))));
@@ -82,8 +91,16 @@ export function compareScreen(ctx) {
   if (columns.length === 0) {
     work.push(h('p', {}, tx(ctx, 'compare.empty')));
   } else {
+    const mixed = columns.some((column) => column.paradigm.currency !== columns[0].paradigm.currency);
+    const { measure } = ctx.ui;
+    const bars = columns.map((column) => ({
+      name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
+      value: valueOf(column, measure), bad: column.bad, paradigm: column.paradigm,
+    }));
     work.push(
       warnings(ctx, codes),
+      // Always rendered, empty while the columns share a currency, so the live region exists.
+      h('div', { role: 'status' }, mixed && h('p', { class: 'currencies' }, tx(ctx, 'compare.currencies'))),
       seg(ctx, {
         legend: tx(ctx, 'compare.mode'), name: 'mode', value: ctx.ui.mode, className: 'mode',
         options: [
@@ -94,13 +111,12 @@ export function compareScreen(ctx) {
       pivot(ctx, columns),
       h('div', { class: 'chartbox' },
         seg(ctx, {
-          legend: tx(ctx, 'compare.chart'), name: 'measure', value: ctx.ui.measure, className: 'measure',
+          legend: tx(ctx, 'compare.chart'), name: 'measure', value: measure, className: 'measure',
           options: CHART_CELLS.map((cell) => ({ id: cell, content: fieldName(ctx, cell) })),
         }),
-        chart(ctx, ctx.ui.measure, columns[0].paradigm, columns.map((column) => ({
-          name: nameOf(ctx, column.item), label: label(ctx, column.item), svg: svgLabel(ctx, column.item),
-          value: valueOf(column, ctx.ui.measure), bad: column.bad,
-        })), 'compare')));
+        columns.every((column) => sameUnit(measure, columns[0], column))
+          ? chart(ctx, measure, columns[0].paradigm, bars, 'compare')
+          : valuesByCurrency(ctx, measure, bars)));
   }
   return [h('div', { class: 'work' }, work), inspector(ctx, 'compare', { columns })];
 }

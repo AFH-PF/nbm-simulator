@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 354 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 374 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -44,6 +44,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `checks.capacity` | 2. Capacity | 2. Kapasitet |
 | `checks.fullEmployment` | 3. Demand needed for full employment | 3. Etterspørsel som trengs for full sysselsetting |
 | `checks.fullEmploymentNote` | NOK bn of additional direct demand | Mrd. kr i økt direkte etterspørsel |
+| `checks.fullEmploymentNote.other` | {currency} bn of additional direct demand | Mrd. {currency} i økt direkte etterspørsel |
 | `fields.title` | Field list | Feltliste |
 | `group.inputs` | Inputs | Inndata |
 | `group.consumption` | Consumption, investment, imports | Konsum, investering, import |
@@ -60,13 +61,20 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `table.after` | After | Etter |
 | `unapprovedName` | English name not yet approved by the maintainer | Det engelske navnet er ikke godkjent av vedlikeholderen ennå |
 | `unit.money` | NOK bn | mrd. kr |
+| `unit.money.other` | {currency} bn | mrd. {currency} |
 | `unit.baseMoney` | {year} NOK bn | mrd. {year}-kr |
+| `unit.baseMoney.other` | {year} {currency} bn | mrd. {currency} i {year}-priser |
 | `unit.baseNokPerWorkYear` | {year} NOK / work-year | {year}-kr/årsverk |
+| `unit.baseNokPerWorkYear.other` | {year} {currency} / work-year | {currency}/årsverk i {year}-priser |
+| `unit.nokPerWorkYear.other` | {currency} / work-year | {currency}/årsverk |
+| `unit.nokPerResident.other` | {currency} / resident | {currency}/person |
 | `unit.baseNokPerResident` | {year} NOK / resident | {year}-kr/person |
+| `unit.baseNokPerResident.other` | {year} {currency} / resident | {currency}/person i {year}-priser |
 | `unit.fractionAsPercent` | % | % |
 | `unit.percent` | % | % |
 | `unit.ratio` | *(empty)* | *(empty)* |
 | `unit.indexBase` | {year} = 1 | {year} = 1 |
+| `unit.indexBaseCurrency` | {currency}, {year} = 1 | {currency}, {year} = 1 |
 | `unit.effect` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
 | `unit.perMillion` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
 | `number.million` | million | millioner |
@@ -129,8 +137,10 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `compare.inputs` | Inputs that changed | Inndata som er endret |
 | `compare.table` | Comparison table | Sammenligningstabell |
 | `compare.empty` | Choose at least one Paradigm or Scenario under Columns. | Velg minst ett paradigme eller scenario under Kolonner. |
+| `compare.currencies` | These columns are not all in the same currency, and nothing is converted. Amounts and price levels in different currencies cannot be subtracted, so you see a dash instead of a difference. Unemployment and employment you can compare as they are. | Disse kolonnene er ikke i samme valuta, og ingenting regnes om. Beløp og prisnivåer i ulike valutaer kan ikke trekkes fra hverandre, så du ser en strek i stedet for en differanse. Arbeidsledighet og sysselsetting kan du sammenligne som de er. |
 | `compare.chart` | Chart shows | Diagrammet viser |
 | `chart.label` | Bar chart. The same figures are listed below it. | Stolpediagram. De samme tallene står i en liste under diagrammet. |
+| `chart.currencies` | These amounts are not in the same currency, so there are no bars: side by side, they would look like the same money. | Disse beløpene er ikke i samme valuta, derfor er det ingen stolper: side om side ville de sett ut som de samme pengene. |
 | `study.default` | Norway 1990: the rate and investment | Norge 1990: renten og investeringene |
 | `study.include` | Include in report | Ta med i rapporten |
 | `study.print` | Print or save as PDF | Skriv ut eller lagre som PDF |
@@ -163,7 +173,16 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sweep.tooMany` | A sweep on this screen can have at most {max} values. | En følsomhetsanalyse på dette skjermbildet kan ha høyst {max} verdier. |
 | `sweep.table` | Results for each value | Resultater for hver verdi |
 | `sweep.nearZero` | No result: 1 − (c − b) is zero or very close to it at this value. | Ikke noe resultat: 1 − (c − b) er null eller svært nær null ved denne verdien. |
-| `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Amounts in NOK. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Beløp i kroner. |
+| `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Write the currency of the amounts in cell D5, for example NOK, SEK or EUR. If it is not there, you will be asked. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Skriv valutaen beløpene er i, i celle D5, for eksempel NOK, SEK eller EUR. Står den ikke der, blir du spurt. |
+| `currency.title` | Which currency are the amounts in? | Hvilken valuta er beløpene i? |
+| `currency.missing` | The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Filen sier det ikke. Velg valutaen beløpene er i, så blir paradigmet importert. |
+| `currency.unknown` | Cell D5 is where a file says its currency, and what is written there is not a currency code we know. Choose the currency the amounts are in, and the Paradigm will be imported. | En fil sier hvilken valuta den er i, i celle D5, og det som står der, er ikke en valutakode vi kjenner. Velg valutaen beløpene er i, så blir paradigmet importert. |
+| `currency.label` | Currency | Valuta |
+| `currency.choose` | Choose a code | Velg en kode |
+| `currency.required` | Choose a currency first, or press Cancel. | Velg en valuta først, eller trykk Avbryt. |
+| `currency.note` | These are the ISO 4217 codes: NOK is Norwegian kroner, SEK Swedish kronor, EUR euro. Nothing is converted. The amounts stay as they are in the file, and the code is shown with them. | Dette er kodene i ISO 4217: NOK er norske kroner, SEK svenske kroner, EUR euro. Ingenting regnes om. Beløpene blir stående som i filen, og koden vises sammen med dem. |
+| `currency.import` | Import | Importer |
+| `currency.cancel` | Cancel | Avbryt |
 | `study.confirmOpen` | Open “{file}”? It replaces the Study you have open now. Save that one as a file first if you want to keep it. | Åpne «{file}»? Den erstatter studien du har åpen nå. Lagre den som fil først hvis du vil beholde den. |
 | `study.browser.on` | Changes to this Study are saved in this browser. Save a Study file to keep a copy or move it to another device. | Endringer i denne studien lagres i denne nettleseren. Lagre en studiefil for å beholde en kopi eller flytte den til en annen enhet. |
 | `study.browser.unavailable` | Changes are not being saved in this browser. Save a Study file to keep your work. | Endringer lagres ikke i denne nettleseren. Lagre en studiefil for å beholde arbeidet ditt. |
@@ -193,8 +212,9 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `paradigm.delete.quoted` | “{name}” | «{name}» |
 | `paradigm.delete.scenarios` | These Scenarios use this Paradigm and will be deleted too: | Disse scenariene bruker dette paradigmet og blir også slettet: |
 | `paradigm.delete.noScenarios` | No Scenarios use this Paradigm. | Ingen scenarier bruker dette paradigmet. |
-| `paradigm.delete.columns` | These columns will be removed from the Comparison: | Disse kolonnene fjernes fra sammenligningen: |
-| `paradigm.delete.columnsKeep` | The rest of the Comparison is kept. | Resten av sammenligningen beholdes. |
+| `paradigm.delete.columns` | Only these columns will be removed from the Comparison: | Bare disse kolonnene fjernes fra sammenligningen: |
+| `paradigm.delete.columnsKeep` | The other columns stay in the Comparison, in the same order. | De andre kolonnene blir stående i sammenligningen, i samme rekkefølge. |
+| `paradigm.delete.columnsFirst` | Your differences are counted from the first column, which is one of these. After this, they will be counted from “{name}”. | Differansene dine regnes fra den første kolonnen, som er en av disse. Etter dette regnes de fra «{name}». |
 | `paradigm.delete.columnsEmpty` | The Comparison will have no columns left. | Sammenligningen får ingen kolonner igjen. |
 | `paradigm.delete.noColumns` | This Paradigm has no columns in the Comparison. | Dette paradigmet har ingen kolonner i sammenligningen. |
 | `paradigm.delete.final` | This cannot be undone. Study files you have already saved are not changed. | Dette kan ikke angres. Studiefiler du allerede har lagret, endres ikke. |

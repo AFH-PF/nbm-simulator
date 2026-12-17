@@ -220,6 +220,7 @@ References for the choices:
 | `ligningsløser` | solver | *Ligning*, equation, in Østmoe's spelling, and *løser*, solver. | `xp.goal.insider.title` |
 | `balansekontroller` | Balance checks | Checks that the two sides of an account balance. | `checks.title` |
 | `inndata` | inputs | Standard, and Excel's Norwegian. | `group.inputs` |
+| `valuta` | currency | The standard word for the money of a country, from Italian *valuta*, value. *Myntenhet* is the unit that coins and notes are counted in. | `currency.label` |
 | `feltliste` | field list | Standard compound. | `fields.title` |
 | `mrd. kr` | NOK bn | The usual abbreviation. Østmoe writes *milliarder kr* (p. 106). | `unit.money` |
 | `{year}-kr` | {year} NOK | Kroner at that year's prices. The workbooks write `BasisårKr`. | `unit.baseMoney` |

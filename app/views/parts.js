@@ -1,10 +1,11 @@
 // Pieces that several screens share.
 
+import { WORKBOOK_CURRENCY } from '../study/currency.js';
 import { FILE_ERROR_CODES } from '../study/file-error.js';
 import { CLAIMS } from './claims.js';
 import { h } from './dom.js';
 import { explanation } from './explain.js';
-import { KIND, PRICE_INDEX } from './fields.js';
+import { KIND, PRICE_INDEX, isMoney } from './fields.js';
 import { formatCell } from './format.js';
 
 function marked(ctx, tag, key, content) {
@@ -49,28 +50,53 @@ export function cellRef(ctx, cell) {
   return (ctx.role === 'insider' || ctx.role === 'academic') && [' ', h('code', { class: 'cell' }, cell)];
 }
 
+/**
+ * A text with an amount of money in it, for `paradigm`: which key it has and
+ * what fills it in. There are two of each. `key` says kroner, as the workbooks
+ * do, and `key.other` has the code of the currency in it.
+ */
+function moneyText(key, paradigm) {
+  const { currency, baseYear: year } = paradigm;
+  return [currency === WORKBOOK_CURRENCY ? key : `${key}.other`, { year, currency }];
+}
+
+/** The key of the text that is the unit of a cell, and what fills it in. */
+export function unitOf(cell, paradigm) {
+  const key = `unit.${KIND[cell]}`;
+  return isMoney(cell) ? moneyText(key, paradigm) : [key, { year: paradigm.baseYear }];
+}
+
 /** The unit of a cell as plain text, for places that cannot hold markup. */
 export function unitText(ctx, cell, paradigm) {
-  return ctx.i18n.t(`unit.${KIND[cell]}`, { year: paradigm.baseYear });
+  return ctx.i18n.t(...unitOf(cell, paradigm));
 }
 
 /** The unit of a cell as it is shown on the page. */
 export function unitLabel(ctx, cell, paradigm) {
-  return tx(ctx, `unit.${KIND[cell]}`, { year: paradigm.baseYear });
+  return tx(ctx, ...unitOf(cell, paradigm));
 }
 
 export function unit(ctx, cell, paradigm) {
   return h('small', { class: 'unit' }, unitLabel(ctx, cell, paradigm));
 }
 
+/** As `tx`, for a text other than a unit that has an amount of money in it. */
+export function txMoney(ctx, key, paradigm) {
+  return tx(ctx, ...moneyText(key, paradigm));
+}
+
 /**
  * The unit of a cell for `paradigm`, in a table that has `paradigms` in its
  * columns. A price index has no unit until the columns have different base
- * years. Then it has to say which year is 1.
+ * years or currencies. Then it has to say which year is 1, and in which money.
  */
 export function columnUnit(ctx, cell, paradigm, paradigms) {
-  if (cell !== PRICE_INDEX || paradigms.every((p) => p.baseYear === paradigms[0].baseYear)) return unit(ctx, cell, paradigm);
-  return h('small', { class: 'unit' }, tx(ctx, 'unit.indexBase', { year: paradigm.baseYear }));
+  if (cell !== PRICE_INDEX) return unit(ctx, cell, paradigm);
+  const differ = (field) => paradigms.some((p) => p[field] !== paradigms[0][field]);
+  const params = { year: paradigm.baseYear, currency: paradigm.currency };
+  if (differ('currency')) return h('small', { class: 'unit' }, tx(ctx, 'unit.indexBaseCurrency', params));
+  if (differ('baseYear')) return h('small', { class: 'unit' }, tx(ctx, 'unit.indexBase', params));
+  return unit(ctx, cell, paradigm);
 }
 
 // A large number can end in the word for million, which is text from the

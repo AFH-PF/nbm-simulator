@@ -10,11 +10,15 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
+import { CURRENCIES } from '../app/study/currency.js';
 import { FILE_ERROR_CODES } from '../app/study/file-error.js';
 import { MAX_SCENARIOS } from '../app/study/study-file.js';
+import { askCurrency } from '../app/views/ask-currency.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
+import { h } from '../app/views/dom.js';
 import { ROLES } from '../app/views/format.js';
 import { switchLanguage } from '../app/views/page.js';
+import { tx } from '../app/views/parts.js';
 import {
   contextFor, elements, hasClass, installDom, makeApp, render, textNodes, textOf,
 } from './helpers/page.js';
@@ -31,9 +35,15 @@ const withScenario = (changes) => (study) => {
   study.scenarios.push({ id: 's9', paradigmId: 'NBM1', name: 'S9', changes });
 };
 const withColumns = (columns) => (study) => { study.comparison.columns = columns; };
-const withImported = (changes = {}) => (study) => {
-  study.paradigms.push({ id: 'P1', name: 'P1', baseYear: 2000, year: 2001,
+const withImported = (changes = {}, currency = 'NOK') => (study) => {
+  study.paradigms.push({ id: 'P1', name: 'P1', baseYear: 2000, currency, year: 2001,
     inputs: { ...BUILTIN_PARADIGMS[0].inputs, ...changes } });
+};
+// An economy in kronor, with a Scenario of its own, beside the ones in kroner.
+const withKronor = (columns) => (study) => {
+  withImported({}, 'SEK')(study);
+  study.scenarios.push({ id: 's9', paradigmId: 'P1', name: 'S9', changes: { A27: 0.0688 } });
+  if (columns) study.comparison.columns = columns;
 };
 // On another Paradigm than the open one, which keeps the list of Scenarios on screen short.
 const withAllTheScenariosThereCanBe = (study) => {
@@ -51,6 +61,7 @@ const cases = {
   'Paradigm, 2025': { ui: { paradigmId: 'NBM2025' } },
   'Paradigm, 2026': { ui: { paradigmId: 'NBM2' } },
   'Paradigm, imported': { study: withImported(), ui: { paradigmId: 'P1' } },
+  'Paradigm in another currency': { study: withKronor(), ui: { paradigmId: 'P1' } },
   'Paradigm without a result': { study: withImported({ A29: 1.4 }), ui: { paradigmId: 'P1' } },
   'Paradigm, unemployment below zero': { study: withImported({ A18: 157108000000 }), ui: { paradigmId: 'P1' } },
   'Paradigm, after a delete that was not saved': { ui: { notice: { key: 'paradigm.deletedNotSaved', params: { name: 'P1' } } } },
@@ -65,12 +76,15 @@ const cases = {
   'Scenario, unemployment unchanged': { study: withScenario({ A6: 4300000 }), ui: on('scenario', { scenarioId: 's9' }) },
   'Scenario, with something typed that is not a number': { ui: on('scenario'), rejected: ['in-s1-A27', 'abc'] },
   'Scenario, none yet': { ui: on('scenario', { paradigmId: 'NBM2' }) },
+  'Scenario in another currency': { study: withKronor(), ui: on('scenario', { paradigmId: 'P1', scenarioId: 's9' }) },
   'Scenario, no room for another': { roles: ['insider'], study: withAllTheScenariosThereCanBe, ui: on('scenario') },
 
   'Goal seek': { ui: on('goal') },
   'Goal seek, a typed target': { ui: on('goal', { targetText: '2.75' }) },
   'Goal seek, by imports': { ui: on('goal', { instrument: 'A25' }) },
   'Goal seek, by the wage': { ui: on('goal', { instrument: 'A9' }) },
+  'Goal seek in another currency': { study: withKronor(), ui: on('goal', { paradigmId: 'P1', scenarioId: 's9' }) },
+  'Goal seek in another currency, by the wage': { study: withKronor(), ui: on('goal', { paradigmId: 'P1', scenarioId: 's9', instrument: 'A9' }) },
   'Goal seek, negative investment': { ui: on('goal', { targetText: '60' }) },
   'Goal seek, negative imports': { ui: on('goal', { instrument: 'A25', targetText: '-40' }) },
   'Goal seek, negative wage': { ui: on('goal', { instrument: 'A9', targetText: '150' }) },
@@ -83,6 +97,8 @@ const cases = {
   'Sweep, the default range': { ui: on('sweep') },
   'Sweep, a typed range': { ui: on('sweep', { sweep: { texts: { from: '5.25', to: '12.5', count: '4' } } }) },
   'Sweep, a typed list': { ui: on('sweep', { sweep: { mode: 'list', texts: { list: '25; 29.77;35.125' } } }) },
+  'Sweep in another currency': { study: withKronor(), ui: on('sweep', { paradigmId: 'P1', scenarioId: 's9', sweep: { cell: 'A18', measure: 'C50' } }) },
+  'Sweep in another currency, of the wage': { study: withKronor(), ui: on('sweep', { paradigmId: 'P1', scenarioId: 's9', sweep: { cell: 'A9', measure: 'C56' } }) },
   'Sweep, past the pole': { ui: on('sweep', { sweep: { cell: 'A29', mode: 'list', measure: 'C50', texts: { list: '0.7; 1.4; 1.6' } } }) },
   'Sweep of the population': { ui: on('sweep', { sweep: { cell: 'A6', measure: 'C44' } }) },
   'Sweep, a list that cannot be read': { ui: on('sweep', { sweep: { mode: 'list', texts: { list: 'abc' } } }) },
@@ -95,6 +111,10 @@ const cases = {
   'Comparison, differences': { ui: on('compare', { mode: 'difference', measure: 'C56' }) },
   'Comparison across base years': { study: withColumns(['NBM1', 'NBM2025', 'NBM2']), ui: on('compare') },
   'Comparison across base years, differences': { study: withColumns(['NBM1', 'NBM2025', 'NBM2']), ui: on('compare', { mode: 'difference' }) },
+  'Comparison across currencies': { study: withKronor(['NBM1', 'P1', 's9']), ui: on('compare') },
+  'Comparison across currencies, differences': { study: withKronor(['NBM1', 'P1', 's9']), ui: on('compare', { mode: 'difference' }) },
+  'Comparison across currencies, a chart of amounts': { study: withKronor(['NBM1', 'P1', 's3']), ui: on('compare', { measure: 'C56' }) },
+  'Comparison in one other currency, a chart of amounts': { study: withKronor(['P1', 's9']), ui: on('compare', { measure: 'C56' }) },
   'Comparison of one column': { study: withColumns(['NBM1']), ui: on('compare') },
   'Comparison of a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['s9']; }, ui: on('compare') },
   'Comparison with nothing ticked': { study: withColumns([]), ui: on('compare') },
@@ -107,6 +127,7 @@ const cases = {
   'Study, more columns than fit in one table': { study: withColumns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']), ui: on('study') },
   'Study, a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; }, ui: on('study') },
   'Study across base years': { study: withColumns(['NBM1', 'NBM2025']), ui: on('study') },
+  'Study across currencies': { study: withKronor(['NBM1', 'P1']), ui: on('study') },
 
   'Walkthrough, meet the economy': { ui: walkAt({ step: 0 }) },
   'Walkthrough, prediction': { ui: walkAt({ step: 1, prediction: 'down' }) },
@@ -252,7 +273,7 @@ describe('switching to Norwegian changes every label', () => {
   const same = new Set([
     'app.name', 'role.student', 'screen.scenario', 'table.scenario',
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
-    'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', // placeholders, digits and punctuation only
+    'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {
@@ -308,8 +329,8 @@ describe('text on screen comes from the language files', () => {
 
   // What may be on screen without coming from a language file: cell addresses,
   // the ids and file names of Paradigms, the name of the test's own Scenario,
-  // and the e of 4.78e-6.
-  const allowed = /⟦[^⟧]*⟧|\b[A-E]\d{1,2}\b|\bNBM(?:1|2|2025)(?:\.xls)?\b|\bP1\b|\bS9\b|\de[+-]?\d/g;
+  // the currency codes of the Paradigms, and the e of 4.78e-6.
+  const allowed = /⟦[^⟧]*⟧|\b[A-E]\d{1,2}\b|\bNBM(?:1|2|2025)(?:\.xls)?\b|\bP1\b|\bS9\b|\b(?:NOK|SEK)\b|\de[+-]?\d/g;
   const letters = (text) => (/\p{L}/u.test(text.replace(allowed, ' ')) ? text : null);
 
   const seen = new Set();
@@ -349,6 +370,10 @@ describe('text on screen comes from the language files', () => {
         withImported()(study);
         study.comparison.columns = ['P1'];
       },
+      'with the column that differences are counted from': (study) => {
+        withImported()(study);
+        study.comparison.columns.unshift('P1');
+      },
       'without Scenarios or columns': withImported(),
     };
     for (const [name, study] of Object.entries(variants)) {
@@ -360,6 +385,26 @@ describe('text on screen comes from the language files', () => {
         });
       }
     }
+  });
+
+  describe('the question about the currency of a file', () => {
+    for (const unknown of [false, true]) {
+      it(unknown ? 'for a file with a code the app does not know' : 'for a file that says nothing', () => {
+        askCurrency(contextFor(makeApp(), drafts), { unknown });
+        const dialog = globalThis.document.body.children.at(-1);
+        // The choices are ISO codes, which are not words of any language.
+        const select = elements(dialog).find((e) => e.tag === 'select');
+        const [placeholder, ...codes] = select.children;
+        assert.deepEqual(codes.map(textOf), CURRENCIES);
+        select.children = [placeholder];
+        check(dialog);
+      });
+    }
+
+    // What the dialog says when Import is pressed before anything is chosen. Nothing is pressed here.
+    it('and what it says when no currency has been chosen', () => {
+      check(h('p', {}, tx(contextFor(makeApp(), drafts), 'currency.required')));
+    });
   });
 
   it('and between them these pages show every text there is, but for a known few', () => {

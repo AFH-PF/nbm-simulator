@@ -4,20 +4,20 @@
 // inputs only, never results, and is plain JSON: `get()` returns a copy that
 // can be written to a file as it is, and `replace()` takes one back.
 //
-//   { version: 1,
-//     paradigms:  [{ id, nameKey | name, inputs, baseYear, year?, workbook? }],
+//   { version: 2,
+//     paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
 //     scenarios:  [{ id, paradigmId, nameKey | name, changes }],
 //     comparison: { columns: [id, ...] },      // Paradigm or Scenario ids
 //     study:      { nameKey | name, excluded: [id | 'comparison', ...] } }
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
-import { MAX_SCENARIOS } from './study-file.js';
+import { MAX_SCENARIOS, VERSION } from './study-file.js';
 
 /** The Study the app opens with: the examples from the NBM report and mock-up. */
 export function defaultStudy() {
   return structuredClone({
-    version: 1,
+    version: VERSION,
     paradigms: BUILTIN_PARADIGMS,
     scenarios: [
       { id: 's1', paradigmId: 'NBM1', nameKey: 'scenario.higherRate', changes: { A27: 0.0688 } },

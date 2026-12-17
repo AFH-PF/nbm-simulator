@@ -5,6 +5,7 @@ import { loadLanguages } from '../i18n/i18n.js';
 import { createPersistence } from '../study/persistence.js';
 import { createStore } from '../study/store.js';
 import { MAX_SCENARIOS } from '../study/study-file.js';
+import { askCurrency } from './ask-currency.js';
 import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
@@ -209,8 +210,12 @@ async function start() {
       el.value = '';
       if (!file) return;
       withFile('paradigm', async () => {
-        ui.paradigmId = await persistence.importParadigm(file);
-        ui.scenarioId = null;
+        const id = await persistence.importParadigm(file, (question) => askCurrency(context(), question));
+        if (id === null) {
+          document.querySelector('button[data-action="import"]')?.focus();
+          return;
+        }
+        Object.assign(ui, { paradigmId: id, scenarioId: null });
       });
     },
   };
