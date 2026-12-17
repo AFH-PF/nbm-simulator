@@ -72,9 +72,9 @@ describe('store', () => {
     const store = createStore();
     let calls = 0;
     const stop = store.subscribe(() => { calls += 1; });
-    store.setIncluded('s1', false);
+    store.setIncluded('comparison', false);
     stop();
-    store.setIncluded('s1', true);
+    store.setIncluded('comparison', true);
     assert.equal(calls, 1);
   });
 

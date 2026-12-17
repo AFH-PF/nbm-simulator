@@ -332,8 +332,10 @@ describe('amounts are shown in the currency of the Paradigm', () => {
     for (const role of ROLES) {
       it(`${what}: ${role}`, () => {
         const root = show({ ...ui, role });
-        assert.match(textOf(root), /SEK (bn|\/ work-year)/);
-        assert.doesNotMatch(textOf(root), /\bNOK\b/);
+        // Not the list of Working on, which has every Paradigm in its own money.
+        const main = textOf(elements(root).find((e) => e.tag === 'main'));
+        assert.match(main, /SEK (bn|\/ work-year)/);
+        assert.doesNotMatch(main, /\bNOK\b/);
       });
     }
   }

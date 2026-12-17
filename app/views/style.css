@@ -3,14 +3,27 @@
 :root { --bg: #f2f4f4; --surface: #fff; --ink: #14201f; --muted: #4c5c5b; --line: #dbe1e0; --control: #6d7d7c;
   --accent: #0b5c60; --on-accent: #fff; --focus: #b43c00; --bar: #0b5c60;
   --warn-bg: #fff2cc; --warn-ink: #593800; --warn-line: #8a5a00; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; }
+/* The text grows a little with the window, from 15 px to 18 px at the default size. A rem is the size the
+   person has chosen in the browser, so that is what the growth is added to; the window width alone would
+   ignore it. Zooming the page makes the window narrower in CSS pixels and the text larger, as it should. */
+html { font-size: clamp(.9375rem, .8rem + .25vw, 1.125rem); }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1rem; }
 .top { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.5rem; padding: .6rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .top h1 { font-size: 1rem; margin: 0; align-self: center; margin-right: auto; letter-spacing: .02em; }
 .seg label { border-radius: 4px; font-size: .84rem; min-height: 2.25rem; padding: .25rem .6rem; }
-.screens { display: flex; gap: .25rem; overflow-x: auto; padding: .5rem; }
-.screens label { position: relative; display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; padding: .4rem .7rem; border-radius: 6px; cursor: pointer; white-space: nowrap; border-left: 3px solid transparent; }
-.screens label:has(input:checked) { background: var(--surface); border-left-color: var(--accent); font-weight: 600; color: var(--accent); }
-.screens .num { font: .75rem ui-monospace, monospace; }
+/* The screens as tabs, with Working on beside them. The row slides sideways where it does not fit. */
+.bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .25rem 1.5rem; padding: .5rem 1rem 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabs { flex: 1 1 28rem; min-width: 0; overflow-x: auto; padding: 4px 4px 0; }
+.tabs ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; width: max-content; min-width: 100%; }
+.tab { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; padding: .4rem 1rem; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent; white-space: nowrap; cursor: pointer; }
+.tab:hover { background: var(--bg); }
+.tab:focus-visible { outline-offset: -3px; }
+.tab[aria-current="page"] { background: var(--bg); border-bottom-color: var(--accent); font-weight: 600; color: var(--accent); }
+.tab .num { font: .75rem ui-monospace, monospace; }
+.working { display: flex; align-items: center; gap: .5rem; flex: 0 1 38rem; min-width: min(100%, 18rem); padding-bottom: .4rem; }
+.working label { flex: none; font-size: .8rem; color: var(--muted); }
+.working select { flex: 1 1 auto; min-width: 0; min-height: 2.5rem; padding: .4rem .5rem; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); font: inherit; color: inherit; }
+.on { margin: 0 0 .75rem; font-weight: 600; }
 .screen { display: grid; gap: 1px; background: var(--line); }
 .work { background: var(--surface); padding: 1rem; min-width: 0; }
 .inspector { background: var(--bg); padding: 1rem; }
@@ -60,18 +73,15 @@ summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weigh
 .wells h4 { margin: 0 0 .4rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .wells ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
 .wells li { font-size: .75rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .55rem; }
-.chartbox { margin-top: 1.5rem; max-width: 42rem; }
+.chartbox { margin-top: 1.5rem; max-width: 64rem; }
 .sheet .n { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
 @media (min-width: 56rem) {
-  .shell { display: grid; grid-template-columns: 12rem minmax(0, 1fr); min-height: calc(100vh - 8rem); }
-  .screens { flex-direction: column; overflow: visible; padding: 1rem .5rem; position: sticky; top: 0; }
-  main { border-left: 1px solid var(--line); }
   .work { padding: 1.25rem 1.5rem; }
 }
 @media (min-width: 80rem) {
-  .screen { grid-template-columns: minmax(0, 1fr) 19rem; min-height: 100%; }
-  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); }
-  .split.study { grid-template-columns: 18rem minmax(0, 1fr); }
+  .screen { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); min-height: 100%; }
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .split.study { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
   .live { order: 0; }
   .wells { grid-template-columns: 2fr 1fr; }
 }
@@ -92,7 +102,7 @@ code { font-family: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Co
 .seg { display: flex; flex-wrap: wrap; gap: .25rem; }
 .seg legend { font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
 .seg label { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding: .35rem .75rem; border: 1px solid var(--control); cursor: pointer; background: var(--surface); }
-.seg input, .screens input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .seg label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .seg label:has(input:checked) .cell { color: inherit; }
 button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--control); background: var(--surface); cursor: pointer; }
@@ -154,6 +164,10 @@ thead th .bad-mark { margin-left: auto; }
 .items label { display: flex; gap: .75rem; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--line); cursor: pointer; }
 .items input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); flex: none; }
 .items b { display: block; font-size: .75rem; color: var(--muted); font-weight: 500; }
+/* Each Scenario stands under its Paradigm. */
+.items.tree ul { list-style: none; margin: 0; padding: 0 0 0 1.75rem; }
+.items.tree > li > label { font-weight: 600; }
+.items.tree ul label { font-weight: 400; }
 .sheet { background: #fff; color: #111; --ink: #111; --muted: #4d4d4d; --line: #ccc; border: 1px solid #999; box-shadow: 0 2px 12px rgb(0 0 0 / .12); padding: clamp(1rem, 5%, 2.75rem); max-width: 46rem; font-size: .82rem; }
 .sheet h3 { font-size: 1.35rem; margin: .25rem 0; }
 .sheet h4 { margin: 1.25rem 0 .35rem; }
@@ -202,7 +216,7 @@ thead th .bad-mark { margin-left: auto; }
 .sheet .full-sheet tr.changed .full-value { font-weight: 600; box-shadow: inset 2px 0 var(--accent); }
 .foot { font-size: .75rem; color: var(--muted); padding: 1.5rem 1rem 2rem; text-align: center; }
 @media (forced-colors: active) {
-  .seg label:has(input:checked), .screens label:has(input:checked) { outline: 2px solid; outline-offset: -4px; }
+  .seg label:has(input:checked), .tab[aria-current="page"] { outline: 2px solid; outline-offset: -4px; }
   .chart .bar, .sheet .bar-row .bar { fill: CanvasText; }
 }
 @media print {
@@ -237,9 +251,10 @@ thead th .bad-mark { margin-left: auto; }
 
 /* ---- what the app adds to the mock-up ---- */
 #main:focus { outline: none; }
+/* Prose keeps a line a person can read, however wide the window is. Tables and work areas do not. */
+.work p, .inspector p, .note, .draft { max-width: 70ch; }
 .unreviewed { text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .untranslated::after { content: attr(data-tag); margin-left: .35em; padding: 0 .25em; border: 1px solid currentcolor; border-radius: 3px; font-size: .65rem; font-style: normal; font-weight: 400; letter-spacing: .04em; vertical-align: .15em; }
-.picker { margin-bottom: 1rem; }
 .manage { margin: .75rem 0; }
 .field.name { max-width: 24rem; margin-top: 1rem; }
 .field.name .ctl input[type="text"] { text-align: left; font-family: inherit; }
@@ -326,4 +341,4 @@ tr.eqn-row details.eqn { position: sticky; left: .6rem; max-width: calc(100cqi -
 .eqn-at { color: var(--muted); }
 .eqn-of { margin: .6rem 0 0; font-size: .83rem; font-weight: 500; }
 .eqn-text { padding: 0 .6rem .3rem; }
-.eqn-list { max-width: 46rem; }
+.eqn-list { max-width: none; }

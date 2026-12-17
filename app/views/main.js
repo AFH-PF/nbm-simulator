@@ -11,11 +11,12 @@ import { h, morph } from './dom.js';
 import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
-import { available, page, pageTitle, switchLanguage } from './page.js';
+import { SCREENS, available, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { newsIn, resultStatus } from './result-status.js';
 import { deleteScenario } from './screens/scenario.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
+import { choose, selection } from './working-on.js';
 
 // Only the role and the language are remembered, on this device. Stored values
 // are untrusted and are used only if they are in the allowed list.
@@ -61,9 +62,7 @@ async function start() {
 
   function context() {
     const state = store.get();
-    const paradigm = state.paradigms.find((p) => p.id === ui.paradigmId) ?? state.paradigms[0];
-    const own = state.scenarios.filter((s) => s.paradigmId === paradigm.id);
-    const scenario = own.find((s) => s.id === ui.scenarioId) ?? own[0] ?? null;
+    const { paradigm, scenario } = selection(state, ui);
     return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
   }
 
@@ -117,7 +116,7 @@ async function start() {
       if (JSON.stringify(plan?.paradigm) !== JSON.stringify(asked.paradigm)) {
         ui.notice = { key: 'paradigm.deleteGone' };
         render();
-        document.getElementById(`paradigm-${context().paradigm.id}`)?.focus();
+        document.getElementById('working-on')?.focus();
         announce(ui.notice.key);
         return;
       }
@@ -140,7 +139,7 @@ async function start() {
         notice: saved ? null : { key: 'paradigm.deletedNotSaved', params: { name } } });
       ui.rejected.clear();
       render();
-      document.getElementById(`paradigm-${next.id}`)?.focus();
+      document.getElementById('working-on')?.focus();
       announce(saved ? 'paradigm.deleted' : 'paradigm.deletedNotSaved',
         { name, next: nameOf(context(), next) });
       return;
@@ -158,7 +157,6 @@ async function start() {
   }
 
   const onChange = {
-    screen: (el) => { ui.screen = el.value; ui.fileError = null; ui.notice = null; },
     role: (el) => {
       ui.role = el.value;
       if (!available(ui.screen, ui.role)) ui.screen = 'paradigm';
@@ -171,8 +169,10 @@ async function start() {
       switchLanguage(ui, from, i18n.locale);
       remember('language', language);
     },
-    paradigm: (el) => { ui.paradigmId = el.value; ui.scenarioId = null; ui.notice = null; },
-    scenario: (el) => { ui.scenarioId = el.value; },
+    working: (el) => {
+      const picked = choose(store.get(), el.value);
+      if (picked) Object.assign(ui, picked, { notice: null });
+    },
     instrument: (el) => { ui.instrument = el.value; },
     mode: (el) => { ui.mode = el.value; },
     'sweep-cell': (el) => { ui.sweep.cell = el.value; ui.sweep.texts = {}; },
@@ -243,6 +243,11 @@ async function start() {
   }
 
   const onClick = {
+    screen: (button) => {
+      const { screen } = button.dataset;
+      if (!Object.hasOwn(SCREENS, screen) || !available(screen, ui.role)) return;
+      Object.assign(ui, { screen, fileError: null, notice: null });
+    },
     'walk-lower': () => { ui.walk.text = loweredText(i18n.locale); },
     'walk-back': () => walkTo(() => { ui.walk.step = Math.max(0, ui.walk.step - 1); }),
     'walk-next': () => {
@@ -294,7 +299,7 @@ async function start() {
   document.addEventListener('click', (event) => {
     const button = event.target.closest?.('button[data-action]');
     if (!button || !Object.hasOwn(onClick, button.dataset.action)) return;
-    onClick[button.dataset.action]();
+    onClick[button.dataset.action](button);
     schedule();
   });
   // The skip link moves focus without touching the URL.

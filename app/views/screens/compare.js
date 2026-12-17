@@ -130,6 +130,7 @@ export function compareScreen(ctx) {
       h('div', {}, h('h4', {}, tx(ctx, 'compare.rows')),
         h('ul', {}, COMPARISON_ROWS.map((cell) => h('li', {}, fieldName(ctx, cell))))),
       h('div', {}, h('h4', {}, tx(ctx, 'compare.columns')),
+        h('p', { class: 'note' }, tx(ctx, 'compare.shared')),
         h('ul', {}, items.map((item) => h('li', { class: 'pick' }, h('label', {},
           h('input', { type: 'checkbox', id: `column-${item.id}`, value: item.id, 'data-action': 'column',
             checked: ctx.state.comparison.columns.includes(item.id) }),

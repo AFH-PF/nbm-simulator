@@ -4,7 +4,7 @@ import { FORMULAS } from '../equations-data.js';
 import { equation, equationRow } from '../equations.js';
 import { GROUPS } from '../fields.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, num, seg, tx, txMoney, unit, unitLabel, warnings,
+  cellRef, fieldName, fileError, header, inspector, label, num, tx, txMoney, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -36,12 +36,8 @@ function otherFormulas(ctx, values) {
 }
 
 export function paradigmScreen(ctx) {
-  const { paradigm, state } = ctx;
+  const { paradigm } = ctx;
   const run = evaluate(ctx.store.inputsOf(paradigm.id));
-  const picker = seg(ctx, {
-    legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
-    options: state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
-  });
   // Always rendered, empty for a Paradigm that cannot be deleted.
   const manage = h('div', { id: 'paradigm-manage' },
     ctx.store.removalOf(paradigm.id) !== null && h('div', { class: 'actions manage' },
@@ -55,7 +51,7 @@ export function paradigmScreen(ctx) {
 
   if (!run.ok) {
     return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
-      picker, manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm', { paradigm, run })];
+      manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm', { paradigm, run })];
   }
   const values = { ...run.inputs, ...run.results };
   const row = (cell, op, total) => h('div', { class: total ? 'total' : null },
@@ -66,7 +62,7 @@ export function paradigmScreen(ctx) {
 
   return [h('div', { class: 'work' },
     header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
-    picker, manage, importer,
+    manage, importer,
     warnings(ctx, warningsFor(run.inputs, run.results)),
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),

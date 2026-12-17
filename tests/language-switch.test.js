@@ -78,6 +78,11 @@ const cases = {
   'Scenario, unemployment unchanged': { study: withScenario({ A6: 4300000 }), ui: on('scenario', { scenarioId: 's9' }) },
   'Scenario, with something typed that is not a number': { ui: on('scenario'), rejected: ['in-s1-A27', 'abc'] },
   'Scenario, none yet': { ui: on('scenario', { paradigmId: 'NBM2' }) },
+  'Scenario, an imported Paradigm that has no year': {
+    study: (study) => { study.paradigms.push({ id: 'P1', name: 'P1', baseYear: 2000, currency: 'NOK', inputs: { ...BUILTIN_PARADIGMS[0].inputs } }); },
+    ui: on('scenario'),
+  },
+  'Scenario, none chosen': { ui: on('scenario', { scenarioId: null }) },
   'Scenario in another currency': { study: withKronor(), ui: on('scenario', { paradigmId: 'P1', scenarioId: 's9' }) },
   'Scenario, no room for another': { roles: ['insider'], study: withAllTheScenariosThereCanBe, ui: on('scenario') },
 
@@ -129,7 +134,7 @@ const cases = {
   'Study, not saved in the browser': { status: 'unavailable', ui: on('study') },
   'Study, unreadable in the browser': { status: 'unreadable', ui: on('study') },
   'Study without the Comparison': { study: (s) => { s.study.excluded = ['comparison']; }, ui: on('study') },
-  'Study with nothing included': { study: (s) => { s.study.excluded = [...s.comparison.columns]; }, ui: on('study') },
+  'Study with nothing included': { study: (s) => { s.comparison.columns = []; }, ui: on('study') },
   'Study, more columns than fit in one table': { study: withColumns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']), ui: on('study') },
   'Study, a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; }, ui: on('study') },
   'Study with the full sheet': { study: (s) => { s.study.fullSheet = true; }, ui: on('study') },
@@ -282,7 +287,7 @@ describe('switching to Norwegian changes every label', () => {
     'app.name', 'role.student', 'screen.scenario', 'table.scenario', 'title.scenario',
     'eqn.say.minus', // the word is the same
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
-    'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
+    'study.finding', 'study.warning', 'working.scenario', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {
@@ -337,9 +342,9 @@ describe('text on screen comes from the language files', () => {
   const languages = [{ id: 'en', label: '⟦en⟧' }, { id: 'no', label: '⟦no⟧' }];
 
   // What may be on screen without coming from a language file: cell addresses,
-  // the ids and file names of Paradigms, the name of the test's own Scenario,
+  // the ids and file names of Paradigms, the names of the test's own Scenarios,
   // the currency codes of the Paradigms, and the e of 4.78e-6.
-  const allowed = /⟦[^⟧]*⟧|\b[A-E]\d{1,2}\b|\bNBM(?:1|2|2025)(?:\.xls)?\b|\bP1\b|\bS9\b|\b(?:NOK|SEK)\b|\de[+-]?\d/g;
+  const allowed = /⟦[^⟧]*⟧|\b[A-E]\d{1,2}\b|\bNBM(?:1|2|2025)(?:\.xls)?\b|\bP1\b|\bS9\b|\bx\b|\b(?:NOK|SEK)\b|\de[+-]?\d/g;
   const letters = (text) => (/\p{L}/u.test(text.replace(allowed, ' ')) ? text : null);
   // An equation writes two of the cells as c and b, as the workbooks do, and
   // quotes formulas and labels from the workbooks as they are.
@@ -357,7 +362,7 @@ describe('text on screen comes from the language files', () => {
   };
   function check(root) {
     const texts = textNodes(root);
-    const labels = elements(root).flatMap((e) => ['aria-label', 'title', 'placeholder']
+    const labels = elements(root).flatMap((e) => ['aria-label', 'title', 'placeholder', 'label']
       .filter((name) => name in e.attrs).map((name) => e.attrs[name]));
     for (const text of [...texts.map((node) => node.text), ...labels]) note(text);
     assert.deepEqual(texts.filter((node) => !quoted(node)).map((node) => letters(withoutSymbols(node))).filter(Boolean),

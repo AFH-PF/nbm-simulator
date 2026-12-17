@@ -103,11 +103,11 @@ describe('deleting a Paradigm', () => {
     assert.deepEqual(store.get().comparison, before.comparison);
   });
 
-  it('drops report choices for what was deleted and keeps the others', () => {
-    const { store, high, low } = setup();
-    for (const id of ['P1', high, low, 's2', 'comparison']) store.setIncluded(id, false);
+  it('keeps the choice about the Comparison table in the report', () => {
+    const { store } = setup();
+    store.setIncluded('comparison', false);
     store.removeParadigm(store.removalOf('P1'));
-    assert.deepEqual(store.get().study.excluded, ['s2', 'comparison']);
+    assert.deepEqual(store.get().study.excluded, ['comparison']);
   });
 
   it('leaves a valid Study', () => {

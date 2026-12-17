@@ -22,8 +22,9 @@ const combinations = ROLES.flatMap((role) => Object.entries(languages).map(([lan
 /** The example Study, with these Scenarios of NBM1 instead of its own. */
 const withScenarios = (list, { excluded = [], columns } = {}) => (study) => {
   study.scenarios = list.map(([name, changes], i) => ({ id: `s${i + 1}`, paradigmId: 'NBM1', name, changes }));
-  study.comparison.columns = columns ?? ['NBM1', ...study.scenarios.map((s) => s.id)];
-  study.study.excluded = excluded;
+  // What is in the report is what is in the Comparison, so a Paradigm or Scenario that is left out is not a column.
+  study.comparison.columns = (columns ?? ['NBM1', ...study.scenarios.map((s) => s.id)]).filter((id) => !excluded.includes(id));
+  study.study.excluded = excluded.filter((id) => id === 'comparison');
 };
 const scenarios = (n) => Array.from({ length: n }, (_, i) => [`Scenario ${i + 1}`, { A28: 0.08 + i / 1000 }]);
 
@@ -136,8 +137,7 @@ describe('the report holds what is ticked, and nothing else', () => {
 
   it('only the workbooks that something ticked is built on', () => {
     const study = (s) => {
-      s.comparison.columns = ['NBM1', 'NBM2025'];
-      s.study.excluded = ['NBM2025'];
+      s.comparison.columns = ['NBM1'];
     };
     const source = textOf(withClass(sheetOf({ study }), 'src')[0]);
     assert.match(source, /NBM1\.xls/);
@@ -147,7 +147,7 @@ describe('the report holds what is ticked, and nothing else', () => {
   it('none of the Study screen around it', () => {
     const page = screen('study');
     const inside = new Set(elements(withClass(page, 'sheet')[0]));
-    for (const name of ['items', 'actions', 'inspector', 'screens', 'top']) {
+    for (const name of ['items', 'actions', 'inspector', 'tabs', 'top']) {
       const found = withClass(page, name);
       assert.ok(found.length > 0, name);
       assert.ok(found.every((element) => !inside.has(element)), name);

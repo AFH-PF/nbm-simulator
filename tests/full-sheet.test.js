@@ -43,8 +43,9 @@ const as = (cell) => REPEATS[cell] ?? cell;
  */
 const withScenarios = (list, { excluded = [], columns } = {}) => (study) => {
   study.scenarios = list.map(([name, changes], i) => ({ id: `s${i + 1}`, paradigmId: 'NBM1', name, changes }));
-  study.comparison.columns = columns ?? ['NBM1', ...study.scenarios.map((s) => s.id)];
-  study.study = { nameKey: 'study.default', excluded, fullSheet: true };
+  // What is in the report is what is in the Comparison, so a Paradigm or Scenario that is left out is not a column.
+  study.comparison.columns = (columns ?? ['NBM1', ...study.scenarios.map((s) => s.id)]).filter((id) => !excluded.includes(id));
+  study.study = { nameKey: 'study.default', excluded: excluded.filter((id) => id === 'comparison'), fullSheet: true };
 };
 const measure = [['Measure', { A27: 0.0688, A18: 155338000000 }]];
 
@@ -78,7 +79,7 @@ describe('full sheet: whether it is printed', () => {
 
   it('the list to tick in has it, by name, and shows that it is ticked', () => {
     for (const [i18n, name] of [[languages.en, 'Full sheet'], [languages.no, 'Hele arket']]) {
-      const list = withClass(studyScreen({ study: withScenarios(measure), i18n }), 'items')[0];
+      const list = withClass(studyScreen({ study: withScenarios(measure), i18n }), 'items').at(-1);
       const item = withTag(list, 'li').at(-1);
       assert.equal(textOf(item), name);
       assert.ok('checked' in withTag(item, 'input')[0].attrs);

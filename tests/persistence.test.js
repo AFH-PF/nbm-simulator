@@ -49,7 +49,7 @@ async function workedOn() {
   app.store.setChange(noResult, 'A29', 1.4);
   app.store.renameScenario('s1', 'Renamed');
   app.store.setComparisonColumn(scenario, true);
-  app.store.setIncluded('s2', false);
+  app.store.setComparisonColumn('s2', false);
   app.store.setIncluded('comparison', false);
   return app;
 }

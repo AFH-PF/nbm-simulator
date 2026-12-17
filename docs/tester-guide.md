@@ -1,6 +1,6 @@
 # Tester guide
 
-Criterion 4 of version 1 says that in each role, a test user completes that role's own task. No script can tick that box. This guide is for doing it: five sheets, about one page each. Sheet 1 is the same for everybody, and sheets 2 to 5 are one per role. PF tests all four roles.
+Criterion 4 of version 1 says that in each role, a test user completes that role's own task. No script can tick that box. This guide is for doing it: five sheets, about one page each, and a sixth about the layout. Sheet 1 is the same for everybody, and sheets 2 to 5 are one per role. PF tests all four roles. Sheet 6 is for everybody too, and has no numbers.
 
 The exercises are the ones in the [user guide](user-guide.md#exercises), and the expected numbers are from the [NBM report](../sources/NBM_Economic_Report.pdf), pp. 5–7 and 15. A test keeps the two documents and the app in step (`tests/exercises.test.js`).
 
@@ -217,6 +217,30 @@ So, according to the model, the billion gives about 7,000 work-years when nobody
 
 - [ ] I got to the end without help
 - [ ] Every number was as in the table
+
+Browser and date: ____________
+
+Where I stopped or hesitated: ____________
+
+Anything wrong, unclear or missing: ____________
+
+---
+
+## Sheet 6. For everybody: the layout
+
+No numbers in this one. It is about finding your way and about the size of things. Use any role. Do it in Chrome and in Firefox, if you can.
+
+1. **The tabs.** Along the top, under **View as** and **Language**, are the six screens as tabs, numbered 1 to 6: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison** and **Study**. Choose **Student** under **View as**: a seventh, **Walkthrough**, comes after them. Go back to any role.
+2. **Keyboard.** Click in the empty part of the page and press Tab until you are in the row of tabs. Is there a clear frame around the tab you are on? Press Enter or Space on another one. Does the screen change, and is the new tab marked as the one you are on? With a screen reader, does it say that it is the current page?
+3. **Narrow window.** Make the window about 400 pixels wide, or zoom to 300 %. Does the row of tabs slide sideways, so that you can reach every tab? Does **Working on** move below it, and not out of sight?
+4. **Working on.** Open **Paradigm**. Beside the tabs, **Working on** has two groups, **Workbooks** and, once you have imported a Paradigm, **Imported**. Each Paradigm says the economy, the year, the price base year and the currency, for example **Norway · 1990 · 1985 prices · NOK**. The Scenarios stand under it, a little to the right. Choose **Norway · 2025 · 2025 prices · NOK**. Open **Scenario**. Is it the same one there, and does the screen say that no Scenario is chosen? Choose one of the Scenarios under **Norway · 1990 · 1985 prices · NOK** and open **Goal seek** and **Sweep**. Do both say its name above the title, without you choosing again? **Comparison** and **Study** have no **Working on**.
+5. **One selection.** Open **Comparison** and look under **Columns**. Open **Study** and look under **Include in report**. Each has a line that says that it is one selection. Untick a Scenario on **Comparison**. Is it unticked on **Study** too? Tick a Paradigm on **Study**. Is it a column on **Comparison**? On **Study**, does each Scenario stand under its own Paradigm, also those that are not ticked?
+6. **Width.** Open **Comparison** with all four columns ticked, in a window as wide as your screen. Do the table and the chart use the width, and does the explanation stand beside them? Are the sentences of the explanation still short enough to read without losing your place?
+7. **Size.** Zoom the browser to 200 %. Is any text cut off, hidden behind something else or too small to read? Does the page scroll sideways anywhere other than in a table or in the row of tabs?
+
+- [ ] I got to the end without help
+- [ ] The tabs were reachable and marked with the keyboard
+- [ ] Nothing was lost at 200 % or in a narrow window
 
 Browser and date: ____________
 

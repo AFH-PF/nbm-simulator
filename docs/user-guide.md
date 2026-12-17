@@ -85,7 +85,8 @@ Three Paradigms come with the app. Each holds the numbers from one of Østmoe's 
 The app opens with a Study that already has three Scenarios on Norway 1990, so you can start analysing straight away.
 
 ## Find your way around
-- The six screens are on the left: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison** and **Study**. On a phone they are in a row across the top, which you can slide sideways.
+- The six screens are tabs in a row along the top, numbered 1 to 6: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison** and **Study**. The one you are on is marked. Move between them with the Tab key and press Enter or Space. In a narrow window the row slides sideways.
+- **Working on**, beside the tabs, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
 - **View as**, at the top, is where you say who you are today: **Insider**, **Academic**, **Student** or **Public**. No role is above another. A role is not an account and locks nothing. It changes how many digits you see and how the numbers are explained to you, but it never changes a result. The numbers are the same for the top and for the grassroots.
 - **Language**, also at the top, switches between **EN** and **NO**. That does not change a single result either.
 - Beside each screen we explain what you are looking at. If the window is narrow, the explanation is below the screen.
@@ -109,7 +110,7 @@ Enough reading. Now analyse for yourself! Each task starts with a simple questio
 The question is simple: if the public sector had invested 50 billion kroner more in 2025, what would the People have got out of it, according to the model? Here is how you find out.
 
 1. Under **View as**, choose **Public**.
-2. Open **Paradigm**. Under **Open Paradigm**, choose **Norway 2025**. This is the economy as it is, before you have done anything: unemployment is 4.5 %.
+2. Open **Paradigm**. Under **Working on**, choose **Norway · 2025 · 2025 prices · NOK**. This is the economy as it is, before you have done anything: unemployment is 4.5 %.
 3. Now for the measure. Open **Scenario** and press **New Scenario**.
 4. In **Scenario name**, replace the name with `More public investment` and press Enter.
 5. In **Public gross fixed investment**, replace 305 with `355` and press Enter. The unit is **NOK bn**, billions of kroner, so you have just invested 50 billion more, on the People's behalf.
@@ -138,7 +139,7 @@ The question is simple: if stronger competition cuts the slice of the cake that 
 5. **What stayed the same?** One of the three results did not move at all. Which one? If you pick another, the app shows you how much that one moved, and you can try again. Press **Next**.
 6. **Where did the jobs come from?** Read the explanation. It has your own numbers in it. Press **Next**.
 7. **What this does not tell you**. Read it, open **What the sources say**, and press **Finish**.
-8. Now do it again, without us holding your hand. Press **Open the Scenario screen**. Check that **Norway 1990, 1985 prices** is chosen under **Open Paradigm**, and press **New Scenario**.
+8. Now do it again, without us holding your hand. Press **Open the Scenario screen**. Check that **Norway · 1990 · 1985 prices · NOK** is chosen under **Working on**, and press **New Scenario**.
 9. In **Scenario name**, replace the name with `My competition test` and press Enter. In **Aggregate profit margin**, replace 8.74576 with `7.74576` and press Enter.
 10. Compare your **Results** with the walkthrough. You should have:
 
@@ -158,7 +159,7 @@ From 2025 to 2026 the return on capital falls and employment rises. So was it th
 1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, and under every result there is an **Equation** you can open, so you can check us against the workbooks and against the report.
 2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against, unless you choose another under **Count differences from**.
 3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 16 inputs, so this table cannot tell you what the rate did by itself.
-4. So change only the rate. Open **Scenario**, choose **Norway 2025** under **Open Paradigm**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
+4. So change only the rate. Open **Scenario**, choose **Norway · 2025 · 2025 prices · NOK** under **Working on**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
 5. In **Nominal annual return on capital**, replace 4.29 with `4.23` and press Enter. The other 18 inputs stay at their 2025 values, so what you see now is the model's response to the rate, and to nothing else:
 
    | | Norway 2025 | Your Scenario | Change |
@@ -168,7 +169,7 @@ From 2025 to 2026 the return on capital falls and employment rises. So was it th
 
    There is your answer: the rate alone gives 12,117 work-years. For the rest, you have to look at the other inputs that changed.
 6. What does Østmoe say about it? In the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
-7. And how steep is it? Open **Sweep**. It starts from the Scenario you just made. Under **Vary**, choose **Nominal annual return on capital (A27)**. Under **Values from**, choose **A list**. Replace the values with `3.5; 4; 4.23; 4.29; 4.5; 5` and press Enter.
+7. And how steep is it? Open **Sweep**. It starts from the Scenario you just made, which is the one chosen under **Working on**. Under **Vary**, choose **Nominal annual return on capital (A27)**. Under **Values from**, choose **A list**. Replace the values with `3.5; 4; 4.23; 4.29; 4.5; 5` and press Enter.
 8. Read the table. It has six results for each value. Here are the first two:
 
    | Return on capital (A27) | Unemployment rate (C46) | Employment (C44) |
@@ -356,7 +357,7 @@ So, according to the model, the billion gives about 7,000 work-years when nobody
 ## The screens
 
 ### 1. Paradigm
-This is the economy as it is, before anybody has taken any measures. Choose which one under **Open Paradigm**. From the top, you see:
+This is the economy as it is, before anybody has taken any measures. Choose which one under **Working on**. From the top, you see:
 
 - Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Price level of the net product**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
 - **Balance checks**: three sums that show you how it all hangs together. The first adds consumption, net investment and exports, less imports, up to the nominal net product. The second adds production and unused capacity up to production capacity. The third is how much more direct demand it would take to give everybody in the labour force a job.
@@ -401,8 +402,8 @@ NB! Deleting cannot be undone. Study files you saved earlier still contain the P
 ### 2. Scenario
 This is where you take your measures, and see what comes of them. Here is how:
 
-1. First, choose the economy you want to start from, under **Open Paradigm**. Its Scenarios are listed below.
-2. Then, choose a Scenario, or press **New Scenario**. A new Scenario starts with no changes. To rename it, edit **Scenario name** and press Enter.
+1. First, choose the economy you want to start from, under **Working on**. Its Scenarios stand under it in the same list.
+2. Then choose one of them, also under **Working on**, or press **New Scenario**. If you have chosen only the Paradigm, the screen says that no Scenario is chosen. A new Scenario starts with no changes. To rename it, edit **Scenario name** and press Enter.
 3. Type a new value in any input and press Enter. The **Results** answer at once: the Paradigm's value, the Scenario's value and the change between them.
 4. An input you have changed is marked, with the Paradigm's value under it, for example **Changed. In NBM2025:** 305. Changed your mind? Type that value back.
 
@@ -453,7 +454,7 @@ The rest are in the **Field list** on the Paradigm screen, and in the [model spe
 ### 3. Goal seek
 Usually you take a measure and see what it gives. Goal seek turns the question around. You start by saying how low unemployment should be, and then you ask the model: what will it take?
 
-1. First, check where it starts from. Above the title it says, for example, **Goal seek · from Higher rate**. That is the Scenario selected on the Scenario screen. If the Paradigm has no Scenarios, it is the Paradigm.
+1. First, check where it starts from. Above the title it says, for example, **Goal seek · from Higher rate**. That is what you have chosen under **Working on**: a Scenario, or the Paradigm if you have chosen only that.
 2. Under **To**, type the unemployment rate you want, in per cent, and press Enter.
 3. Under **By changing**, choose the input that may change: **Private gross fixed investment**, **Fixed imports** or **Annual labour cost**. All other inputs stay as they are.
 4. Finally, read the answer:
@@ -464,14 +465,14 @@ Usually you take a measure and see what it gives. Goal seek turns the question a
 
 Goal seek never changes your Study. Like the answer? Type it into the Scenario.
 
-To start from a Paradigm's own numbers when it already has Scenarios, press **New Scenario** on the Scenario screen and change nothing in it.
+To start from a Paradigm's own numbers, choose the Paradigm itself under **Working on**.
 
 NB! Algebra will happily give you an answer that is impossible in real life, such as imports below zero. The app shows you such an answer, with a [warning](#warnings).
 
 ### 4. Sweep
 One answer is good. A whole row of answers is better. A sweep gives one input several values in turn and shows you the results for each, so you can see how much of a measure it takes.
 
-1. First, check where it starts from. It is the same Scenario as for goal seek, and it is named above the title. All inputs except the one you vary stay as they are there.
+1. First, check where it starts from. It is the same as for goal seek, and it is named above the title. All inputs except the one you vary stay as they are there.
 2. Under **Vary**, choose the input. Any of the 19 will do.
 3. Under **Values from**, choose how to give the values:
    - **A range**: fill in **From**, **To** and **Number of values**. The fields start at 20 % below and 20 % above the value the input has now, with five values.
@@ -503,7 +504,7 @@ But there is no currency in unemployment or employment, so for those you still g
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
 
 #### Choose what goes into the report
-**Include in report** lists the Paradigms and Scenarios that are ticked on the Comparison screen, the Comparison itself, and **Full sheet**. Is one you want missing? Tick it on the Comparison screen first.
+**Include in report** lists every Paradigm, with its Scenarios under it, and then the Comparison itself and **Full sheet**. What you tick among the Paradigms and Scenarios is the same selection as **Columns** on the Comparison screen: tick one here and it is a column there, and the other way round.
 
 **Print preview** shows you the report as it will be printed:
 
