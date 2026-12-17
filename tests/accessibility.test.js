@@ -205,3 +205,34 @@ describe('WCAG 4.1.3: new results are announced', () => {
     });
   }
 });
+
+describe('WCAG 3.3.1: a goal seek target that cannot be read is marked invalid', () => {
+  const target = (ui) => {
+    const all = elements(render(makeApp({ ui: { screen: 'goal', ...ui } }), languages.en));
+    const input = all.find((e) => e.attrs.id === 'goal-target');
+    const described = input.attrs['aria-describedby'].split(' ').map((id) => textOf(all.find((e) => e.attrs.id === id)));
+    return { invalid: input.attrs['aria-invalid'], described, alerts: all.filter((e) => e.attrs.role === 'alert').map(textOf) };
+  };
+
+  for (const targetText of ['abc', '', '1,5,0']) {
+    it(`“${targetText}” is invalid, and the field is described by what is wrong`, () => {
+      assert.deepEqual(target({ targetText }), {
+        invalid: 'true', described: ['%', en['input.invalid']], alerts: [en['input.invalid']],
+      });
+    });
+  }
+
+  it('a number is not', () => {
+    assert.deepEqual(target({ targetText: '1.5' }), { invalid: undefined, described: ['%'], alerts: [] });
+  });
+
+  it('nor is a number that this instrument cannot reach', () => {
+    const app = makeApp({
+      study: (study) => { study.scenarios[0].changes.A28 = 1; },
+      ui: { screen: 'goal' },
+    });
+    const all = elements(render(app, languages.en));
+    assert.ok(all.some((e) => e.attrs.role === 'alert'), 'goal seek has no answer here');
+    assert.equal(all.find((e) => e.attrs.id === 'goal-target').attrs['aria-invalid'], undefined);
+  });
+});

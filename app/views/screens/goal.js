@@ -34,10 +34,13 @@ export function goalScreen(ctx) {
   const outcome = solve(ctx.store.inputsOf(item.id), parseTyped(targetText, 'percent', ctx.i18n.locale), instrument);
   const name = (cell) => [fieldName(ctx, cell), cellRef(ctx, cell)];
   const amount = (cell, value) => [num(ctx, cell, value), ' ', unit(ctx, cell, paradigm)];
+  // Only a target that cannot be read is wrong in itself. Every other error is
+  // about what the model can do with it.
+  const invalid = outcome.error === 'input.invalid';
 
   let result;
   if (outcome.error) {
-    result = h('p', { class: 'field-error', role: 'alert' }, tx(ctx, outcome.error));
+    result = h('p', { class: 'field-error', id: invalid && 'goal-target-error', role: 'alert' }, tx(ctx, outcome.error));
   } else {
     const { solution } = outcome;
     const { to, from, change } = solution.instrument;
@@ -72,7 +75,9 @@ export function goalScreen(ctx) {
         h('label', { class: 'fk', for: 'goal-target' }, tx(ctx, 'goal.to')),
         h('span', { class: 'ctl' },
           h('input', { id: 'goal-target', type: 'text', inputmode: 'decimal', autocomplete: 'off',
-            value: targetText, 'data-action': 'goal-target', 'aria-describedby': 'goal-target-unit' }),
+            value: targetText, 'data-action': 'goal-target',
+            'aria-invalid': invalid && 'true',
+            'aria-describedby': invalid ? 'goal-target-unit goal-target-error' : 'goal-target-unit' }),
           h('span', { class: 'unit', id: 'goal-target-unit' }, unitLabel(ctx, TARGET, paradigm)))),
       seg(ctx, {
         legend: tx(ctx, 'goal.by'), name: 'instrument', value: instrument, className: 'inst',
