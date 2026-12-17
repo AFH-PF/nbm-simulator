@@ -533,7 +533,7 @@ describe('a Comparison with more than one currency', () => {
   describe('the inputs that changed', () => {
     const listed = (study, ui = {}) => {
       const root = render(makeApp({ study, ui: { screen: 'compare', role: 'insider', ...ui } }), english);
-      const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['compare.inputs']));
+      const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['compare.inputs'].replace(' {name}', '')));
       return withClass(row.children.at(-1), 'chg')
         .map((e) => textOf(elements(e).find((child) => hasClass(child, 'cell'))));
     };

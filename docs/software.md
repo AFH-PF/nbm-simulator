@@ -82,6 +82,8 @@ What each test file is there to catch:
 | `glossary.test.js` | A Norwegian term and its entry in the glossary disagree. |
 | `app-rules.test.js` | A module imports what it may not, or uses `innerHTML` or `eval`. |
 | `user-guide.test.js` | The user guide names a button, message or number that the app no longer has. |
+| `comparison-order.test.js` | The columns of the Comparison or the Study are in another order than a Paradigm before its Scenarios, or differences and changed inputs are counted from another column than the one chosen. |
+| `change-digits.test.js` | A column that shows a change writes 0 for a change that is not zero. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
 | `equations.test.js` | A formula in the model specification has no equation in the Academic role, the generated equations are out of date, or an equation does not give the number in the workbooks. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |
@@ -220,7 +222,7 @@ A Scenario holds only the inputs it changes. `nameKey` is a key in the language 
 | `renameScenario(id, name)` | Renames a Scenario. A name is trimmed, not empty and at most 200 characters. |
 | `removeScenario(id)` | Deletes a Scenario, and takes it out of the Comparison. |
 | `setChange(id, cell, value)` | Sets one input of a Scenario, in the engine's units. `null` goes back to the Paradigm's value. |
-| `setComparisonColumn(id, included)` | Ticks or unticks a column. A column that is ticked goes last. |
+| `setComparisonColumn(id, included)` | Ticks or unticks a column. A column that is ticked goes last in the store. The screens show a Paradigm before its Scenarios, see `orderColumns` in `app/views/screens/compare.js`. |
 | `setIncluded(id, included)` | Ticks or unticks something in the printed report. The id `'comparison'` is the table and the figure. |
 | `setFullSheet(on)` | Ticks or unticks the full sheets in the printed report. |
 | `addParadigm(paradigm)` | Adds a Paradigm. Does not validate it. |
@@ -364,6 +366,8 @@ node tests/helpers/equations.js
 `tests/equations.test.js` fails until you have. It also reads the MathML back from the page, calculates it and compares with the workbooks, so a misplaced bracket or a mistyped report equation fails too.
 
 `app/views/equations.js` draws an equation in MathML and says the same tree in words. The MathML has `aria-hidden`, and the words are what a screen reader gets. A table that gains equation rows has rows of class `eqn-row` between its rows of numbers.
+
+Opening or closing an equation is said through the live region of `main.js`: `toggleMessage` gives “Equation for Employment expanded” or “collapsed”, and nothing of the equation, which is not read twice. It is there because Orca in Chrome did not say that a `<summary>` had been expanded. A browser that does say it may say it twice. Listen with Orca in Chrome and in Firefox after a change here.
 
 ## The printed report
 The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.

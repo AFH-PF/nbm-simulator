@@ -108,10 +108,23 @@ function short(ctx, formula) {
   return tx(ctx, 'eqn.short.report', { page: String(formula.report[0].page) });
 }
 
+/**
+ * What to say when an equation is opened or closed: which one, and which way.
+ * Not the equation, which is read when someone goes to it. Chrome does not
+ * tell Orca that a <summary> was expanded, so the page says it itself.
+ * @param details the <details> of `equation`, or any element with its `data-cell` and `open`
+ * @returns {string|null} null for anything that is not the details of an equation
+ */
+export function toggleMessage(ctx, details) {
+  const cell = details?.dataset?.cell;
+  if (typeof cell !== 'string' || !Object.hasOwn(BY_CELL, cell)) return null;
+  return ctx.i18n.t(details.open ? 'eqn.opened' : 'eqn.closed', { name: nameOf(ctx, cell) });
+}
+
 /** The equation and the workbook formula of one cell, closed until it is asked for. */
 export function equation(ctx, cell) {
   const formula = BY_CELL[cell];
-  return h('details', { class: 'eqn', id: `eqn-${cell}` },
+  return h('details', { class: 'eqn', id: `eqn-${cell}`, 'data-cell': cell },
     h('summary', {}, tx(ctx, 'eqn.summary'),
       h('span', { class: 'vh' }, ' ', ctx.i18n.t('eqn.summaryFor', { name: nameOf(ctx, cell) })),
       ' ', h('span', { class: 'eqn-src' }, short(ctx, formula))),

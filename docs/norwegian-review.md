@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 467 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 471 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -64,6 +64,8 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `eqn.formula` | The workbook’s own formula | Arbeidsbokens egen formel |
 | `eqn.cells` | Its cells, under the workbook’s own labels | Cellene i den, under arbeidsbokens egne ledetekster |
 | `eqn.text` | This formula returns text, so there is no equation to show. | Denne formelen gir tekst, så det er ingen ligning å vise. |
+| `eqn.opened` | Equation for {name} expanded | Ligning til {name} er åpnet |
+| `eqn.closed` | Equation for {name} collapsed | Ligning til {name} er lukket |
 | `eqn.box` | Equation for {name} | Ligning for {name} |
 | `eqn.group` | Identity rows and text cells | Identitetsrader og tekstceller |
 | `eqn.list` | Equations for these results | Ligninger for disse resultatene |
@@ -166,7 +168,8 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `compare.difference` | Difference from {name} | Differanse fra {name} |
 | `compare.paradigm` | Paradigm | Paradigme |
 | `compare.scenario` | Scenario on {paradigm} | Scenario for {paradigm} |
-| `compare.inputs` | Inputs that changed | Inndata som er endret |
+| `compare.inputs` | Inputs that differ from {name} | Inndata som skiller seg fra {name} |
+| `compare.base` | Count differences from | Tell differanser fra |
 | `compare.table` | Comparison table | Sammenligningstabell |
 | `compare.empty` | Choose at least one Paradigm or Scenario under Columns. | Velg minst ett paradigme eller scenario under Kolonner. |
 | `compare.currencies` | These columns are not all in the same currency, and nothing is converted. Amounts and price levels in different currencies cannot be subtracted, so you see a dash instead of a difference. Unemployment and employment you can compare as they are. | Disse kolonnene er ikke i samme valuta, og ingenting regnes om. Beløp og prisnivåer i ulike valutaer kan ikke trekkes fra hverandre, så du ser en strek i stedet for en differanse. Arbeidsledighet og sysselsetting kan du sammenligne som de er. |
@@ -254,7 +257,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `paradigm.delete.noScenarios` | No Scenarios use this Paradigm. | Ingen scenarier bruker dette paradigmet. |
 | `paradigm.delete.columns` | Only these columns will be removed from the Comparison: | Bare disse kolonnene fjernes fra sammenligningen: |
 | `paradigm.delete.columnsKeep` | The other columns stay in the Comparison, in the same order. | De andre kolonnene blir stående i sammenligningen, i samme rekkefølge. |
-| `paradigm.delete.columnsFirst` | Your differences are counted from the first column, which is one of these. After this, they will be counted from “{name}”. | Differansene dine regnes fra den første kolonnen, som er en av disse. Etter dette regnes de fra «{name}». |
+| `paradigm.delete.columnsFirst` | Your differences are counted from the base column, which is one of these. After this, they will be counted from “{name}”. | Differansene dine regnes fra basiskolonnen, som er en av disse. Etter dette regnes de fra «{name}». |
 | `paradigm.delete.columnsEmpty` | The Comparison will have no columns left. | Sammenligningen får ingen kolonner igjen. |
 | `paradigm.delete.noColumns` | This Paradigm has no columns in the Comparison. | Dette paradigmet har ingen kolonner i sammenligningen. |
 | `paradigm.delete.final` | This cannot be undone. Study files you have already saved are not changed. | Dette kan ikke angres. Studiefiler du allerede har lagret, endres ikke. |
@@ -365,11 +368,11 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `xp.sweep.public.title` | How much does it matter? | Hvor mye betyr det? |
 | `xp.sweep.public.own` | This asks the same “what if” several times, with a different number each time, so you can see how much that number matters. | Her stilles det samme «hva om»-spørsmålet flere ganger, med et nytt tall hver gang, så du kan se hvor mye det tallet betyr. |
 | `xp.compare.insider.title` | Columns | Kolonner |
-| `xp.compare.insider.own` | Differences are calculated from unrounded values, against the first column. | Differansene regnes ut fra uavrundede verdier, i forhold til den første kolonnen. |
+| `xp.compare.insider.own` | Differences are calculated from unrounded values, against the base column, which is the first one until you choose another. | Differansene regnes ut fra uavrundede verdier, i forhold til basiskolonnen, som er den første til du velger en annen. |
 | `xp.compare.academic.title` | Reading the table | Slik leser du tabellen |
 | `xp.compare.academic.own` | Two columns that share a change differ only by their other changes. Real amounts from Paradigms with different price base years cannot be compared directly. | To kolonner som har en endring felles, skiller seg bare ved de andre endringene. Beløp i faste priser fra paradigmer med ulike basisår kan ikke sammenlignes direkte. |
 | `xp.compare.student.title` | Side by side | Side om side |
-| `xp.compare.student.own` | Find one row that is the same in two columns and one that is not. Then look at the last row to see which inputs changed. | Finn én rad som er lik i to kolonner og én som ikke er det. Se så på den siste raden for å se hvilke inndata som er endret. |
+| `xp.compare.student.own` | Find one row that is the same in two columns and one that is not. Then look at the last row to see which inputs differ. | Finn én rad som er lik i to kolonner og én som ikke er det. Se så på den siste raden for å se hvilke inndata som er forskjellige. |
 | `xp.compare.public.title` | Before you quote this | Før du siterer dette |
 | `xp.compare.public.own` | Quote a number together with the economy and the year it is for, and say that it comes from a model calculation. | Siter et tall sammen med økonomien og året det gjelder, og si at det kommer fra en modellberegning. |
 | `xp.study.insider.title` | File | Fil |
@@ -477,6 +480,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.table.more` | One billion more | Én milliard mer |
 | `guide.ex.table.tax` | With the tax | Med skatten |
 | `guide.ex.table.change` | Change in employment | Endring i sysselsettingen |
+| `guide.ex.table.changeProduct` | Change in nominal net product | Endring i nettoprodukt (verdi) |
 | `guide.made.title` | How this was made | Slik ble dette laget |
 | `guide.made.built` | PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
 | `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |

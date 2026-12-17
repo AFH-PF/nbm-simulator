@@ -186,6 +186,10 @@ for (const lang of ['en', 'no']) {
         const change = under(exercises, 3, text(lang, 'guide.ex.public.title')).split('\n')
           .find((line) => line.startsWith(`| ${text(lang, 'guide.ex.table.change')} |`));
         assert.equal(spaces(change.split('|')[column + 1]), shown(root, 'C44')[2]);
+        // The change that rounds to nothing in Public is not written as 0.
+        const product = under(exercises, 3, text(lang, 'guide.ex.public.title')).split('\n')
+          .find((line) => line.startsWith(`| ${text(lang, 'guide.ex.table.changeProduct')} |`));
+        assert.equal(spaces(product.split('|')[column + 1]), shown(root, 'C50')[2]);
       });
     }
   });

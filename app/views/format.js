@@ -55,14 +55,20 @@ function magnitude(x, kind, role, locale) {
 /**
  * The value of a cell as text, without its unit.
  * @param {number|null} value in model units
- * @param {{signed?: boolean}} options `signed` is for differences
+ * @param {{signed?: boolean}} options `signed` is for differences. A difference that is not
+ *   zero but would round to zero in the role's digits has more digits instead.
  */
 export function formatCell(cell, value, role, locale, { signed = false } = {}) {
   if (value === null || !Number.isFinite(value)) return null;
   const kind = KIND[cell];
   const x = toDisplayUnit(value, kind);
-  const text = magnitude(Math.abs(x), kind, role, locale);
-  if (!/[1-9]/.test(text)) return signed ? '0' : text;
+  let text = magnitude(Math.abs(x), kind, role, locale);
+  if (!/[1-9]/.test(text)) {
+    if (!signed || x === 0) return signed ? '0' : text;
+    // A change that is not zero is never written as 0. The role's digits hide
+    // it, so it is written with two significant digits instead.
+    text = localise(inDigits(Number(Math.abs(x).toPrecision(2))), locale, true);
+  }
   if (x < 0) return MINUS + text;
   return signed ? `+${text}` : text;
 }
