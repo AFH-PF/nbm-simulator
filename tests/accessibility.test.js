@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { INPUT_CELLS } from '../app/engine/nbm.js';
 import { unitText } from '../app/views/parts.js';
+import { newsIn, resultStatus } from '../app/views/result-status.js';
 import { deleteScenario } from '../app/views/screens/scenario.js';
 import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
@@ -121,4 +122,86 @@ describe('WCAG 2.4.3: deleting a Scenario keeps the focus on the page', () => {
     assert.deepEqual(app.store.get().scenarios.map((s) => s.id), ['s2', 's3']);
     assert.equal(app.ui.scenarioId, null);
   });
+});
+
+describe('WCAG 4.1.3: new results are announced', () => {
+  const { en: english, no: norwegian } = languages;
+  /** What is said when `change` is made to an app that shows `ui`. */
+  function after(ui, change, i18n = english) {
+    const app = makeApp({ ui });
+    const before = resultStatus(contextFor(app, i18n));
+    change(app);
+    return newsIn(before, resultStatus(contextFor(app, i18n)));
+  }
+  const scenario = { screen: 'scenario' };
+  const goal = { screen: 'goal' };
+  const sweep = { screen: 'sweep' };
+  const margin = (app) => app.store.setChange('s1', 'A28', 0.0774576);
+
+  it('a Scenario says its new unemployment rate', () => {
+    assert.match(after(scenario, margin), /^Results updated\. Unemployment rate: \d+\.\d{4} %\.$/);
+  });
+  it('in the chosen language', () => {
+    assert.match(after(scenario, margin, norwegian), /^Resultatene er oppdatert\. Arbeidsledighet i %: \d+,\d{4} %\.$/);
+  });
+  it('another Scenario being chosen is new results too', () => {
+    assert.match(after(scenario, (app) => { app.ui.scenarioId = 's2'; }), /Unemployment rate: 1\.5000 %/);
+  });
+  it('renaming a Scenario is not', () => {
+    assert.equal(after(scenario, (app) => app.store.renameScenario('s1', 'Another name')), null);
+  });
+  it('a change of role is not', () => {
+    assert.equal(after(scenario, (app) => { app.ui.role = 'public'; }), null);
+  });
+  it('arriving at a screen is not', () => {
+    assert.equal(after(goal, (app) => { app.ui.screen = 'scenario'; }), null);
+  });
+  it('a Scenario that cannot be calculated says nothing here: the screen has an alert', () => {
+    assert.equal(after(scenario, (app) => {
+      app.store.setChange('s1', 'A29', 1.4);
+    }), null);
+  });
+  it('a Paradigm without Scenarios has no results to announce', () => {
+    const app = makeApp({ study: (study) => { study.scenarios = []; }, ui: scenario });
+    assert.equal(resultStatus(contextFor(app, english)), null);
+  });
+
+  it('goal seek says what is required when the target changes', () => {
+    assert.match(after(goal, (app) => { app.ui.targetText = '3'; }),
+      /^Results updated\. Required Private gross fixed investment: [\d,]+\.\d{6} NOK bn\.$/);
+  });
+  it('and when the instrument changes', () => {
+    assert.match(after(goal, (app) => { app.ui.instrument = 'A9'; }), /Required Annual labour cost: /);
+  });
+  it('the same target written another way is not new', () => {
+    assert.equal(after(goal, (app) => { app.ui.targetText = '1.50'; }), null);
+  });
+  it('a target that cannot be read says nothing here: the screen has an alert', () => {
+    assert.equal(after(goal, (app) => { app.ui.targetText = 'x'; }), null);
+  });
+  it('an answer after such a target is announced', () => {
+    const app = makeApp({ ui: { ...goal, targetText: 'x' } });
+    const before = resultStatus(contextFor(app, english));
+    app.ui.targetText = '1.5';
+    assert.match(newsIn(before, resultStatus(contextFor(app, english))), /^Results updated\. Required /);
+  });
+
+  it('a sweep says how many values its table has', () => {
+    assert.equal(after(sweep, (app) => { app.ui.sweep.texts.count = '4'; }), 'Results updated. Values in the table: 4.');
+  });
+  it('another input to vary is new results', () => {
+    assert.equal(after(sweep, (app) => { app.ui.sweep.cell = 'A27'; }), 'Results updated. Values in the table: 5.');
+  });
+  it('another result in the chart is not', () => {
+    assert.equal(after(sweep, (app) => { app.ui.sweep.measure = 'C44'; }), null);
+  });
+  it('a sweep that cannot run says nothing here: the screen has an alert', () => {
+    assert.equal(after(sweep, (app) => { app.ui.sweep.texts.count = '1'; }), null);
+  });
+
+  for (const screen of ['paradigm', 'compare', 'study']) {
+    it(`the ${screen} screen announces no results`, () => {
+      assert.equal(resultStatus(contextFor(makeApp({ ui: { screen } }), english)), null);
+    });
+  }
 });

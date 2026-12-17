@@ -12,6 +12,7 @@ import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
 import { available, page, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
+import { newsIn, resultStatus } from './result-status.js';
 import { deleteScenario } from './screens/scenario.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
 
@@ -64,10 +65,16 @@ async function start() {
     return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
   }
 
+  let shown = null; // the results that were on screen after the last render
   function render() {
     document.documentElement.lang = i18n.lang;
     document.title = i18n.t('app.name');
-    morph(document.getElementById('app'), page(context(), languages.list, language));
+    const ctx = context();
+    morph(document.getElementById('app'), page(ctx, languages.list, language));
+    const now = resultStatus(ctx);
+    const news = newsIn(shown, now);
+    shown = now;
+    if (news !== null) say(news);
   }
 
   // Rendering waits until the current event has finished, so that leaving a
@@ -89,10 +96,13 @@ async function start() {
   // text changes, or screen readers do not announce it.
   const announcer = h('p', { class: 'vh', id: 'announcer', role: 'status' });
   document.body.append(announcer);
-  function announce(key, params) {
+  let saying;
+  function say(text) {
+    clearTimeout(saying);
     announcer.textContent = '';
-    setTimeout(() => { announcer.textContent = i18n.t(key, params); }, 100);
+    saying = setTimeout(() => { announcer.textContent = text; }, 100);
   }
+  const announce = (key, params) => say(i18n.t(key, params));
 
   async function deleteParadigm() {
     const asked = store.removalOf(context().paradigm.id);

@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 378 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 381 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -94,6 +94,9 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `scenario.investment50` | Investment +50 bn | Investering +50 mrd. |
 | `scenario.changed` | Changed. In {paradigm}: | Endret. I {paradigm}: |
 | `scenario.results` | Results | Resultater |
+| `announce.scenario` | Results updated. {field}: {value}. | Resultatene er oppdatert. {field}: {value}. |
+| `announce.goal` | Results updated. Required {field}: {value}. | Resultatene er oppdatert. Nødvendig {field}: {value}. |
+| `announce.sweep` | Results updated. Values in the table: {count}. | Resultatene er oppdatert. Verdier i tabellen: {count}. |
 | `scenario.caption` | Results, {scenario} against {paradigm} | Resultater, {scenario} målt mot {paradigm} |
 | `input.invalid` | Enter a number, without thousands separators. This value has not been applied. | Skriv et tall, uten tusenskilletegn. Denne verdien er ikke tatt i bruk. |
 | `error.near-zero-multiplier-divisor` | 1 − (c − b) is zero or very close to it, so the demand multiplier has no usable value. Change c (A29) or b (A30) to see results. | 1 − (c − b) er null eller svært nær null, så multiplikatoren har ingen brukbar verdi. Endre c (A29) eller b (A30) for å se resultater. |

@@ -417,7 +417,7 @@ describe('text on screen comes from the language files', () => {
       'app.loadError', // before the app has started
       'scenario.confirmDelete', 'study.confirmOpen', // the browser's own confirm box
       'scenario.newName', // becomes the name of the new Scenario
-      'paradigm.deleted', // read out by a screen reader
+      'paradigm.deleted', 'announce.scenario', 'announce.goal', 'announce.sweep', // read out by a screen reader
       'goalError.generic', 'goalError.target-not-reached', // no state here provokes them
       'walk.run.same', // needs a margin that leaves unemployment exactly where it was
       // shown only while a claim is waiting to be approved
