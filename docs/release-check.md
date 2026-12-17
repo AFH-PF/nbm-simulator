@@ -5,17 +5,17 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | | Criterion | Result |
 |---|---|---|
 | 1 | All 45 results in each of the three workbooks match the `.xls` values | **Pass** |
-| 2 | The app reproduces the NBM report's published cases at the precision shown | **Fail** on one figure, by one krone. All the others match. |
+| 2 | The app reproduces the NBM report's published cases at the precision shown | **Fail** on one figure in the report's notes, by one krone. All the others match. Not a model question. |
 | 3 | Goal seek finds NOK 115.99 bn (2027) and NOK 48.193 bn (1990) | **Pass** |
 | 4 | In each role, a test user completes that role's own task | **Open.** Needs a person: PF, with the [tester guide](tester-guide.md). |
 | 5 | A Study saved, closed, reopened and printed to PDF shows the same numbers | **Pass** in Chrome |
 | 6 | Switching to Norwegian changes every label and no number | **Pass** |
-| 7 | The repository passes OpenSSF Scorecard, and the screens meet WCAG 2.2 AA | **Fail.** Six Scorecard findings. WCAG: what was measured passes, but there has been no full audit. |
+| 7 | The repository passes OpenSSF Scorecard, and the screens meet WCAG 2.2 AA | **Fail.** Six Scorecard findings on `main`, one of them fixed here. WCAG: axe finds no A or AA violations, but there has been no full audit. |
 
 ## How it was checked
-- Code: `main` at `7425b69`, plus the three accessibility fixes and the exercises that are in the same pull request as this document. No formula and no study data is changed by them.
+- Code: `main` at `7425b69`, plus the accessibility fixes and the exercises that are in the same pull request as this document. No formula and no study data is changed by them.
 - Machine: Ubuntu, Node 22.22.1, Google Chrome 157 (headless), LibreOffice 26.8.3.1.
-- `node --run test`: 2,696 tests, all pass. `node --run lint`: no findings.
+- `node --run test`: 2,717 tests, all pass. `node --run lint`: no findings.
 - **In the repository** below means a test or a command that anybody can run again. **In Chrome** means the app itself, served from `app/` and driven by a script over the DevTools protocol. Those scripts were written for this check and are not in the repository.
 
 ## 1. The workbooks
@@ -28,21 +28,36 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | LibreOffice recalculating a copy of each workbook, headless | 45 results read from each. Largest relative difference from the stored values: 1.0e-9. The originals were not written to. |
 
 ## 2. The published cases
-**Fail, on one derived figure.**
+**Fail, on one figure in the report's notes.** It is not a question about the model.
 
 | Evidence | Result |
 |---|---|
 | In the repository: `node --test tests/engine-published.test.js` | 30 tests pass, comparing 245 printed figures. One discrepancy is recorded in the test as known: see below. |
 | In Chrome: every printed figure that is a cell the app shows, from pp. 5, 6, 7, 8, 9, 11 and 15 | 155 of 155 match at the printed precision. |
 
-The figure that does not come out, on p. 6, INDECO's before-and-after table:
+The figure that does not come out is on p. 6: real GDP per resident, printed as 135,217 kroner at 1985 prices, with a change of +11,453. The notes are αναρχία.ελ's. The table on p. 6 reproduces one that INDECO published, and both numbers are printed that way on [samgrep3.htm](https://indeco.no/archive/samgrep3.htm).
 
-| Real GDP per resident, 1985 NOK | Printed | The workbook's formulas |
-|---|---:|---:|
-| Scenario | 135,217 | 135,218 (135,218.26) |
-| Change from 1990 | +11,453 | +11,454 (11,454.22) |
+That table takes its figures from two runs of the workbook. Here is its scenario column with both runs recalculated, unrounded enough to tell them apart:
 
-The percentage beside it, +9.25 %, is right. The app does not show this figure: it is calculated from two cells and the population. Nothing suggests an error in the app. The criterion says "at the precision shown", so it stays a fail until PF decides whether to accept it, or to take it up with INDECO.
+| p. 6, scenario column | Printed | Exact 1.50 % run, +48.193 bn | 48.23 bn run | Belongs to |
+|---|---:|---:|---:|---|
+| Gross fixed investment, NOK bn | 176.84 | 176.807 | 176.844 | 48.23 |
+| Employment, work-years | 2,109,870 | 2,109,870.000 | 2,110,122.587 | exact |
+| Unemployment rate, % | 1.50 | 1.5000 | 1.4882 | exact |
+| **Real GDP per resident, 1985 NOK** | **135,217** | **135,218.264** | **135,232.925** | **exact, but one krone off** |
+| Real net product per resident, 1985 NOK | 116,892 | 116,891.831 | 116,905.825 | exact |
+| Real private consumption per resident, 1985 NOK | 70,843 | 70,843.260 | 70,852.655 | exact |
+| Nominal private consumption per resident, NOK | 90,780 | 90,779.883 | 90,788.615 | exact |
+| Growth in real capital, % | 3.62 | 3.619 | 3.620 | either |
+| Net financial investment abroad, NOK bn | −6.98 | −6.961 | −6.982 | 48.23 |
+
+So:
+
+- 135,217 does **not** come from the 48.23 bn run. That run gives 135,232.925, which is 16 kroner more.
+- It belongs to the exact-target run, like the other figures per resident. Unrounded, that run gives **135,218.264**, which rounds to 135,218. The change is 11,454.222, against the printed +11,453. The +9.25 % holds.
+- Why it is one krone short is not established. A run with the investment rounded to 48.19 bn would give 135,217.12, but that run also gives 116,891 for net product per resident, where the table has 116,892.
+
+The app does not show this figure: it is calculated from three cells and the population, as `(C50 + A20) / C53 / A6`.
 
 ## 3. Goal seek
 **Pass.**
@@ -62,7 +77,7 @@ The percentage beside it, +9.25 %, is right. The app does not show this figure: 
 - [ ] Sheet 4, Student: the walkthrough
 - [ ] Sheet 5, Public: one billion more
 
-One thing to know before starting: the vision promises the Academic role "each equation and argument beside the numbers". The app has the arguments, with page references. **It does not show the equations.** Sheet 3 therefore prints them.
+One thing to know before starting: the vision promises the Academic role "each equation and argument beside the numbers". The app has the arguments, with page references. **It does not show the equations.** Sheet 3 therefore prints them. The equations in the app are for the next pull request.
 
 ## 5. Save, close, reopen, print
 **Pass**, in Chrome. Safari is deferred, and Firefox was not run.
@@ -88,7 +103,7 @@ Six open findings on `main` at `7425b69`, from `gh api 'repos/AFH-PF/nbm-simulat
 
 | Finding | Score | What Scorecard says | Fix, or reason to leave it |
 |---|---:|---|---|
-| Security-Policy | 4 | The policy has no link in it | **Fix.** Add the link to the private reporting form to `SECURITY.md`: `https://github.com/AFH-PF/nbm-simulator/security/advisories/new`. Private reporting is already switched on. A two-line change. |
+| Security-Policy | 4 | The policy has no link in it | **Fixed in this pull request.** `SECURITY.md` links the private reporting form. The finding stays open until Scorecard has run on `main` after the merge. |
 | SAST | 0 | No static security analysis is run | **Fix.** Switch on CodeQL for JavaScript, under Settings, Code security, default setup. Free for a public repository, and nothing is added to the code. It is a new tool, so it is PF's decision. The score rises as new commits are scanned. |
 | Fuzzing | 0 | No fuzzer found | **Leave for version 1.** There is no server, and the two things that read untrusted files (CSV import, Study files) validate their input and have negative tests. Passing means a new development dependency such as fast-check. |
 | Code-Review | 0 | 0 of 22 changes were approved by another account | **Leave.** GitHub does not let the author of a pull request approve it, and this project has one maintainer, who reviews and merges. It changes when a second person reviews. |
@@ -111,23 +126,34 @@ Measured in Chrome, with no findings:
 | 2.4.7, 2.4.11 Focus visible, not obscured | At every Tab stop |
 | 3.1.1 Language of page | `lang` follows the language switch |
 
-The check found three failures. They are fixed in the same pull request as this document, each in its own commit, and were checked again in Chrome afterwards:
+The check found five things to fix. They are fixed in the same pull request as this document, each in its own commit:
 
 | Success criterion | Was | Now | Kept by |
 |---|---|---|---|
 | 1.3.1 Info and relationships | The unit beside a field was not announced with it, nor the "Changed. In NBM1: …" note under it | Both are the field's description | `tests/accessibility.test.js` |
+| 2.4.2 Page titled | The page title was "NBM Simulator" on every screen | Each screen has its own, such as "Goal seek – NBM Simulator" | `tests/accessibility.test.js` |
 | 2.4.3 Focus order | Deleting the last Scenario of a Paradigm dropped the focus to the top of the page | The focus goes to **New Scenario** | `tests/accessibility.test.js` |
+| 3.3.1 Error identification | A goal seek target that was not a number got an error message, but the field was not marked | The field is `aria-invalid` and described by the message | `tests/accessibility.test.js` |
 | 4.1.3 Status messages | New results on Scenario, Goal seek and Sweep were not announced | A live region says what the new result is | `tests/accessibility.test.js` |
 
-Still open, not fixed:
+### axe
+[axe-core](https://www.npmjs.com/package/axe-core) 4.14.1, run once on 17 December 2026, with the fixes above in place. The package was downloaded from the npm registry to a folder outside the repository and checked against its published integrity hash, `sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==`. It is not a dependency of the project.
 
-- **3.3.1, a gap.** A goal seek target that is not a number gets an error message, announced as an alert, but the field is not marked `aria-invalid` as the Scenario fields are.
-- **2.4.2, to judge.** The page title is "NBM Simulator" on every screen. The app is one page, so this may be enough. A title per screen would be better.
+It ran in Chrome 157 at 1400 px on every screen in all four roles and both languages: six screens per role and the Walkthrough for Student, 50 runs. Every section that folds was opened first. Rules: the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`.
+
+| Result | Rule | Where |
+|---|---|---|
+| **No violations of WCAG A or AA** | all of them | all 50 |
+| Best practice, not a WCAG failure | `heading-order`: a heading level is skipped | Goal seek and Comparison, in every role and both languages (16 runs) |
+| Best practice, not a WCAG failure | `region`: content outside any landmark | The "Norwegian awaiting review" notice, on every screen in Norwegian (25 runs) |
+| For a person to look at | `color-contrast` (1.4.3): axe could not decide | 28 runs, 136 elements. 56 are symbols with no letters in them, such as operators and ⚑. 80 are labels inside the SVG charts, where axe cannot work out the background. |
+
+### Still open
+- **3.3.1, a gap.** On Sweep, a value that cannot be read gets an error message, announced as an alert, but the field is not marked `aria-invalid`.
 - **1.4.10, to judge.** At 320 px the row of screens is 651 px wide in a 305 px box, and slides sideways. That is how it was designed. An auditor may want it to wrap.
+- The two best-practice findings from axe, above.
 
-Not run:
-
-- A standard checker, such as axe. None is installed.
+### Not run
 - A screen reader. That the right text reaches Chrome's accessibility tree and live region is checked. Nobody has listened to it.
 - Safari: deferred by PF. Firefox, and real phones: not run.
 - The criteria that take judgement, such as whether headings and labels are good enough (2.4.6).
