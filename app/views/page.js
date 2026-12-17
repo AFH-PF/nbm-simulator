@@ -18,6 +18,9 @@ export const SCREENS = {
 };
 export const available = (screen, role) => screen !== 'walkthrough' || role === 'student';
 
+/** The title of the page, which is what a browser tab says and what a screen reader says first. */
+export const pageTitle = (ctx) => ctx.i18n.t(`title.${ctx.ui.screen}`);
+
 /**
  * @param ctx see `context` in main.js
  * @param {Array<{id: string, label: string}>} languages the choices in the language switch

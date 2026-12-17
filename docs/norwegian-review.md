@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 378 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 440 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -93,7 +93,17 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `scenario.higherRateInvestment` | Higher rate + investment | Høyere rente + investering |
 | `scenario.investment50` | Investment +50 bn | Investering +50 mrd. |
 | `scenario.changed` | Changed. In {paradigm}: | Endret. I {paradigm}: |
+| `title.paradigm` | Paradigm – NBM Simulator | Paradigme – NBM Simulator |
+| `title.scenario` | Scenario – NBM Simulator | Scenario – NBM Simulator |
+| `title.goal` | Goal seek – NBM Simulator | Målsøking – NBM Simulator |
+| `title.sweep` | Sweep – NBM Simulator | Følsomhetsanalyse – NBM Simulator |
+| `title.compare` | Comparison – NBM Simulator | Sammenligning – NBM Simulator |
+| `title.study` | Study – NBM Simulator | Studie – NBM Simulator |
+| `title.walkthrough` | Walkthrough – NBM Simulator | Gjennomgang – NBM Simulator |
 | `scenario.results` | Results | Resultater |
+| `announce.scenario` | Results updated. {field}: {value}. | Resultatene er oppdatert. {field}: {value}. |
+| `announce.goal` | Results updated. Required {field}: {value}. | Resultatene er oppdatert. Nødvendig {field}: {value}. |
+| `announce.sweep` | Results updated. Values in the table: {count}. | Resultatene er oppdatert. Verdier i tabellen: {count}. |
 | `scenario.caption` | Results, {scenario} against {paradigm} | Resultater, {scenario} målt mot {paradigm} |
 | `input.invalid` | Enter a number, without thousands separators. This value has not been applied. | Skriv et tall, uten tusenskilletegn. Denne verdien er ikke tatt i bruk. |
 | `error.near-zero-multiplier-divisor` | 1 − (c − b) is zero or very close to it, so the demand multiplier has no usable value. Change c (A29) or b (A30) to see results. | 1 − (c − b) er null eller svært nær null, så multiplikatoren har ingen brukbar verdi. Endre c (A29) eller b (A30) for å se resultater. |
@@ -388,6 +398,58 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `walk.done.title` | You have finished the {year} competition test | Du har fullført konkurransetesten for {year} |
 | `walk.done.text` | You made a prediction, ran the model, found what stayed fixed and traced where the jobs came from. You can run the same test on any economy from the Scenario screen. | Du gjettet, kjørte modellen, fant ut hva som lå fast, og sporet hvor arbeidsplassene kom fra. Du kan kjøre den samme testen på hvilken som helst økonomi fra scenarioskjermen. |
 | `cite.seminarRange` | Østmoe, Cogripsmodel-Notatet v. 3.4, pp. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |
+| `guide.ex.title` | Exercises | Øvelser |
+| `guide.ex.intro` | Five exercises on Norway in 1990: one that is the same for everybody, and one for each role. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM\_Economic\_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself! | Fem øvelser på Norge i 1990: én som er lik for alle, og én for hver rolle. Hver av dem ender i tall som står på trykk i [NBM-rapporten](../sources/NBM\_Economic\_Report.pdf), så du trenger ikke ta vårt ord for noe. Legg rapporten ved siden av deg, regn, og se selv! |
+| `guide.ex.pages` | The page numbers are pages of the report, in its English edition. Some roles show fewer digits than the report prints. That is rounding, and nothing else. | Sidetallene viser til den engelske utgaven av rapporten. Noen roller viser færre siffer enn rapporten. Det er avrunding, og ikke noe annet. |
+| `guide.ex.common.title` | For everybody: print, change, print again | For alle: skriv ut, endre, skriv ut igjen |
+| `guide.ex.common.method` | INDECO tells you how to analyse a measure with the NBM spreadsheet, in three steps. This is how they put it themselves, on [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm): | INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn. Slik sier de det selv, på [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm): |
+| `guide.ex.common.now` | Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %. | Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 6 til 6,88 %, og 48,193 milliarder kroner mer i private investeringer, som er det som skal til for at arbeidsledigheten blir nøyaktig 1,50 %. |
+| `guide.ex.common.step1` | First printout. Open \*\*Comparison\*\*. Under \*\*Columns\*\*, untick everything and tick \*\*Norway 1990, 1985 prices\*\*. Open \*\*Study\*\* and press \*\*Print or save as PDF\*\*. | Første utskrift. Åpne \*\*Sammenligning\*\*. Under \*\*Kolonner\*\* fjerner du alle hakene og haker av \*\*Norge 1990, 1985-priser\*\*. Åpne \*\*Studie\*\* og trykk \*\*Skriv ut eller lagre som PDF\*\*. |
+| `guide.ex.common.step2` | The measure. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and press \*\*New Scenario\*\*. Change two of the inputs that have an arrow in the workbook, and nothing else: in \*\*Nominal annual return on capital\*\*, replace 6 with `6.88`, and in \*\*Private gross fixed investment\*\*, replace 107.108 with `155.300892`. | Tiltaket. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og trykk \*\*Nytt scenario\*\*. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I \*\*RENTE/AVKASTNINGSRATE PÅ REALKAPITAL\*\* bytter du 6 med `6,88`, og i \*\*PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL\*\* bytter du 107,108 med `155,300892`. |
+| `guide.ex.common.step3` | Second printout. Open \*\*Comparison\*\*, untick \*\*Norway 1990, 1985 prices\*\* and tick your new Scenario. Open \*\*Study\*\* and press \*\*Print or save as PDF\*\* again. | Andre utskrift. Åpne \*\*Sammenligning\*\*, fjern haken ved \*\*Norge 1990, 1985-priser\*\* og hak av det nye scenarioet ditt. Åpne \*\*Studie\*\* og trykk \*\*Skriv ut eller lagre som PDF\*\* en gang til. |
+| `guide.ex.common.step4` | Compare. Lay the two printouts side by side. This is what they should say, in your role: | Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, i din rolle: |
+| `guide.ex.common.result` | Those are the consequences of the measure: 209,952 more work-years (p. 7), unemployment down from 11.3 to 1.5 %, and a price level 0.97 % higher (p. 5). | Det er konsekvensene av tiltaket: 209 952 flere årsverk (s. 7), arbeidsledigheten ned fra 11,3 til 1,5 %, og et prisnivå som er 0,97 % høyere (s. 5). |
+| `guide.ex.common.nb` | NB! INDECO’s page gives the investment as 48.23 billion. Type `155.338` instead and you get 1.4882 % unemployment, which the report prints too (p. 7). 48.193 is the amount that gives exactly 1.50 %. | NB! På INDECOs side står det 48,23 milliarder. Skriver du `155,338` i stedet, får du 1,4882 % arbeidsledighet, og det står også i rapporten (s. 7). 48,193 er beløpet som gir nøyaktig 1,50 %. |
+| `guide.ex.insider.title` | Insider: let goal seek find the investment | Innvidd: la målsøkingen finne investeringen |
+| `guide.ex.insider.ask` | The report says it takes 48.193 billion. Does the app find that by itself? | Rapporten sier at det skal 48,193 milliarder til. Finner appen det på egen hånd? |
+| `guide.ex.insider.step1` | Under \*\*View as\*\*, choose \*\*Insider\*\*. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and the Scenario \*\*Higher rate\*\*. Only the return on capital has changed, to 6.88 %, and unemployment has gone up. | Under \*\*Vis som\*\* velger du \*\*Innvidd\*\*. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og scenarioet \*\*Høyere rente\*\*. Bare avkastningsraten er endret, til 6,88 %, og arbeidsledigheten har gått opp. |
+| `guide.ex.insider.step2` | Open \*\*Goal seek\*\*. Under \*\*To\*\* you want `1.5`, and under \*\*By changing\*\* you want \*\*Private gross fixed investment\*\*. | Åpne \*\*Målsøking\*\*. Under \*\*Til\*\* skal det stå `1,5`, og under \*\*Ved å endre\*\* velger du \*\*PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL\*\*. |
+| `guide.ex.insider.step3` | Read \*\*Required\*\*, \*\*Forward run, as a check\*\* and \*\*Before and after\*\*, and compare with the report: | Les \*\*Nødvendig\*\*, \*\*Beregning forover, som kontroll\*\* og \*\*Før og etter\*\*, og sammenlign med rapporten: |
+| `guide.ex.academic.title` | Academic: one point off the margin, with the equations | Akademiker: ett poeng av marginen, med likningene |
+| `guide.ex.academic.ask` | What does one percentage point less profit margin do to employment? You can get the answer with a pocket calculator, and then see whether the app agrees with you. | Hva gjør ett prosentpoeng lavere profittmargin med sysselsettingen? Svaret kan du regne ut med en lommekalkulator, og så se om appen er enig med deg. |
+| `guide.ex.academic.step1` | Under \*\*View as\*\*, choose \*\*Academic\*\*. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and press \*\*New Scenario\*\*. | Under \*\*Vis som\*\* velger du \*\*Akademiker\*\*. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og trykk \*\*Nytt scenario\*\*. |
+| `guide.ex.academic.step2` | In \*\*Aggregate profit margin\*\* (A28), replace 8.74576 with `7.74576` and press Enter. | I \*\*PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT\*\* (A28) bytter du 8,74576 med `7,74576` og trykker Enter. |
+| `guide.ex.academic.step3` | Now work it through. The app does not show the equations, so here they are, from the [model specification](model-spec.md), with the numbers for 1990 in them. Amounts are in kroner, and bn is billions. | Regn det nå igjennom. Appen viser ikke likningene, så her er de, fra [modellspesifikasjonen](model-spec.md), med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder. |
+| `guide.ex.academic.notice` | Notice where A28 is, and where it is not. It is not in the first line, so the nominal net product cannot move. It is in the second, so employment must. | Se hvor A28 står, og hvor den ikke står. Den er ikke i første linje, så det nominelle nettoproduktet kan ikke røre seg. Den er i andre linje, så sysselsettingen må. |
+| `guide.ex.academic.step4` | Compare your answers with the \*\*Results\*\*, and with the report, p. 15: | Sammenlign svarene dine med \*\*Resultater\*\*, og med rapporten, s. 15: |
+| `guide.ex.academic.share` | The \*\*Labour share\*\* (C63) is not among the results of a Scenario, so that one you check against your own calculation. The report has 65.093 %. | \*\*Arbeidsinntekt/kost i %\*\* (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Rapporten har 65,093 %. |
+| `guide.ex.student.title` | Student: the walkthrough | Student: gjennomgangen |
+| `guide.ex.student.ask` | If profit takes a thinner slice, do more people get work? Guess before you look! | Hvis profitten tar et tynnere stykke, får flere arbeid da? Gjett før du ser etter! |
+| `guide.ex.student.step1` | Under \*\*View as\*\*, choose \*\*Student\*\*. Open \*\*Walkthrough\*\* and press \*\*Next\*\*. | Under \*\*Vis som\*\* velger du \*\*Student\*\*. Åpne \*\*Gjennomgang\*\* og trykk \*\*Neste\*\*. |
+| `guide.ex.student.step2` | \*\*Make a prediction\*\*. Choose what you think happens to unemployment, and press \*\*Next\*\*. | \*\*Gjett først\*\*. Velg hva du tror skjer med arbeidsledigheten, og trykk \*\*Neste\*\*. |
+| `guide.ex.student.step3` | \*\*Run the test\*\*. Press \*\*Lower it by one percentage point\*\*. Compare \*\*Before and after\*\* with the table below, and press \*\*Next\*\*. | \*\*Kjør testen\*\*. Trykk \*\*Senk den med ett prosentpoeng\*\*. Sammenlign \*\*Før og etter\*\* med tabellen under, og trykk \*\*Neste\*\*. |
+| `guide.ex.student.step4` | \*\*What stayed the same?\*\* Choose the result you think did not move, and press \*\*Next\*\*. | \*\*Hva forble uendret?\*\* Velg resultatet du tror ikke rørte seg, og trykk \*\*Neste\*\*. |
+| `guide.ex.student.step5` | \*\*Where did the jobs come from?\*\* Read it. Can you say it in your own words? Press \*\*Next\*\*, and then \*\*Finish\*\*. | \*\*Hvor kom arbeidsplassene fra?\*\* Les det. Kan du si det med dine egne ord? Trykk \*\*Neste\*\*, og så \*\*Fullfør\*\*. |
+| `guide.ex.student.result` | The nominal net product is the one that stayed the same. The cake is as big as before, profit takes a thinner slice of it, and what that frees pays for 29,643 more work-years. | Det nominelle nettoproduktet er det som forble uendret. Kaken er like stor som før, profitten tar et tynnere stykke av den, og det som blir frigjort, betaler for 29 643 flere årsverk. |
+| `guide.ex.public.title` | Public: one billion more, with and without the tax | Allmennheten: én milliard mer, med og uten skatten |
+| `guide.ex.public.ask` | The public sector spends one billion kroner more. How many get work? And what if it takes the billion back in taxes? | Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om det tar milliarden tilbake i skatt? |
+| `guide.ex.public.step1` | Under \*\*View as\*\*, choose \*\*Public\*\*. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and press \*\*New Scenario\*\*. | Under \*\*Vis som\*\* velger du \*\*Allmennheten\*\*. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og trykk \*\*Nytt scenario\*\*. |
+| `guide.ex.public.step2` | In \*\*Public consumption\*\*, replace 139.291 with `140.291` and press Enter. Read the \*\*Results\*\*: the billion is spent, and nobody has been taxed for it. | I \*\*OFFENTLIG KONSUM\*\* bytter du 139,291 med `140,291` og trykker Enter. Les \*\*Resultater\*\*: Milliarden er brukt, og ingen er skattlagt for den. |
+| `guide.ex.public.step3` | Now send the bill. In \*\*Public disposable income (T)\*\*, replace 168.272 with `169.272` and press Enter. Read the \*\*Results\*\* again, and compare both with the report, p. 15: | Send så regningen. I \*\*OFF.DISP.INNTEKT (T=skatt&avgift-overføringer&subsidier o.a)\*\* bytter du 168,272 med `169,272` og trykker Enter. Les \*\*Resultater\*\* en gang til, og sammenlign begge med rapporten, s. 15: |
+| `guide.ex.public.result` | So, according to the model, the billion gives about 7,000 work-years when nobody is taxed for it, and about 2,000 when it is paid for to the last krone. NB! The model does not say what the billion buys, or who pays the tax. | Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt for den, og rundt 2 000 når den er betalt til siste krone. NB! Modellen sier ikke hva milliarden kjøper, eller hvem som betaler skatten. |
+| `guide.ex.table.report` | Report | Rapporten |
+| `guide.ex.table.app` | In the app | I appen |
+| `guide.ex.table.cell` | Cell | Celle |
+| `guide.ex.table.first` | First printout | Første utskrift |
+| `guide.ex.table.second` | Second printout | Andre utskrift |
+| `guide.ex.table.before` | Before | Før |
+| `guide.ex.table.after` | After | Etter |
+| `guide.ex.table.atRate` | At 6.88 %, before goal seek | Ved 6,88 %, før målsøking |
+| `guide.ex.table.required` | What goal seek requires, on top of the investment there is | Det målsøkingen krever, på toppen av investeringene som er der |
+| `guide.ex.table.atTarget` | At 1.50 %, after goal seek | Ved 1,50 %, etter målsøking |
+| `guide.ex.table.more` | One billion more | Én milliard mer |
+| `guide.ex.table.tax` | With the tax | Med skatten |
+| `guide.ex.table.change` | Change in employment | Endring i sysselsettingen |
 | `guide.made.title` | How this was made | Slik ble dette laget |
 | `guide.made.built` | PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
 | `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |

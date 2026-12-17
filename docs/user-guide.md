@@ -20,6 +20,7 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
   - [Student: does stronger competition give more jobs?](#student-does-stronger-competition-give-more-jobs)
   - [Academic: how much does the return on capital matter?](#academic-how-much-does-the-return-on-capital-matter)
   - [Insider: can you reproduce a result from the NBM report?](#insider-can-you-reproduce-a-result-from-the-nbm-report)
+- [Exercises](#exercises), also in Norwegian: [Øvelser](#øvelser)
 - [The screens](#the-screens)
   - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv)
   - [2. Scenario](#2-scenario), with [the 19 inputs](#the-19-inputs) and [the main results](#the-main-results)
@@ -203,6 +204,151 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
    They agree, to every digit the report prints!
 8. Open **Comparison**. Untick everything that is ticked, then tick **Norway 2026 (preliminary), 2025 prices** and **2027 proposal**, in that order. **Inputs that changed** should show A18 and A27 and nothing else. Those two changes are the whole proposal.
 9. Finally, open **Study** and press **Save Study file**. You get `nbm-study.json`, with the inputs behind all of the above. Send it to anybody who doubts you. When they open it with **Open Study file**, they get the same results, because the app calculates them again.
+
+## Exercises
+
+Five exercises on Norway in 1990: one that is the same for everybody, and one for each role. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM_Economic_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself!
+
+The page numbers are pages of the report, in its English edition. Some roles show fewer digits than the report prints. That is rounding, and nothing else.
+
+### For everybody: print, change, print again
+
+INDECO tells you how to analyse a measure with the NBM spreadsheet, in three steps. This is how they put it themselves, on [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm):
+
+> Here is how you analyze the results and consequences of various measures using the NBM1 spreadsheet: First, print out the spreadsheet as it is.
+>
+> Then, make the changes to the exogenously determined variables—marked with an arrow <--- that the measure is expected to bring about; the spreadsheet will automatically calculate the consequences of the measure for the economy as a whole.
+>
+> Finally, print out the spreadsheet again and compare the results in this second printout with the first one; this will reveal the consequences of the measure.
+
+Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %.
+
+1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study** and press **Print or save as PDF**.
+2. The measure. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**. Change two of the inputs that have an arrow in the workbook, and nothing else: in **Nominal annual return on capital**, replace 6 with `6.88`, and in **Private gross fixed investment**, replace 107.108 with `155.300892`.
+3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again.
+4. Compare. Lay the two printouts side by side. This is what they should say, in your role:
+
+|  | Report | **Insider** | **Academic** | **Student** | **Public** |
+|---|---:|---:|---:|---:|---:|
+| First printout |  |  |  |  |  |
+| **Unemployment rate**, % | 11.302 (p. 5) | 11.3017 | 11.30 | 11.30 | 11.3 |
+| **Employment**, work-years | 1,899,918 (p. 5) | 1,899,918.005 | 1,899,918 | 1,899,918 | 1.90 million |
+| **Price level of the net product** | 1.26912 (p. 5) | 1.269118 | 1.2691 | 1.27 | 1.27 |
+| Second printout |  |  |  |  |  |
+| **Unemployment rate**, % | 1.500 (p. 5) | 1.5000 | 1.50 | 1.50 | 1.5 |
+| **Employment**, work-years | 2,109,870 (p. 5) | 2,109,870.000 | 2,109,870 | 2,109,870 | 2.11 million |
+| **Price level of the net product** | 1.28142 (p. 5) | 1.281419 | 1.2814 | 1.28 | 1.28 |
+
+Those are the consequences of the measure: 209,952 more work-years (p. 7), unemployment down from 11.3 to 1.5 %, and a price level 0.97 % higher (p. 5).
+
+NB! INDECO’s page gives the investment as 48.23 billion. Type `155.338` instead and you get 1.4882 % unemployment, which the report prints too (p. 7). 48.193 is the amount that gives exactly 1.50 %.
+
+### Insider: let goal seek find the investment
+
+The report says it takes 48.193 billion. Does the app find that by itself?
+
+1. Under **View as**, choose **Insider**. Open **Scenario**, choose **Norway 1990, 1985 prices** and the Scenario **Higher rate**. Only the return on capital has changed, to 6.88 %, and unemployment has gone up.
+2. Open **Goal seek**. Under **To** you want `1.5`, and under **By changing** you want **Private gross fixed investment**.
+3. Read **Required**, **Forward run, as a check** and **Before and after**, and compare with the report:
+
+|  | Cell | Report | In the app |
+|---|---|---:|---:|
+| At 6.88 %, before goal seek |  |  |  |
+| **Unemployment rate**, % | C46 | 16.815 (p. 5) | 16.8146 |
+| **Employment**, work-years | C44 | 1,781,831 (p. 5) | 1,781,830.505 |
+| What goal seek requires, on top of the investment there is |  |  |  |
+| **Private gross fixed investment**, NOK bn | A18 | 48.193 (p. 7) | +48.192892 |
+| At 1.50 %, after goal seek |  |  |  |
+| **Unemployment rate**, % | C46 | 1.5000 (p. 7) | 1.5000 |
+| **Employment**, work-years | C44 | 2,109,870 (p. 7) | 2,109,870.000 |
+| **Price level of the net product** | C53 | 1.28142 (p. 5) | 1.281419 |
+| **Net financial investment abroad**, NOK bn | C56 | −6.961 (p. 7) | −6.960795 |
+
+### Academic: one point off the margin, with the equations
+
+What does one percentage point less profit margin do to employment? You can get the answer with a pocket calculator, and then see whether the app agrees with you.
+
+1. Under **View as**, choose **Academic**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
+2. In **Aggregate profit margin** (A28), replace 8.74576 with `7.74576` and press Enter.
+3. Now work it through. The app does not show the equations, so here they are, from the [model specification](model-spec.md), with the numbers for 1990 in them. Amounts are in kroner, and bn is billions.
+
+```text
+C50 = (A16 + A21 + A23 − A26) / (1 − (A29 − A30))
+    = 567.722 bn
+
+C44 = (C50 × (1 − A28) − A27 × A22) / A9
+    = (567.722 bn × 0.9225424 − 0.06 × 2,570 bn) / 191,519
+    = 1,929,561
+
+C46 = 100 × (A7 − C44) / A7
+    = 100 × (2,142,000 − 1,929,561) / 2,142,000
+    = 9.918
+
+C51 = A8 × C44
+    = 235,450 × 1,929,561
+    = 454.315 bn
+
+C53 = C50 / C51
+    = 567.722 bn / 454.315 bn
+    = 1.24962
+
+C63 = 100 × A9 × C44 / C50
+    = 100 × 191,519 × 1,929,561 / 567.722 bn
+    = 65.093
+```
+
+Notice where A28 is, and where it is not. It is not in the first line, so the nominal net product cannot move. It is in the second, so employment must.
+
+4. Compare your answers with the **Results**, and with the report, p. 15:
+
+|  | Cell | Report | In the app |
+|---|---|---:|---:|
+| **Nominal net product**, NOK bn | C50 | 567.722 | 567.722 |
+| **Employment**, work-years | C44 | 1,929,561 | 1,929,561 |
+| **Unemployment rate**, % | C46 | 9.918 | 9.92 |
+| **Real net product**, 1985 NOK bn | C51 | 454.315 | 454.315 |
+| **Price level of the net product** | C53 | 1.24962 | 1.2496 |
+| **Imports**, NOK bn | C54 | 245.391 | 245.391 |
+
+The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. The report has 65.093 %.
+
+### Student: the walkthrough
+
+If profit takes a thinner slice, do more people get work? Guess before you look!
+
+1. Under **View as**, choose **Student**. Open **Walkthrough** and press **Next**.
+2. **Make a prediction**. Choose what you think happens to unemployment, and press **Next**.
+3. **Run the test**. Press **Lower it by one percentage point**. Compare **Before and after** with the table below, and press **Next**.
+4. **What stayed the same?** Choose the result you think did not move, and press **Next**.
+5. **Where did the jobs come from?** Read it. Can you say it in your own words? Press **Next**, and then **Finish**.
+
+|  | Report: Before | Report: After | In the app: Before | In the app: After |
+|---|---:|---:|---:|---:|
+| **Unemployment rate**, % | 11.302 | 9.918 | 11.30 | 9.92 |
+| **Employment**, work-years | 1,899,918 | 1,929,561 | 1,899,918 | 1,929,561 |
+| **Price level of the net product** | 1.26912 | 1.24962 | 1.27 | 1.25 |
+| **Labour share**, % | 64.093 | 65.093 | 64.09 | 65.09 |
+| **Nominal net product**, NOK bn | 567.722 | 567.722 | 567.7 | 567.7 |
+
+The nominal net product is the one that stayed the same. The cake is as big as before, profit takes a thinner slice of it, and what that frees pays for 29,643 more work-years.
+
+### Public: one billion more, with and without the tax
+
+The public sector spends one billion kroner more. How many get work? And what if it takes the billion back in taxes?
+
+1. Under **View as**, choose **Public**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
+2. In **Public consumption**, replace 139.291 with `140.291` and press Enter. Read the **Results**: the billion is spent, and nobody has been taxed for it.
+3. Now send the bill. In **Public disposable income (T)**, replace 168.272 with `169.272` and press Enter. Read the **Results** again, and compare both with the report, p. 15:
+
+|  | Before | One billion more: Report | One billion more: In the app | With the tax: Report | With the tax: In the app |
+|---|---:|---:|---:|---:|---:|
+| **Unemployment rate**, % | 11.3 | 10.984 | 11.0 | 11.206 | 11.2 |
+| **Employment**, work-years | 1.90 million | 1,906,725 | 1.91 million | 1,901,960 | 1.90 million |
+| Change in employment |  |  | +7,000 |  | +2,000 |
+| **Nominal net product**, NOK bn | 568 | 569.151 | 569 | 568.151 | 568 |
+| **Imports**, NOK bn | 245 | 245.962 | 246 | 245.562 | 246 |
+
+So, according to the model, the billion gives about 7,000 work-years when nobody is taxed for it, and about 2,000 when it is paid for to the last krone. NB! The model does not say what the billion buys, or who pays the tax.
 
 ## The screens
 
@@ -500,7 +646,7 @@ NB! The Norwegian has not been reviewed yet. Until it has, the app says **Norweg
 - Other Norwegian text is a draft until it has been reviewed, and has a dotted underline.
 - Text that has not been translated at all is shown in English, tagged **EN**.
 
-The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md). This guide is in English, apart from [Slik ble dette laget](#slik-ble-dette-laget).
+The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md). This guide is in English, apart from [Øvelser](#øvelser) and [Slik ble dette laget](#slik-ble-dette-laget).
 
 ## Your data
 What you calculate is your own business.
@@ -509,6 +655,152 @@ What you calculate is your own business.
 - Your Study, your role and your language are saved in this browser, so they are there when you come back.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
 - If you clear the browser's data for the site, it is gone, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
+
+## Øvelser
+*Norwegian awaiting review · Norsk venter på gjennomgang*
+
+Fem øvelser på Norge i 1990: én som er lik for alle, og én for hver rolle. Hver av dem ender i tall som står på trykk i [NBM-rapporten](../sources/NBM_Economic_Report.pdf), så du trenger ikke ta vårt ord for noe. Legg rapporten ved siden av deg, regn, og se selv!
+
+Sidetallene viser til den engelske utgaven av rapporten. Noen roller viser færre siffer enn rapporten. Det er avrunding, og ikke noe annet.
+
+### For alle: skriv ut, endre, skriv ut igjen
+
+INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn. Slik sier de det selv, på [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm):
+
+> Slik analyserer du resultatene og konsekvensene av ulike tiltak ved bruk av NBM1 regnearket: Først print ut regnearket som det er.
+>
+> Så gjør du endringene i de eksogent gitte variablene merket med pil <--- som tiltaket ventelig vil gjøre, og regnearket vil automatisk beregne konsekvensene av tiltaket for økonomien sett under ett, dvs. i sin helhet.
+>
+> Så printer du ut regnearket på nytt og sammenligner resultatene i dette andre utprintet, med det første utprintet, så ser du konsekvensene av tiltaket.
+
+Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 6 til 6,88 %, og 48,193 milliarder kroner mer i private investeringer, som er det som skal til for at arbeidsledigheten blir nøyaktig 1,50 %.
+
+1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF**.
+2. Tiltaket. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I **RENTE/AVKASTNINGSRATE PÅ REALKAPITAL** bytter du 6 med `6,88`, og i **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL** bytter du 107,108 med `155,300892`.
+3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til.
+4. Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, i din rolle:
+
+|  | Rapporten | **Innvidd** | **Akademiker** | **Student** | **Allmennheten** |
+|---|---:|---:|---:|---:|---:|
+| Første utskrift |  |  |  |  |  |
+| **Arbeidsledighet i %** | 11,302 (s. 5) | 11,3017 | 11,30 | 11,30 | 11,3 |
+| **Sysselsetting**, årsverk | 1 899 918 (s. 5) | 1 899 918,005 | 1 899 918 | 1 899 918 | 1,90 millioner |
+| **Prisnivå for nettoproduktet** | 1,26912 (s. 5) | 1,269118 | 1,2691 | 1,27 | 1,27 |
+| Andre utskrift |  |  |  |  |  |
+| **Arbeidsledighet i %** | 1,500 (s. 5) | 1,5000 | 1,50 | 1,50 | 1,5 |
+| **Sysselsetting**, årsverk | 2 109 870 (s. 5) | 2 109 870,000 | 2 109 870 | 2 109 870 | 2,11 millioner |
+| **Prisnivå for nettoproduktet** | 1,28142 (s. 5) | 1,281419 | 1,2814 | 1,28 | 1,28 |
+
+Det er konsekvensene av tiltaket: 209 952 flere årsverk (s. 7), arbeidsledigheten ned fra 11,3 til 1,5 %, og et prisnivå som er 0,97 % høyere (s. 5).
+
+NB! På INDECOs side står det 48,23 milliarder. Skriver du `155,338` i stedet, får du 1,4882 % arbeidsledighet, og det står også i rapporten (s. 7). 48,193 er beløpet som gir nøyaktig 1,50 %.
+
+### Innvidd: la målsøkingen finne investeringen
+
+Rapporten sier at det skal 48,193 milliarder til. Finner appen det på egen hånd?
+
+1. Under **Vis som** velger du **Innvidd**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og scenarioet **Høyere rente**. Bare avkastningsraten er endret, til 6,88 %, og arbeidsledigheten har gått opp.
+2. Åpne **Målsøking**. Under **Til** skal det stå `1,5`, og under **Ved å endre** velger du **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL**.
+3. Les **Nødvendig**, **Beregning forover, som kontroll** og **Før og etter**, og sammenlign med rapporten:
+
+|  | Celle | Rapporten | I appen |
+|---|---|---:|---:|
+| Ved 6,88 %, før målsøking |  |  |  |
+| **Arbeidsledighet i %** | C46 | 16,815 (s. 5) | 16,8146 |
+| **Sysselsetting**, årsverk | C44 | 1 781 831 (s. 5) | 1 781 830,505 |
+| Det målsøkingen krever, på toppen av investeringene som er der |  |  |  |
+| **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL**, mrd. kr | A18 | 48,193 (s. 7) | +48,192892 |
+| Ved 1,50 %, etter målsøking |  |  |  |
+| **Arbeidsledighet i %** | C46 | 1,5000 (s. 7) | 1,5000 |
+| **Sysselsetting**, årsverk | C44 | 2 109 870 (s. 7) | 2 109 870,000 |
+| **Prisnivå for nettoproduktet** | C53 | 1,28142 (s. 5) | 1,281419 |
+| **Netto finansinvestering**, mrd. kr | C56 | −6,961 (s. 7) | −6,960795 |
+
+### Akademiker: ett poeng av marginen, med likningene
+
+Hva gjør ett prosentpoeng lavere profittmargin med sysselsettingen? Svaret kan du regne ut med en lommekalkulator, og så se om appen er enig med deg.
+
+1. Under **Vis som** velger du **Akademiker**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
+2. I **PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT** (A28) bytter du 8,74576 med `7,74576` og trykker Enter.
+3. Regn det nå igjennom. Appen viser ikke likningene, så her er de, fra [modellspesifikasjonen](model-spec.md), med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder.
+
+```text
+C50 = (A16 + A21 + A23 − A26) / (1 − (A29 − A30))
+    = 567,722 mrd.
+
+C44 = (C50 × (1 − A28) − A27 × A22) / A9
+    = (567,722 mrd. × 0,9225424 − 0,06 × 2 570 mrd.) / 191 519
+    = 1 929 561
+
+C46 = 100 × (A7 − C44) / A7
+    = 100 × (2 142 000 − 1 929 561) / 2 142 000
+    = 9,918
+
+C51 = A8 × C44
+    = 235 450 × 1 929 561
+    = 454,315 mrd.
+
+C53 = C50 / C51
+    = 567,722 mrd. / 454,315 mrd.
+    = 1,24962
+
+C63 = 100 × A9 × C44 / C50
+    = 100 × 191 519 × 1 929 561 / 567,722 mrd.
+    = 65,093
+```
+
+Se hvor A28 står, og hvor den ikke står. Den er ikke i første linje, så det nominelle nettoproduktet kan ikke røre seg. Den er i andre linje, så sysselsettingen må.
+
+4. Sammenlign svarene dine med **Resultater**, og med rapporten, s. 15:
+
+|  | Celle | Rapporten | I appen |
+|---|---|---:|---:|
+| **Nettoprodukt (verdi)**, mrd. kr | C50 | 567,722 | 567,722 |
+| **Sysselsetting**, årsverk | C44 | 1 929 561 | 1 929 561 |
+| **Arbeidsledighet i %** | C46 | 9,918 | 9,92 |
+| **Nettoprodukt (volum)**, mrd. 1985-kr | C51 | 454,315 | 454,315 |
+| **Prisnivå for nettoproduktet** | C53 | 1,24962 | 1,2496 |
+| **Import**, mrd. kr | C54 | 245,391 | 245,391 |
+
+**Arbeidsinntekt/kost i %** (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Rapporten har 65,093 %.
+
+### Student: gjennomgangen
+
+Hvis profitten tar et tynnere stykke, får flere arbeid da? Gjett før du ser etter!
+
+1. Under **Vis som** velger du **Student**. Åpne **Gjennomgang** og trykk **Neste**.
+2. **Gjett først**. Velg hva du tror skjer med arbeidsledigheten, og trykk **Neste**.
+3. **Kjør testen**. Trykk **Senk den med ett prosentpoeng**. Sammenlign **Før og etter** med tabellen under, og trykk **Neste**.
+4. **Hva forble uendret?** Velg resultatet du tror ikke rørte seg, og trykk **Neste**.
+5. **Hvor kom arbeidsplassene fra?** Les det. Kan du si det med dine egne ord? Trykk **Neste**, og så **Fullfør**.
+
+|  | Rapporten: Før | Rapporten: Etter | I appen: Før | I appen: Etter |
+|---|---:|---:|---:|---:|
+| **Arbeidsledighet i %** | 11,302 | 9,918 | 11,30 | 9,92 |
+| **Sysselsetting**, årsverk | 1 899 918 | 1 929 561 | 1 899 918 | 1 929 561 |
+| **Prisnivå for nettoproduktet** | 1,26912 | 1,24962 | 1,27 | 1,25 |
+| **Arbeidsinntekt/kost i %** | 64,093 | 65,093 | 64,09 | 65,09 |
+| **Nettoprodukt (verdi)**, mrd. kr | 567,722 | 567,722 | 567,7 | 567,7 |
+
+Det nominelle nettoproduktet er det som forble uendret. Kaken er like stor som før, profitten tar et tynnere stykke av den, og det som blir frigjort, betaler for 29 643 flere årsverk.
+
+### Allmennheten: én milliard mer, med og uten skatten
+
+Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om det tar milliarden tilbake i skatt?
+
+1. Under **Vis som** velger du **Allmennheten**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
+2. I **OFFENTLIG KONSUM** bytter du 139,291 med `140,291` og trykker Enter. Les **Resultater**: Milliarden er brukt, og ingen er skattlagt for den.
+3. Send så regningen. I **OFF.DISP.INNTEKT (T=skatt&avgift-overføringer&subsidier o.a)** bytter du 168,272 med `169,272` og trykker Enter. Les **Resultater** en gang til, og sammenlign begge med rapporten, s. 15:
+
+|  | Før | Én milliard mer: Rapporten | Én milliard mer: I appen | Med skatten: Rapporten | Med skatten: I appen |
+|---|---:|---:|---:|---:|---:|
+| **Arbeidsledighet i %** | 11,3 | 10,984 | 11,0 | 11,206 | 11,2 |
+| **Sysselsetting**, årsverk | 1,90 millioner | 1 906 725 | 1,91 millioner | 1 901 960 | 1,90 millioner |
+| Endring i sysselsettingen |  |  | +7 000 |  | +2 000 |
+| **Nettoprodukt (verdi)**, mrd. kr | 568 | 569,151 | 569 | 568,151 | 568 |
+| **Import**, mrd. kr | 245 | 245,962 | 246 | 245,562 | 246 |
+
+Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt for den, og rundt 2 000 når den er betalt til siste krone. NB! Modellen sier ikke hva milliarden kjøper, eller hvem som betaler skatten.
 
 ## How this was made
 - PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.

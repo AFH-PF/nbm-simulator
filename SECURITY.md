@@ -4,7 +4,7 @@
 
 Please do not report security problems in a public issue or pull request.
 
-Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability**. Describe the problem, how to reproduce it, and which commit or version you tested.
+Use GitHub's private vulnerability reporting: [report a vulnerability privately](https://github.com/AFH-PF/nbm-simulator/security/advisories/new). You can also get there from the repository's **Security** tab. Describe the problem, how to reproduce it, and which commit or version you tested.
 
 The project is maintained by one person. We aim to acknowledge a report within 14 days, and will credit the reporter in the fix unless they prefer otherwise.
 

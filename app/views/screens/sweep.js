@@ -40,12 +40,14 @@ export function readRequest(cell, mode, texts, locale) {
 function controls(ctx, texts) {
   const { cell, mode } = ctx.ui.sweep;
   const showCells = ctx.role === 'insider' || ctx.role === 'academic';
+  const unitShown = unitText(ctx, cell, ctx.paradigm) !== '';
   const box = (key, inputmode, after) => h('div', { class: 'f' },
     h('label', { class: 'fk', for: `sweep-${key}` }, tx(ctx, `sweep.${key}`)),
     h('span', { class: 'ctl' },
       h('input', { id: `sweep-${key}`, type: 'text', inputmode, autocomplete: 'off',
-        value: texts[key], 'data-action': 'sweep-text', 'data-key': key }),
-      after && h('span', { class: 'unit' }, after)));
+        value: texts[key], 'data-action': 'sweep-text', 'data-key': key,
+        'aria-describedby': after && unitShown && `sweep-${key}-unit` }),
+      after && h('span', { class: 'unit', id: `sweep-${key}-unit` }, after)));
   return h('div', { class: 'formula' },
     h('div', { class: 'f' },
       h('label', { class: 'fk', for: 'sweep-cell' }, tx(ctx, 'sweep.vary')),

@@ -5,9 +5,24 @@ import { h } from '../dom.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitLabel, warnings,
+  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitLabel, unitText, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
+
+/**
+ * Delete the Scenario on screen, once the person has said yes, and keep the
+ * focus on the page. While another Scenario is left, the button that was
+ * pressed is still there. After the last one it is gone, so the focus goes to
+ * New Scenario.
+ * @param render draws the page as it is now
+ * @param find as `document.querySelector`
+ */
+export function deleteScenario(ctx, { render, find }) {
+  ctx.store.removeScenario(ctx.scenario.id);
+  ctx.ui.scenarioId = null;
+  render();
+  if (!find('button[data-action="scenario-delete"]')) find('button[data-action="scenario-new"]')?.focus();
+}
 
 function field(ctx, scenario, cell) {
   const { paradigm } = ctx;
@@ -15,6 +30,12 @@ function field(ctx, scenario, cell) {
   const changed = Object.hasOwn(scenario.changes, cell);
   const rejected = ctx.ui.rejected.get(id);
   const value = changed ? scenario.changes[cell] : paradigm.inputs[cell];
+  // What is written around the field, for someone who cannot see that it is there.
+  const description = [
+    unitText(ctx, cell, paradigm) !== '' && `${id}-unit`,
+    rejected !== undefined && `${id}-error`,
+    changed && `${id}-was`,
+  ].filter(Boolean).join(' ');
   return h('div', { class: `field${changed ? ' changed' : ''}` },
     h('label', { for: id }, fieldName(ctx, cell), cellRef(ctx, cell)),
     h('span', { class: 'ctl' },
@@ -22,10 +43,10 @@ function field(ctx, scenario, cell) {
         value: rejected ?? editableText(cell, value, ctx.i18n.locale),
         'data-action': 'input-cell', 'data-cell': cell,
         'aria-invalid': rejected !== undefined && 'true',
-        'aria-describedby': rejected !== undefined && `${id}-error` }),
-      h('span', { class: 'unit' }, unitLabel(ctx, cell, paradigm))),
+        'aria-describedby': description || null }),
+      h('span', { class: 'unit', id: `${id}-unit` }, unitLabel(ctx, cell, paradigm))),
     rejected !== undefined && h('span', { class: 'field-error', id: `${id}-error`, role: 'alert' }, tx(ctx, 'input.invalid')),
-    changed && h('span', { class: 'was' },
+    changed && h('span', { class: 'was', id: `${id}-was` },
       tx(ctx, 'scenario.changed', { paradigm: paradigm.id }), ' ',
       num(ctx, cell, paradigm.inputs[cell]), ' ', unit(ctx, cell, paradigm)));
 }
