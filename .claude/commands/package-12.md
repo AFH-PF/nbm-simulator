@@ -33,7 +33,7 @@ Work on a copy of `data/workbooks/NBM1.xls`; never save over the original. Input
 | 2 | nothing, as opened | C44 employment | 1,899,918.005 work-years |
 | 3 | nothing, as opened | C45 unemployment | 242,081.995 work-years |
 | 4 | nothing, as opened | C50 nominal net product | 567,722,000,000 kr |
-| 5 | nothing, as opened | C53 net product deflator | 1.269118 |
+| 5 | nothing, as opened | C53 price level of the net product | 1.269118 |
 | 6 | A27 = 0.0688 | C46 | 16.8146 % |
 | 7 | A27 = 0.0688 | C53 | 1.353227 |
 | 8 | A27 = 0.0688, A18 = 155300891949 | C46 | 1.5000 % |

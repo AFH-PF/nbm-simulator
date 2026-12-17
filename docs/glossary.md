@@ -134,7 +134,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `konsumprisindeks` | consumer price index | `samgrip2.doc`, p. 101 | `claim.A06` |
 | `konsumtilbøyelighet` | propensity to consume | `samgrip2.doc`, p. 99 | `warning.propensities-above-one.text`, `claim.S17` |
 | `ledig kapasitet` | idle capacity | `samgrip2.doc`, p. 104 | `claim.S17` |
-| `lønn` | wage | `samgrip2.doc`, p. 101 | `warning.negative-wage.title`, `claim.S03`, `claim.R02` |
+| `lønn` | wage | `samgrip2.doc`, p. 101 | `warning.negative-wage.title`, `claim.S03` |
 | `markedsmakt` | market power | `samgrip2.doc`, p. 102 | `claim.S04`, `claim.S06`, `claim.S16`, `claim.R01`, `claim.A02` |
 | `markedsmaktkoeffisient` | market-power coefficient | `samgrip2.doc`, p. 102 | `claim.S04` |
 | `monopoler` | monopolies | `samgrip2.doc`, p. 194 | `claim.A04` |
@@ -183,6 +183,7 @@ References for the choices:
 |---|---|---|---|
 | `nominelle nettoproduktet` | nominal net product | The workbook's `Nettoprodukt (verdi)` (A50), as it is said in a sentence. Østmoe: *nominelt* means *i løpende priser*, at current prices (p. 96). | `xp.paradigm.academic.own` |
 | `arbeidsgodtgjørelsen` | the labour cost | The workbook's term (B9), with the article. Østmoe writes *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.academic` |
+| `lønnskostnaden per årsverk` | the annual labour cost | The maintainer's wording for the workbook's term (B9) in a sentence. Østmoe has *lønnskostnader* (p. 101), and *per årsverk* says that it is the cost of one work-year. | `claim.R02` |
 | `avkastningsraten på realkapital` | the return on real capital | The workbook's term (B27), with the article. Østmoe writes *renten* (p. 101). | `claim.R01` |
 | `marginale konsumtilbøyeligheten` | the marginal propensity to consume | The workbook's term (B29), inflected. Østmoe has *konsumtilbøyelighet* (p. 99). *Tilbøyelighet* is a leaning towards something, the same image as Latin *propensio*. | `warning.propensities-above-one.text` |
 | `marginale importtilbøyeligheten` | the marginal propensity to import | The workbook's term (B30), inflected, and formed like the one above. | `warning.propensities-above-one.text` |
