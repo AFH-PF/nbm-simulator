@@ -80,6 +80,7 @@ What each test file is there to catch:
 | `glossary.test.js` | A Norwegian term and its entry in the glossary disagree. |
 | `app-rules.test.js` | A module imports what it may not, or uses `innerHTML` or `eval`. |
 | `user-guide.test.js` | The user guide names a button, message or number that the app no longer has. |
+| `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |
 
 The tests run in Node, with a very small stand-in for the DOM (`tests/helpers/page.js`). They know what is on a page. They do not know what it looks like, where a printed page ends or where focus goes, so try a change to a screen in a browser.

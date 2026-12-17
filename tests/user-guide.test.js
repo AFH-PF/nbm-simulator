@@ -96,11 +96,20 @@ describe('user guide: words in bold are words on the screen', () => {
   const options = INPUT_CELLS.map((cell) => `${en[`field.${cell}`]} (${cell})`);
   const onScreen = (words) => texts.has(words) || labels.includes(words) || options.includes(words)
     || patterns.some((pattern) => pattern.test(words));
-  const bold = [...new Set([...guide.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1]))];
+  const boldIn = (text) => [...new Set([...text.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1]))];
+  const norwegianPart = section(no['guide.ex.title'].text);
+  const bold = boldIn(guide.replace(norwegianPart, ''));
+  const norwegianTexts = new Set(Object.entries(no).filter(([key]) => key !== '_meta').map(([, entry]) => entry.text));
 
   it('every one of them is a text of the app, or a known exception', () => {
     assert.ok(bold.length > 80);
     assert.deepEqual(bold.filter((words) => !onScreen(words) && !exceptions.includes(words)), []);
+  });
+
+  it('and in the Norwegian exercises, every one of them is a Norwegian text of the app', () => {
+    const words = boldIn(norwegianPart);
+    assert.ok(words.length > 25);
+    assert.deepEqual(words.filter((text) => !norwegianTexts.has(text)), []);
   });
 
   it('a button that the app does not have would not pass', () => {
