@@ -337,7 +337,7 @@ describe('the print stylesheet', () => {
   const print = css.match(/@media print \{\n([\s\S]*?)\n\}/)[1];
 
   it('prints on A4', () => {
-    assert.match(print, /@page \{ size: A4;/);
+    assert.match(print, /@page \{ size: A4 portrait;/);
   });
   it('prints nothing but the report', () => {
     assert.match(print, /body:has\(\.sheet\) \*:not\(:has\(\.sheet\)\):not\(\.sheet\):not\(\.sheet \*\) \{ display: none !important; \}/);

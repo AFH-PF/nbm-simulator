@@ -223,9 +223,9 @@ INDECO tells you how to analyse a measure with the NBM spreadsheet, in three ste
 
 Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %.
 
-1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study** and press **Print or save as PDF**.
+1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study**, tick **Full sheet** and press **Print or save as PDF**. First you get the summary, and then the sheet itself: every input and every result, in the workbook’s order, under the workbook’s own labels.
 2. The measure. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**. Change two of the inputs that have an arrow in the workbook, and nothing else: in **Nominal annual return on capital**, replace 6 with `6.88`, and in **Private gross fixed investment**, replace 107.108 with `155.300892`.
-3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again.
+3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. In **Academic** it says `6.00 → 6.88`. So nobody has to take your word for what you changed.
 4. Compare. Lay the two printouts side by side. This is what they should say, in your role:
 
 |  | Report | **Insider** | **Academic** | **Student** | **Public** |
@@ -240,6 +240,8 @@ Now do the same in the app. The measure is INDECO’s own: the return on capital
 | **Price level of the net product** | 1.28142 (p. 5) | 1.281419 | 1.2814 | 1.28 | 1.28 |
 
 Those are the consequences of the measure: 209,952 more work-years (p. 7), unemployment down from 11.3 to 1.5 %, and a price level 0.97 % higher (p. 5).
+
+5. You can let the app lay them side by side too. Open **Comparison**, tick **Norway 1990, 1985 prices** again, so that both are ticked, and open **Study**. Your Scenario’s sheet now has one column more: the difference from **Norway 1990, 1985 prices**, cell by cell. Go down to C44, employment. In **Academic** it says `+209,952`. Then follow the rest of the column, and see for yourself how far two changed inputs reach!
 
 NB! INDECO’s page gives the investment as 48.23 billion. Type `155.338` instead and you get 1.4882 % unemployment, which the report prints too (p. 7). 48.193 is the amount that gives exactly 1.50 %.
 
@@ -500,7 +502,7 @@ But there is no currency in unemployment or employment, so for those you still g
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
 
 #### Choose what goes into the report
-**Include in report** lists the Paradigms and Scenarios that are ticked on the Comparison screen, and the Comparison itself. Is one you want missing? Tick it on the Comparison screen first.
+**Include in report** lists the Paradigms and Scenarios that are ticked on the Comparison screen, the Comparison itself, and **Full sheet**. Is one you want missing? Tick it on the Comparison screen first.
 
 **Print preview** shows you the report as it will be printed:
 
@@ -510,6 +512,17 @@ Here you turn your analysis into a report that you can put in other people's han
 - A last line that names the model and the workbooks the numbers come from, so your reader can check you.
 
 The table and the figure are included while **Comparison** is ticked. The heading of the report is the name of the Study. There is no way to change that name in the app yet.
+
+#### Print the whole sheet
+The summary tells your reader what came out. But perhaps they want to check you, cell by cell? Or you want to do it INDECO’s way: print the sheet, change the inputs that have an arrow, print again, and compare.
+
+Then tick **Full sheet**. After the summary you now get one sheet for each Paradigm and Scenario you have ticked. Each starts on a new page and takes about two A4 pages, so it fits on one piece of paper, front and back.
+
+- All 19 inputs and all 45 results are there, in the workbook’s order, each with its cell address and the workbook’s own label. The digits are those of your role.
+- An input that a Scenario has changed says what it was and what it is now, for example `6.00 → 6.88`. If your role rounds the two to the same number, you get more digits, so the change shows.
+- Is the Scenario’s own Paradigm ticked as well? Then the Scenario’s sheet has one column more: the difference, cell by cell, the Scenario minus the Paradigm.
+
+**Full sheet** is not ticked until you tick it, and it is saved with your Study. There is an [exercise](#for-everybody-print-change-print-again) where you try it on INDECO’s own measure.
 
 #### Print or save as PDF
 1. First, choose **View as** and **Language**. The report has the digits, the cell addresses and the language you have chosen.
@@ -675,9 +688,9 @@ INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn
 
 Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 6 til 6,88 %, og 48,193 milliarder kroner mer i private investeringer, som er det som skal til for at arbeidsledigheten blir nøyaktig 1,50 %.
 
-1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF**.
+1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie**, hak av **Hele arket** og trykk **Skriv ut eller lagre som PDF**. Først får du sammendraget, og så selve arket: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster.
 2. Tiltaket. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I **RENTE/AVKASTNINGSRATE PÅ REALKAPITAL** bytter du 6 med `6,88`, og i **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL** bytter du 107,108 med `155,300892`.
-3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til.
+3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til. Se på A27 i arket: variabelen slik den var, en pil, og variabelen slik den er nå. I **Akademiker** står det `6,00 → 6,88`. Så ingen trenger å ta ditt ord for hva du endret.
 4. Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, i din rolle:
 
 |  | Rapporten | **Innvidd** | **Akademiker** | **Student** | **Allmennheten** |
@@ -692,6 +705,8 @@ Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 
 | **Prisnivå for nettoproduktet** | 1,28142 (s. 5) | 1,281419 | 1,2814 | 1,28 | 1,28 |
 
 Det er konsekvensene av tiltaket: 209 952 flere årsverk (s. 7), arbeidsledigheten ned fra 11,3 til 1,5 %, og et prisnivå som er 0,97 % høyere (s. 5).
+
+5. Du kan la appen legge dem ved siden av hverandre også. Åpne **Sammenligning**, hak av **Norge 1990, 1985-priser** igjen, så begge er haket av, og åpne **Studie**. Arket til scenarioet ditt har nå én kolonne til: differansen fra **Norge 1990, 1985-priser**, celle for celle. Gå ned til C44, sysselsettingen. I **Akademiker** står det `+209 952`. Følg så resten av kolonnen, og se selv hvor langt to endrede variabler rekker!
 
 NB! På INDECOs side står det 48,23 milliarder. Skriver du `155,338` i stedet, får du 1,4882 % arbeidsledighet, og det står også i rapporten (s. 7). 48,193 er beløpet som gir nøyaktig 1,50 %.
 

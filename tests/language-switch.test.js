@@ -132,6 +132,8 @@ const cases = {
   'Study with nothing included': { study: (s) => { s.study.excluded = [...s.comparison.columns]; }, ui: on('study') },
   'Study, more columns than fit in one table': { study: withColumns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']), ui: on('study') },
   'Study, a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; }, ui: on('study') },
+  'Study with the full sheet': { study: (s) => { s.study.fullSheet = true; }, ui: on('study') },
+  'Study with the full sheet of a Scenario without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; s.study.fullSheet = true; }, ui: on('study') },
   'Study across base years': { study: withColumns(['NBM1', 'NBM2025']), ui: on('study') },
   'Study across currencies': { study: withKronor(['NBM1', 'P1']), ui: on('study') },
 

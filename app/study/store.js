@@ -8,7 +8,7 @@
 //     paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
 //     scenarios:  [{ id, paradigmId, nameKey | name, changes }],
 //     comparison: { columns: [id, ...] },      // Paradigm or Scenario ids
-//     study:      { nameKey | name, excluded: [id | 'comparison', ...] } }
+//     study:      { nameKey | name, excluded: [id | 'comparison', ...], fullSheet?: true } }
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
@@ -167,6 +167,13 @@ export function createStore(initial = defaultStudy()) {
       if (id !== 'comparison' && !isItem(id)) throw new Error('unknown-item');
       const others = state.study.excluded.filter((c) => c !== id);
       state.study.excluded = included ? others : [...others, id];
+      changed();
+    },
+
+    /** Whether the report has the full sheet of each Paradigm and Scenario. Off is the absence of the key. */
+    setFullSheet(on) {
+      if (on) state.study.fullSheet = true;
+      else delete state.study.fullSheet;
       changed();
     },
   };

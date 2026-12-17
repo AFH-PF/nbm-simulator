@@ -234,6 +234,7 @@ References for the choices:
 | `ledetekst` | label, in a spreadsheet | The text that says what the field beside it is: *lede*, to lead, and *tekst*. The usual word for a field label in Norwegian software. | `eqn.cells` |
 | `identitetsrad` | identity row | *Identitet*, an equation that holds by definition, and *rad*, a row of a spreadsheet. The workbooks have two: rows 71 and 75. | `eqn.group` |
 | `parentes slutt` | close bracket | How brackets are read aloud in Norwegian: *parentes … parentes slutt*. Only heard, by someone who has an equation read to them. | `eqn.say.brackets` |
+| `hele arket` | Full sheet | *Ark*, the sheet of a spreadsheet and a sheet of paper, which is both things the printout is. INDECO's *regnearket som det er*, the spreadsheet as it is. | `study.fullSheet` |
 | `modellkjernen` | the model core | *Kjerne*, kernel or core, in a compound with *modell*: the part that is exactly the workbook formulas. | `guide.made.core` |
 | `flettet inn` | merged | *Å flette inn*, to braid in, is the usual Norwegian for merging a change into code. | `guide.made.review` |
 

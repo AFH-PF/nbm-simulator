@@ -103,6 +103,40 @@ for (const lang of ['en', 'no']) {
       });
     });
 
+    describe('for everybody: what the full sheet says', () => {
+      const sheetOfScenario = (columns) => {
+        const root = render(makeApp({
+          study: (study) => {
+            study.scenarios.push({ id: 's9', paradigmId: 'NBM1', name: 'S9', changes: { A27: rate, A18: investment } });
+            study.comparison.columns = columns;
+            study.study.fullSheet = true;
+          },
+          ui: { role: 'academic', screen: 'study' },
+        }, i18n.locale), i18n);
+        return elements(root).find((e) => hasClass(e, 'full')
+          && textOf(e).startsWith(text(lang, 'sheet.of').replace('{name}', 'S9')));
+      };
+      const inRow = (sheet, cell, name) => {
+        const row = elements(sheet).find((e) => e.attrs['data-cell'] === cell);
+        const found = elements(row).find((e) => hasClass(e, name));
+        return found && spaces(textOf(found));
+      };
+      const step = (n) => text(lang, `guide.ex.common.step${n}`);
+
+      it('A27 with its arrow, as step 3 has it', () => {
+        const said = step(3).match(/`([^`]+→[^`]+)`/)[1];
+        const [before, after] = said.split(' → ');
+        const shownThere = inRow(sheetOfScenario(['s9']), 'A27', 'full-value');
+        assert.equal(shownThere, spaces(`${before} →${text(lang, 'sheet.changedTo')} ${after}`));
+      });
+
+      it('no difference column with the Scenario alone, and at C44 the one of step 5 with both', () => {
+        assert.equal(inRow(sheetOfScenario(['s9']), 'C44', 'full-diff'), undefined);
+        const said = step(5).match(/`(\+[^`]+)`/)[1];
+        assert.equal(inRow(sheetOfScenario(['s9', 'NBM1']), 'C44', 'full-diff'), spaces(said));
+      });
+    });
+
     it('for everybody: 48.23 billion gives the 1.4882 % of the note', () => {
       const root = page({ role: 'insider', screen: 'scenario', changes: { A27: rate, A18: value('A18', '155.338') } });
       assert.equal(shown(root, 'C46')[1], typed('1.4882'));
