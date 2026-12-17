@@ -344,6 +344,7 @@ A screen only draws. To react to something, give the element a `data-action` and
 - Take the unit of a cell from `unitLabel` or `unitText` in `app/views/parts.js`, with the Paradigm the value belongs to. A unit with money in it is two texts: the key itself says kroner, and `<key>.other` has `{currency}` in it for every other currency.
 - Two values can be subtracted, or put on one scale, only if they are in the identical unit. Amounts need the same currency. Amounts in base-year prices need the same price base year too, and the price level of the net product (C53) needs both. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` first, or `unitMismatch` in the same file if you also have to say why not, and take the unit from `columnUnit` in `app/views/parts.js`.
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
+- A screen that recalculates results in place needs a case in `app/views/result-status.js`, or a screen reader hears nothing when they change. A unit beside a field needs an id, and the field an `aria-describedby` that names it.
 
 ## The printed report
 The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.
@@ -519,12 +520,12 @@ Browsers:
 - It has never been tried on a real phone or tablet. Narrow layouts have been checked in Chrome on a computer.
 - Only current browsers are targeted. There are no polyfills or fallbacks.
 
-Accessibility. WCAG 2.2 AA is the target, and the app has not been audited against it:
+Accessibility. WCAG 2.2 AA is the target, and the app has not had a full audit against it. What has been checked, and what is open, is in [`release-check.md`](release-check.md#wcag-22-aa). Beyond that:
 
 - It has never been tested with a screen reader: not NVDA, JAWS, VoiceOver, TalkBack or Orca. The markup has labels, live regions and focus handling, but nobody has listened to the result.
 - It has not been tested with voice control, switch access or Windows high contrast.
 - Nobody with a disability has tried it.
-- The tests include no accessibility checker.
+- The tests include no general accessibility checker. `tests/accessibility.test.js` covers units, focus after deleting a Scenario and the announcement of results.
 
 The app itself:
 
