@@ -4,6 +4,7 @@
 import { loadLanguages } from '../i18n/i18n.js';
 import { createPersistence } from '../study/persistence.js';
 import { createStore } from '../study/store.js';
+import { MAX_SCENARIOS } from '../study/study-file.js';
 import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
@@ -241,6 +242,7 @@ async function start() {
     'paradigm-delete': () => { deleteParadigm(); },
     'scenario-new': () => {
       const { paradigm, state } = context();
+      if (state.scenarios.length >= MAX_SCENARIOS) return; // the screen says why
       ui.scenarioId = store.addScenario(paradigm.id, i18n.t('scenario.newName', { n: state.scenarios.length + 1 }));
     },
     'scenario-delete': () => {

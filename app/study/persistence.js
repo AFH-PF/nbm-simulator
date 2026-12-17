@@ -26,6 +26,19 @@ function browserStorage() {
   }
 }
 
+/**
+ * A Study as the text of a Study file, which must not be larger than `openFile`
+ * will read. It is indented, unless only the text without indentation fits.
+ * @throws {FileError} `study-too-large-to-save`
+ */
+function studyFileText(state) {
+  for (const indent of [2, 0]) {
+    const text = `${JSON.stringify(state, null, indent)}\n`;
+    if (new TextEncoder().encode(text).length <= MAX_STUDY_BYTES) return text; // the size of a file is in bytes
+  }
+  throw new FileError('study-too-large-to-save');
+}
+
 function browserDownload(text, name) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   const link = document.createElement('a');
@@ -133,8 +146,8 @@ export function createPersistence(store, {
     },
 
     async saveFile() {
-      const state = validateStudy(store.get()); // never write a file that would not reopen
-      download(`${JSON.stringify(state, null, 2)}\n`, FILE_NAME);
+      // Never write a file that would not reopen: it must be valid, and not too large.
+      download(studyFileText(validateStudy(store.get())), FILE_NAME);
     },
 
     async openFile(file) {

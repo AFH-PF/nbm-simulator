@@ -208,7 +208,7 @@ A Scenario holds only the inputs it changes. `nameKey` is a key in the language 
 | `get()` | A copy of the state. |
 | `subscribe(listener)` | Calls `listener` after every change. Returns a function that stops it. |
 | `inputsOf(id)` | The 19 inputs of a Paradigm, or of a Scenario with its changes applied. |
-| `addScenario(paradigmId, name)` | Adds a Scenario with no changes and returns its id. |
+| `addScenario(paradigmId, name)` | Adds a Scenario with no changes and returns its id. Refuses when the Study has as many Scenarios as a Study file can hold. |
 | `renameScenario(id, name)` | Renames a Scenario. A name is trimmed, not empty and at most 200 characters. |
 | `removeScenario(id)` | Deletes a Scenario, and takes it out of the Comparison. |
 | `setChange(id, cell, value)` | Sets one input of a Scenario, in the engine's units. `null` goes back to the Paradigm's value. |
@@ -230,7 +230,7 @@ The role, the language, the open screen and what has been typed on the goal seek
 
 | Method | |
 |---|---|
-| `saveFile()` | Downloads the Study as `nbm-study.json`. |
+| `saveFile()` | Downloads the Study as `nbm-study.json`: indented, or without indentation if only that is small enough to open again. Rejects if neither is. |
 | `openFile(file)` | Replaces the Study with the one in a `File`, if all of it is valid. |
 | `importParadigm(file)` | Adds a Paradigm from a CSV `File` and returns its id. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
@@ -274,7 +274,7 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 
 - `version` is `1`. A higher number gets its own message, which says that the file is from a newer version of the app.
 - There are 1 to 200 Paradigms and at most 10,000 Scenarios.
-- The file's name ends in `.json`, and the file is at most 5 MB.
+- The file's name ends in `.json`, and the file is at most 5 MB. `saveFile` applies the same limit, so that the app does not write a file it will not open.
 - An `id` is up to 64 letters, digits, `_` or `-`, is not `comparison`, and is used once.
 - A name is not blank and is at most 200 characters. `nameKey` is accepted only for the names the app itself uses.
 - An imported Paradigm has `id`, `name`, `baseYear`, `inputs` and optionally `year`. Its inputs must pass `validateInputs`.
@@ -333,6 +333,8 @@ A screen only draws. To react to something, give the element a `data-action` and
 - Write text with `tx(ctx, key)` from `app/views/parts.js`, which marks drafts and untranslated text. Use `txWith` where a placeholder is filled with an element and `svgTx` inside an SVG `<text>`. Plain `ctx.i18n.t` is for places that cannot hold markup: attributes and `<option>`.
 - Write numbers with `num(ctx, cell, value)`. The role chooses the precision and the language the separators, in `app/views/format.js`. What kind of number each cell is, and which cells each table shows, is in `app/views/fields.js`.
 - Read typed numbers with `parseTyped`. If you keep what was typed in `ui`, carry it over in `switchLanguage` in `page.js`, or changing language changes the number it stands for.
+- Fill an input field with `editableText`, not with `String`: `String` writes small numbers with an exponent, which `parseTyped` does not read.
+- Amounts in base-year prices and the net product deflator compare only between Paradigms with the same base year. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` before subtracting, and take the unit from `columnUnit` in `app/views/parts.js`.
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
 
 ## The printed report
@@ -381,7 +383,7 @@ The app itself needs no change. To add Swedish:
 2. In `_meta`, set `lang` (the BCP 47 tag: `sv`), `label` (what the language switch says: `SV`), `decimal` and `group` (the number separators), `name` (the language's name in itself: `svenska`) and `nameInBase` (its name in English: `Swedish`).
 3. Translate the texts, leaving whatever is in `{braces}` as it is. Set `"source": null, "approved": false` on every entry, including the ones that came over with a Norwegian source or approval, or they will be shown as already checked. Use `"text": null` for what you have not translated.
 4. Add `"sv"` to `files` in `app/i18n/languages.json`.
-5. Run `node --run test`. One assertion in `tests/add-language.test.js` will fail, because it has the current languages written into it ([a known bug](#known-bugs)). Change `/ENNOXX/` there to `/ENNOSVXX/`.
+5. Run `node --run test`. No test needs changing for the new language.
 
 ### Glossary
 [`glossary.md`](glossary.md) has the Norwegian model terms with their sources, and the terms that have none, each with the reason for the choice. `tests/glossary.test.js` checks it against `no.json` and the model specification. It does not read `samgrip2.doc`, so check a page number by hand when you add a row.
@@ -525,10 +527,4 @@ The app itself:
 - The Norwegian, apart from the terms quoted from the workbooks and the seminar note, is drafted and has not been reviewed.
 
 ## Known bugs
-Found while writing these notes, and not fixed yet. Remove each from this list when it is.
-
-1. **Price indexes are compared across base years.** The net product deflator (C53) is 1 in a Paradigm's own base year. Put Norway 1990 (1985 prices) and Norway 2025 in the Comparison and choose the differences: the deflator row says −0.27, as if prices had fallen since 1990. The printed report puts the two indexes side by side with nothing to say that their bases differ. `sameUnit` in `app/views/screens/compare.js` treats C53 as a plain ratio.
-2. **Nothing stops the 10,001st Scenario.** `addScenario` in `app/study/store.js` does not check `MAX_SCENARIOS`, but `validateStudy` does. With one Scenario too many the Study is still saved in the browser, Save Study file fails, and after a reload the app cannot read the Study.
-3. **The app can save a file that it will not open.** `saveFile` in `app/study/persistence.js` does not check the 5 MB limit that `openFile` applies. A Study with 10,000 Scenarios that each change every input is saved as a file of 6 MB.
-4. **A very small number comes back unreadable.** `editableText` in `app/views/format.js` writes a number under 0.000001 with an exponent, as `1e−7`, and `parseTyped` does not read exponents. To see it: set the marginal propensity to import to `0.000001` in a Scenario and open Sweep on that input. The screen opens with "Enter a number", before anything has been typed.
-5. **Adding a language fails the tests.** One assertion in `tests/add-language.test.js` expects the language switch to read `ENNOXX`. Another test in that file looks for the new file's name as a string in the code, so it also fails for a language whose code is a word the code uses, such as `id` for Indonesian.
+None that we know of. When you find one and do not fix it in the same change, write it down here: what happens, how to see it and where in the code.

@@ -1,5 +1,6 @@
 /* global File */
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { INPUT_CELLS } from '../app/engine/nbm.js';
@@ -10,7 +11,7 @@ import {
   MAX_CSV_BYTES, MAX_STUDY_BYTES, STORAGE_KEY, createPersistence, nameFromFile,
 } from '../app/study/persistence.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
-import { MAX_PARADIGMS, parseStudy, validateStudy } from '../app/study/study-file.js';
+import { MAX_PARADIGMS, MAX_SCENARIOS, parseStudy, validateStudy } from '../app/study/study-file.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const fixture = (id) => JSON.parse(read(`./fixtures/${id}.json`)).inputs;
@@ -85,6 +86,83 @@ describe('Study file: save, close, reopen', () => {
     const state = parseStudy(JSON.stringify(first.store.get()));
     const scenario = state.scenarios.find((s) => s.name === 'No result');
     assert.equal(scenario.changes.A29, 1.4);
+  });
+});
+
+describe('Study file: never larger than the app will open', () => {
+  const bytes = (text) => Buffer.byteLength(text, 'utf8');
+  const everyInput = Object.fromEntries(INPUT_CELLS.map((cell) => [cell, 0.123456]));
+
+  /** A Study with as many Scenarios as there can be, all with this name and these changes. */
+  function large(name, changes) {
+    const study = defaultStudy();
+    study.comparison.columns = [];
+    study.scenarios = Array.from({ length: MAX_SCENARIOS }, (_, i) => (
+      { id: `s${i + 1}`, paradigmId: 'NBM1', name, changes: { ...changes } }));
+    return study;
+  }
+
+  /** A Study that takes exactly `size` bytes as a file without indentation. */
+  function ofSize(size) {
+    const study = large('x', everyInput);
+    let short = size - bytes(`${JSON.stringify(study)}\n`);
+    assert.ok(short >= 0);
+    for (const scenario of study.scenarios) {
+      const more = Math.min(short, 199);
+      scenario.name += 'x'.repeat(more);
+      short -= more;
+    }
+    assert.equal(short, 0);
+    return study;
+  }
+
+  async function save(study) {
+    const app = setup();
+    app.store.replace(study);
+    await app.persistence.saveFile();
+    return app.downloads[0].text;
+  }
+
+  it('a file is indented when there is room for that', async () => {
+    assert.equal(await save(defaultStudy()), `${JSON.stringify(defaultStudy(), null, 2)}\n`);
+  });
+
+  it('a file is written without indentation when only that fits, and opens again', async () => {
+    const study = large('x', everyInput);
+    assert.ok(bytes(JSON.stringify(study, null, 2)) > MAX_STUDY_BYTES, 'too large when indented');
+    const text = await save(study);
+    assert.ok(bytes(text) <= MAX_STUDY_BYTES);
+    const reopened = setup();
+    await reopened.persistence.openFile(jsonFile(text));
+    assert.deepEqual(reopened.store.get(), study);
+  });
+
+  it('a file of exactly the largest size is saved, and opens again', async () => {
+    const study = ofSize(MAX_STUDY_BYTES);
+    const text = await save(study);
+    assert.equal(bytes(text), MAX_STUDY_BYTES);
+    const reopened = setup();
+    await reopened.persistence.openFile(jsonFile(text));
+    assert.deepEqual(reopened.store.get(), study);
+  });
+
+  it('one byte more: study-too-large-to-save, no file, and the Study is as it was', async () => {
+    const study = ofSize(MAX_STUDY_BYTES + 1);
+    const app = setup();
+    app.store.replace(study);
+    await assert.rejects(app.persistence.saveFile(), { code: 'study-too-large-to-save' });
+    assert.deepEqual(app.downloads, []);
+    assert.deepEqual(app.store.get(), study);
+  });
+
+  it('the size is counted in bytes, as a file is, and not in characters', async () => {
+    const study = large('€'.repeat(200), {});
+    const text = JSON.stringify(study);
+    assert.ok(text.length < MAX_STUDY_BYTES && bytes(text) > MAX_STUDY_BYTES);
+    const app = setup();
+    app.store.replace(study);
+    await assert.rejects(app.persistence.saveFile(), { code: 'study-too-large-to-save' });
+    assert.deepEqual(app.downloads, []);
   });
 });
 

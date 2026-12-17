@@ -11,6 +11,7 @@ import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { FILE_ERROR_CODES } from '../app/study/file-error.js';
+import { MAX_SCENARIOS } from '../app/study/study-file.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
 import { ROLES } from '../app/views/format.js';
 import { switchLanguage } from '../app/views/page.js';
@@ -33,6 +34,12 @@ const withColumns = (columns) => (study) => { study.comparison.columns = columns
 const withImported = (changes = {}) => (study) => {
   study.paradigms.push({ id: 'P1', name: 'P1', baseYear: 2000, year: 2001,
     inputs: { ...BUILTIN_PARADIGMS[0].inputs, ...changes } });
+};
+// On another Paradigm than the open one, which keeps the list of Scenarios on screen short.
+const withAllTheScenariosThereCanBe = (study) => {
+  while (study.scenarios.length < MAX_SCENARIOS) {
+    study.scenarios.push({ id: `x${study.scenarios.length}`, paradigmId: 'NBM2', name: 'x', changes: {} });
+  }
 };
 const on = (screen, ui = {}) => ({ screen, ...ui });
 const walkAt = (walk) => ({ role: 'student', screen: 'walkthrough', walk });
@@ -58,6 +65,7 @@ const cases = {
   'Scenario, unemployment unchanged': { study: withScenario({ A6: 4300000 }), ui: on('scenario', { scenarioId: 's9' }) },
   'Scenario, with something typed that is not a number': { ui: on('scenario'), rejected: ['in-s1-A27', 'abc'] },
   'Scenario, none yet': { ui: on('scenario', { paradigmId: 'NBM2' }) },
+  'Scenario, no room for another': { roles: ['insider'], study: withAllTheScenariosThereCanBe, ui: on('scenario') },
 
   'Goal seek': { ui: on('goal') },
   'Goal seek, a typed target': { ui: on('goal', { targetText: '2.75' }) },
@@ -86,6 +94,7 @@ const cases = {
   'Comparison': { ui: on('compare') },
   'Comparison, differences': { ui: on('compare', { mode: 'difference', measure: 'C56' }) },
   'Comparison across base years': { study: withColumns(['NBM1', 'NBM2025', 'NBM2']), ui: on('compare') },
+  'Comparison across base years, differences': { study: withColumns(['NBM1', 'NBM2025', 'NBM2']), ui: on('compare', { mode: 'difference' }) },
   'Comparison of one column': { study: withColumns(['NBM1']), ui: on('compare') },
   'Comparison of a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['s9']; }, ui: on('compare') },
   'Comparison with nothing ticked': { study: withColumns([]), ui: on('compare') },
@@ -97,6 +106,7 @@ const cases = {
   'Study with nothing included': { study: (s) => { s.study.excluded = [...s.comparison.columns]; }, ui: on('study') },
   'Study, more columns than fit in one table': { study: withColumns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']), ui: on('study') },
   'Study, a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['NBM1', 's9']; }, ui: on('study') },
+  'Study across base years': { study: withColumns(['NBM1', 'NBM2025']), ui: on('study') },
 
   'Walkthrough, meet the economy': { ui: walkAt({ step: 0 }) },
   'Walkthrough, prediction': { ui: walkAt({ step: 1, prediction: 'down' }) },
@@ -242,7 +252,7 @@ describe('switching to Norwegian changes every label', () => {
   const same = new Set([
     'app.name', 'role.student', 'screen.scenario', 'table.scenario',
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
-    'study.finding', 'study.warning', 'fact.goal.insider', // placeholders and punctuation only
+    'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', // placeholders, digits and punctuation only
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {

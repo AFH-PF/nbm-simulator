@@ -2,9 +2,10 @@ import { reportBars } from '../chart.js';
 import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
 import {
-  badMark, cellRef, fieldName, fileError, header, inspector, label, num, reviewNote, tx, txWith, unit, unitLabel,
+  badMark, cellRef, columnUnit, fieldName, fileError, header, inspector, label, num, reviewNote, tx, txWith, unit,
+  unitLabel,
 } from '../parts.js';
-import { comparisonColumns } from './compare.js';
+import { comparisonColumns, sameUnit } from './compare.js';
 
 /** Paradigms and Scenarios side by side in one table of the report. More do not fit across an A4 page. */
 export const COLUMNS_PER_TABLE = 4;
@@ -34,6 +35,8 @@ function finding(ctx, column) {
 }
 
 function tables(ctx, columns) {
+  // Of the whole report, not of one part: the reader compares across the parts.
+  const paradigms = columns.map((column) => column.paradigm);
   const parts = [];
   for (let i = 0; i < columns.length; i += COLUMNS_PER_TABLE) parts.push(columns.slice(i, i + COLUMNS_PER_TABLE));
   return parts.map((part, n) => {
@@ -45,8 +48,12 @@ function tables(ctx, columns) {
         h('thead', {}, h('tr', {}, h('td'), part.map((column) => h('th', { scope: 'col', class: column.bad ? 'bad' : null },
           label(ctx, column.item), column.bad && badMark(ctx))))),
         h('tbody', {}, REPORT_ROWS.map((cell) => h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, part[0].paradigm)),
-          part.map((column) => h('td', { class: column.bad ? 'bad' : null }, num(ctx, cell, column.results[cell] ?? null))))))));
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, part[0].paradigm, paradigms)),
+          part.map((column) => {
+            const value = column.results[cell] ?? null;
+            return h('td', { class: column.bad ? 'bad' : null }, num(ctx, cell, value),
+              value !== null && !sameUnit(cell, part[0], column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
+          }))))));
   });
 }
 

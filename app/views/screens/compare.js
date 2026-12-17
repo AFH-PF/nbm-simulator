@@ -2,9 +2,10 @@ import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
 import { chart } from '../chart.js';
 import { h } from '../dom.js';
-import { CHART_CELLS, COMPARISON_ROWS, KIND } from '../fields.js';
+import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX } from '../fields.js';
 import {
-  badMark, cellRef, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit, warnings,
+  badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit,
+  warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -22,13 +23,15 @@ export function comparisonColumns(ctx) {
 
 const valueOf = (column, cell) => column.results[cell] ?? null;
 
-/** Base-year prices of different years cannot be subtracted or share a unit. */
+/** Base-year prices of different years cannot be subtracted or share a unit, and nor can price indexes. */
 export function sameUnit(cell, a, b) {
-  return !KIND[cell].startsWith('base') || a.paradigm.baseYear === b.paradigm.baseYear;
+  const baseYearBound = KIND[cell].startsWith('base') || cell === PRICE_INDEX;
+  return !baseYearBound || a.paradigm.baseYear === b.paradigm.baseYear;
 }
 
 function pivot(ctx, columns) {
   const [first] = columns;
+  const paradigms = columns.map((column) => column.paradigm);
   const diff = ctx.ui.mode === 'difference';
   const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, first.item) }) : tx(ctx, 'compare.values');
   const td = (column, ...content) => h('td', { class: column.bad ? 'bad' : null }, content);
@@ -41,11 +44,11 @@ function pivot(ctx, columns) {
         label(ctx, column.item), column.bad && badMark(ctx))))),
       h('tbody', {},
         COMPARISON_ROWS.map((cell) => h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, first.paradigm)),
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms)),
           columns.map((column, i) => {
             if (!diff) {
               return td(column, num(ctx, cell, valueOf(column, cell)),
-                !sameUnit(cell, first, column) && [' ', unit(ctx, cell, column.paradigm)]);
+                !sameUnit(cell, first, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
             }
             if (i === 0 || !sameUnit(cell, first, column)) return td(column, '—');
             return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));

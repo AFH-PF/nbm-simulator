@@ -12,6 +12,7 @@
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
+import { MAX_SCENARIOS } from './study-file.js';
 
 /** The Study the app opens with: the examples from the NBM report and mock-up. */
 export function defaultStudy() {
@@ -117,6 +118,8 @@ export function createStore(initial = defaultStudy()) {
 
     addScenario(paradigmId, name) {
       if (!state.paradigms.some((p) => p.id === paradigmId)) throw new Error('unknown-paradigm');
+      // One more, and the Study would not validate: not as a file, and not after a reload.
+      if (state.scenarios.length >= MAX_SCENARIOS) throw new Error('too-many-scenarios');
       let n = 1;
       while (isItem(`s${n}`)) n += 1;
       const id = `s${n}`;

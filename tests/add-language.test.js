@@ -42,13 +42,31 @@ const languages = await loadLanguages();
 const xx = languages.translator('xx');
 const show = (options) => render(makeApp(options, xx.locale), xx, languages.list, 'xx');
 
+/**
+ * Whether the source of a module names the language with this code: asks for its
+ * file, or has the code as a string on a line about languages. The code alone
+ * says nothing, since 'id' is also an attribute and 'tr' a table row.
+ */
+function names(source, id) {
+  const quoted = `['"\`]${id}['"\`]`;
+  const language = '\\b(lang|language)\\b';
+  return new RegExp([
+    `\\b${id}\\.json\\b`,
+    `\\btranslator\\(\\s*${quoted}`,
+    `${language}.*${quoted}`,
+    `${quoted}.*${language}`,
+  ].join('|')).test(source);
+}
+
 describe('a language added as a file and a line in languages.json', () => {
   it('is offered on the language switch, after the others', () => {
     assert.deepEqual(languages.list.map((l) => l.id), [...index.files, 'xx']);
     const root = show();
     const choice = elements(root).find((e) => e.attrs.name === 'language' && e.attrs.value === 'xx');
     assert.ok(choice && 'checked' in choice.attrs);
-    assert.match(textOf(elements(root).find((e) => hasClass(e, 'lang'))), /ENNOXX/);
+    const offered = elements(elements(root).find((e) => hasClass(e, 'lang')))
+      .filter((e) => e.tag === 'label').map(textOf);
+    assert.deepEqual(offered, [...index.files.map((id) => read(id)._meta.label), 'XX']);
   });
 
   for (const screen of Object.keys(SCREENS)) {
@@ -99,16 +117,33 @@ describe('a language added as a file and a line in languages.json', () => {
     assert.ok(links.some((e) => e.attrs.href.endsWith('/economy/economic-plutarchy-en.html#chapter-1')));
   });
 
+  const modules = readdirSync(app, { recursive: true }).filter((path) => path.endsWith('.js'))
+    .map((path) => ({ path, source: readFileSync(new URL(path, app), 'utf8') }));
+
   it('takes no code change: no module of the app names a language other than the default', () => {
-    const modules = readdirSync(app, { recursive: true }).filter((path) => path.endsWith('.js'));
     assert.ok(modules.length > 10);
-    for (const path of modules) {
-      const source = readFileSync(new URL(path, app), 'utf8');
+    for (const { path, source } of modules) {
       for (const id of index.files.filter((file) => file !== index.default)) {
-        assert.doesNotMatch(source, new RegExp(`['"\`/]${id}(\\.json)?['"\`]`), `${path} names ${id}`);
+        assert.ok(!names(source, id), `${path} names ${id}`);
       }
+      // The code has no other use for 'no', so for Norwegian it can be stricter.
+      assert.doesNotMatch(source, /['"`/]no(\.json)?['"`]/, `${path} names no`);
     }
   });
+
+  // Indonesian, Limburgish, Thai, Tongan and Turkish: codes that are also words in the code.
+  for (const id of ['id', 'li', 'th', 'to', 'tr']) {
+    it(`would take none for a language with the code ${id}`, () => {
+      assert.deepEqual(modules.filter(({ source }) => names(source, id)).map(({ path }) => path), []);
+    });
+  }
+
+  for (const source of ["if (i18n.lang === 'tr') decimals = 0;", "if ('tr' === lang) return;",
+    "let language = 'tr';", "languages.translator('tr')", "fetch('./tr.json')"]) {
+    it(`would notice ${source}`, () => {
+      assert.ok(names(source, 'tr'));
+    });
+  }
 });
 
 describe('a language file that is not as it should be', () => {

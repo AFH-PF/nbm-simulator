@@ -4,7 +4,7 @@ import { FILE_ERROR_CODES } from '../study/file-error.js';
 import { CLAIMS } from './claims.js';
 import { h } from './dom.js';
 import { explanation } from './explain.js';
-import { KIND } from './fields.js';
+import { KIND, PRICE_INDEX } from './fields.js';
 import { formatCell } from './format.js';
 
 function marked(ctx, tag, key, content) {
@@ -61,6 +61,16 @@ export function unitLabel(ctx, cell, paradigm) {
 
 export function unit(ctx, cell, paradigm) {
   return h('small', { class: 'unit' }, unitLabel(ctx, cell, paradigm));
+}
+
+/**
+ * The unit of a cell for `paradigm`, in a table that has `paradigms` in its
+ * columns. A price index has no unit until the columns have different base
+ * years. Then it has to say which year is 1.
+ */
+export function columnUnit(ctx, cell, paradigm, paradigms) {
+  if (cell !== PRICE_INDEX || paradigms.every((p) => p.baseYear === paradigms[0].baseYear)) return unit(ctx, cell, paradigm);
+  return h('small', { class: 'unit' }, tx(ctx, 'unit.indexBase', { year: paradigm.baseYear }));
 }
 
 // A large number can end in the word for million, which is text from the
