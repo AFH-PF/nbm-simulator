@@ -1,5 +1,6 @@
 import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
+import { MAX_SCENARIOS } from '../../study/study-file.js';
 import { h } from '../dom.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
@@ -32,6 +33,7 @@ function field(ctx, scenario, cell) {
 export function scenarioScreen(ctx) {
   const { paradigm, scenario } = ctx;
   const scenarios = ctx.state.scenarios.filter((s) => s.paradigmId === paradigm.id);
+  const full = ctx.state.scenarios.length >= MAX_SCENARIOS;
   const base = evaluate(ctx.store.inputsOf(paradigm.id));
   const run = scenario ? evaluate(ctx.store.inputsOf(scenario.id)) : null;
 
@@ -51,8 +53,12 @@ export function scenarioScreen(ctx) {
       }),
     }) : h('p', {}, tx(ctx, 'scenario.none')),
     h('div', { class: 'actions manage' },
-      h('button', { type: 'button', 'data-action': 'scenario-new' }, tx(ctx, 'scenario.new')),
+      // Not `disabled`: it becomes unavailable as it is pressed, and would drop the focus.
+      h('button', { type: 'button', 'data-action': 'scenario-new',
+        'aria-disabled': full && 'true', 'aria-describedby': full && 'scenario-full' }, tx(ctx, 'scenario.new')),
       scenario && h('button', { type: 'button', 'data-action': 'scenario-delete' }, tx(ctx, 'scenario.delete'))),
+    // Always rendered, empty while there is room, so the live region exists.
+    h('div', { role: 'status' }, full && h('p', { class: 'field-error', id: 'scenario-full' }, tx(ctx, 'scenario.full'))),
   ];
 
   if (scenario) {

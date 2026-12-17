@@ -337,6 +337,8 @@ In the old days you printed out the NBM spreadsheet, made your changes, printed 
 
 Amounts in base-year prices cannot be subtracted when two Paradigms have different base years: a 1985 krone and a 2025 krone are not the same krone. The table then shows a dash in place of the difference, and under **Values** it writes the other base year beside the number.
 
+The same goes for the price level. The **Net product deflator** is 1 in the base year, so a deflator counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
+
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
 
@@ -466,6 +468,8 @@ The **Study** screen always tells you whether your work is being saved in the br
 | There is a Study saved in this browser that could not be read. It has been left as it is, so your changes are not being saved here. Save a Study file to keep your work. Opening a Study file replaces the unreadable one and turns saving back on. | If you have made anything now, save a Study file first. Then open a Study file, when you no longer need the unreadable one. |
 | “*name*” was deleted here, but what is saved in this browser could not be updated. It may come back when you reload the page. | Reload the page. If the Paradigm is back, delete it again. |
 | That Paradigm is no longer in this Study. Nothing was deleted. | It has been deleted already, in another tab for example. |
+| This Study already has as many Scenarios as a Study can hold. Delete one to make room for a new one. | A Study holds 10,000 Scenarios, so this took some doing! Open **Scenario** and delete one that you are done with. |
+| This Study is too large to save: a Study file can be at most 5 MB. No file was saved. Delete Scenarios you do not need and try again. | Delete the Scenarios you are done with, and press **Save Study file** again. |
 | The app could not be loaded. Reload the page to try again. | Reload the page. If it happens again, check that the terminal from [Open the app](#open-the-app) is still running. |
 
 ## Languages

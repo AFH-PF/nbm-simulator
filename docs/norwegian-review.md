@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 351 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 354 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -66,6 +66,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `unit.fractionAsPercent` | % | % |
 | `unit.percent` | % | % |
 | `unit.ratio` | *(empty)* | *(empty)* |
+| `unit.indexBase` | {year} = 1 | {year} = 1 |
 | `unit.effect` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
 | `unit.perMillion` | as labelled, see spec finding 1 | som oppgitt, se funn 1 i spesifikasjonen |
 | `number.million` | million | millioner |
@@ -76,6 +77,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `scenario.none` | This Paradigm has no Scenarios yet. | Dette paradigmet har ingen scenarier ennå. |
 | `scenario.new` | New Scenario | Nytt scenario |
 | `scenario.newName` | New Scenario {n} | Nytt scenario {n} |
+| `scenario.full` | This Study already has as many Scenarios as a Study can hold. Delete one to make room for a new one. | Denne studien har allerede det høyeste antallet scenarier en studie kan inneholde. Slett ett for å gjøre plass til et nytt. |
 | `scenario.name` | Scenario name | Navn på scenarioet |
 | `scenario.delete` | Delete Scenario | Slett scenario |
 | `scenario.confirmDelete` | Delete “{name}”? This cannot be undone. | Slette «{name}»? Dette kan ikke angres. |
@@ -173,6 +175,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `file.error.study-not-json` | This is not a Study file, or it is damaged. Nothing was changed. | Dette er ikke en studiefil, eller den er skadet. Ingenting ble endret. |
 | `file.error.study-version` | This Study file was saved by a newer version of the NBM Simulator. Nothing was changed. | Denne studiefilen er lagret av en nyere versjon av NBM Simulator. Ingenting ble endret. |
 | `file.error.study-invalid` | This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Denne filen har manglende eller ugyldige verdier, så den er ikke en brukbar studiefil. Ingenting ble endret. |
+| `file.error.study-too-large-to-save` | This Study is too large to save: a Study file can be at most 5 MB. No file was saved. Delete Scenarios you do not need and try again. | Denne studien er for stor til å lagres: en studiefil kan være på høyst 5 MB. Ingen fil ble lagret. Slett scenarier du ikke trenger, og prøv igjen. |
 | `file.error.csv-file-type` | Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Velg en CSV-fil. Navnet slutter på .csv. Regnearkfiler (.xls, .xlsx) må lagres som CSV først. |
 | `file.error.csv-too-large` | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Denne filen er større enn en paradigmefil kan være (1 MB). Ingenting ble importert. |
 | `file.error.csv-malformed` | The file is not valid CSV: a quotation mark is not closed. Nothing was imported. | Filen er ikke gyldig CSV: et anførselstegn er ikke lukket. Ingenting ble importert. |

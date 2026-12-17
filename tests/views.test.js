@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { INPUT_CELLS, RESULT_CELLS } from '../app/engine/nbm.js';
+import { createTranslator } from '../app/i18n/i18n.js';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore } from '../app/study/store.js';
+import { MAX_SCENARIOS } from '../app/study/study-file.js';
+import { elements, installDom, makeApp, render, textOf } from './helpers/page.js';
 import { GROUPS, KIND } from '../app/views/fields.js';
 import { editableText, formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
@@ -13,6 +17,10 @@ import { warningsFor } from '../app/views/warnings.js';
 
 const en = { decimal: '.', group: ',', million: 'million' };
 const no = { decimal: ',', group: ' ', million: 'millioner' };
+const texts = JSON.parse(readFileSync(new URL('../app/i18n/en.json', import.meta.url), 'utf8'));
+const english = createTranslator(texts, texts);
+installDom();
+
 const store = createStore();
 const nbm1 = store.inputsOf('NBM1');
 
@@ -72,8 +80,8 @@ describe('reading typed numbers', () => {
     assert.equal(parseTyped('6.88', 'fractionAsPercent', no), 0.0688);
   });
   for (const [text, locale] of [['1,234', en], ['1.234,5', no], ['1,2,3', no], ['', en], ['abc', en],
-    ['1e9', en], ['Infinity', en], ['NaN', en], ['0x10', en], ['9'.repeat(65), en],
-    ['<script>', en]]) {
+    ['1e9', en], ['1e-7', en], ['1e−7', en], ['Infinity', en], ['NaN', en], ['0x10', en],
+    ['9'.repeat(65), en], ['<script>', en]]) {
     it(`rejects ${JSON.stringify(text.slice(0, 20))} (${locale.decimal})`, () => {
       assert.equal(parseTyped(text, 'money', locale), null);
     });
@@ -83,6 +91,30 @@ describe('reading typed numbers', () => {
     assert.equal(editableText('A27', 0.0688, no), '6,88');
     assert.equal(editableText('A10', -25432000000, en), '−25.432');
   });
+});
+
+describe('the text an input field starts with', () => {
+  it('has a very small number in digits', () => {
+    assert.equal(editableText('A30', 1e-7, en), '0.0000001');
+    assert.equal(editableText('A30', -1.5e-7, no), '−0,00000015');
+    assert.equal(editableText('A18', 100, en), '0.0000001'); // 100 kroner, in billions
+  });
+  it('has a very large number in digits', () => {
+    assert.equal(editableText('A6', 1e21, en), '1000000000000000000000');
+    assert.equal(editableText('A6', -2.5e22, en), '−25000000000000000000000');
+  });
+
+  // A ratio is typed in the unit the model uses, so what is read back can be compared exactly.
+  const values = [1.23456789012e-50, 1.5e-9, 8e-7, 9.99999999999e-7, 0.000001, 0.1, 42, 999999999999, 1e21, 1e62];
+  for (const locale of [en, no]) {
+    for (const value of values.flatMap((v) => [v, -v])) {
+      it(`is read back as the same number: ${value} (${locale.decimal})`, () => {
+        const text = editableText('A30', value, locale);
+        assert.doesNotMatch(text, /e/i);
+        assert.equal(parseTyped(text, 'ratio', locale), Number(value.toPrecision(12)));
+      });
+    }
+  }
 });
 
 describe('warnings', () => {
@@ -123,15 +155,97 @@ describe('comparison units', () => {
     assert.equal(sameUnit('C51', column(2025), column(2025)), true);
     assert.equal(sameUnit('C46', column(1985), column(2025)), true);
   });
+  it('does not subtract price indexes with different base years', () => {
+    assert.equal(sameUnit('C53', column(1985), column(2025)), false);
+    assert.equal(sameUnit('C53', column(2025), column(2025)), true);
+  });
+
+  /** The row of the deflator on the Comparison screen: its heading, and its cell in each column. */
+  function deflator(columns, mode) {
+    const root = render(makeApp({
+      study: (study) => { study.comparison.columns = columns; },
+      ui: { screen: 'compare', mode },
+    }), english);
+    const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(texts['field.C53']));
+    return {
+      head: textOf(row.children.find((child) => child.tag === 'th')),
+      cells: row.children.filter((child) => child.tag === 'td').map(textOf),
+    };
+  }
+  const signed = /^[+−]\d+\.\d+$/;
+
+  it('the deflator has a dash for a difference across base years, and a number within one', () => {
+    const { cells } = deflator(['NBM1', 's1', 'NBM2025'], 'difference');
+    assert.equal(cells.length, 3);
+    assert.match(cells[1], signed);
+    assert.equal(cells[2], '—');
+  });
+  it('the dash is for the columns with another base year than the first, wherever they stand', () => {
+    const { cells } = deflator(['NBM2025', 'NBM1', 'NBM2'], 'difference');
+    assert.equal(cells[1], '—');
+    assert.match(cells[2], signed);
+  });
+  it('the deflator says which year is 1, where the columns have different base years', () => {
+    const { head, cells } = deflator(['NBM1', 's1', 'NBM2025'], 'values');
+    assert.match(head, /1985\s=\s1$/);
+    assert.deepEqual(cells.map((text) => text.match(/(\d{4})\s=\s1$/)?.[1]), [undefined, undefined, '2025']);
+  });
+  it('and says nothing about it where they share one', () => {
+    const { head, cells } = deflator(['NBM1', 's1', 's2'], 'values');
+    assert.doesNotMatch([head, ...cells].join(' '), /=\s1/);
+  });
+});
+
+describe('the Scenario screen of a Study with as many Scenarios as it can hold', () => {
+  function screen(count) {
+    return elements(render(makeApp({
+      study: (study) => {
+        // On another Paradigm than the open one, which keeps the list of Scenarios on screen short.
+        while (study.scenarios.length < count) {
+          study.scenarios.push({ id: `x${study.scenarios.length}`, paradigmId: 'NBM2', name: 'x', changes: {} });
+        }
+      },
+      ui: { screen: 'scenario' },
+    }), english));
+  }
+  const button = (all) => all.find((e) => e.attrs['data-action'] === 'scenario-new');
+  const message = (all) => all.find((e) => e.attrs.id === 'scenario-full');
+
+  it('says why there cannot be another, and marks New Scenario as unavailable', () => {
+    const all = screen(MAX_SCENARIOS);
+    assert.ok(message(all), 'the message');
+    assert.equal(textOf(message(all)), texts['scenario.full']);
+    assert.equal(button(all).attrs['aria-disabled'], 'true');
+    assert.equal(button(all).attrs['aria-describedby'], 'scenario-full');
+    assert.ok(!('disabled' in button(all).attrs), 'the button can still be reached with the keyboard');
+  });
+  it('the message arrives in a live region that is there before it', () => {
+    const before = screen(MAX_SCENARIOS - 1);
+    const after = screen(MAX_SCENARIOS);
+    const region = after.find((e) => e.attrs.role === 'status' && elements(e).includes(message(after)));
+    assert.ok(region);
+    assert.equal(before.filter((e) => e.attrs.role === 'status').length, after.filter((e) => e.attrs.role === 'status').length);
+  });
+  it('says nothing while there is room for one more', () => {
+    const all = screen(MAX_SCENARIOS - 1);
+    assert.equal(message(all), undefined);
+    assert.ok(!('aria-disabled' in button(all).attrs));
+  });
 });
 
 describe('sweep for the screen', () => {
-  const texts = (over) => ({ ...defaultTexts('A28', 0.25, en), ...over });
-  const read = (mode, over, locale = en) => readRequest('A28', mode, texts(over), locale);
+  const fields = (over) => ({ ...defaultTexts('A28', 0.25, en), ...over });
+  const read = (mode, over, locale = en) => readRequest('A28', mode, fields(over), locale);
 
   it('starts 20% either side of the current value', () => {
-    assert.deepEqual(texts({}), { from: '20', to: '30', count: '5', list: '20; 25; 30' });
+    assert.deepEqual(fields({}), { from: '20', to: '30', count: '5', list: '20; 25; 30' });
   });
+  for (const [locale, mode] of [[en, 'range'], [en, 'list'], [no, 'range'], [no, 'list']]) {
+    it(`starts with values it can read when the input is very small (${mode}, ${locale.decimal})`, () => {
+      const { error } = readRequest('A30', mode, defaultTexts('A30', 0.000001, locale), locale);
+      assert.equal(error, undefined);
+    });
+  }
   it('reads a range in display units', () => {
     assert.deepEqual(read('range', {}), { request: { cell: 'A28', from: 0.2, to: 0.3, count: 5 } });
   });

@@ -67,10 +67,21 @@ export function formatCell(cell, value, role, locale, { signed = false } = {}) {
   return signed ? `+${text}` : text;
 }
 
+// A number in digits only. String() writes an exponent below 0.000001 and from
+// 10^21, as in 1e-7, and parseTyped does not read exponents.
+function inDigits(x) {
+  const [coefficient, exponent] = String(x).split('e');
+  if (exponent === undefined) return coefficient;
+  const sign = coefficient.startsWith('-') ? '-' : '';
+  const digits = coefficient.replace(/[-.]/g, '');
+  const whole = 1 + Number(exponent); // how many digits come before the decimal point
+  return whole > 0 ? sign + digits.padEnd(whole, '0') : `${sign}0.${'0'.repeat(-whole)}${digits}`;
+}
+
 /** A model value as the text an input field starts with. */
 export function editableText(cell, value, locale) {
   const x = Number(toDisplayUnit(value, KIND[cell]).toPrecision(12));
-  return String(x).replace('-', MINUS).replace('.', locale.decimal);
+  return inDigits(x).replace('-', MINUS).replace('.', locale.decimal);
 }
 
 /**

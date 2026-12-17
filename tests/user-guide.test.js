@@ -180,7 +180,7 @@ describe('user guide: warnings and messages', () => {
   // What the guide writes where the app fills something in.
   const filled = { row: '*N*', cell: 'A*N*', name: '*name*', max: '50' };
   const messages = Object.keys(en).filter((key) => /^(file\.error|goalError|study\.browser|error)\./.test(key)
-    || /^(input\.invalid|sweep\.(invalidList|invalidCount|tooMany|nearZero)|paradigm\.(deletedNotSaved|deleteGone)|app\.loadError)$/.test(key));
+    || /^(input\.invalid|sweep\.(invalidList|invalidCount|tooMany|nearZero)|paradigm\.(deletedNotSaved|deleteGone)|scenario\.full|app\.loadError)$/.test(key));
   for (const key of messages) {
     it(`quotes ${key} as the app says it`, () => {
       const text = en[key].replace(/\{(\w+)\}/g, (_, name) => filled[name]);

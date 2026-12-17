@@ -238,6 +238,45 @@ describe('the table of the Comparison', () => {
   });
 });
 
+describe('price indexes in the report', () => {
+  /** The row of the deflator in each part of the table: its heading, and its cell in each column. */
+  function deflators(study) {
+    return tables(sheetOf({ study })).map((table) => {
+      const row = rowsOf(table)[REPORT_ROWS.indexOf('C53')];
+      return { head: textOf(withTag(row, 'th')[0]), cells: withTag(row, 'td').map(textOf) };
+    });
+  }
+  const columns = (ids) => (study) => { study.comparison.columns = ids; };
+  const years = (cells) => cells.map((text) => text.match(/(\d{4})\s=\s1$/)?.[1] ?? null);
+
+  it('say which year is 1, where the columns have different base years', () => {
+    const [table] = deflators(columns(['NBM1', 's1', 'NBM2025']));
+    assert.match(table.head, /1985\s=\s1$/);
+    assert.deepEqual(years(table.cells), [null, null, '2025']);
+  });
+
+  it('say so in every part of the table, also a part that has one base year of its own', () => {
+    const parts = deflators(columns(['NBM1', 's1', 's2', 's3', 'NBM2025', 'NBM2']));
+    assert.equal(parts.length, 2);
+    assert.match(parts[0].head, /1985\s=\s1$/);
+    assert.match(parts[1].head, /2025\s=\s1$/);
+    assert.deepEqual(parts.flatMap((part) => years(part.cells)), [null, null, null, null, null, null]);
+  });
+
+  it('say nothing about it where all columns share a base year', () => {
+    const [table] = deflators(columns(['NBM1', 's1']));
+    assert.doesNotMatch([table.head, ...table.cells].join(' '), /=\s1/);
+  });
+
+  it('have no year after the words for "not defined"', () => {
+    const [table] = deflators((study) => {
+      study.scenarios.push({ id: 's9', paradigmId: 'NBM2025', name: 'No result', changes: { A29: 1.4, A30: 0.4 } });
+      study.comparison.columns = ['NBM1', 's9'];
+    });
+    assert.equal(table.cells[1], en['value.undefined']);
+  });
+});
+
 describe('the figure', () => {
   it('has a bar for each ticked item, all on one scale', () => {
     const rows = bars(sheetOf());

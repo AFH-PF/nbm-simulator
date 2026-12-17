@@ -23,6 +23,9 @@ export const KIND = Object.freeze(Object.fromEntries(
   Object.entries(kinds).flatMap(([kind, cells]) => cells.split(' ').map((c) => [c, kind])),
 ));
 
+/** The net product deflator: 1 in the Paradigm's base year, so it compares only with indexes from the same year. */
+export const PRICE_INDEX = 'C53';
+
 export const GROUPS = [
   { key: 'inputs', open: true, cells: [...INPUT_CELLS] },
   { key: 'consumption', open: true, cells: 'A13 A15 A16 A21 A24 A26 A31'.split(' ') },

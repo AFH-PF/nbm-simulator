@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
+import { MAX_SCENARIOS, validateStudy } from '../app/study/study-file.js';
 
 const fixture = (id) => JSON.parse(readFileSync(new URL(`./fixtures/${id}.json`, import.meta.url)));
 
@@ -75,6 +76,32 @@ describe('store', () => {
     stop();
     store.setIncluded('s1', true);
     assert.equal(calls, 1);
+  });
+
+  const full = () => {
+    const study = defaultStudy();
+    while (study.scenarios.length < MAX_SCENARIOS) {
+      study.scenarios.push({ id: `s${study.scenarios.length + 1}`, paradigmId: 'NBM2', name: 'x', changes: {} });
+    }
+    return study;
+  };
+
+  it('refuses a Scenario more than a Study file can hold, and changes nothing', () => {
+    const store = createStore(full());
+    let calls = 0;
+    store.subscribe(() => { calls += 1; });
+    assert.throws(() => store.addScenario('NBM1', 'One too many'), { message: 'too-many-scenarios' });
+    assert.deepEqual(store.get(), full());
+    assert.equal(calls, 0);
+    assert.doesNotThrow(() => validateStudy(store.get()));
+  });
+
+  it('has room for a Scenario again once one is deleted', () => {
+    const store = createStore(full());
+    store.removeScenario('s1');
+    store.addScenario('NBM1', 'The last one there is room for');
+    assert.equal(store.get().scenarios.length, MAX_SCENARIOS);
+    assert.doesNotThrow(() => validateStudy(store.get()));
   });
 
   it('rejects unknown cells, ids, non-finite values and empty names', () => {
