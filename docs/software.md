@@ -71,7 +71,7 @@ What each test file is there to catch:
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
 | `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
-| `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, or new results are not announced. |
+| `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
 | `role-content.test.js` | A role changes a number, or a claim and its approval disagree. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |
@@ -344,6 +344,7 @@ A screen only draws. To react to something, give the element a `data-action` and
 - Take the unit of a cell from `unitLabel` or `unitText` in `app/views/parts.js`, with the Paradigm the value belongs to. A unit with money in it is two texts: the key itself says kroner, and `<key>.other` has `{currency}` in it for every other currency.
 - Two values can be subtracted, or put on one scale, only if they are in the identical unit. Amounts need the same currency. Amounts in base-year prices need the same price base year too, and the price level of the net product (C53) needs both. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` first, or `unitMismatch` in the same file if you also have to say why not, and take the unit from `columnUnit` in `app/views/parts.js`.
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
+- A new screen needs a `title.<id>` in the language files: it is the page title.
 - A screen that recalculates results in place needs a case in `app/views/result-status.js`, or a screen reader hears nothing when they change. A unit beside a field needs an id, and the field an `aria-describedby` that names it.
 
 ## The printed report
@@ -525,7 +526,7 @@ Accessibility. WCAG 2.2 AA is the target, and the app has not had a full audit a
 - It has never been tested with a screen reader: not NVDA, JAWS, VoiceOver, TalkBack or Orca. The markup has labels, live regions and focus handling, but nobody has listened to the result.
 - It has not been tested with voice control, switch access or Windows high contrast.
 - Nobody with a disability has tried it.
-- The tests include no general accessibility checker. `tests/accessibility.test.js` covers units, focus after deleting a Scenario and the announcement of results.
+- The tests include no general accessibility checker. `tests/accessibility.test.js` covers units, focus after deleting a Scenario, the announcement of results, an unreadable goal seek target and the page titles.
 
 The app itself:
 

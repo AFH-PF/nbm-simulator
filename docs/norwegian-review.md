@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 433 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 440 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -93,6 +93,13 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `scenario.higherRateInvestment` | Higher rate + investment | Høyere rente + investering |
 | `scenario.investment50` | Investment +50 bn | Investering +50 mrd. |
 | `scenario.changed` | Changed. In {paradigm}: | Endret. I {paradigm}: |
+| `title.paradigm` | Paradigm – NBM Simulator | Paradigme – NBM Simulator |
+| `title.scenario` | Scenario – NBM Simulator | Scenario – NBM Simulator |
+| `title.goal` | Goal seek – NBM Simulator | Målsøking – NBM Simulator |
+| `title.sweep` | Sweep – NBM Simulator | Følsomhetsanalyse – NBM Simulator |
+| `title.compare` | Comparison – NBM Simulator | Sammenligning – NBM Simulator |
+| `title.study` | Study – NBM Simulator | Studie – NBM Simulator |
+| `title.walkthrough` | Walkthrough – NBM Simulator | Gjennomgang – NBM Simulator |
 | `scenario.results` | Results | Resultater |
 | `announce.scenario` | Results updated. {field}: {value}. | Resultatene er oppdatert. {field}: {value}. |
 | `announce.goal` | Results updated. Required {field}: {value}. | Resultatene er oppdatert. Nødvendig {field}: {value}. |

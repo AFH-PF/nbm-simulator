@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { INPUT_CELLS } from '../app/engine/nbm.js';
+import { SCREENS, pageTitle } from '../app/views/page.js';
 import { unitText } from '../app/views/parts.js';
 import { newsIn, resultStatus } from '../app/views/result-status.js';
 import { deleteScenario } from '../app/views/screens/scenario.js';
@@ -235,4 +236,21 @@ describe('WCAG 3.3.1: a goal seek target that cannot be read is marked invalid',
     assert.ok(all.some((e) => e.attrs.role === 'alert'), 'goal seek has no answer here');
     assert.equal(all.find((e) => e.attrs.id === 'goal-target').attrs['aria-invalid'], undefined);
   });
+});
+
+describe('WCAG 2.4.2: every screen has a title of its own', () => {
+  for (const [language, i18n] of Object.entries(languages)) {
+    const titleOf = (screen) => pageTitle(contextFor(makeApp({ ui: { screen } }), i18n));
+
+    it(`no two screens have the same title (${language})`, () => {
+      const titles = Object.keys(SCREENS).map(titleOf);
+      assert.equal(new Set(titles).size, 7);
+    });
+
+    for (const screen of Object.keys(SCREENS)) {
+      it(`${screen}: the name of the screen, then the name of the app (${language})`, () => {
+        assert.equal(titleOf(screen), `${i18n.t(`screen.${screen}`)} – ${i18n.t('app.name')}`);
+      });
+    }
+  }
 });

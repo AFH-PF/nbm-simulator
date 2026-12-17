@@ -276,7 +276,7 @@ describe('what was typed is carried over', () => {
 describe('switching to Norwegian changes every label', () => {
   // The same in both languages, and meant to be.
   const same = new Set([
-    'app.name', 'role.student', 'screen.scenario', 'table.scenario',
+    'app.name', 'role.student', 'screen.scenario', 'table.scenario', 'title.scenario',
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
     'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
   ]);
@@ -423,6 +423,7 @@ describe('text on screen comes from the language files', () => {
       // shown only while a claim is waiting to be approved
       ...(Object.values(CLAIMS).every((claim) => claim.approved) ? ['xp.claimDraft'] : []),
       'unapprovedName', // only English names can be unapproved
+      ...Object.keys(en).filter((key) => key.startsWith('title.')), // the browser tab: see accessibility.test.js
       ...Object.keys(en).filter((key) => key.startsWith('guide.')), // in docs/user-guide.md, not in the app
     ];
     const missing = Object.keys(en).filter((key) => key !== '_meta' && !seen.has(key));

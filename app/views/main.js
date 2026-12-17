@@ -10,7 +10,7 @@ import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
-import { available, page, switchLanguage } from './page.js';
+import { available, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { newsIn, resultStatus } from './result-status.js';
 import { deleteScenario } from './screens/scenario.js';
@@ -68,8 +68,8 @@ async function start() {
   let shown = null; // the results that were on screen after the last render
   function render() {
     document.documentElement.lang = i18n.lang;
-    document.title = i18n.t('app.name');
     const ctx = context();
+    document.title = pageTitle(ctx);
     morph(document.getElementById('app'), page(ctx, languages.list, language));
     const now = resultStatus(ctx);
     const news = newsIn(shown, now);
