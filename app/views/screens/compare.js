@@ -2,6 +2,7 @@ import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
 import { chart, valuesByCurrency } from '../chart.js';
 import { h } from '../dom.js';
+import { equationRow } from '../equations.js';
 import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX, isMoney } from '../fields.js';
 import {
   badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, num, seg, svgLabel, tx, unit,
@@ -57,7 +58,7 @@ function pivot(ctx, columns) {
           ? tx(ctx, 'compare.scenario', { paradigm: column.paradigm.id }) : tx(ctx, 'compare.paradigm')),
         label(ctx, column.item), column.bad && badMark(ctx))))),
       h('tbody', {},
-        COMPARISON_ROWS.map((cell) => h('tr', {},
+        COMPARISON_ROWS.map((cell) => [h('tr', {},
           h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms)),
           columns.map((column, i) => {
             if (!diff) {
@@ -68,7 +69,7 @@ function pivot(ctx, columns) {
             const mismatch = unitMismatch(cell, first, column);
             if (mismatch) return td(column, '—', h('small', { class: 'dash-reason' }, tx(ctx, `compare.dash.${mismatch}`)));
             return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));
-          }))),
+          })), equationRow(ctx, cell, columns.length + 1)]),
         h('tr', {},
           h('th', { scope: 'row' }, tx(ctx, 'compare.inputs')),
           columns.map((column, i) => {

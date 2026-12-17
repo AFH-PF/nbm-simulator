@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 440 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 462 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -51,6 +51,28 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `group.capacity` | Capacity and full employment | Kapasitet og full sysselsetting |
 | `group.income` | Income and shares | Inntekt og andeler |
 | `fields.note` | 38 results listed. The 7 identity-display cells in rows 71 and 75 repeat results shown above. | 38 resultater er oppført. De 7 cellene i rad 71 og 75 viser to definisjonssammenhenger og gjentar resultater som står ovenfor. |
+| `eqn.summary` | Equation | Ligning |
+| `eqn.summaryFor` | for {name} | til {name} |
+| `eqn.short.report` | NBM report, p. {page} | NBM-rapporten, s. {page} |
+| `eqn.short.workbook` | from the workbook formula | fra formelen i arbeidsboken |
+| `eqn.short.text` | text, no equation | tekst, ingen ligning |
+| `eqn.from.printed` | From the NBM report, p. {page}. | Fra NBM-rapporten, s. {page}. |
+| `eqn.from.words` | From the NBM report, p. {page}, which says it in words. | Fra NBM-rapporten, s. {page}, som sier det med ord. |
+| `eqn.from.workbook` | Not from the NBM report. We have written it out from the workbook’s formula, so check us against it! | Ikke fra NBM-rapporten. Vi har skrevet den ut fra formelen i arbeidsboken, så kontroller oss mot den! |
+| `eqn.otherTerms` | NB! The report writes it with other terms than the workbook does. It comes to the same number. | NB! Rapporten skriver den med andre ledd enn arbeidsboken gjør. Det blir samme tall. |
+| `eqn.where` | where {letter} is: {name} | der {letter} er: {name} |
+| `eqn.formula` | The workbook’s own formula | Arbeidsbokens egen formel |
+| `eqn.cells` | Its cells, under the workbook’s own labels | Cellene i den, under arbeidsbokens egne ledetekster |
+| `eqn.text` | This formula returns text, so there is no equation to show. | Denne formelen gir tekst, så det er ingen ligning å vise. |
+| `eqn.box` | Equation for {name} | Ligning for {name} |
+| `eqn.group` | Identity rows and text cells | Identitetsrader og tekstceller |
+| `eqn.list` | Equations for these results | Ligninger for disse resultatene |
+| `eqn.say.equals` | {left} equals {right} | {left} er lik {right} |
+| `eqn.say.plus` | {left} plus {right} | {left} pluss {right} |
+| `eqn.say.minus` | {left} minus {right} | {left} minus {right} |
+| `eqn.say.times` | {left} times {right} | {left} ganger {right} |
+| `eqn.say.over` | {left} divided by {right} | {left} delt på {right} |
+| `eqn.say.brackets` | open bracket {inner} close bracket | parentes {inner} parentes slutt |
 | `table.cell` | Cell | Celle |
 | `table.field` | Field | Felt |
 | `table.value` | Value | Verdi |
@@ -415,14 +437,14 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.insider.step1` | Under \*\*View as\*\*, choose \*\*Insider\*\*. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and the Scenario \*\*Higher rate\*\*. Only the return on capital has changed, to 6.88 %, and unemployment has gone up. | Under \*\*Vis som\*\* velger du \*\*Innvidd\*\*. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og scenarioet \*\*Høyere rente\*\*. Bare avkastningsraten er endret, til 6,88 %, og arbeidsledigheten har gått opp. |
 | `guide.ex.insider.step2` | Open \*\*Goal seek\*\*. Under \*\*To\*\* you want `1.5`, and under \*\*By changing\*\* you want \*\*Private gross fixed investment\*\*. | Åpne \*\*Målsøking\*\*. Under \*\*Til\*\* skal det stå `1,5`, og under \*\*Ved å endre\*\* velger du \*\*PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL\*\*. |
 | `guide.ex.insider.step3` | Read \*\*Required\*\*, \*\*Forward run, as a check\*\* and \*\*Before and after\*\*, and compare with the report: | Les \*\*Nødvendig\*\*, \*\*Beregning forover, som kontroll\*\* og \*\*Før og etter\*\*, og sammenlign med rapporten: |
-| `guide.ex.academic.title` | Academic: one point off the margin, with the equations | Akademiker: ett poeng av marginen, med likningene |
+| `guide.ex.academic.title` | Academic: one point off the margin, with the equations | Akademiker: ett poeng av marginen, med ligningene |
 | `guide.ex.academic.ask` | What does one percentage point less profit margin do to employment? You can get the answer with a pocket calculator, and then see whether the app agrees with you. | Hva gjør ett prosentpoeng lavere profittmargin med sysselsettingen? Svaret kan du regne ut med en lommekalkulator, og så se om appen er enig med deg. |
 | `guide.ex.academic.step1` | Under \*\*View as\*\*, choose \*\*Academic\*\*. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and press \*\*New Scenario\*\*. | Under \*\*Vis som\*\* velger du \*\*Akademiker\*\*. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og trykk \*\*Nytt scenario\*\*. |
 | `guide.ex.academic.step2` | In \*\*Aggregate profit margin\*\* (A28), replace 8.74576 with `7.74576` and press Enter. | I \*\*PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT\*\* (A28) bytter du 8,74576 med `7,74576` og trykker Enter. |
-| `guide.ex.academic.step3` | Now work it through. The app does not show the equations, so here they are, from the [model specification](model-spec.md), with the numbers for 1990 in them. Amounts are in kroner, and bn is billions. | Regn det nå igjennom. Appen viser ikke likningene, så her er de, fra [modellspesifikasjonen](model-spec.md), med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder. |
+| `guide.ex.academic.step3` | Now work it through. You don’t have to take the equations from us: in the \*\*Results\*\*, under \*\*Employment\*\*, open \*\*Equation\*\*. At the top is the equation, with the page of the report it is from. Under it is the workbook’s own formula, with its cells under the workbook’s own labels. Open the others the same way. Here is the whole chain, with the numbers for 1990 in it. Amounts are in kroner, and bn is billions. | Regn det nå igjennom. Ligningene trenger du ikke ta fra oss: Under \*\*Sysselsetting\*\* i \*\*Resultater\*\* åpner du \*\*Ligning\*\*. Øverst står ligningen, med siden i rapporten den er fra. Under den står arbeidsbokens egen formel, med cellene under arbeidsbokens egne ledetekster. De andre åpner du på samme måte. Her er hele kjeden, med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder. |
 | `guide.ex.academic.notice` | Notice where A28 is, and where it is not. It is not in the first line, so the nominal net product cannot move. It is in the second, so employment must. | Se hvor A28 står, og hvor den ikke står. Den er ikke i første linje, så det nominelle nettoproduktet kan ikke røre seg. Den er i andre linje, så sysselsettingen må. |
 | `guide.ex.academic.step4` | Compare your answers with the \*\*Results\*\*, and with the report, p. 15: | Sammenlign svarene dine med \*\*Resultater\*\*, og med rapporten, s. 15: |
-| `guide.ex.academic.share` | The \*\*Labour share\*\* (C63) is not among the results of a Scenario, so that one you check against your own calculation. The report has 65.093 %. | \*\*Arbeidsinntekt/kost i %\*\* (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Rapporten har 65,093 %. |
+| `guide.ex.academic.share` | The \*\*Labour share\*\* (C63) is not among the results of a Scenario, so that one you check against your own calculation. Its equation is on \*\*Paradigm\*\*, under \*\*Income and shares\*\*. The report has 65.093 %. | \*\*Arbeidsinntekt/kost i %\*\* (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Ligningen står på \*\*Paradigme\*\*, under \*\*Inntekt og andeler\*\*. Rapporten har 65,093 %. |
 | `guide.ex.student.title` | Student: the walkthrough | Student: gjennomgangen |
 | `guide.ex.student.ask` | If profit takes a thinner slice, do more people get work? Guess before you look! | Hvis profitten tar et tynnere stykke, får flere arbeid da? Gjett før du ser etter! |
 | `guide.ex.student.step1` | Under \*\*View as\*\*, choose \*\*Student\*\*. Open \*\*Walkthrough\*\* and press \*\*Next\*\*. | Under \*\*Vis som\*\* velger du \*\*Student\*\*. Åpne \*\*Gjennomgang\*\* og trykk \*\*Neste\*\*. |

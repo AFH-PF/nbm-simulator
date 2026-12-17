@@ -38,7 +38,8 @@ const sheetOf = (options) => withClass(screen('study', options), 'sheet')[0];
 const findings = (sheet) => withClass(sheet, 'finding');
 const bars = (sheet) => withClass(sheet, 'bar-row');
 const tables = (sheet) => withTag(sheet, 'table');
-const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr');
+// The rows of numbers. In the Academic role each has a row with its equation under it.
+const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr').filter((row) => !hasClass(row, 'eqn-row'));
 const headsOf = (table) => withTag(withTag(table, 'thead')[0], 'th');
 
 /** The numbers of the report's tables: for each row, one number per column, over all parts. */

@@ -17,6 +17,7 @@ import { askCurrency } from '../app/views/ask-currency.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
 import { h } from '../app/views/dom.js';
+import { FORMULAS, LABELS } from '../app/views/equations-data.js';
 import { ROLES } from '../app/views/format.js';
 import { switchLanguage } from '../app/views/page.js';
 import { tx } from '../app/views/parts.js';
@@ -277,6 +278,7 @@ describe('switching to Norwegian changes every label', () => {
   // The same in both languages, and meant to be.
   const same = new Set([
     'app.name', 'role.student', 'screen.scenario', 'table.scenario', 'title.scenario',
+    'eqn.say.minus', // the word is the same
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
     'study.finding', 'study.warning', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
   ]);
@@ -337,6 +339,15 @@ describe('text on screen comes from the language files', () => {
   // the currency codes of the Paradigms, and the e of 4.78e-6.
   const allowed = /⟦[^⟧]*⟧|\b[A-E]\d{1,2}\b|\bNBM(?:1|2|2025)(?:\.xls)?\b|\bP1\b|\bS9\b|\b(?:NOK|SEK)\b|\de[+-]?\d/g;
   const letters = (text) => (/\p{L}/u.test(text.replace(allowed, ' ')) ? text : null);
+  // An equation writes two of the cells as c and b, as the workbooks do, and
+  // quotes formulas and labels from the workbooks as they are.
+  const withoutSymbols = ({ text, inside }) => (inside.some((e) => hasClass(e, 'eqn'))
+    ? text.replace(/(?<!\p{L})[bc](?!\p{L})/gu, ' ') : text);
+  const quoted = ({ inside }) => inside.some((e) => e.attrs['data-quote'] === 'workbook');
+  const fromWorkbooks = new Set([
+    ...FORMULAS.map((formula) => formula.stored),
+    ...Object.values(LABELS).flatMap(({ label, unit }) => (unit ? [label, unit] : [label])),
+  ]);
 
   const seen = new Set();
   const note = (text) => {
@@ -347,7 +358,10 @@ describe('text on screen comes from the language files', () => {
     const labels = elements(root).flatMap((e) => ['aria-label', 'title', 'placeholder']
       .filter((name) => name in e.attrs).map((name) => e.attrs[name]));
     for (const text of [...texts.map((node) => node.text), ...labels]) note(text);
-    assert.deepEqual(texts.map((node) => letters(node.text)).filter(Boolean), [], 'text on the page');
+    assert.deepEqual(texts.filter((node) => !quoted(node)).map((node) => letters(withoutSymbols(node))).filter(Boolean),
+      [], 'text on the page');
+    assert.deepEqual(texts.filter((node) => quoted(node) && !fromWorkbooks.has(node.text)).map((node) => node.text),
+      [], 'text marked as a quotation from the workbooks that is not one');
     assert.deepEqual(labels.map(letters).filter(Boolean), [], 'aria-label, title or placeholder');
 
     // Draft text is marked wherever markup is possible. An <option> and an SVG

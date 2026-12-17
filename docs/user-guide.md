@@ -155,7 +155,7 @@ The question is simple: if stronger competition cuts the slice of the cake that 
 ### Academic: how much does the return on capital matter?
 From 2025 to 2026 the return on capital falls and employment rises. So was it the return on capital that did it? The question is simple: how much does the model attribute to the rate alone, and how steep is the response?
 
-1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, so you can check us against the workbooks.
+1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, and under every result there is an **Equation** you can open, so you can check us against the workbooks and against the report.
 2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against.
 3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that changed** lists 16 inputs, so this table cannot tell you what the rate did by itself.
 4. So change only the rate. Open **Scenario**, choose **Norway 2025** under **Open Paradigm**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
@@ -270,7 +270,7 @@ What does one percentage point less profit margin do to employment? You can get 
 
 1. Under **View as**, choose **Academic**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
 2. In **Aggregate profit margin** (A28), replace 8.74576 with `7.74576` and press Enter.
-3. Now work it through. The app does not show the equations, so here they are, from the [model specification](model-spec.md), with the numbers for 1990 in them. Amounts are in kroner, and bn is billions.
+3. Now work it through. You don’t have to take the equations from us: in the **Results**, under **Employment**, open **Equation**. At the top is the equation, with the page of the report it is from. Under it is the workbook’s own formula, with its cells under the workbook’s own labels. Open the others the same way. Here is the whole chain, with the numbers for 1990 in it. Amounts are in kroner, and bn is billions.
 
 ```text
 C50 = (A16 + A21 + A23 − A26) / (1 − (A29 − A30))
@@ -310,7 +310,7 @@ Notice where A28 is, and where it is not. It is not in the first line, so the no
 | **Price level of the net product** | C53 | 1.24962 | 1.2496 |
 | **Imports**, NOK bn | C54 | 245.391 | 245.391 |
 
-The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. The report has 65.093 %.
+The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. Its equation is on **Paradigm**, under **Income and shares**. The report has 65.093 %.
 
 ### Student: the walkthrough
 
@@ -716,13 +716,13 @@ Rapporten sier at det skal 48,193 milliarder til. Finner appen det på egen hån
 | **Prisnivå for nettoproduktet** | C53 | 1,28142 (s. 5) | 1,281419 |
 | **Netto finansinvestering**, mrd. kr | C56 | −6,961 (s. 7) | −6,960795 |
 
-### Akademiker: ett poeng av marginen, med likningene
+### Akademiker: ett poeng av marginen, med ligningene
 
 Hva gjør ett prosentpoeng lavere profittmargin med sysselsettingen? Svaret kan du regne ut med en lommekalkulator, og så se om appen er enig med deg.
 
 1. Under **Vis som** velger du **Akademiker**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
 2. I **PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT** (A28) bytter du 8,74576 med `7,74576` og trykker Enter.
-3. Regn det nå igjennom. Appen viser ikke likningene, så her er de, fra [modellspesifikasjonen](model-spec.md), med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder.
+3. Regn det nå igjennom. Ligningene trenger du ikke ta fra oss: Under **Sysselsetting** i **Resultater** åpner du **Ligning**. Øverst står ligningen, med siden i rapporten den er fra. Under den står arbeidsbokens egen formel, med cellene under arbeidsbokens egne ledetekster. De andre åpner du på samme måte. Her er hele kjeden, med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder.
 
 ```text
 C50 = (A16 + A21 + A23 − A26) / (1 − (A29 − A30))
@@ -762,7 +762,7 @@ Se hvor A28 står, og hvor den ikke står. Den er ikke i første linje, så det 
 | **Prisnivå for nettoproduktet** | C53 | 1,24962 | 1,2496 |
 | **Import**, mrd. kr | C54 | 245,391 | 245,391 |
 
-**Arbeidsinntekt/kost i %** (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Rapporten har 65,093 %.
+**Arbeidsinntekt/kost i %** (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Ligningen står på **Paradigme**, under **Inntekt og andeler**. Rapporten har 65,093 %.
 
 ### Student: gjennomgangen
 

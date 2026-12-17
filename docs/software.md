@@ -12,6 +12,7 @@ How to run, test, change and publish the NBM Simulator. If you want to use the a
 - [The Study file](#the-study-file)
 - [The CSV layout](#the-csv-layout)
 - [Screens](#screens)
+- [The equations](#the-equations)
 - [The printed report](#the-printed-report)
 - [Role content](#role-content)
 - [Text and languages](#text-and-languages)
@@ -81,6 +82,7 @@ What each test file is there to catch:
 | `app-rules.test.js` | A module imports what it may not, or uses `innerHTML` or `eval`. |
 | `user-guide.test.js` | The user guide names a button, message or number that the app no longer has. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
+| `equations.test.js` | A formula in the model specification has no equation in the Academic role, the generated equations are out of date, or an equation does not give the number in the workbooks. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |
 
 The tests run in Node, with a very small stand-in for the DOM (`tests/helpers/page.js`). They know what is on a page. They do not know what it looks like, where a printed page ends or where focus goes, so try a change to a screen in a browser.
@@ -346,6 +348,19 @@ A screen only draws. To react to something, give the element a `data-action` and
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
 - A new screen needs a `title.<id>` in the language files: it is the page title.
 - A screen that recalculates results in place needs a case in `app/views/result-status.js`, or a screen reader hears nothing when they change. A unit beside a field needs an id, and the field an `aria-describedby` that names it.
+
+## The equations
+In the Academic role, every formula can be opened as an equation. There is one source for all of it, [`model-spec.md`](model-spec.md): the formulas are its `As stored` lines, the NBM report's equations its `Report equation` lines, and the workbook labels come from its tables.
+
+Only `app/` is served, so the app has its own copy, `app/views/equations-data.js`. It is generated. After changing the specification, run
+
+```sh
+node tests/helpers/equations.js
+```
+
+`tests/equations.test.js` fails until you have. It also reads the MathML back from the page, calculates it and compares with the workbooks, so a misplaced bracket or a mistyped report equation fails too.
+
+`app/views/equations.js` draws an equation in MathML and says the same tree in words. The MathML has `aria-hidden`, and the words are what a screen reader gets. A table that gains equation rows has rows of class `eqn-row` between its rows of numbers.
 
 ## The printed report
 The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.

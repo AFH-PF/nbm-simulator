@@ -2,6 +2,7 @@ import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluateSweep } from '../../study/evaluate.js';
 import { chart } from '../chart.js';
 import { h } from '../dom.js';
+import { equationList } from '../equations.js';
 import { GOAL_ROWS, KIND } from '../fields.js';
 import { editableText, formatCell, parseTyped } from '../format.js';
 import {
@@ -113,6 +114,7 @@ export function sweepScreen(ctx) {
     result = h('div', { class: 'outcome' },
       warnings(ctx, [...new Set(points.flatMap((point) => point.codes))]),
       table(ctx, points),
+      equationList(ctx, GOAL_ROWS),
       h('div', { class: 'chartbox' },
         seg(ctx, {
           legend: tx(ctx, 'compare.chart'), name: 'sweep-measure', value: measure, className: 'measure',

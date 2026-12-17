@@ -230,6 +230,10 @@ References for the choices:
 | `konkurransetesten` | the competition test | From the NBM report's *competition experiment*. | `walk.title` |
 | `Lagre celleinnholdet som vist` | Save cell content as shown | Not ours to translate: the name of the option in LibreOffice's Norwegian export dialog, so that a reader can find it. | `paradigm.importHint` |
 | `KI-assistent` | AI assistant | *KI* is *kunstig intelligens*, artificial intelligence, and is what Norwegian writes where English writes *AI*. | `guide.made.built` |
+| `ligning` | Equation | In Østmoe's spelling, as in *ligningsløser*. | `eqn.summary` |
+| `ledetekst` | label, in a spreadsheet | The text that says what the field beside it is: *lede*, to lead, and *tekst*. The usual word for a field label in Norwegian software. | `eqn.cells` |
+| `identitetsrad` | identity row | *Identitet*, an equation that holds by definition, and *rad*, a row of a spreadsheet. The workbooks have two: rows 71 and 75. | `eqn.group` |
+| `parentes slutt` | close bracket | How brackets are read aloud in Norwegian: *parentes … parentes slutt*. Only heard, by someone who has an equation read to them. | `eqn.say.brackets` |
 | `modellkjernen` | the model core | *Kjerne*, kernel or core, in a compound with *modell*: the part that is exactly the workbook formulas. | `guide.made.core` |
 | `flettet inn` | merged | *Å flette inn*, to braid in, is the usual Norwegian for merging a change into code. | `guide.made.review` |
 

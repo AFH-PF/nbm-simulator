@@ -38,6 +38,7 @@ Cell contents, formulas, defined names and stored results were read directly fro
 - **Money** is in NOK (`Kr`), not thousands or billions. **Base-year NOK** (`BasisårKr`) means 1985 kroner in NBM1 and 2025 kroner in NBM2 and NBM2025. **Work-years** are `Årsverk`.
 - **Rates and margins** are stored as fractions (0.06 = 6%). Cells whose label says `%` (C43, C46, C63) are stored as percentages (11.3 = 11.3%).
 - In equations, **c** is the marginal propensity to consume (A29) and **b** the marginal propensity to import (A30).
+- **Report equation** is an equation that the NBM report gives for the cell, written in cell addresses, with its page. The report prints its equations with names for the variables. *In words* means that the report states it in a sentence and does not set it out as an equation. Some have other terms than the workbook formula and come to the same number.
 
 ## Summary
 
@@ -144,6 +145,8 @@ All 48 formula cells in sheet order. For A-column cells the label is in column B
 
 Each section gives the equation in words, the same equation in cell addresses, and the formula exactly as stored. “Seminar” says where the relation or its terms appear in the seminar note; most accounting formulas are specific to the workbook and have no counterpart there.
 
+The equations that the app shows in the Academic role are read from this section: the formulas from the `As stored` lines, the report's equations from the `Report equation` lines, and the workbook's labels from the two tables above. After changing any of them, run `node tests/helpers/equations.js`. `tests/equations.test.js` fails until you have, and it also fails if a formula here does not give the value stored in the workbooks, or if a report equation does not come to the same number.
+
 ### B3
 
 **Separator line** ⚑
@@ -214,6 +217,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: p. 96, eq. (3), has public and private *gross* real investment; p. 115 uses the term `nettorealinvestering`.
 - Report: R p. 2
+- Report equation, p. 2, in words: `A21 = A17 + A18 + A19 − A20`
 
 ### A24
 
@@ -238,6 +242,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: No counterpart found.
 - Report: R p. 2
+- Report equation, p. 2, in words: `A26 = A25 + A24`
 - Note: Equals A24 + A25, but the formula does not reference A24.
 
 ### A31
@@ -262,7 +267,8 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - As stored: `=$A$22/$C$44`
 - Unit: NOK per work-year
 - Seminar: p. 101: capital intensity is real capital per employed person (`Kapitalintensiviteten er realkapital … per sysselsatt`).
-- Report: R pp. 10, 16
+- Report: R pp. 3, 10, 16
+- Report equation, p. 3, in words: `C35 = A22 / C44`
 
 ### C36
 
@@ -364,6 +370,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: work-years
 - Seminar: p. 103, the employment relation in workplace form, obtained by inserting eq. (7) (p. 101) into eq. (1) (p. 95). The workbook has the same relation with capital cost as `rate × total real capital`.
 - Report: R p. 3
+- Report equation, p. 3: `C44 = ((1 − A28) × C50 − A27 × A22) / A9`
 
 ### C45
 
@@ -375,7 +382,8 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - As stored: `=$A$7-$C$44`
 - Unit: work-years
 - Seminar: p. 95: `Arbeidsledigheten = Arbeidsstyrken – sysselsettingen`.
-- Report: R p. 4
+- Report: R pp. 4, 16
+- Report equation, p. 16, in words: `C45 = A7 − C44`
 
 ### C46
 
@@ -412,6 +420,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: base-year NOK
 - Seminar: The term `ledig kapasitet` is used on pp. 104, 115, 119. No equation is given.
 - Report: R pp. 4, 8
+- Report equation, p. 4, in words: `C48 = C47 − C51`
 
 ### C49
 
@@ -436,6 +445,8 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: p. 96, eq. (3), is the expenditure identity for GDP. The workbook solves it for net product (after depreciation), with consumption and imports depending on income.
 - Report: R p. 2
+- Report equation, p. 2: `C50 = (A16 + A21 + A23 − A26) / (1 − A29 + A30)`
+- Report equation, p. 2: `C50 = C66 + A12 + A21 + A23 − C54`
 
 ### C51
 
@@ -448,6 +459,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: base-year NOK
 - Seminar: Related to eq. (1), p. 95 (productivity × employment).
 - Report: R p. 3
+- Report equation, p. 3, in words: `C51 = A8 × C44`
 
 ### C52
 
@@ -460,6 +472,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: Related to eq. (2), p. 95: full-employment demand at the current price level, less actual.
 - Report: R p. 4
+- Report equation, p. 4, in words: `C52 = C48 × C53`
 - Note: Measured at the current price level. It is a different quantity from C57, which lets the price level adjust.
 
 ### C53
@@ -473,6 +486,8 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK per base-year NOK
 - Seminar: p. 95, eq. (1), solved for the price level. Because of C44, it also satisfies the price equation (7), p. 101: (wage + rate × capital intensity) / (productivity × (1 − profit margin)).
 - Report: R p. 3
+- Report equation, p. 3: `C53 = (A9 + A27 × C35) / (A8 × (1 − A28))`
+- Report equation, p. 3, in words: `C53 = C50 / C51`
 
 ### C54
 
@@ -485,6 +500,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: `Import` appears in eq. (3), p. 96. The import function is not in the seminar.
 - Report: R p. 2
+- Report equation, p. 2: `C54 = A25 + A30 × C64`
 
 ### C55
 
@@ -509,6 +525,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: No counterpart found.
 - Report: R p. 4
+- Report equation, p. 4, in words: `C56 = C55 + A10`
 
 ### C57
 
@@ -521,6 +538,7 @@ The fixed text `<-- (3) FAST PRIVAT KONSUM (kr)`.
 - Unit: NOK
 - Seminar: Related to eq. (2), p. 95, combined with the price equation (7), p. 101, evaluated at full employment. The formula itself is not in the seminar.
 - Report: R pp. 4, 8, 15
+- Report equation, p. 8, in words: `C57 = C45 × A9 / (C37 × (1 − A28))`
 - Note: The bracket is the gap in nominal net product; multiplying by (1 − c + b) divides it by the multiplier. Adding C57 to A12 brings C45 to zero (checked in all three workbooks, to rounding error).
 
 ### C58
@@ -606,6 +624,7 @@ A fixed row of `-` characters.
 - Unit: NOK
 - Seminar: No counterpart found.
 - Report: R p. 2
+- Report equation, p. 2, in words: `C64 = C50 + A10`
 
 ### C65
 
@@ -618,6 +637,7 @@ A fixed row of `-` characters.
 - Unit: NOK
 - Seminar: No counterpart found.
 - Report: R p. 2
+- Report equation, p. 2, in words: `C65 = C64 − A11`
 
 ### C66
 
@@ -630,6 +650,7 @@ A fixed row of `-` characters.
 - Unit: NOK
 - Seminar: No counterpart found.
 - Report: R pp. 2, 4
+- Report equation, p. 2: `C66 = A14 + A29 × C65`
 - Note: Computed as a residual. It agrees with the consumption function on report p. 2 (A14 + c × C65) algebraically.
 
 ### C67

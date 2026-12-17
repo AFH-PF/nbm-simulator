@@ -77,7 +77,19 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 4, Student: the walkthrough
 - [ ] Sheet 5, Public: one billion more
 
-One thing to know before starting: the vision promises the Academic role "each equation and argument beside the numbers". The app has the arguments, with page references. **It does not show the equations.** Sheet 3 therefore prints them. The equations in the app are for the next pull request.
+### The equations in the Academic role
+The vision promises the Academic role "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
+
+| Evidence | Result |
+|---|---|
+| In the repository: `node --test tests/equations.test.js` | 289 tests pass. Every formula in the model specification is shown in the app: 45 with their equation, and the 3 that return text with their formula and a note that there is no equation. |
+| In the repository: the same file | Every equation is read back from the page as MathML, calculated with the values of each workbook, and comes to the value stored in it, to one part in a billion. That includes the 18 equations from the NBM report (6 it prints and 12 it states in words, for 16 cells). The other 29 cells have their equation written from the workbook formula, and say so. |
+| In Chrome 157: Academic, on Paradigm, Scenario, Goal seek, Sweep and Comparison | The equations are beside the numbers on all five, drawn in MathML by the browser. An open equation stays open when the results are recalculated. No errors in the console. |
+| In Chrome: the accessibility tree, in English and in Norwegian | An equation is there as a sentence, for example *Employment equals open bracket …* and *Sysselsetting er lik parentes …*. The MathML is not, so nothing is read twice. An equation opens with Enter, and Tab goes on to it. |
+| In Chrome: at 320 px, with every equation open, on the same five screens | The page does not scroll sideways. |
+| Every screen as Insider, Student and Public, compared by a script with `main` at `eadf5ad`: 120 pages, in both languages | Identical. |
+
+Not run for the equations: a screen reader (sheet 3 asks for it, if you have one), Firefox, Safari, and axe. The axe run under 7 below is from before the equations were added.
 
 ## 5. Save, close, reopen, print
 **Pass**, in Chrome. Safari is deferred, and Firefox was not run.

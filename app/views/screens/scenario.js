@@ -2,6 +2,7 @@ import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
 import { MAX_SCENARIOS } from '../../study/study-file.js';
 import { h } from '../dom.js';
+import { equationRow } from '../equations.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
 import {
@@ -100,6 +101,7 @@ export function scenarioScreen(ctx) {
               caption: ['scenario.caption', { scenario: nameOf(ctx, scenario), paradigm: paradigm.id }],
               rows: RESULT_ROWS, paradigm, before: base.results, after: run.results,
               heads: [paradigm.id, tx(ctx, 'table.scenario'), tx(ctx, 'table.change')],
+              below: (cell) => equationRow(ctx, cell, 4),
             })
             : h('p', { class: 'field-error', role: 'alert' },
               tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs')))));

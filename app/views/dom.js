@@ -3,10 +3,18 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SVG_TAGS = new Set(['svg', 'g', 'rect', 'line', 'text', 'tspan', 'title', 'defs', 'pattern', 'path']);
+const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
+const MATHML_TAGS = new Set(['math', 'mrow', 'mi', 'mo', 'mn', 'mtext', 'mfrac']);
+
+function create(tag) {
+  if (SVG_TAGS.has(tag)) return document.createElementNS(SVG_NS, tag);
+  if (MATHML_TAGS.has(tag)) return document.createElementNS(MATHML_NS, tag);
+  return document.createElement(tag);
+}
 
 /** Create an element. Attributes that are null or false are left out. */
 export function h(tag, attrs = {}, ...children) {
-  const el = SVG_TAGS.has(tag) ? document.createElementNS(SVG_NS, tag) : document.createElement(tag);
+  const el = create(tag);
   for (const [name, value] of Object.entries(attrs)) {
     if (value === null || value === undefined || value === false) continue;
     el.setAttribute(name, value === true ? '' : String(value));
