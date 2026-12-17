@@ -71,6 +71,7 @@ What each test file is there to catch:
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
 | `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
+| `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, or new results are not announced. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
 | `role-content.test.js` | A role changes a number, or a claim and its approval disagree. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |

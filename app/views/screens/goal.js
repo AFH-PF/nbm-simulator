@@ -72,8 +72,8 @@ export function goalScreen(ctx) {
         h('label', { class: 'fk', for: 'goal-target' }, tx(ctx, 'goal.to')),
         h('span', { class: 'ctl' },
           h('input', { id: 'goal-target', type: 'text', inputmode: 'decimal', autocomplete: 'off',
-            value: targetText, 'data-action': 'goal-target' }),
-          h('span', { class: 'unit' }, unitLabel(ctx, TARGET, paradigm)))),
+            value: targetText, 'data-action': 'goal-target', 'aria-describedby': 'goal-target-unit' }),
+          h('span', { class: 'unit', id: 'goal-target-unit' }, unitLabel(ctx, TARGET, paradigm)))),
       seg(ctx, {
         legend: tx(ctx, 'goal.by'), name: 'instrument', value: instrument, className: 'inst',
         options: INSTRUMENTS.map((cell) => ({ id: cell, content: name(cell) })),
