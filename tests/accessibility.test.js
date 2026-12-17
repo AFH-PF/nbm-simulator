@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { INPUT_CELLS } from '../app/engine/nbm.js';
 import { unitText } from '../app/views/parts.js';
+import { deleteScenario } from '../app/views/screens/scenario.js';
 import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
@@ -78,5 +79,46 @@ describe('WCAG 1.3.1: what is written around a field belongs to the field', () =
   it('a rejected input is also described by what is wrong with it', () => {
     const app = makeApp({ ui: { screen: 'scenario', rejected: new Map([['in-s1-A28', 'x']]) } });
     assert.deepEqual(described(render(app, languages.en), 'in-s1-A28'), ['%', en['input.invalid']]);
+  });
+});
+
+describe('WCAG 2.4.3: deleting a Scenario keeps the focus on the page', () => {
+  /** Delete the Scenario on screen, and say which button was given the focus, if any. */
+  function deleting(app) {
+    let root = render(app, languages.en);
+    let focused = null;
+    const find = (selector) => {
+      const action = selector.match(/^button\[data-action="([\w-]+)"\]$/)[1];
+      const found = elements(root).find((e) => e.tag === 'button' && e.attrs['data-action'] === action);
+      return found ? { focus: () => { focused = action; } } : null;
+    };
+    deleteScenario(contextFor(app, languages.en), { render: () => { root = render(app, languages.en); }, find });
+    return focused;
+  }
+
+  it('after the last Scenario of a Paradigm, the focus goes to New Scenario', () => {
+    const app = makeApp({
+      study: (study) => { study.scenarios = study.scenarios.filter((s) => s.id === 's1'); },
+      ui: { screen: 'scenario' },
+    });
+    assert.equal(deleting(app), 'scenario-new');
+    assert.deepEqual(app.store.get().scenarios, []);
+  });
+
+  it('it does so also when another Paradigm still has Scenarios', () => {
+    const app = makeApp({
+      study: (study) => {
+        study.scenarios = [study.scenarios[0], { id: 's9', paradigmId: 'NBM2', name: 'Elsewhere', changes: {} }];
+      },
+      ui: { screen: 'scenario' },
+    });
+    assert.equal(deleting(app), 'scenario-new');
+  });
+
+  it('while another Scenario is left, the focus is not moved off Delete Scenario', () => {
+    const app = makeApp({ ui: { screen: 'scenario' } });
+    assert.equal(deleting(app), null);
+    assert.deepEqual(app.store.get().scenarios.map((s) => s.id), ['s2', 's3']);
+    assert.equal(app.ui.scenarioId, null);
   });
 });

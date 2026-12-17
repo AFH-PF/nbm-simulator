@@ -9,6 +9,21 @@ import {
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
+/**
+ * Delete the Scenario on screen, once the person has said yes, and keep the
+ * focus on the page. While another Scenario is left, the button that was
+ * pressed is still there. After the last one it is gone, so the focus goes to
+ * New Scenario.
+ * @param render draws the page as it is now
+ * @param find as `document.querySelector`
+ */
+export function deleteScenario(ctx, { render, find }) {
+  ctx.store.removeScenario(ctx.scenario.id);
+  ctx.ui.scenarioId = null;
+  render();
+  if (!find('button[data-action="scenario-delete"]')) find('button[data-action="scenario-new"]')?.focus();
+}
+
 function field(ctx, scenario, cell) {
   const { paradigm } = ctx;
   const id = `in-${scenario.id}-${cell}`;

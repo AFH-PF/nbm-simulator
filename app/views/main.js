@@ -12,6 +12,7 @@ import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
 import { available, page, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
+import { deleteScenario } from './screens/scenario.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
 
 // Only the role and the language are remembered, on this device. Stored values
@@ -253,8 +254,7 @@ async function start() {
     'scenario-delete': () => {
       const ctx = context();
       if (!window.confirm(i18n.t('scenario.confirmDelete', { name: nameOf(ctx, ctx.scenario) }))) return;
-      store.removeScenario(ctx.scenario.id);
-      ui.scenarioId = null;
+      deleteScenario(ctx, { render, find: (selector) => document.querySelector(selector) });
     },
   };
 
