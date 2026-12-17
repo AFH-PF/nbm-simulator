@@ -344,9 +344,11 @@ Amounts in base-year prices cannot be subtracted when two Paradigms have differe
 
 The same goes for the price level. The **Net product deflator** is 1 in the base year, so a deflator counted from 1985 and one counted from 2025 are measured with two different sticks. Subtract the one from the other, and you would read that prices have fallen since 1990. Ask anybody who does their own shopping! So here too you get a dash, and the table says which year is 1: `1985 = 1`, `2025 = 1`. It says so in your report as well.
 
-And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts and between two price levels, under **Values** the other currency is written beside the number, and above the table the app tells you why. The price levels say their currency too: `SEK, 2025 = 1`. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
+And if one economy counts in Norwegian kroner and the other in Swedish kronor? Then it is not the same money at all, and the app converts nothing. You get a dash for the difference between two amounts, under **Values** the other currency is written beside the number, and above the table the app tells you why. If the chart shows **Net financial investment abroad**, you get the amounts in a list, each in its own currency and without bars. Bars side by side would make them look like the same money.
 
 But there is no currency in unemployment or employment, so for those you still get your differences, straight across the border. A person without a job is without a job in Oslo and in Stockholm.
+
+The **Net product deflator** you can subtract too, as long as both economies count from the same base year. Each deflator says how much prices have grown since that year, in its own money, so the difference tells you where they have grown the most. NB! It does not tell you where things cost more. The app reminds you of that beside the difference: price growth, not price levels. And each deflator says its currency, `SEK, 1985 = 1` for example. With different base years it is a dash, as before.
 
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.

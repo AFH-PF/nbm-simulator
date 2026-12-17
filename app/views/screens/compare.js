@@ -25,9 +25,9 @@ const valueOf = (column, cell) => column.results[cell] ?? null;
 
 /**
  * Whether a cell is in the same unit in two columns. If not, the two values
- * cannot be subtracted or share a scale. That goes for amounts in different
- * currencies, for amounts in the prices of different base years, and for price
- * indexes that differ in either.
+ * cannot share a scale. That goes for amounts in different currencies, for
+ * amounts in the prices of different base years, and for price indexes that
+ * differ in either.
  */
 export function sameUnit(cell, a, b) {
   const index = cell === PRICE_INDEX;
@@ -36,12 +36,26 @@ export function sameUnit(cell, a, b) {
   return !baseYearBound || a.paradigm.baseYear === b.paradigm.baseYear;
 }
 
+/**
+ * Whether the difference between a cell in two columns means anything. It does
+ * where they share a unit. It also does for price indexes of two currencies
+ * with the same base year: each says how much prices have grown since that
+ * year, so the difference compares price growth, though not price levels.
+ */
+export function canSubtract(cell, a, b) {
+  return cell === PRICE_INDEX ? a.paradigm.baseYear === b.paradigm.baseYear : sameUnit(cell, a, b);
+}
+
 function pivot(ctx, columns) {
   const [first] = columns;
   const paradigms = columns.map((column) => column.paradigm);
   const diff = ctx.ui.mode === 'difference';
   const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, first.item) }) : tx(ctx, 'compare.values');
   const td = (column, ...content) => h('td', { class: column.bad ? 'bad' : null }, content);
+  // Said only when such a difference is on the screen: it is easily read as one between price levels.
+  const priceGrowth = diff && columns.some((column) => column.paradigm.currency !== first.paradigm.currency
+    && canSubtract(PRICE_INDEX, first, column)
+    && difference(valueOf(first, PRICE_INDEX), valueOf(column, PRICE_INDEX)) !== null);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
     h('table', { class: 'pivot' },
       h('caption', {}, caption),
@@ -51,13 +65,15 @@ function pivot(ctx, columns) {
         label(ctx, column.item), column.bad && badMark(ctx))))),
       h('tbody', {},
         COMPARISON_ROWS.map((cell) => h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms)),
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms),
+            cell === PRICE_INDEX && priceGrowth
+              && h('small', { class: 'row-note' }, tx(ctx, 'compare.priceGrowth', { year: first.paradigm.baseYear }))),
           columns.map((column, i) => {
             if (!diff) {
               return td(column, num(ctx, cell, valueOf(column, cell)),
                 !sameUnit(cell, first, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
             }
-            if (i === 0 || !sameUnit(cell, first, column)) return td(column, '—');
+            if (i === 0 || !canSubtract(cell, first, column)) return td(column, '—');
             return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));
           }))),
         h('tr', {},

@@ -198,6 +198,7 @@ References for the choices:
 | `økt direkte etterspørsel` | additional direct demand | What closes the workbook's `Direkte etterspørselssvikt` (A57), the direct demand shortfall. | `checks.fullEmploymentNote` |
 | `husholdningenes konsum` | household spending | National accounts say *konsum i husholdninger*. *Forbruk* is the everyday word. | `claim.R01` |
 | `konkurransetiltak` | competition measure | *Tiltak*, an intervention, because that is what the NBM report means. *Mål* would be a measurement. | `claim.R03` |
+| `prisveksten` | price growth | The everyday and statistical word for how much prices have risen, here since the base year. *Inflasjon* is usually the rate per year. | `compare.priceGrowth` |
 | `sektorvekter` | sector weights | Index-number terminology: the weight each sector has in the total. | `claim.R03` |
 | `kostnadsdata` | cost data | Standard compound. | `claim.R03` |
 | `kapitalkonsentrasjon` | concentration of capital | Standard in Norwegian political economy. | `claim.A02` |

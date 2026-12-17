@@ -14,6 +14,7 @@ import { CURRENCIES } from '../app/study/currency.js';
 import { FILE_ERROR_CODES } from '../app/study/file-error.js';
 import { MAX_SCENARIOS } from '../app/study/study-file.js';
 import { askCurrency } from '../app/views/ask-currency.js';
+import { CLAIMS } from '../app/views/claims.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
 import { h } from '../app/views/dom.js';
 import { ROLES } from '../app/views/format.js';
@@ -113,6 +114,10 @@ const cases = {
   'Comparison across base years, differences': { study: withColumns(['NBM1', 'NBM2025', 'NBM2']), ui: on('compare', { mode: 'difference' }) },
   'Comparison across currencies': { study: withKronor(['NBM1', 'P1', 's9']), ui: on('compare') },
   'Comparison across currencies, differences': { study: withKronor(['NBM1', 'P1', 's9']), ui: on('compare', { mode: 'difference' }) },
+  'Comparison across currencies with one base year, differences': {
+    study: (s) => { withKronor(['NBM1', 'P1'])(s); s.paradigms.at(-1).baseYear = 1985; },
+    ui: on('compare', { mode: 'difference' }),
+  },
   'Comparison across currencies, a chart of amounts': { study: withKronor(['NBM1', 'P1', 's3']), ui: on('compare', { measure: 'C56' }) },
   'Comparison in one other currency, a chart of amounts': { study: withKronor(['P1', 's9']), ui: on('compare', { measure: 'C56' }) },
   'Comparison of one column': { study: withColumns(['NBM1']), ui: on('compare') },
@@ -415,7 +420,8 @@ describe('text on screen comes from the language files', () => {
       'paradigm.deleted', // read out by a screen reader
       'goalError.generic', 'goalError.target-not-reached', // no state here provokes them
       'walk.run.same', // needs a margin that leaves unemployment exactly where it was
-      'xp.claimDraft', // every claim is approved
+      // shown only while a claim is waiting to be approved
+      ...(Object.values(CLAIMS).every((claim) => claim.approved) ? ['xp.claimDraft'] : []),
       'unapprovedName', // only English names can be unapproved
       ...Object.keys(en).filter((key) => key.startsWith('guide.')), // in docs/user-guide.md, not in the app
     ];

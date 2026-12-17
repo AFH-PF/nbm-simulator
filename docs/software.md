@@ -340,7 +340,7 @@ A screen only draws. To react to something, give the element a `data-action` and
 - Read typed numbers with `parseTyped`. If you keep what was typed in `ui`, carry it over in `switchLanguage` in `page.js`, or changing language changes the number it stands for.
 - Fill an input field with `editableText`, not with `String`: `String` writes small numbers with an exponent, which `parseTyped` does not read.
 - Take the unit of a cell from `unitLabel` or `unitText` in `app/views/parts.js`, with the Paradigm the value belongs to. A unit with money in it is two texts: the key itself says kroner, and `<key>.other` has `{currency}` in it for every other currency.
-- Amounts compare only between Paradigms in the same currency. Amounts in base-year prices also need the same base year, and the net product deflator needs both. In a table with a column per Paradigm, ask `sameUnit` in `app/views/screens/compare.js` before subtracting or putting two values on one scale, and take the unit from `columnUnit` in `app/views/parts.js`.
+- Amounts compare only between Paradigms in the same currency, and amounts in base-year prices also need the same base year. The net product deflator can be subtracted whenever the base year is the same: across currencies that compares price growth and not price levels, and the Comparison says so beside it. In a table with a column per Paradigm, ask `canSubtract` in `app/views/screens/compare.js` before subtracting and `sameUnit` in the same file before putting two values on one scale, and take the unit from `columnUnit` in `app/views/parts.js`.
 - A new screen, or a new state of one, needs a case in `tests/language-switch.test.js`.
 
 ## The printed report
@@ -530,7 +530,7 @@ The app itself:
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.
 - Paradigms can be imported from CSV only. CSV saved from Excel has not been tested.
-- Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again. One claim from the NBM report (`claim.R02`) speaks of demand in kroner, whatever the Paradigm is in.
+- Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again.
 - The screens offer less than the engine can do. Goal seek on screen targets the unemployment rate, with three instruments to choose from, and a sweep on screen has at most 50 values.
 - The Norwegian, apart from the terms quoted from the workbooks and the seminar note, is drafted and has not been reviewed.
 

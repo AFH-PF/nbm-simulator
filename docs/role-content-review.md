@@ -2,7 +2,7 @@
 
 Every political-economic claim the app makes is listed here. Nothing else in the explanation panels or the walkthrough is meant to be one: the rest is either a sentence filled in with the current results ("What the model calculates") or a description of how to read or use the screen ("Explanation by the NBM Simulator"). If you find a claim in one of those two, that is a bug.
 
-A claim with a ticked box is **approved**. The app shows a claim whose box is not ticked with the mark "Draft, awaiting approval". The maintainer approved all 29 claims of package 7 on 16 December 2026.
+A claim with a ticked box is **approved**. The app shows a claim whose box is not ticked with the mark "Draft, awaiting approval". The maintainer approved all 29 claims of package 7 on 16 December 2026. R02 was reworded on 17 December 2026 and is waiting to be approved again.
 
 ## How to approve
 1. Read the text and, if you want to check it, the page it cites. Each text is a short paraphrase in the app's words, not a quotation.
@@ -181,13 +181,14 @@ To reject a claim or change its wording, write what you want under it. A claim w
 
 ### R02
 
-> A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if demand in kroner, the wage, the capital charge and the profit margin are held fixed.
+> A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if nominal demand (in the Paradigm’s currency), the wage, the capital charge and the profit margin are held fixed.
 
 - Appears in: Sweep · Academic
 - Seminar page: **none. Unsourced in the seminar note.**
 - Source: NBM report, p. 3 ([`sources/NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf))
 - Note: This is the report's reading of the worksheet. It is close to a statement about the formulas, but it is phrased as advice, so it is here for approval.
-- [x] Approved
+- Reworded on 17 December 2026, because a Paradigm can now be in another currency than kroner. “demand in kroner” became “nominal demand (in the Paradigm’s currency)”. In the Norwegian, “den nominelle etterspørselen” became “den nominelle etterspørselen (i paradigmets valuta)”. Nothing else in either text has changed.
+- [ ] Approved
 
 ### R03
 
