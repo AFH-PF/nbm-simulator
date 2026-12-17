@@ -179,13 +179,34 @@ thead th .bad-mark { margin-left: auto; }
 .sheet .bar-row.bad .bar { fill: var(--warn-line); }
 .sheet .bar-row .hatch { stroke: var(--warn-bg); stroke-width: 2.5; }
 .sheet .bar-row .zero { stroke: var(--ink); stroke-width: 1; }
+/* The full sheet: a table of 64 rows that goes over more than one page. */
+.sheet .full { margin-top: 1.75rem; }
+.sheet .full-scroll { position: relative; }
+.sheet .full-sheet { font-size: .68rem; line-height: 1.3; table-layout: fixed; min-width: 28rem; }
+.sheet .full-sheet .col-cell { width: 7%; }
+.sheet .full-sheet .col-unit { width: 13%; }
+.sheet .full-sheet .col-value { width: 27%; }
+.sheet .full-sheet.with-diff .col-value { width: 23%; }
+.sheet .full-sheet .col-diff { width: 17%; }
+.sheet .full-sheet th, .sheet .full-sheet td { padding: .2rem; overflow-wrap: anywhere; }
+.sheet .full-sheet thead th { font-size: .66rem; }
+.sheet .full-sheet .full-name { font-size: .85rem; color: var(--ink); text-align: left; padding-bottom: .35rem; }
+.sheet .full-sheet .full-name small { display: block; font-size: .66rem; font-weight: 400; color: var(--muted); }
+.sheet .full-sheet .full-name .bad-mark { margin-left: 0; }
+.sheet .full-sheet tbody th { font-weight: 400; }
+.sheet .full-sheet .full-field { display: block; color: var(--muted); }
+.sheet .full-sheet .full-value, .sheet .full-sheet .full-diff { text-align: right; }
+.sheet .full-sheet .n { white-space: normal; overflow-wrap: break-word; }
+.sheet .full-sheet .dash-reason { display: block; }
+.sheet .full-sheet tr.changed > * { background: #eef3f3; }
+.sheet .full-sheet tr.changed .full-value { font-weight: 600; box-shadow: inset 2px 0 var(--accent); }
 .foot { font-size: .75rem; color: var(--muted); padding: 1.5rem 1rem 2rem; text-align: center; }
 @media (forced-colors: active) {
   .seg label:has(input:checked), .screens label:has(input:checked) { outline: 2px solid; outline-offset: -4px; }
   .chart .bar, .sheet .bar-row .bar { fill: CanvasText; }
 }
 @media print {
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4 portrait; margin: 14mm; }
   body { background: #fff !important; }
   body:has(.sheet) *:not(:has(.sheet)):not(.sheet):not(.sheet *) { display: none !important; }
   body:has(.sheet) *:has(.sheet) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; max-width: none !important; min-height: 0 !important; background: #fff !important; }
@@ -195,6 +216,23 @@ thead th .bad-mark { margin-left: auto; }
   .sheet .mini { min-width: 0; }
   /* A page may end between these, not inside them. */
   .sheet .keep, .sheet .finding, .sheet .scroll, .sheet .bar-row { break-inside: avoid; }
+  /* A full sheet starts on a page of its own and runs on to the next, between two rows.
+     Chrome repeats the head of a table only if the head itself may not be divided. */
+  .sheet .full { break-before: page; margin-top: 0; }
+  .sheet .scroll.full-scroll { break-inside: auto; }
+  .sheet .full-sheet { min-width: 0; }
+  /* Tight enough that the 64 rows take two pages: one piece of paper, front and back. */
+  .sheet .full-sheet { font-size: .62rem; line-height: 1.12; }
+  .sheet .full-sheet tbody th, .sheet .full-sheet tbody td { padding: .05rem .2rem; }
+  .sheet .full-sheet .col-cell { width: 6%; }
+  .sheet .full-sheet .col-unit { width: 11%; }
+  .sheet .full-sheet .col-value, .sheet .full-sheet.with-diff .col-value { width: 21%; }
+  .sheet .full-sheet .col-diff { width: 15%; }
+  .sheet .full-sheet tbody .unit { font-size: .9em; }
+  .sheet .full .print-warn { font-size: .62rem; line-height: 1.25; padding: .2rem .4rem; margin: 0 0 .3rem; }
+  .sheet .full .print-warn p { margin: 0; }
+  .sheet .full-sheet thead { display: table-header-group; break-inside: avoid; }
+  .sheet .full-sheet tr { break-inside: avoid; }
 }
 
 /* ---- what the app adds to the mock-up ---- */

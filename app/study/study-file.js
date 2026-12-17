@@ -108,7 +108,9 @@ export function validateStudy(data) {
   need(ids.size === paradigms.length + scenarios.length);
 
   need(hasOnly(data.comparison, ['columns']));
-  need(hasOnly(data.study, ['name', 'nameKey', 'excluded']));
+  need(hasOnly(data.study, ['name', 'nameKey', 'excluded', 'fullSheet']));
+  // Only there when it is on, so a Study without it is the file it always was.
+  need(!Object.hasOwn(data.study, 'fullSheet') || data.study.fullSheet === true);
   return {
     version: VERSION,
     paradigms,
@@ -117,6 +119,7 @@ export function validateStudy(data) {
     study: {
       ...readName(data.study, STUDY_NAME_KEYS),
       excluded: readIds(data.study.excluded, new Set([...ids, 'comparison'])),
+      ...(data.study.fullSheet === true && { fullSheet: true }),
     },
   };
 }

@@ -6,6 +6,7 @@ import {
   unitLabel,
 } from '../parts.js';
 import { comparisonColumns, sameUnit } from './compare.js';
+import { fullSheets } from './full-sheet.js';
 
 /** Paradigms and Scenarios side by side in one table of the report. More do not fit across an A4 page. */
 export const COLUMNS_PER_TABLE = 4;
@@ -88,6 +89,7 @@ function sheet(ctx) {
     body.push(h('p', { class: 'src' }, tx(ctx, 'study.source'),
       files.length > 0 && [' ', tx(ctx, 'study.workbooks', { files: files.join(', ') })],
       (ctx.role === 'insider' || ctx.role === 'academic') && [' ', tx(ctx, 'study.cells')]));
+    if (ctx.state.study.fullSheet) body.push(fullSheets(ctx, columns, notes));
   }
   return h('article', { class: 'sheet', 'aria-label': ctx.i18n.t('study.preview') }, body);
 }
@@ -107,7 +109,12 @@ export function studyScreen(ctx) {
         h('ul', { class: 'items' },
           columns.map((column) => item(column.id,
             column.scenario ? tx(ctx, 'screen.scenario') : tx(ctx, 'screen.paradigm'), label(ctx, column.item))),
-          columns.length > 0 && item('comparison', tx(ctx, 'screen.compare'), '')),
+          columns.length > 0 && item('comparison', tx(ctx, 'screen.compare'), ''),
+          // Not with `item`: its ids are those of Paradigms and Scenarios, and a file may give one any id.
+          columns.length > 0 && h('li', {}, h('label', {},
+            h('input', { type: 'checkbox', id: 'study-full-sheet', 'data-action': 'full-sheet',
+              checked: ctx.state.study.fullSheet === true }),
+            h('span', {}, h('b', {}, tx(ctx, 'study.fullSheet')))))),
         h('div', { class: 'actions' },
           h('button', { type: 'button', class: 'primary', 'data-action': 'print' }, tx(ctx, 'study.print')),
           h('button', { type: 'button', 'data-action': 'save', disabled: !can.save }, tx(ctx, 'study.save')),

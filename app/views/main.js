@@ -180,6 +180,7 @@ async function start() {
     measure: (el) => { ui.measure = el.value; },
     column: (el) => store.setComparisonColumn(el.value, el.checked),
     include: (el) => store.setIncluded(el.value, el.checked),
+    'full-sheet': (el) => store.setFullSheet(el.checked),
     'goal-target': (el) => { ui.targetText = el.value; },
     'walk-prediction': (el) => { ui.walk.prediction = el.value; },
     'walk-answer': (el) => { ui.walk.answer = el.value; },

@@ -74,6 +74,7 @@ What each test file is there to catch:
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
 | `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
+| `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
 | `role-content.test.js` | A role changes a number, or a claim and its approval disagree. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |
 | `language-switch.test.js` | Switching language changes a number, or text on a screen is not from the language files. |
@@ -202,7 +203,7 @@ Not part of the engine, but this is what the screens call instead of it.
   paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
   scenarios:  [{ id, paradigmId, nameKey | name, changes }],
   comparison: { columns: [id, ...] },
-  study:      { nameKey | name, excluded: [id | 'comparison', ...] },
+  study:      { nameKey | name, excluded: [id | 'comparison', ...], fullSheet?: true },
 }
 ```
 
@@ -221,6 +222,7 @@ A Scenario holds only the inputs it changes. `nameKey` is a key in the language 
 | `setChange(id, cell, value)` | Sets one input of a Scenario, in the engine's units. `null` goes back to the Paradigm's value. |
 | `setComparisonColumn(id, included)` | Ticks or unticks a column. A column that is ticked goes last. |
 | `setIncluded(id, included)` | Ticks or unticks something in the printed report. The id `'comparison'` is the table and the figure. |
+| `setFullSheet(on)` | Ticks or unticks the full sheets in the printed report. |
 | `addParadigm(paradigm)` | Adds a Paradigm. Does not validate it. |
 | `removalOf(id)` | What deleting a Paradigm would delete, to show before asking. `null` if it cannot be deleted. |
 | `removeParadigm(confirmed)` | Deletes a Paradigm and its Scenarios. Takes what `removalOf` returned, and throws if that is no longer what would be deleted. |
@@ -289,6 +291,7 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 - A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must be exactly as it is in `builtin.js`, so that a file cannot show other numbers under a workbook's name.
 - A Scenario's `changes` are finite numbers for input cells. They are not run through the model: a person can type inputs that have no result, and that Scenario must still reopen.
 - `comparison.columns` and `study.excluded` hold ids from the same file, without repeats. `excluded` can also hold `"comparison"`.
+- `study.fullSheet` is `true` when the report is to have the full sheets, and is left out otherwise. No other value is accepted.
 - There are no other keys.
 
 Study files, and the Studies saved in people's browsers, outlive the code that wrote them. A change to the format that older code cannot read needs a new `VERSION`, and the new code still has to read every version before it.
@@ -372,7 +375,9 @@ When you add something to the report:
 - A page must not end inside a finding and its warnings, a part of the table or a bar, or right after a heading. Such blocks have `break-inside: avoid`, and `section` puts a heading in one block with the first thing under it.
 - Write numbers with `num`, as the screens do. `tests/report.test.js` compares them with the screens in every role and language.
 
-The tests cannot see where a page ends. After a change to the report, print it to PDF with many Scenarios, long names and warnings, in both languages.
+After the summary comes the full sheet of each Paradigm and Scenario, when **Full sheet** is ticked. It is built by `app/views/screens/full-sheet.js`, with the workbook's labels from `equations-data.js`. Its table is the exception to the rule about pages: it is longer than one, so it may be divided between two rows, and its `thead`, which has the name of the Paradigm or Scenario in it, is printed again on each page. Chrome only repeats a `thead` that has `break-inside: avoid`.
+
+The tests cannot see where a page ends. After a change to the report, print it to PDF with many Scenarios, long names and warnings, in both languages, with **Full sheet** ticked and without.
 
 ## Role content
 - `app/views/explain.js` decides what the explanation panel says for a screen and a role. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.

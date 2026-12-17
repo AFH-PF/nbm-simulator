@@ -25,9 +25,9 @@ INDECO tells you how to analyse a measure with the NBM spreadsheet, in three ste
 
 Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %.
 
-1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study** and press **Print or save as PDF**.
+1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study**, tick **Full sheet** and press **Print or save as PDF**. First you get the summary, and then the sheet itself: every input and every result, in the workbook’s order, under the workbook’s own labels.
 2. The measure. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**. Change two of the inputs that have an arrow in the workbook, and nothing else: in **Nominal annual return on capital**, replace 6 with `6.88`, and in **Private gross fixed investment**, replace 107.108 with `155.300892`.
-3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again.
+3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. In **Academic** it says `6.00 → 6.88`. So nobody has to take your word for what you changed.
 4. Compare. Lay the two printouts side by side. This is what they should say, in your role:
 
 |  | Report | **Insider** | **Academic** | **Student** | **Public** |
@@ -43,10 +43,16 @@ Now do the same in the app. The measure is INDECO’s own: the return on capital
 
 Those are the consequences of the measure: 209,952 more work-years (p. 7), unemployment down from 11.3 to 1.5 %, and a price level 0.97 % higher (p. 5).
 
+5. You can let the app lay them side by side too. Open **Comparison**, tick **Norway 1990, 1985 prices** again, so that both are ticked, and open **Study**. Your Scenario’s sheet now has one column more: the difference from **Norway 1990, 1985 prices**, cell by cell. Go down to C44, employment. In **Academic** it says `+209,952`. Then follow the rest of the column, and see for yourself how far two changed inputs reach!
+
 NB! INDECO’s page gives the investment as 48.23 billion. Type `155.338` instead and you get 1.4882 % unemployment, which the report prints too (p. 7). 48.193 is the amount that gives exactly 1.50 %.
 
 - [ ] I got to the end without help
 - [ ] Every number was as in the table
+- [ ] C46, C44 and C53 said the same in the full sheet as in the summary
+- [ ] The second sheet had an arrow at A18 and at A27, and at no other input
+- [ ] The difference column was there when both were ticked, and not before
+- [ ] On paper the sheets were A4, upright, with nothing cut off at the sides, and every page of a sheet had its name and the column headings at the top
 
 Browser and date: ____________
 
