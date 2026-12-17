@@ -87,7 +87,7 @@ describe('user guide: words in bold are words on the screen', () => {
     'What the sources say', // on the screen with a number after it
   ];
   // Texts that the app completes with a name or a number.
-  const templates = ['compare.difference', 'goal.kicker', 'notice.review', 'scenario.changed', 'walk.progress'];
+  const templates = ['compare.difference', 'compare.inputs', 'goal.kicker', 'notice.review', 'scenario.changed', 'walk.progress'];
   const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const patterns = templates.map((key) => new RegExp(`^${en[key].split(/\{\w+\}/).map(escape).join('.+')}$`));
   const texts = new Set(Object.entries(en).filter(([key]) => key !== '_meta').map(([, text]) => text));
@@ -240,7 +240,7 @@ describe('user guide: the worked tasks give the numbers it says', () => {
 
   /** The inputs listed as changed in the last column of a Comparison. */
   function changedInputs(root) {
-    const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['compare.inputs']));
+    const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['compare.inputs'].replace(' {name}', '')));
     return elements(row.children.at(-1)).filter((e) => hasClass(e, 'chg')).map(textOf);
   }
 

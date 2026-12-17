@@ -156,8 +156,8 @@ The question is simple: if stronger competition cuts the slice of the cake that 
 From 2025 to 2026 the return on capital falls and employment rises. So was it the return on capital that did it? The question is simple: how much does the model attribute to the rate alone, and how steep is the response?
 
 1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, and under every result there is an **Equation** you can open, so you can check us against the workbooks and against the report.
-2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against.
-3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that changed** lists 16 inputs, so this table cannot tell you what the rate did by itself.
+2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against, unless you choose another under **Count differences from**.
+3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 16 inputs, so this table cannot tell you what the rate did by itself.
 4. So change only the rate. Open **Scenario**, choose **Norway 2025** under **Open Paradigm**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
 5. In **Nominal annual return on capital**, replace 4.29 with `4.23` and press Enter. The other 18 inputs stay at their 2025 values, so what you see now is the model's response to the rate, and to nothing else:
 
@@ -202,7 +202,7 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
    | **Net financial investment abroad** | C56 | 753.632806 NOK bn | 753.63 NOK bn |
 
    They agree, to every digit the report prints!
-8. Open **Comparison**. Untick everything that is ticked, then tick **Norway 2026 (preliminary), 2025 prices** and **2027 proposal**, in that order. **Inputs that changed** should show A18 and A27 and nothing else. Those two changes are the whole proposal.
+8. Open **Comparison**. Untick everything that is ticked, then tick **Norway 2026 (preliminary), 2025 prices** and **2027 proposal**, in that order. **Inputs that differ from Norway 2026 (preliminary), 2025 prices** should show A18 and A27 and nothing else. Those two changes are the whole proposal.
 9. Finally, open **Study** and press **Save Study file**. You get `nbm-study.json`, with the inputs behind all of the above. Send it to anybody who doubts you. When they open it with **Open Study file**, they get the same results, because the app calculates them again.
 
 ## Exercises
@@ -348,6 +348,7 @@ The public sector spends one billion kroner more. How many get work? And what if
 | **Employment**, work-years | 1.90 million | 1,906,725 | 1.91 million | 1,901,960 | 1.90 million |
 | Change in employment |  |  | +7,000 |  | +2,000 |
 | **Nominal net product**, NOK bn | 568 | 569.151 | 569 | 568.151 | 568 |
+| Change in nominal net product |  |  | +1 |  | +0.43 |
 | **Imports**, NOK bn | 245 | 245.962 | 246 | 245.562 | 246 |
 
 So, according to the model, the billion gives about 7,000 work-years when nobody is taxed for it, and about 2,000 when it is paid for to the last krone. NB! The model does not say what the billion buys, or who pays the tax.
@@ -392,7 +393,7 @@ If you make the file some other way, this is the layout:
 
 #### Deleting an imported Paradigm
 1. Open the Paradigm and press **Delete Paradigm**.
-2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. Only those columns go. The rest of your Comparison stays as you built it, in the same order. Is one of them the first column, the one your differences are counted from? Then the app also tells you which column they will be counted from afterwards.
+2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. Only those columns go. The rest of your Comparison stays as you built it, in the same order. Is one of them the column your differences are counted from? Then the app also tells you which column they will be counted from afterwards.
 3. Press **Delete Paradigm** again if you mean it, or **Cancel** (or Esc) to keep everything.
 
 NB! Deleting cannot be undone. Study files you saved earlier still contain the Paradigm. The three Paradigms that come with the app cannot be deleted.
@@ -482,10 +483,10 @@ A sweep can have at most 50 values. It does not change your Study, so sweep away
 ### 5. Comparison
 In the old days you printed out the NBM spreadsheet, made your changes, printed it out again and laid the two printouts side by side. Then you could see the consequences of the measure. This screen does it for you.
 
-1. Under **Columns**, tick the Paradigms and Scenarios to put side by side. They become columns in the order you tick them.
+1. Under **Columns**, tick the Paradigms and Scenarios to put side by side. They become columns in the order you tick them, except that a Paradigm always stands before its own Scenarios. Tick a Scenario first, and its Paradigm comes first anyway.
 2. Read the table. It has the nine results listed under **Rows**.
-3. Under **Table shows**, choose **Values**, or the differences from the first column. To measure from another column, untick the columns before it and tick them again, so that it comes first.
-4. The last row, **Inputs that changed**, lists for each column the inputs that differ from the first column. That is where you see which measures are behind the numbers.
+3. Under **Count differences from**, choose the column that the others are measured against. It is the first column until you choose another. Under **Table shows**, choose **Values**, or the differences from that column.
+4. The last row, headed “Inputs that differ from” and the name of the column you chose, lists for each column the inputs that differ from it. That is where you see which measures are behind the numbers. With a Scenario ticked next to its own Paradigm, it lists exactly what the Scenario has changed.
 5. Under **Chart shows**, choose **Unemployment rate** or **Net financial investment abroad** for the chart.
 
 You only get a difference when the two numbers are in the same unit: the same currency, and for amounts in base-year prices and for the price level also the same price base year. Otherwise you get a dash, with the reason under it: **Different currency**, **Different price base year** or **Different currency and price base year**.
@@ -519,7 +520,7 @@ The summary tells your reader what came out. But perhaps they want to check you,
 Then tick **Full sheet**. After the summary you now get one sheet for each Paradigm and Scenario you have ticked. Each starts on a new page and takes about two A4 pages, so it fits on one piece of paper, front and back.
 
 - All 19 inputs and all 45 results are there, in the workbook’s order, each with its cell address and the workbook’s own label. The digits are those of your role.
-- An input that a Scenario has changed says what it was and what it is now, for example `6.00 → 6.88`. If your role rounds the two to the same number, you get more digits, so the change shows.
+- An input that a Scenario has changed says what it was and what it is now, for example `6.00 → 6.88`. If your role rounds the two to the same number, you get more digits, so the change shows. The same goes for every column that shows a change or a difference: a change that is not zero is never written as `0`. Where the digits of your role would hide it, you get two significant digits instead, for example `+0.43` in **Public**.
 - Is the Scenario’s own Paradigm ticked as well? Then the Scenario’s sheet has one column more: the difference, cell by cell, the Scenario minus the Paradigm.
 
 **Full sheet** is not ticked until you tick it, and it is saved with your Study. There is an [exercise](#for-everybody-print-change-print-again) where you try it on INDECO’s own measure.
@@ -813,6 +814,7 @@ Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om
 | **Sysselsetting**, årsverk | 1,90 millioner | 1 906 725 | 1,91 millioner | 1 901 960 | 1,90 millioner |
 | Endring i sysselsettingen |  |  | +7 000 |  | +2 000 |
 | **Nettoprodukt (verdi)**, mrd. kr | 568 | 569,151 | 569 | 568,151 | 568 |
+| Endring i nettoprodukt (verdi) |  |  | +1 |  | +0,43 |
 | **Import**, mrd. kr | 245 | 245,962 | 246 | 245,562 | 246 |
 
 Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt for den, og rundt 2 000 når den er betalt til siste krone. NB! Modellen sier ikke hva milliarden kjøper, eller hvem som betaler skatten.

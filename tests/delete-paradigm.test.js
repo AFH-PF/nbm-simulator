@@ -160,13 +160,14 @@ describe('what the question says about the Comparison', () => {
   it('says which column differences will be counted from, when the first column goes', () => {
     assert.deepEqual(asked(['P1', 'NBM2', 's1']), [...scenarios,
       'Only these columns will be removed from the Comparison:', 'Greece 2025', kept,
-      'Your differences are counted from the first column, which is one of these. '
+      'Your differences are counted from the base column, which is one of these. '
         + 'After this, they will be counted from “Norway 2026 (preliminary), 2025 prices”.', final]);
   });
 
   it('that is the first column that stays, also when several in front of it go', () => {
+    // A Paradigm is shown before its Scenarios, so the Scenario that was ticked first is not the first that stays.
     const lines = asked(['s9', 'P1', 's1', 'NBM1']);
-    assert.ok(lines.some((line) => line.endsWith(`counted from “${en['scenario.higherRate']}”.`)), lines.join(' | '));
+    assert.ok(lines.some((line) => line.endsWith(`counted from “${en['paradigm.NBM1']}”.`)), lines.join(' | '));
   });
 
   it('and it is the column that the Comparison then counts from', () => {
@@ -174,7 +175,19 @@ describe('what the question says about the Comparison', () => {
     state.store.removeParadigm(state.store.removalOf('P1'));
     state.ui.paradigmId = 'NBM1';
     const caption = elements(render(state, english)).find((e) => e.tag === 'caption');
-    assert.equal(textOf(caption), `Difference from ${en['scenario.higherRate']}`);
+    assert.equal(textOf(caption), `Difference from ${en['paradigm.NBM1']}`);
+  });
+
+  it('says it when the column that was chosen goes, and not when it stays', () => {
+    const lines = (base) => {
+      const state = app(['NBM1', 'P1', 'NBM2']);
+      state.ui.base = base;
+      confirmDelete(contextFor(state, english), state.store.removalOf('P1'), false);
+      const body = elements(globalThis.document.body.children.at(-1)).find((e) => e.attrs.id === 'confirm-text');
+      return elements(body).filter((e) => e.tag === 'p').map(textOf);
+    };
+    assert.ok(lines('P1').some((line) => /counted from/.test(line)));
+    assert.ok(!lines('NBM2').some((line) => /counted from/.test(line)));
   });
 
   it('says nothing about differences when the first column stays', () => {
@@ -197,7 +210,7 @@ describe('what the question says about the Comparison', () => {
     const lines = asked(['P1', 'NBM2'], createTranslator(en, no));
     assert.ok(lines.includes(no['paradigm.delete.columns'].text));
     assert.ok(lines.includes(no['paradigm.delete.columnsKeep'].text));
-    assert.ok(lines.includes('Differansene dine regnes fra den første kolonnen, som er en av disse. '
+    assert.ok(lines.includes('Differansene dine regnes fra basiskolonnen, som er en av disse. '
       + `Etter dette regnes de fra «${no['paradigm.NBM2'].text}».`), lines.join(' | '));
   });
 });

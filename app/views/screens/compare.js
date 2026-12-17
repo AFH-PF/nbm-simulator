@@ -10,9 +10,33 @@ import {
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
-/** The Paradigms and Scenarios of the Comparison, evaluated, in column order. */
+/**
+ * The ids of the columns in the order they are shown: the order they were
+ * ticked in, except that a Paradigm stands before its Scenarios. A Scenario
+ * that is ticked first brings its Paradigm, if that is ticked, in front of it.
+ */
+export function orderColumns(ids, scenarios) {
+  const parentOf = (id) => scenarios.find((s) => s.id === id)?.paradigmId;
+  const ordered = [];
+  for (const id of ids) {
+    const parent = parentOf(id);
+    if (parent !== undefined && ids.includes(parent) && !ordered.includes(parent)) ordered.push(parent);
+    if (!ordered.includes(id)) ordered.push(id);
+  }
+  return ordered;
+}
+
+/**
+ * The id that differences are counted from: the one that was chosen, if it is
+ * still a column, and otherwise the first column.
+ */
+export function baseId(ids, chosen) {
+  return ids.includes(chosen) ? chosen : ids[0];
+}
+
+/** The Paradigms and Scenarios of the Comparison, evaluated, in the order they are shown. */
 export function comparisonColumns(ctx) {
-  return ctx.state.comparison.columns.map((id) => {
+  return orderColumns(ctx.state.comparison.columns, ctx.state.scenarios).map((id) => {
     const scenario = ctx.state.scenarios.find((s) => s.id === id);
     const paradigm = ctx.state.paradigms.find((p) => p.id === (scenario ? scenario.paradigmId : id));
     const run = evaluate(ctx.store.inputsOf(id));
@@ -44,11 +68,12 @@ export function sameUnit(cell, a, b) {
   return unitMismatch(cell, a, b) === null;
 }
 
-function pivot(ctx, columns) {
-  const [first] = columns;
+function pivot(ctx, columns, base) {
   const paradigms = columns.map((column) => column.paradigm);
   const diff = ctx.ui.mode === 'difference';
-  const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, first.item) }) : tx(ctx, 'compare.values');
+  // The units of the rows are those of the column that differences are counted from.
+  const anchor = diff ? base : columns[0];
+  const caption = diff ? tx(ctx, 'compare.difference', { name: nameOf(ctx, base.item) }) : tx(ctx, 'compare.values');
   const td = (column, ...content) => h('td', { class: column.bad ? 'bad' : null }, content);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
     h('table', { class: 'pivot' },
@@ -59,32 +84,44 @@ function pivot(ctx, columns) {
         label(ctx, column.item), column.bad && badMark(ctx))))),
       h('tbody', {},
         COMPARISON_ROWS.map((cell) => [h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, first.paradigm, paradigms)),
-          columns.map((column, i) => {
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, anchor.paradigm, paradigms)),
+          columns.map((column) => {
             if (!diff) {
               return td(column, num(ctx, cell, valueOf(column, cell)),
-                !sameUnit(cell, first, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
+                !sameUnit(cell, anchor, column) && [' ', columnUnit(ctx, cell, column.paradigm, paradigms)]);
             }
-            if (i === 0) return td(column, '—');
-            const mismatch = unitMismatch(cell, first, column);
+            if (column === base) return td(column, '—');
+            const mismatch = unitMismatch(cell, anchor, column);
             if (mismatch) return td(column, '—', h('small', { class: 'dash-reason' }, tx(ctx, `compare.dash.${mismatch}`)));
-            return td(column, num(ctx, cell, difference(valueOf(first, cell), valueOf(column, cell)), { signed: true }));
+            return td(column, num(ctx, cell, difference(valueOf(anchor, cell), valueOf(column, cell)), { signed: true }));
           })), equationRow(ctx, cell, columns.length + 1)]),
         h('tr', {},
-          h('th', { scope: 'row' }, tx(ctx, 'compare.inputs')),
-          columns.map((column, i) => {
+          h('th', { scope: 'row' }, tx(ctx, 'compare.inputs', { name: nameOf(ctx, base.item) })),
+          columns.map((column) => {
             const own = ctx.store.inputsOf(column.id);
-            const reference = ctx.store.inputsOf(first.id);
+            const reference = ctx.store.inputsOf(base.id);
             // The same digits in another currency are another amount. Nothing is the same in all of them.
-            const otherMoney = (cell) => isMoney(cell) && own[cell] !== 0 && column.paradigm.currency !== first.paradigm.currency;
-            const cells = i === 0 ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell] || otherMoney(cell));
+            const otherMoney = (cell) => isMoney(cell) && own[cell] !== 0 && column.paradigm.currency !== base.paradigm.currency;
+            const cells = column === base ? [] : INPUT_CELLS.filter((cell) => own[cell] !== reference[cell] || otherMoney(cell));
             return td(column, cells.length === 0 ? '—' : cells.map((cell) => h('span', { class: 'chg' },
               fieldName(ctx, cell), cellRef(ctx, cell), ' ', num(ctx, cell, own[cell]), ' ', unit(ctx, cell, column.paradigm))));
           })))));
 }
 
+/** The choice of the column that differences and changed inputs are counted from. */
+function baseChoice(ctx, columns, base) {
+  const plain = (column) => (column.scenario
+    ? `${nameOf(ctx, column.item)} · ${ctx.i18n.t('compare.scenario', { paradigm: column.paradigm.id })}`
+    : nameOf(ctx, column.item));
+  return h('div', { class: 'f base' },
+    h('label', { class: 'fk', for: 'compare-base' }, tx(ctx, 'compare.base')),
+    h('select', { id: 'compare-base', 'data-action': 'base' },
+      columns.map((column) => h('option', { value: column.id, selected: column === base }, plain(column)))));
+}
+
 export function compareScreen(ctx) {
   const columns = comparisonColumns(ctx);
+  const base = columns.find((column) => column.id === baseId(columns.map((c) => c.id), ctx.ui.base));
   const items = [...ctx.state.paradigms, ...ctx.state.scenarios];
   const codes = [...new Set(columns.flatMap((column) => column.codes))];
   const work = [
@@ -111,14 +148,15 @@ export function compareScreen(ctx) {
       warnings(ctx, codes),
       // Always rendered, empty while the columns share a currency, so the live region exists.
       h('div', { role: 'status' }, mixed && h('p', { class: 'currencies' }, tx(ctx, 'compare.currencies'))),
+      columns.length > 1 && h('div', { class: 'formula' }, baseChoice(ctx, columns, base)),
       seg(ctx, {
         legend: tx(ctx, 'compare.mode'), name: 'mode', value: ctx.ui.mode, className: 'mode',
         options: [
           { id: 'values', content: tx(ctx, 'compare.values') },
-          { id: 'difference', content: tx(ctx, 'compare.difference', { name: nameOf(ctx, columns[0].item) }) },
+          { id: 'difference', content: tx(ctx, 'compare.difference', { name: nameOf(ctx, base.item) }) },
         ],
       }),
-      pivot(ctx, columns),
+      pivot(ctx, columns, base),
       h('div', { class: 'chartbox' },
         seg(ctx, {
           legend: tx(ctx, 'compare.chart'), name: 'measure', value: measure, className: 'measure',

@@ -151,7 +151,7 @@ The **Labour share** (C63) is not among the results of a Scenario, so that one y
 | **Nominal net product** | C50 | NBM report, p. 2 |
 | **Imports** | C54 | NBM report, p. 2 |
 
-Then lay the report beside you. Is the equation for **Employment** the one printed on p. 3? Are the cells under the workbook’s formula called what the workbook calls them? **Imports** is one that the report writes with other terms than the workbook does, and the app should tell you so. If you use a screen reader, have it read you the equation for **Employment**. Could you follow it?
+Then lay the report beside you. Is the equation for **Employment** the one printed on p. 3? Are the cells under the workbook’s formula called what the workbook calls them? **Imports** is one that the report writes with other terms than the workbook does, and the app should tell you so. If you use a screen reader, open **Equation** under **Employment** and listen. It should say “Equation for Employment expanded”, and say “collapsed” when you close it, without reading the equation. Then have it read you the equation. Could you follow it? Write down which screen reader and which browser you used, for example Orca with Chrome, and Orca with Firefox. Does either say “expanded” twice?
 
 - [ ] I got to the end without help
 - [ ] Every number was as in the table
@@ -210,6 +210,7 @@ The public sector spends one billion kroner more. How many get work? And what if
 | **Employment**, work-years | 1.90 million | 1,906,725 | 1.91 million | 1,901,960 | 1.90 million |
 | Change in employment |  |  | +7,000 |  | +2,000 |
 | **Nominal net product**, NOK bn | 568 | 569.151 | 569 | 568.151 | 568 |
+| Change in nominal net product |  |  | +1 |  | +0.43 |
 | **Imports**, NOK bn | 245 | 245.962 | 246 | 245.562 | 246 |
 
 So, according to the model, the billion gives about 7,000 work-years when nobody is taxed for it, and about 2,000 when it is paid for to the last krone. NB! The model does not say what the billion buys, or who pays the tax.

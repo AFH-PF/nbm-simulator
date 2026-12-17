@@ -253,10 +253,13 @@ describe('full sheet: the difference column', () => {
     assert.deepEqual(columnsOf(sheets({ study: withScenarios(measure) })[1]), [...plain, `Difference from ${en['paradigm.NBM1']}`]);
   });
 
-  it('is there whichever of the two comes first', () => {
-    const [scenario, paradigm] = sheets({ study: withScenarios(measure, { columns: ['s1', 'NBM1'] }) });
-    assert.equal(withClass(scenario, 'full-diff').length, 64);
-    assert.equal(withClass(paradigm, 'full-diff').length, 0);
+  it('is there whichever of the two is ticked first', () => {
+    // The Paradigm is shown first, whichever way round they were ticked.
+    for (const columns of [['s1', 'NBM1'], ['NBM1', 's1']]) {
+      const [paradigm, scenario] = sheets({ study: withScenarios(measure, { columns }) });
+      assert.equal(withClass(scenario, 'full-diff').length, 64, columns.join());
+      assert.equal(withClass(paradigm, 'full-diff').length, 0, columns.join());
+    }
   });
 
   const without = {

@@ -8,6 +8,7 @@ import { MAX_SCENARIOS } from '../study/study-file.js';
 import { askCurrency } from './ask-currency.js';
 import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
+import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
 import { ROLES, editableText, parseTyped } from './format.js';
 import { available, page, pageTitle, switchLanguage } from './page.js';
@@ -49,6 +50,7 @@ async function start() {
     targetText: editableText('C46', 1.5, i18n.locale),
     mode: 'values',
     measure: 'C46',
+    base: null, // the id of the Comparison column that differences are counted from; null is the first
     // texts holds only the fields someone has typed in; the rest show defaults.
     sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {} },
     fileError: null, // { where, code, params } after a file could not be used
@@ -178,6 +180,7 @@ async function start() {
     'sweep-measure': (el) => { ui.sweep.measure = el.value; },
     'sweep-text': (el) => { ui.sweep.texts[el.dataset.key] = el.value; },
     measure: (el) => { ui.measure = el.value; },
+    base: (el) => { ui.base = el.value; },
     column: (el) => store.setComparisonColumn(el.value, el.checked),
     include: (el) => store.setIncluded(el.value, el.checked),
     'full-sheet': (el) => store.setFullSheet(el.checked),
@@ -212,7 +215,7 @@ async function start() {
       withFile('study', async () => {
         await persistence.openFile(file);
         // Ids in the opened Study may match old ones without being the same things.
-        Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null });
+        Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null, base: null });
         ui.rejected.clear();
         ui.sweep.texts = {};
       });
@@ -269,6 +272,12 @@ async function start() {
     },
   };
 
+  // A <details> does not send `toggle` up, so this listens on the way down. Only
+  // the state is said: the summary has the name, and the equation is not read twice.
+  document.addEventListener('toggle', (event) => {
+    const message = toggleMessage(context(), event.target);
+    if (message !== null) say(message);
+  }, true);
   document.addEventListener('change', (event) => {
     const handler = onChange[event.target.dataset?.action];
     if (!handler) return;

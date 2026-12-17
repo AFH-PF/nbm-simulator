@@ -3,12 +3,13 @@
 
 import { h } from './dom.js';
 import { label, tx, txWith } from './parts.js';
+import { baseId, orderColumns } from './screens/compare.js';
 
 function contents(ctx, plan, changed) {
   const items = [...ctx.state.paradigms, ...ctx.state.scenarios];
   const item = (id) => items.find((candidate) => candidate.id === id);
   const list = (entries) => h('ul', {}, entries.map((entry) => h('li', {}, label(ctx, entry))));
-  const { columns } = ctx.state.comparison;
+  const columns = orderColumns(ctx.state.comparison.columns, ctx.state.scenarios);
   const staying = columns.filter((id) => !plan.columns.includes(id));
   const key = (name) => tx(ctx, `paradigm.delete.${name}`);
   return [
@@ -21,9 +22,9 @@ function contents(ctx, plan, changed) {
       : [h('p', {}, key('columns')),
         list(plan.columns.map(item)),
         h('p', {}, key(staying.length > 0 ? 'columnsKeep' : 'columnsEmpty')),
-        // Differences are counted from the first column, so they change with it.
-        staying.length > 0 && staying[0] !== columns[0]
-          && h('p', {}, txWith(ctx, 'paradigm.delete.columnsFirst', { name: label(ctx, item(staying[0])) }))],
+        // Differences are counted from the base column, so they change with it if it goes.
+        staying.length > 0 && baseId(staying, ctx.ui.base) !== baseId(columns, ctx.ui.base)
+          && h('p', {}, txWith(ctx, 'paradigm.delete.columnsFirst', { name: label(ctx, item(baseId(staying, ctx.ui.base))) }))],
     h('p', {}, h('strong', {}, key('final'))),
   ];
 }

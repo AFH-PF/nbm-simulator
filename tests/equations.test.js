@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { RESULT_ROWS, GOAL_ROWS, COMPARISON_ROWS } from '../app/views/fields.js';
+import { toggleMessage } from '../app/views/equations.js';
 import { FORMULAS } from '../app/views/equations-data.js';
 import { ROLES } from '../app/views/format.js';
 import { SCREENS } from '../app/views/page.js';
@@ -397,4 +398,32 @@ describe('equations: tester guide, sheet 3', () => {
       assert.equal(textOf(withClass(equationOf(root, cell), 'eqn-src')[0]), from);
     });
   }
+});
+
+describe('equations: opening and closing', () => {
+  const ctx = (lang) => ({ i18n: languages[lang] });
+  const details = (cell, open) => ({ dataset: { cell }, open });
+
+  it('each disclosure carries the cell of its equation, for the page to say what it did', () => {
+    const element = equationOf(page('paradigm'), 'C44');
+    assert.equal(element.attrs['data-cell'], 'C44');
+  });
+
+  it('says which equation was expanded, and which collapsed, and not the equation', () => {
+    assert.equal(toggleMessage(ctx('en'), details('C44', true)), 'Equation for Employment expanded');
+    assert.equal(toggleMessage(ctx('en'), details('C44', false)), 'Equation for Employment collapsed');
+    for (const open of [true, false]) assert.doesNotMatch(toggleMessage(ctx('en'), details('C44', open)), /plus|minus|times|divided|equals/);
+  });
+
+  it('says it in Norwegian', () => {
+    assert.equal(toggleMessage(ctx('no'), details('C44', true)), `Ligning til ${no['field.C44'].text} er åpnet`);
+    assert.equal(toggleMessage(ctx('no'), details('C44', false)), `Ligning til ${no['field.C44'].text} er lukket`);
+  });
+
+  it('says nothing for any other <details>, or for a cell that has no equation', () => {
+    assert.equal(toggleMessage(ctx('en'), { dataset: {}, open: true }), null);
+    assert.equal(toggleMessage(ctx('en'), details('A99', true)), null);
+    assert.equal(toggleMessage(ctx('en'), details('constructor', true)), null);
+    assert.equal(toggleMessage(ctx('en'), null), null);
+  });
 });
