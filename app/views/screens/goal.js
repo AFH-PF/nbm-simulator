@@ -2,10 +2,11 @@ import { GoalSeekError, goalSeek } from '../../engine/goal-seek.js';
 import { evaluate } from '../../study/evaluate.js';
 import { h } from '../dom.js';
 import { equationRow } from '../equations.js';
+import { explainer } from '../explainer.js';
 import { GOAL_ROWS } from '../fields.js';
 import { parseTyped } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, nameOf, num, seg, tx, unit, unitLabel, warnings,
+  cellRef, changeTable, fieldName, header, nameOf, num, seg, tx, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsForSolution } from '../warnings.js';
 
@@ -69,10 +70,16 @@ export function goalScreen(ctx) {
       }));
   }
 
-  return [h('div', { class: 'work' },
+  const info = explainer(ctx, 'goal', {
+    paradigm, outcome, warned: !outcome.error && warningsForSolution(outcome.solution).length > 0,
+  });
+
+  return h('div', { class: 'work' },
     header(tx(ctx, 'goal.kicker', { name: nameOf(ctx, item) }), tx(ctx, 'goal.title')),
+    info.intro(),
     h('div', { class: 'formula' },
-      h('div', { class: 'f' }, h('span', { class: 'fk' }, tx(ctx, 'goal.set')), h('span', { class: 'fv' }, name(TARGET))),
+      h('div', { class: 'f' }, h('span', { class: 'fk' }, tx(ctx, 'goal.set')),
+        h('span', { class: 'beside' }, h('span', { class: 'fv' }, name(TARGET)), info.button(TARGET)), info.text(TARGET)),
       h('div', { class: 'f' },
         h('label', { class: 'fk', for: 'goal-target' }, tx(ctx, 'goal.to')),
         h('span', { class: 'ctl' },
@@ -84,8 +91,8 @@ export function goalScreen(ctx) {
       seg(ctx, {
         legend: tx(ctx, 'goal.by'), name: 'instrument', value: instrument, className: 'inst',
         options: INSTRUMENTS.map((cell) => ({ id: cell, content: name(cell) })),
-      })),
-    result), inspector(ctx, 'goal', {
-    paradigm, outcome, warned: !outcome.error && warningsForSolution(outcome.solution).length > 0,
-  })];
+        beside: info.button('goal.by'),
+      }),
+      info.text('goal.by')),
+    result);
 }

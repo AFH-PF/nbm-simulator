@@ -1,5 +1,5 @@
-// What is remembered on this device apart from the Study: the display settings
-// and the language. A stored value is untrusted and is used only if it is in the
+// What is remembered on this device apart from the Study: the display settings,
+// the language and which intros are folded away. A stored value is untrusted and is used only if it is in the
 // allowed list. A display setting changes how the numbers are shown and
 // explained, never the numbers.
 
@@ -51,4 +51,19 @@ export function rememberedDisplay(storage = browser) {
 export function setDisplay(display, name, value, storage = browser) {
   display[name] = value;
   remember(name, name === 'digits' ? value : word(value), storage);
+}
+
+/** Which of the screens have their intro folded away, as it was left. It is open until someone folds it. */
+export function rememberedFolds(screens, storage = browser) {
+  return Object.fromEntries(screens.map((screen) => (
+    [screen, remembered(`intro.${screen}`, ['open', 'folded'], 'open', storage) === 'folded'])));
+}
+
+/**
+ * Fold the intro of one screen away, or open it, and remember it.
+ * @param folds what `rememberedFolds` gave, changed in place
+ */
+export function toggleFold(folds, screen, storage = browser) {
+  folds[screen] = !folds[screen];
+  remember(`intro.${screen}`, folds[screen] ? 'folded' : 'open', storage);
 }

@@ -84,7 +84,7 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 3, one point off the margin, with the equations
 - [ ] Sheet 4, the walkthrough
 - [ ] Sheet 5, one billion more, with and without the tax
-- [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches, New Study, Forget this browser’s data, the printed Comparison
+- [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches, the introductions and the ⓘ buttons, New Study, Forget this browser’s data, the printed Comparison
 - [ ] Sheet 7, choose, make and export a Paradigm: the start screen, New Paradigm empty and as a copy, export and re-import, the Comparison’s three steps
 - [ ] Sheet 8, import a spreadsheet: INDECO’s three `.xls` files straight from indeco.no, and a changed copy with its warning
 

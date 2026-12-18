@@ -167,7 +167,7 @@ describe('what closes the menu', () => {
   });
 
   it('main.js listens for Esc, for the focus leaving and for the window changing width', () => {
-    assert.match(main, /addEventListener\('keydown', \(event\) => menuKey\(/);
+    assert.match(main, /addEventListener\('keydown', \(event\) => \{\s*menuKey\(/);
     assert.match(main, /addEventListener\('focusout', \(event\) => \{ if \(leftMenu\(/);
     assert.match(main, /window\.matchMedia\(NARROW\)/);
   });

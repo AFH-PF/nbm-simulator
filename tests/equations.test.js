@@ -304,7 +304,8 @@ describe('equations: screen readers', () => {
 describe('equations: beside the numbers', () => {
   /** For each row of numbers in a table, the cell of the equation in the row below it. */
   function below(table) {
-    const rows = withTag(withTag(table, 'tbody')[0], 'tr');
+    // The row of an ⓘ text, closed until it is asked for, stands between the two.
+    const rows = withTag(withTag(table, 'tbody')[0], 'tr').filter((row) => !hasClass(row, 'info-row'));
     return rows.flatMap((row, i) => (hasClass(row, 'eqn-row') ? []
       : [rows[i + 1] && hasClass(rows[i + 1], 'eqn-row') ? rows[i + 1].attrs.id.replace('eqn-row-', '') : null]));
   }

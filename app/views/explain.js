@@ -1,21 +1,16 @@
-// What the explanation panel says, for one screen. No DOM here.
+// What the explanations of one screen say. No DOM here.
 //
-// A panel has a title and our own explanation (both fixed text), facts (text
+// A screen has a title and our own explanation (both fixed text), facts (text
 // with holes that are filled from the current results) and claims (ids from
 // claims.js). The values in the facts come from the data the screen has already
-// calculated.
+// calculated. Where on the screen each of them stands is in placement.js.
 
-const panel = (...claims) => Object.freeze(claims);
+import { PLACEMENT, isClaim } from './placement.js';
 
-/** The claims shown on each screen. */
-export const PANEL_CLAIMS = Object.freeze({
-  paradigm: panel('S01', 'S02', 'S03', 'R04', 'A06'),
-  scenario: panel('S07', 'S08', 'S09', 'S10', 'S11', 'S14', 'R01', 'A03'),
-  goal: panel('S06', 'S12', 'S13', 'S18', 'A05', 'A07'),
-  sweep: panel('S04', 'S05', 'R02', 'R03', 'A02', 'A04'),
-  compare: panel('S14', 'S16', 'R04', 'A01'),
-  study: panel('S01', 'S14', 'S15', 'S17'),
-});
+/** The claims shown on each screen that has any. */
+export const PANEL_CLAIMS = Object.freeze(Object.fromEntries(Object.entries(PLACEMENT)
+  .map(([screen, places]) => [screen, Object.freeze(Object.values(places).flat().filter(isClaim))])
+  .filter(([, claims]) => claims.length > 0)));
 
 // Facts. A value is { cell, value } (formatted as that cell), { field: cell }
 // (the name of the cell), { item } (the name of a Paradigm or Scenario) or

@@ -60,25 +60,23 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .panel .tab { width: 100%; border-radius: 4px; }
 .panel .working { max-width: none; }
 .on { margin: 0 0 .75rem; font-weight: 600; }
-.screen { display: grid; gap: 1px; background: var(--control); }
+.screen { display: grid; grid-template-columns: minmax(0, 1fr); }
 .switches { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
 .switches legend { font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
 .switches label { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.25rem; font-size: .84rem; cursor: pointer; }
 .switches input { width: 1.25rem; height: 1.25rem; margin: 0; }
 .work { background: var(--surface); padding: 1rem; min-width: 0; }
-.inspector { background: var(--surface); padding: 1rem; }
-.xp h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 .5rem; }
-.xp p { margin: 0; font-size: .88rem; }
-.xp .draft { margin-top: 1rem; font-size: .72rem; }
 .sh p { margin: 0; font-size: .75rem; color: var(--muted); }
 .sh h2 { margin: .1rem 0 1rem; font-size: 1.2rem; }
 .work h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; margin: 1.75rem 0 .6rem; }
 .work .seg + .scn-panel h3 { margin-top: 1.25rem; }
-.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.strip div { background: var(--surface); padding: .6rem .7rem; display: flex; flex-direction: column; justify-content: space-between; gap: .25rem; }
-.strip span { font-size: .75rem; }
-.strip b { font: 500 1.05rem ui-monospace, "DejaVu Sans Mono", monospace; }
-.strip b .unit { font-family: system-ui, sans-serif; }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: row dense; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 30rem) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 56rem) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.strip > .tile { background: var(--surface); padding: .6rem .7rem; display: flex; flex-direction: column; justify-content: space-between; gap: .25rem; }
+.tile > span, .tile .beside > span { font-size: .75rem; }
+.tile b { font: 500 1.05rem ui-monospace, "DejaVu Sans Mono", monospace; }
+.tile b .unit { font-family: system-ui, sans-serif; }
 details { border: 1px solid var(--control); border-top: 0; }
 details:first-of-type { border-top: 1px solid var(--control); }
 summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weight: 600; font-size: .85rem; }
@@ -87,7 +85,7 @@ summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weigh
 .fields { min-width: 27rem; }
 .fields .r, .res td, .pivot td { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: .8rem; }
 .split { display: grid; gap: 1.5rem; }
-.grid-in { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.grid-in { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); grid-auto-flow: row dense; }
 .ctl input[type="text"] { border-radius: 4px; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
 .live { order: -1; min-width: 0; }
 .live h3 { margin-top: .5rem !important; }
@@ -119,9 +117,6 @@ summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weigh
   .work { padding: 1.25rem 1.5rem; }
 }
 @media (min-width: 80rem) {
-  .screen { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); min-height: 100%; }
-  /* With Explanations off there is no panel, and no column for one. */
-  .screen:not(:has(> .inspector)) { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .split.study { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
   .start { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
@@ -332,6 +327,8 @@ thead th .bad-mark { margin-left: auto; }
   thead th.bad { background: var(--warn-bg); }
   /* The header and the foot are never printed. */
   .head, .foot, .skip { display: none !important; }
+  /* Nor are the explanations: no intro, no ⓘ and no text that one has opened. */
+  .intro, .info, .info-at, .info-text, tr.info-row { display: none !important; }
   body { background: var(--surface) !important; }
   body:has(.sheet) *:not(:has(.sheet)):not(.sheet):not(.sheet *) { display: none !important; }
   body:has(.sheet) *:has(.sheet) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; max-width: none !important; min-height: 0 !important; background: var(--surface) !important; }
@@ -382,7 +379,7 @@ thead th .bad-mark { margin-left: auto; }
 /* ---- what the app adds to the mock-up ---- */
 #main:focus, #screen-title:focus { outline: none; }
 /* Prose keeps a line a person can read, however wide the window is. Tables and work areas do not. */
-.work p, .inspector p, .note, .draft { max-width: 70ch; }
+.work p, .note, .draft { max-width: 70ch; }
 .unreviewed { text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .untranslated::after { content: attr(data-tag); margin-left: .35em; padding: 0 .25em; border: 1px solid currentcolor; border-radius: 3px; font-size: .65rem; font-style: normal; font-weight: 400; letter-spacing: .04em; vertical-align: .15em; }
 .manage { margin: .75rem 0; }
@@ -415,10 +412,43 @@ button:disabled, button[aria-disabled="true"] { color: var(--muted); border-styl
 .file .note { margin: 0; max-width: 42rem; }
 #paradigm-manage + .file { margin-top: 1rem; }
 
-/* ---- explanation panel and walkthrough ---- */
+/* ---- explanations and walkthrough ---- */
+/* The intro, under the title of a screen. Its heading folds it away. */
+.intro { max-width: 48rem; margin: 0 0 1rem; border: 1px solid var(--control); border-radius: 6px; }
+.work .intro h3 { margin: 0; }
+.intro-toggle { display: flex; align-items: center; gap: .4rem; width: 100%; text-align: left; border: 0; border-radius: 6px; background: transparent; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.intro-body { padding: 0 .75rem .75rem; }
+.intro p, .info-text p { margin: 0; font-size: .88rem; }
+/* An ⓘ, beside a field or a heading. */
+.beside { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .35rem; }
+.beside h4 { min-width: 0; }
+.field > .beside { margin-bottom: .2rem; }
+.field > .beside label { margin: 0; }
+.info { display: inline-flex; flex: none; align-items: center; justify-content: center; vertical-align: middle; min-width: max(24px, 1.75rem); min-height: max(24px, 1.75rem); margin: -.2rem 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent); font-size: 1.15rem; font-weight: 400; line-height: 1; text-transform: none; }
+.info:hover, .info[aria-expanded="true"] { background: var(--fill); color: var(--on-fill); }
+thead .info { color: var(--on-head); }
+/* What it opens, directly under the row. */
+.info-text { margin: .35rem 0; padding: .6rem .75rem; max-width: 48rem; border: 1px solid var(--control); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; background: var(--surface); color: var(--ink); font-size: .85rem; font-weight: 400; letter-spacing: normal; text-align: left; text-transform: none; }
+.info-text[hidden], .intro-body[hidden] { display: none; }
+.grid-in > .info-text, .strip > .info-text { grid-column: 1 / -1; max-width: none; margin: 0; }
+details > .info-text { margin: 0 .6rem .5rem; }
+.scroll:has(.info-row:not([hidden])) { container-type: inline-size; }
+table tr.info-row > td { padding: 0 .6rem .3rem; text-align: left !important; font-family: inherit; font-size: inherit; }
+tr.info-row .info-text { position: sticky; left: .6rem; contain: inline-size; max-width: calc(100cqi - 1.2rem); }
+tr:has(+ tr.info-row:not([hidden])) > *, tr:has(+ tr.info-row + tr.eqn-row) > * { border-bottom: 0; }
+/* A group of fields. A button cannot be inside its <summary>, so it lies over that row, after
+   an unseen copy of the words. */
+.groups > .group { position: relative; }
+.groups > .group > details { border-top: 0; }
+.groups > .group:first-child > details { border-top: 1px solid var(--control); }
+.info-at { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: .55rem .7rem .55rem 1.9rem; font-size: .85rem; font-weight: 600; pointer-events: none; }
+.info-ghost { visibility: hidden; }
+.info-at .info { pointer-events: auto; }
+.xp-claims > .xp-sources { margin: 0; padding: .5rem .7rem .25rem; font-size: .82rem; }
 .xp-part { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid var(--line); }
 .xp-part:first-of-type { margin-top: .75rem; }
-.xp-part h4 { margin: 0 0 .35rem; font-size: .7rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+.intro-body > .xp-part:first-child, .info-text > .xp-part:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.xp-part h4, .xp-part h5 { margin: 0 0 .35rem; font-size: .7rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: none; }
 .xp-part p + p { margin-top: .5rem; }
 .xp-part.model p { font-variant-numeric: tabular-nums; }
 .xp-claims { margin-top: 1rem; border: 1px solid var(--control); }
@@ -431,6 +461,10 @@ button:disabled, button[aria-disabled="true"] { color: var(--muted); border-styl
 .xp-claims li .cite { font-size: .72rem; color: var(--muted); }
 .xp-claims .cite a { color: var(--accent); display: inline-block; min-height: 1.5rem; }
 .claim-draft { display: inline-block; font-size: .68rem; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 3px; padding: 0 .3rem; }
+/* In an ⓘ text the claims are in a box already. */
+.info-text > .xp-claims { border: 0; margin-top: .75rem; }
+.info-text > .xp-claims:first-child { margin-top: 0; }
+.info-text .xp-claims > .xp-sources, .info-text .xp-claims .xp-note, .info-text .xp-claims .xp-part { padding-left: 0; padding-right: 0; }
 .walk { max-width: 42rem; }
 .walk .walk-head { margin: .25rem 0 .75rem; font-size: 1.05rem; text-transform: none; letter-spacing: 0; }
 .walk .walk-head:focus { outline: none; }

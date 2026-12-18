@@ -110,7 +110,7 @@ export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, local
     store: createStore(state),
     persistence: { can: { save: true, open: true, importParadigm: true }, status: () => status },
     ui: {
-      narrow: false, menu: false, screen: 'paradigm', paradigmId: 'NBM1', scenarioId: 's1', instrument: 'A18',
+      narrow: false, menu: false, info: new Set(), folded: {}, screen: 'paradigm', paradigmId: 'NBM1', scenarioId: 's1', instrument: 'A18',
       targetText: editableText('C46', 1.5, locale), mode: 'values', measure: 'C46',
       fileError: null, notice: null, rejected: new Map(), typed: new Map(), copyFrom: null, checks: new Map(),
       ...ui,

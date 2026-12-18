@@ -97,7 +97,8 @@ describe('where the colours are used', () => {
   });
   it('dark salmon-red for links, headings, was values, changed fields, equations and checkboxes', () => {
     has('a', 'color: var(--accent)');
-    has('.xp h3', 'color: var(--accent)');
+    has('.intro-toggle', 'color: var(--accent)');
+    has('.info', 'color: var(--accent)');
     has('.was', 'color: var(--accent)');
     has('.field.changed input', 'var(--accent)');
     has('.eqn > summary', 'color: var(--accent)');
@@ -114,9 +115,10 @@ describe('where the colours are used', () => {
     has('thead th, thead td', 'background: var(--head)', 'color: var(--on-head)', 'print-color-adjust: exact');
     assert.match(css, /@media print \{[\s\S]*thead th, thead td \{ background: var\(--head-print\); \}/);
   });
-  it('a grey line above the foot, and between the work and the explanation', () => {
+  it('a grey line above the foot, and around the explanations', () => {
     has('.foot', 'border-top: 1px solid var(--control)');
-    has('.screen', 'background: var(--control)');
+    has('.intro', 'border: 1px solid var(--control)');
+    has('.info-text', 'border: 1px solid var(--control)');
     assert.equal(palette.control, '#767676');
   });
   it('a flagged table head stays amber', () => {

@@ -437,6 +437,7 @@
   "xp.sources": {"text": "Hva kildene sier ({count})", "source": null, "approved": false},
   "xp.sourcesNote": {"text": "Hvert utsagn er en kort parafrase. Følg henvisningen for kildens egne ord.", "source": null, "approved": false},
   "xp.claimDraft": {"text": "Utkast, venter på godkjenning", "source": null, "approved": false},
+  "info.name": {"text": "Forklaring: {name}", "source": null, "approved": false},
   "cite.seminar": {"text": "Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages}", "source": null, "approved": false},
   "cite.report": {"text": "NBM-rapporten, 30. november 2026, s. {page}.", "source": null, "approved": false},
   "cite.plutarchy": {"text": "αναρχία.ελ: Om «middelklassekapitalisme»", "source": null, "approved": false},

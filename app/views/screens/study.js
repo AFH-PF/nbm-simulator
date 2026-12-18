@@ -1,10 +1,10 @@
 import { DATE, VERSION } from '../../version.js';
 import { reportBars } from '../chart.js';
 import { h } from '../dom.js';
+import { explainer } from '../explainer.js';
 import { REPORT_ROWS } from '../fields.js';
 import {
-  badMark, cellRef, columnUnit, fieldName, fileError, header, inspector, label, num, reviewNote, tx, txWith, unit,
-  unitLabel,
+  badMark, cellRef, columnUnit, fieldName, fileError, header, label, num, reviewNote, tx, txWith, unit, unitLabel,
 } from '../parts.js';
 import { comparisonColumns, sameUnit } from './compare.js';
 import { fullSheets } from './full-sheet.js';
@@ -111,8 +111,9 @@ export function studyScreen(ctx) {
   const columns = comparisonColumns(ctx);
   const option = (id, content) => h('li', {}, h('label', {},
     h('input', { type: 'checkbox', ...id }), content));
-  return [h('div', { class: 'work' },
+  return h('div', { class: 'work' },
     header(tx(ctx, 'screen.study'), label(ctx, state.study)),
+    explainer(ctx, 'study', { count: columns.length }).intro(),
     h('div', { class: 'split study' },
       h('div', {},
         h('h3', {}, tx(ctx, 'study.include')),
@@ -139,6 +140,5 @@ export function studyScreen(ctx) {
         h('p', { class: ctx.persistence.status() === 'on' ? 'note' : 'field-error', role: 'status' },
           tx(ctx, `study.browser.${ctx.persistence.status()}`)),
         fileError(ctx, 'study')),
-      h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx)))),
-  inspector(ctx, 'study', { count: columns.length })];
+      h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx))));
 }

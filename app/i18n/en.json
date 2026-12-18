@@ -437,6 +437,7 @@
   "xp.sources": "What the sources say ({count})",
   "xp.sourcesNote": "Each statement is a short paraphrase. Follow the reference for the source’s own words.",
   "xp.claimDraft": "Draft, awaiting approval",
+  "info.name": "Explanation: {name}",
   "cite.seminar": "Østmoe, Cogripsmodel-Notatet v. 3.4, p. {pages}",
   "cite.report": "NBM report, 30 November 2026, p. {page}.",
   "cite.plutarchy": "αναρχία.ελ: On “middle-class capitalism”",

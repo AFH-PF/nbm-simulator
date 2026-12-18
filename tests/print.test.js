@@ -32,7 +32,7 @@ const tablesOf = (root) => withClass(root, 'cmp-table');
 const headsIn = (table) => withTag(withTag(table, 'thead')[0], 'tr')[1].children.filter((e) => e.tag === 'th')
   .map((th) => th.children.filter((child) => child.tag !== 'small').map(textOf).join(''));
 const captionOf = (table) => textOf(withClass(table, 'cmp-name')[0]);
-const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr');
+const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr').filter((row) => !hasClass(row, 'info-row'));
 
 describe('the parts of a printed Comparison', () => {
   const sizes = { 1: [1], 2: [2], 6: [6], 7: [6, 2], 11: [6, 6], 12: [6, 6, 2] };
