@@ -199,30 +199,35 @@ describe('comparison units', () => {
 describe('what C53 is called', () => {
   const norwegianTexts = JSON.parse(readFileSync(new URL('../app/i18n/no.json', import.meta.url), 'utf8'));
   const languages = [
-    ['English', english, texts['paradigm.economistsTerm']],
-    ['Norwegian', createTranslator(texts, norwegianTexts), norwegianTexts['paradigm.economistsTerm'].text],
+    ['English', english, texts['paradigm.priceLevelNote']],
+    ['Norwegian', createTranslator(texts, norwegianTexts), norwegianTexts['paradigm.priceLevelNote'].text],
   ];
+  const paradigm = (i18n, display) => render(makeApp({ ui: { screen: 'paradigm', display } }, i18n.locale), i18n);
+  const noteOf = (root) => elements(root).find((e) => e.tag === 'p'
+    && elements(e).some((part) => part.tag === 'a' && part.attrs.href.startsWith('sources/Cogrips_Seminar_Source.pdf')));
 
   it('the label of the workbook, in Norwegian and translated', () => {
     assert.equal(norwegianTexts['field.C53'].text, 'Prisnivå for nettoproduktet');
     assert.equal(texts['field.C53'], 'Price level of the net product');
   });
-  it('no text in the app says deflator, except the line that comes with the equations', () => {
-    const all = [
-      ...Object.entries(texts).map(([key, text]) => [key, text]),
-      ...Object.entries(norwegianTexts).map(([key, entry]) => [key, entry.text]),
-    ].filter(([key, text]) => key !== '_meta' && typeof text === 'string');
-    const saying = all.filter(([, text]) => /deflat/i.test(text)).map(([key]) => key);
-    assert.deepEqual(saying, ['paradigm.economistsTerm', 'paradigm.economistsTerm']);
+  it('the Norwegian note is approved, and is composed, not quoted', () => {
+    const { source, approved } = norwegianTexts['paradigm.priceLevelNote'];
+    assert.deepEqual({ source, approved }, { source: null, approved: true });
   });
-  for (const [language, i18n, line] of languages) {
+  for (const [language, i18n, text] of languages) {
+    const opening = text.split('{')[0];
     for (const [view, display] of Object.entries(VIEWS)) {
       const shown = display.equations === true;
-      it(`${language}, ${view}: ${shown ? 'says' : 'does not say'} what economists would call it`, () => {
-        const root = render(makeApp({ ui: { screen: 'paradigm', display } }, i18n.locale), i18n);
-        assert.equal(textOf(root).includes(line), shown);
+      it(`${language}, ${view}: ${shown ? 'shows' : 'does not show'} the price level note`, () => {
+        assert.equal(textOf(paradigm(i18n, display)).includes(opening), shown);
       });
     }
+    it(`${language}: the price level note links to the price equation, p. 101, and the price index, p. 96`, () => {
+      const note = noteOf(paradigm(i18n, { equations: true }));
+      assert.ok(textOf(note).startsWith(opening));
+      assert.deepEqual(elements(note).filter((e) => e.tag === 'a').map((a) => a.attrs.href),
+        ['101', '96'].map((page) => `sources/Cogrips_Seminar_Source.pdf#page=${page}`));
+    });
   }
 });
 

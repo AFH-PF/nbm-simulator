@@ -1,10 +1,11 @@
 import { evaluate } from '../../study/evaluate.js';
+import { SEMINAR_NOTE } from '../documents.js';
 import { h } from '../dom.js';
 import { FORMULAS } from '../equations-data.js';
 import { equation, equationRow } from '../equations.js';
 import { GROUPS } from '../fields.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, num, tx, txMoney, unit, unitLabel, warnings,
+  cellRef, fieldName, fileError, header, inspector, label, num, pdfLink, tx, txMoney, txWith, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -34,6 +35,14 @@ function otherFormulas(ctx, values) {
           h('td', {}, unit(ctx, tree, ctx.paradigm))), equationRow(ctx, cell, addresses ? 4 : 3)])))),
     others.filter((formula) => formula.tree === null).map(({ cell }) => h('div', { class: 'eqn-text' },
       h('p', { class: 'eqn-of' }, h('code', {}, cell)), equation(ctx, cell))));
+}
+
+// What C53 is, with the pages of the seminar note: the price equation, and the
+// price index that the price level is measured with.
+function priceLevelNote(ctx) {
+  const at = (page) => pdfLink(ctx, SEMINAR_NOTE, page, tx(ctx, 'cite.page', { page }));
+  return h('p', { class: 'note' },
+    txWith(ctx, 'paradigm.priceLevelNote', { equationPage: at('101'), indexPage: at('96') }));
 }
 
 export function paradigmScreen(ctx) {
@@ -69,7 +78,7 @@ export function paradigmScreen(ctx) {
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
       h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
-    equations && h('p', { class: 'note' }, tx(ctx, 'paradigm.economistsTerm')),
+    equations && priceLevelNote(ctx),
     h('h3', {}, tx(ctx, 'checks.title')),
     h('ul', { class: 'checks' },
       check('checks.expenditure', unitLabel(ctx, 'C50', paradigm), [

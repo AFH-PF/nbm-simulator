@@ -583,7 +583,7 @@ describe('a Comparison with more than one currency', () => {
   });
 
   describe('the printed report', () => {
-    const deflator = (columns) => {
+    const priceLevel = (columns) => {
       const root = show({ screen: 'study' }, { columns });
       const row = elements(withClass(root, 'sheet')[0]).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['field.C53']));
       return {
@@ -592,12 +592,12 @@ describe('a Comparison with more than one currency', () => {
       };
     };
     it('says which currency each price index is in', () => {
-      const { head, cells } = deflator(['NBM1', 'P1']);
+      const { head, cells } = priceLevel(['NBM1', 'P1']);
       assert.match(head, /^NOK, 1985\s=\s1$/);
       assert.match(cells[1], /SEK, 2000\s=\s1$/);
     });
     it('says nothing about currencies when there is only one', () => {
-      const { head, cells } = deflator(['P1', 's9']);
+      const { head, cells } = priceLevel(['P1', 's9']);
       assert.doesNotMatch([head, ...cells].join(' '), /SEK|=/);
     });
   });

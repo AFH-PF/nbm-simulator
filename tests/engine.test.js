@@ -183,7 +183,7 @@ describe('divisors (spec, "Divisors")', () => {
     check({ ...round, A22: 100, A27: 1 }, ['C35', ...fromC53]);
   });
 
-  test('nominal net product = 0 (so deflator = 0): C63, C39, C40, C48, C61', () => {
+  test('nominal net product = 0 (so price level = 0): C63, C39, C40, C48, C61', () => {
     check({ ...round, A23: 0, A22: -100, A27: 1 }, ['C63', 'C39', 'C40', 'C48', 'C61']);
   });
 
