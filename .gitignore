@@ -1,5 +1,6 @@
-# The Word original of the seminar note: kept locally, never committed (contains private
-# correspondence). The PDF made from it is published; see sources/README.md.
+# The Word original of the seminar note: INDECO publishes it at
+# https://www.indeco.no/archive/samgrip2.doc, so we link to it and do not commit a copy.
+# The PDF made from it is published; see sources/README.md.
 /sources/samgrip2.doc
 
 # Dependencies and build output

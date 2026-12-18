@@ -485,7 +485,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sources.samgrep.title` | The Cogrips/Samgrep page | Cogrips/Samgrep-siden |
 | `sources.samgrep3.title` | Summary of the Cogrips-model & policy | Summary of the Cogrips-model & policy |
 | `sources.samgrep3.note` | This is where INDECO says how to use the NBM workbooks. | Her forklarer INDECO hvordan NBM-regnearkene brukes. |
-| `sources.NBM2025.note` | NB! The two files differ. INDECO’s has a profit margin (A28) of 0.2977343506, ours has 0.2977, and the app calculates with ours. So unemployment (C46) is 4.5145 % in INDECO’s file and 4.5083 % here. | NB! De to filene er ulike. INDECOs har en profittmargin (A28) på 0,2977343506, vår har 0,2977, og appen regner med vår. Derfor er arbeidsledigheten (C46) 4,5145 % i INDECOs fil og 4,5083 % her. |
+| `sources.NBM2025.copy` | Our copy is identical to INDECO’s file, downloaded on 18 December 2026. | Vår kopi er identisk med INDECOs fil, lastet ned 18. desember 2026. |
 | `sources.seminar.title` | Samgripingsmodell for analyse og løsning av bl.a. resesjonsproblemet – Cogripsmodel (Cogripsmodel-Notatet, versjon 3.4) | Samgripingsmodell for analyse og løsning av bl.a. resesjonsproblemet – Cogripsmodel (Cogripsmodel-Notatet, versjon 3.4) |
 | `sources.seminar.note` | Page numbers in this app refer to this PDF, generated from the original Word document. Opened in Word or LibreOffice, the original may paginate slightly differently. | Sidetallene i denne appen viser til denne PDF-en, som er laget av det opprinnelige Word-dokumentet. Åpnet i Word eller LibreOffice kan originalen få litt andre sideskift. |
 | `sources.budget.title` | Statsbudsjettet for 2027: Dialog med en KI | Statsbudsjettet for 2027: Dialog med en KI |

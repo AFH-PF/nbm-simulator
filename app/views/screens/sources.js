@@ -44,7 +44,7 @@ const groups = (language) => [
     { id: 'samgrep3', title: 'sources.samgrep3.title', titleLang: 'en', by: 'indeco', date: 'live', lang: 'both',
       note: 'sources.samgrep3.note', links: [page(`${INDECO}/samgrep3.htm`)] },
     workbook('NBM1', 'saved2021'),
-    workbook('NBM2025', 'saved2026', 'sources.NBM2025.note'),
+    workbook('NBM2025', 'saved2026', 'sources.NBM2025.copy'),
     workbook('NBM2', 'saved2026'),
     { id: 'seminar', title: 'sources.seminar.title', titleLang: 'nb', by: 'seminar', date: 'seminar', lang: 'nb',
       note: 'sources.seminar.note',

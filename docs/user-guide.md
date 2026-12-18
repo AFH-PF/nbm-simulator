@@ -171,14 +171,14 @@ From 2025 to 2026 the return on capital falls and employment rises. So was it th
 
 1. Under **Digits**, choose **Exact**, and under **Show**, tick **Cell addresses** and **Equations**. Under every result there is now an **Equation** you can open, so you can check us against the workbooks and against the report.
 2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against, unless you choose another under **Count differences from**.
-3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429.477 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 16 inputs, so this table cannot tell you what the rate did by itself.
+3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,600.763 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 17 inputs, so this table cannot tell you what the rate did by itself.
 4. So change only the rate. Open **Scenario**, choose **Norway · 2025 · 2025 prices · NOK** under **Working on**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
 5. In **Nominal annual return on capital**, replace 4.29 with `4.23` and press Enter. The other 18 inputs stay at their 2025 values, so what you see now is the model's response to the rate, and to nothing else:
 
    | | Norway 2025 | Your Scenario | Change |
    |---|---:|---:|---:|
-   | **Unemployment rate** | 4.5083 % | 4.0693 % | −0.4390 percentage points |
-   | **Employment** | 2,635,570.549 work-years | 2,647,687.728 work-years | +12,117.179 |
+   | **Unemployment rate** | 4.5145 % | 4.0755 % | −0.4390 percentage points |
+   | **Employment** | 2,635,399.264 work-years | 2,647,516.442 work-years | +12,117.179 |
 
    There is your answer: the rate alone gives 12,117 work-years. For the rest, you have to look at the other inputs that changed.
 6. What does Østmoe say about it? With **Explanations** on, in the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
@@ -187,12 +187,12 @@ From 2025 to 2026 the return on capital falls and employment rises. So was it th
 
    | Return on capital (A27) | Unemployment rate (C46) | Employment (C44) |
    |---:|---:|---:|
-   | 3.5000 % | −1.2722 % | 2,795,113.400 work-years |
-   | 4.0000 % | 2.3863 % | 2,694,136.912 work-years |
-   | 4.2300 % | 4.0693 % | 2,647,687.728 work-years |
-   | 4.2900 % | 4.5083 % | 2,635,570.549 work-years |
-   | 4.5000 % | 6.0449 % | 2,593,160.425 work-years |
-   | 5.0000 % | 9.7035 % | 2,492,183.937 work-years |
+   | 3.5000 % | −1.2660 % | 2,794,942.114 work-years |
+   | 4.0000 % | 2.3925 % | 2,693,965.626 work-years |
+   | 4.2300 % | 4.0755 % | 2,647,516.442 work-years |
+   | 4.2900 % | 4.5145 % | 2,635,399.264 work-years |
+   | 4.5000 % | 6.0511 % | 2,592,989.139 work-years |
+   | 5.0000 % | 9.7097 % | 2,492,012.651 work-years |
 
 9. Finally, look at the first row. It is marked **Implausible**: at 3.5 % the formulas put more people to work than there are. Employment is linear in the rate in this model, and nothing in the formulas stops it at full employment. Use the series by all means, but say where it stops being usable!
 

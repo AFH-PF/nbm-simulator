@@ -5,8 +5,6 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
-import { runModel } from '../app/engine/nbm.js';
-import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { DOCUMENTS } from '../app/views/documents.js';
 import { SCREENS, pageTitle } from '../app/views/page.js';
@@ -155,17 +153,6 @@ describe('tab 8, Sources', () => {
     const own = Object.values(entriesOf(tab())).flatMap(hrefsIn).filter((href) => !href.startsWith('https:'));
     assert.deepEqual([...own].sort(), [...DOCUMENTS].sort());
     for (const path of own) assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), path);
-  });
-
-  it('gives the unemployment rates of the two NBM2025 files as the model calculates them', () => {
-    const ours = BUILTIN_PARADIGMS.find((p) => p.id === 'NBM2025').inputs;
-    const rate = (A28) => runModel({ ...ours, A28 }).C46.toFixed(4);
-    for (const [language, comma] of [['en', '.'], ['no', ',']]) {
-      const note = textOf(entriesOf(tab(language)).NBM2025);
-      for (const text of [String(ours.A28), '0.2977343506', rate(0.2977343506), rate(ours.A28)]) {
-        assert.ok(note.includes(text.replace('.', comma)), `${language}: ${text}`);
-      }
-    }
   });
 });
 

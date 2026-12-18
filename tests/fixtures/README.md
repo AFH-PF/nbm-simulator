@@ -16,4 +16,4 @@ Do not edit these files by hand or adjust them to make a test pass.
 
 ## `csv/`
 
-Sheet `NBM` of each workbook, saved as CSV by LibreOffice Calc with "Save cell content as shown" switched off (it writes 15 significant digits). `NBM1-as-shown.csv` is the same sheet saved with that option on, which rounds the values. The importer must refuse it.
+Sheet `NBM` of each workbook, saved as CSV by LibreOffice Calc with "Save cell content as shown" switched off (it writes 15 significant digits). The command is `libreoffice --headless --convert-to 'csv:Text - txt - csv (StarCalc):44,34,76,1,,1033,false,false,false' NBM2025.xls`. `NBM1-as-shown.csv` is the same sheet saved with that option on, which rounds the values. The importer must refuse it.

@@ -18,7 +18,19 @@ J. H. Østmoe (NØI-INDECO) has given permission to publish the NBM logic and da
 | `step3-plan.md` | Build plan | NBM Simulator project, approved by Periklis Feresiadis | 16 December 2026 | Project document |
 | `usages.md` | How researchers use the model | NBM Simulator project | 16 December 2026 | Project document |
 
-The workbooks `NBM1.xls`, `NBM2.xls` and `NBM2025.xls` are in [`../data/workbooks/`](../data/workbooks/). They are J. H. Østmoe's NBM data, published with permission as above.
+The workbooks are in [`../data/workbooks/`](../data/workbooks/). They are J. H. Østmoe's NBM data, published with permission as above.
+
+## The workbooks
+
+Each file is INDECO's, unchanged. All three were downloaded from INDECO on 18 December 2026 and were byte for byte what is here. The dates are the "last saved" dates in the files' metadata.
+
+| File | From | Last saved | Downloaded | Bytes | SHA-256 |
+|---|---|---|---|---:|---|
+| `NBM1.xls` | <https://www.indeco.no/archive/NBM1.xls> | 2 June 2021 | 18 December 2026 | 40448 | `648a48be30e3b0e8f13e6fa7bbc9ef6a7ec9ea7a71de8ba9cec2fc6c665115b5` |
+| `NBM2.xls` | <https://www.indeco.no/archive/NBM2.xls> | 30 November 2026 | 18 December 2026 | 41472 | `bcfdecc9cac2e697bc797f01cb48602d568a60eb305193fa580b9265bb976899` |
+| `NBM2025.xls` | <https://www.indeco.no/archive/NBM2025.xls> | 30 November 2026 | 18 December 2026 | 41984 | `f305adbf5c95814e2aae3975c8c6ce37bd36007e9856ac0aea28531bb6843265` |
+
+The NBM report was computed with a 2025 profit margin (A28) of 0.2977. INDECO's `NBM2025.xls` has 0.2977343506, and so does the app.
 
 ## The seminar note
 

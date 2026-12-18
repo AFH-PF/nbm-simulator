@@ -74,7 +74,7 @@ The twentieth `<--` cell is the year in A5, which no formula reads. NBM2 does no
 | A23 | `A_STOR` | `<-- EKSPORT (Kr)` (B23) | Exports | R p. 14 | `Kr` | NOK | 291401000000 | 2599762000000 | 2511847000000 |
 | A25 | `B_FAST` | `<-- (2) FAST IMPORT (Kr)` (B25) | Fixed imports | R p. 14 | `Kr` | NOK | 28475000000 | 3336200000 | 11032800000 |
 | A27 | `RENTE` | `<-- RENTE/AVKASTNINGSRATE PÅ REALKAPITAL (Nominelt i % p.a/100)` (B27) | Nominal annual return on capital | R p. 14 | `Nominelt i % p.a/100` | fraction per year (0.06 = 6%) | 0.06 | 0.0423 | 0.0429 |
-| A28 | `M_PROFIT` | `<-- PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT (Ubenevnt)` (B28) | Aggregate profit margin | R p. 14 | `Ubenevnt` | fraction | 0.0874576 | 0.2977 | 0.2977 |
+| A28 | `M_PROFIT` | `<-- PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT (Ubenevnt)` (B28) | Aggregate profit margin | R p. 14 | `Ubenevnt` | fraction | 0.0874576 | 0.2977 | 0.2977343506 |
 | A29 | `C_MARG` | `<-- (c) MARGINAL KONSUMTILBØYELIGHET (Ubenevnt)` (B29) | Marginal propensity to consume (c) | R p. 14 | `Ubenevnt` | NOK per NOK | 0.7 | 0.7 | 0.7 |
 | A30 | `B_MARG` | `<-- (b) MARGINAL IMPORTTILBØYELIGHET (Ubenevnt)` (B30) | Marginal propensity to import (b) | R p. 14 | `Ubenevnt` | NOK per NOK | 0.4 | 0.4 | 0.4 |
 
@@ -101,45 +101,45 @@ All 48 formula cells in sheet order. For A-column cells the label is in column B
 | [A24](#a24) |  | `    (1) EFFEKT PÅ IMPORTEN AV EKSTERNE OVERFØRINGER, RENTER O.L. (Kr)` (B24) | Effect of external flows on imports | R p. 2 | `Kr` | NOK | -10172800000 | 70000000000 | 61600000000 |
 | [A26](#a26) | `B_NULL` | `    SAMLET INNTEKTSUAVHENGIG IMPORT (1+2) (Kr)` (B26) | Income-independent imports | R p. 2 | `Kr` | NOK | 18302200000 | 73336200000 | 72632800000 |
 | [A31](#a31) | `C_IMARG` | `    (c-b) MARGINAL NETTO INTERN INNKJØPSTILBØYELIGHET (Ubenevnt)` (B31) | Marginal net domestic purchasing propensity | ⚑ | `Ubenevnt` | NOK per NOK | 0.29999999999999993 | 0.29999999999999993 | 0.29999999999999993 |
-| [C35](#c35) | `K_LITEN` | `Kapitalintensivitet; K/N:` (A35) | Capital intensity (K/N) | R p. 16 | `Kr/årsverk` | NOK per work-year | 1352689.9545892416 | 7016281.37781346 | 6872171.190216477 |
+| [C35](#c35) | `K_LITEN` | `Kapitalintensivitet; K/N:` (A35) | Capital intensity (K/N) | R p. 16 | `Kr/årsverk` | NOK per work-year | 1352689.9545892416 | 7016281.37781346 | 6872617.8419274585 |
 | [C36](#c36) |  | `Realkapital neste periode:` (A36) | Capital stock next period | R p. 5 | `Kr` | NOK | 2614816000000 | 19087438000000 | 18338156000000 |
 | [C37](#c37) |  | `Multiplikator:` (A37) | Demand multiplier | R p. 15 | `Ubenevnt forholdstall` | ratio | 1.4285714285714284 | 1.4285714285714284 | 1.4285714285714284 |
-| [C38](#c38) |  | `Avansesats:` (A38) | Price-to-average-cost ratio | R p. 3 | `Ubenevnt forholdstall` | ratio | 1.0958394919512782 | 1.4238929232521715 | 1.4238929232521715 |
-| [C39](#c39) |  | `Sysselsettingseffekt:` (A39) | Employment effect | ⚑ | `Årsverk/BasisårKr direkte endring` | as labelled: work-years per base-year NOK; see finding 1 | 4.780805708903172e-06 | 8.136310091734146e-07 | 8.419205706633461e-07 |
-| [C40](#c40) |  | `Omregnet pr million:` (A40) | Employment effect per million | ⚑ | `Årsverk/Mill.BasisårKr` | as labelled: work-years per million base-year NOK; see finding 1 | 4.780805708903172 | 0.8136310091734146 | 0.8419205706633461 |
-| [C42](#c42) |  | `Antall tærende:` (A42) | Residents not counted in employment | ⚑ | `Antall personer` | persons | 2349898.9949310506 | 2970999.97308578 | 2991829.450508281 |
-| [C43](#c43) |  | `Tærende i %:` (A43) | Residents not counted in employment, % of population | ⚑ | `% av befolkningen` | % of population | 55.29412195704075 | 52.584070320102306 | 53.165395218187456 |
-| [C44](#c44) | `N_SYS` | `Sysselsetting:` (A44) | Employment | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635570.549491719 |
-| [C45](#c45) |  | `Arbeidsledighet:` (A45) | Unemployment | R p. 4 | `Årsverk` | work-years | 242081.99493105058 | 122999.97308578016 | 124429.45050828112 |
-| [C46](#c46) |  | `Arbeidsledighet i %:` (A46) | Unemployment rate | R p. 4 | `% av arbeidsstyrken` | % of labour force | 11.301680435623275 | 4.389720666872954 | 4.5083134242130845 |
+| [C38](#c38) |  | `Avansesats:` (A38) | Price-to-average-cost ratio | R p. 3 | `Ubenevnt forholdstall` | ratio | 1.0958394919512782 | 1.4238929232521715 | 1.423962571506064 |
+| [C39](#c39) |  | `Sysselsettingseffekt:` (A39) | Employment effect | ⚑ | `Årsverk/BasisårKr direkte endring` | as labelled: work-years per base-year NOK; see finding 1 | 4.780805708903172e-06 | 8.136310091734146e-07 | 8.418658542114718e-07 |
+| [C40](#c40) |  | `Omregnet pr million:` (A40) | Employment effect per million | ⚑ | `Årsverk/Mill.BasisårKr` | as labelled: work-years per million base-year NOK; see finding 1 | 4.780805708903172 | 0.8136310091734146 | 0.8418658542114718 |
+| [C42](#c42) |  | `Antall tærende:` (A42) | Residents not counted in employment | ⚑ | `Antall personer` | persons | 2349898.9949310506 | 2970999.97308578 | 2992000.736344686 |
+| [C43](#c43) |  | `Tærende i %:` (A43) | Residents not counted in employment, % of population | ⚑ | `% av befolkningen` | % of population | 55.29412195704075 | 52.584070320102306 | 53.168439001042856 |
+| [C44](#c44) | `N_SYS` | `Sysselsetting:` (A44) | Employment | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635399.263655314 |
+| [C45](#c45) |  | `Arbeidsledighet:` (A45) | Unemployment | R p. 4 | `Årsverk` | work-years | 242081.99493105058 | 122999.97308578016 | 124600.73634468578 |
+| [C46](#c46) |  | `Arbeidsledighet i %:` (A46) | Unemployment rate | R p. 4 | `% av arbeidsstyrken` | % of labour force | 11.301680435623275 | 4.389720666872954 | 4.51451943277847 |
 | [C47](#c47) | `R_FULL` | `Produksjonskapasitet (volum):` (A47) | Production capacity (volume) | ⚑ | `BasisårKr (cet. par)` | base-year NOK | 504333900000 | 4802291760000 | 4683474360000 |
-| [C48](#c48) | `R_LEDIG` | `Ledig kapasitet (volum):` (A48) | Unused capacity (volume) | R p. 4 | `BasisårKr ` | base-year NOK | 56998205706.51587 | 210807193872.25684 | 211145703291.458 |
-| [C49](#c49) |  | `Produksjonskapasitet (verdi):` (A49) | Production capacity (value) | ⚑ | `Kr ` | NOK | 640059476648.7666 | 4919745065915.976 | 4683169980928.937 |
+| [C48](#c48) | `R_LEDIG` | `Ledig kapasitet (volum):` (A48) | Unused capacity (volume) | R p. 4 | `BasisårKr ` | base-year NOK | 56998205706.51587 | 210807193872.25684 | 211436360111.39746 |
+| [C49](#c49) |  | `Produksjonskapasitet (verdi):` (A49) | Production capacity (value) | ⚑ | `Kr ` | NOK | 640059476648.7666 | 4919745065915.976 | 4683474360116.664 |
 | [C50](#c50) | `R_REAL` | `Nettoprodukt (verdi):` (A50) | Nominal net product | R p. 4 | `Kr ` | NOK | 567722000000.0001 | 4703782000000 | 4472038000000 |
-| [C51](#c51) | `R_VOL` | `Nettoprodukt (volum):` (A51) | Real net product | R p. 4 | `BasisårKr` | base-year NOK | 447335694293.48413 | 4591484566127.743 | 4472328656708.542 |
-| [C52](#c52) |  | `Arbeidsledighetens kostnad:` (A52) | Value of unused capacity | R p. 4 | `Kr (Etterspørselssvikt, cet.par)` | NOK | 72337476648.76648 | 215963065915.97656 | 211131980928.93652 |
-| [C53](#c53) | `PRIS` | `Prisnivå for nettoproduktet:` (A53) | Price level of the net product | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
+| [C51](#c51) | `R_VOL` | `Nettoprodukt (volum):` (A51) | Real net product | R p. 4 | `BasisårKr` | base-year NOK | 447335694293.48413 | 4591484566127.743 | 4472037999888.603 |
+| [C52](#c52) |  | `Arbeidsledighetens kostnad:` (A52) | Value of unused capacity | R p. 4 | `Kr (Etterspørselssvikt, cet.par)` | NOK | 72337476648.76648 | 215963065915.97656 | 211436360116.66504 |
+| [C53](#c53) | `PRIS` | `Prisnivå for nettoproduktet:` (A53) | Price level of the net product | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 1.0000000000249099 |
 | [C54](#c54) | `B_STOR` | `Import:` (A54) | Imports | R p. 4 | `Kr` | NOK | 245391000000.00006 | 1954849000000 | 1861448000000 |
 | [C55](#c55) |  | `Handelsbalanse:` (A55) | Trade balance | R p. 4 | `Kr` | NOK | 46009999999.99994 | 644913000000 | 650399000000 |
 | [C56](#c56) |  | `Netto finansinvestering:` (A56) | Net financial investment abroad | R p. 4 | `Kr` | NOK | 20577999999.99994 | 819913000000 | 804399000000 |
-| [C57](#c57) |  | `Direkte etterspørselssvikt:` (A57) | Direct demand needed for full employment | R p. 8 | `Kr (Aktivitetskorrigert)` | NOK | 35564715799.5506 | 114788695941.90538 | 111228713626.65578 |
+| [C57](#c57) |  | `Direkte etterspørselssvikt:` (A57) | Direct demand needed for full employment | R p. 8 | `Kr (Aktivitetskorrigert)` | NOK | 35564715799.5506 | 114788695941.90538 | 111387275853.23038 |
 | [C58](#c58) | `C_TOTAL` | `Totalt konsum:` (A58) | Private and public consumption | R p. 4 | `Kr` | NOK | 476896000000.0002 | 3768049000000 | 3595575000000 |
 | [C59](#c59) |  | – | Separator line | ⚑ | – | text | text | text | text |
 | [C60](#c60) |  | `Realinntekt pr capita:` (A60) | Income per resident (labelled “real”, computed nominal) | ⚑ | `Kr/person ` | NOK per resident | 133587.3991750704 | 832527.7876106194 | 794689.9100828092 |
-| [C61](#c61) |  | `Nettoprodukt, vol. pr capita:` (A61) | Real net product per resident | R p. 5 | `BasisårKr/person` | base-year NOK per resident | 105259.98985214754 | 812652.1355978305 | 794741.560349103 |
-| [C62](#c62) |  | `Arbeidsinntekt/kost:` (A62) | Labour costs | R p. 3 | `Kr ` | NOK | 363870396412.8001 | 2508369157199.9995 | 2363703540599.9995 |
-| [C63](#c63) |  | `Arbeidsinntekt/kost i %: ` (A63) | Labour share | R p. 3 | `% av NNP i Kr` | % of nominal net product | 64.09305899943986 | 53.32664560559991 | 52.8551756626397 |
+| [C61](#c61) |  | `Nettoprodukt, vol. pr capita:` (A61) | Real net product per resident | R p. 5 | `BasisårKr/person` | base-year NOK per resident | 105259.98985214754 | 812652.1355978305 | 794689.9100630134 |
+| [C62](#c62) |  | `Arbeidsinntekt/kost:` (A62) | Labour costs | R p. 3 | `Kr ` | NOK | 363870396412.8001 | 2508369157199.9995 | 2363549923411.4775 |
+| [C63](#c63) |  | `Arbeidsinntekt/kost i %: ` (A63) | Labour share | R p. 3 | `% av NNP i Kr` | % of nominal net product | 64.09305899943986 | 53.32664560559991 | 52.85174060263972 |
 | [C64](#c64) |  | `Disponibel inntekt:` (A64) | National disposable income | R p. 2 | `Kr ` | NOK | 542290000000.0001 | 4878782000000 | 4626038000000 |
 | [C65](#c65) |  | `Privatdisponibel inntekt:` (A65) | Private disposable income | R p. 2 | `Kr ` | NOK | 374018000000.0001 | 2893782000000 | 2707285000000 |
 | [C66](#c66) | `C_PRIV` | `Privat konsum:` (A66) | Private consumption | R p. 4 | `Kr` | NOK | 337605000000.0002 | 2453049000000 | 2340600000000 |
 | [C67](#c67) |  | `Privat konsum pr capita:` (A67) | Nominal private consumption per resident | R p. 5 | `Kr/person` | NOK per resident | 79439.8911764907 | 434167.9646017699 | 415929.203539823 |
-| [A71](#a71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Employment (identity display) | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635570.549491719 |
+| [A71](#a71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Employment (identity display) | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635399.263655314 |
 | [C71](#c71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Nominal net product (identity display) | R p. 4 | `Kr i alt` | NOK | 567722000000.0001 | 4703782000000 | 4472038000000 |
-| [D71](#d71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Price level of the net product (identity display) | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 0.9999350099845399 |
+| [D71](#d71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Price level of the net product (identity display) | R p. 5 | `Kr/BasisårKr` | NOK per base-year NOK | 1.2691184880666688 | 1.0244577613743269 | 1.0000000000249099 |
 | [E71](#e71) |  | `(*)      SYSSELSETTING =                            TOTAL ETTERSPØRSEL/PRISNIVÅ*PRODUKTIVITET` (A70) | Net labour productivity (identity display) | R p. 14 | `BasisårKr/Sysselsatt` | base-year NOK per work-year | 235450 | 1713880 | 1696911 |
-| [A75](#a75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Unemployment (identity display) | R p. 4 | `Årsverk` | work-years | 242081.99493105058 | 122999.97308578016 | 124429.45050828112 |
+| [A75](#a75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Unemployment (identity display) | R p. 4 | `Årsverk` | work-years | 242081.99493105058 | 122999.97308578016 | 124600.73634468578 |
 | [C75](#c75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Labour force (identity display) | R p. 14 | `Årsverk` | work-years | 2142000 | 2802000 | 2760000 |
-| [E75](#e75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Employment (identity display) | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635570.549491719 |
+| [E75](#e75) |  | `(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN` (A74) | Employment (identity display) | R p. 4 | `Årsverk` | work-years | 1899918.0050689494 | 2679000.02691422 | 2635399.263655314 |
 
 ## Equations, one section per formula
 
@@ -793,7 +793,7 @@ Outside the input values listed under [Inputs](#inputs), the files differ in thr
 | C5 | empty | 2025 | 2025 | None. No formula reads it. |
 | D9 | empty | a single space | empty | None. |
 
-Of the 19 economic inputs, 16 differ between NBM2 and NBM2025. The three that are equal are A28, A29 and A30. This matches R p. 9.
+Of the 19 economic inputs, 17 differ between NBM2 and NBM2025. The two that are equal are A29 and A30. The profit margin A28 is 0.2977 in NBM2 and 0.2977343506 in NBM2025. R p. 9 prints 29.77 % for both years and says that the margin is held fixed; its 2025 figures were computed with 0.2977.
 
 ## Findings for review
 

@@ -533,7 +533,7 @@
   "sources.samgrep.title": {"text": "Cogrips/Samgrep-siden", "source": null, "approved": false},
   "sources.samgrep3.title": {"text": "Summary of the Cogrips-model & policy", "source": null, "approved": false},
   "sources.samgrep3.note": {"text": "Her forklarer INDECO hvordan NBM-regnearkene brukes.", "source": null, "approved": false},
-  "sources.NBM2025.note": {"text": "NB! De to filene er ulike. INDECOs har en profittmargin (A28) på 0,2977343506, vår har 0,2977, og appen regner med vår. Derfor er arbeidsledigheten (C46) 4,5145 % i INDECOs fil og 4,5083 % her.", "source": null, "approved": false},
+  "sources.NBM2025.copy": {"text": "Vår kopi er identisk med INDECOs fil, lastet ned 18. desember 2026.", "source": null, "approved": false},
   "sources.seminar.title": {"text": "Samgripingsmodell for analyse og løsning av bl.a. resesjonsproblemet – Cogripsmodel (Cogripsmodel-Notatet, versjon 3.4)", "source": null, "approved": false},
   "sources.seminar.note": {"text": "Sidetallene i denne appen viser til denne PDF-en, som er laget av det opprinnelige Word-dokumentet. Åpnet i Word eller LibreOffice kan originalen få litt andre sideskift.", "source": null, "approved": false},
   "sources.budget.title": {"text": "Statsbudsjettet for 2027: Dialog med en KI", "source": null, "approved": false},

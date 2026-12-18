@@ -299,7 +299,7 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 - An `id` is up to 64 letters, digits, `_` or `-`, is not `comparison`, and is used once.
 - A name is not blank and is at most 200 characters. `nameKey` is accepted only for the names the app itself uses.
 - An imported Paradigm has `id`, `name`, `baseYear`, `currency`, `inputs` and optionally `year`. Its inputs must pass `validateInputs`, and its `currency` must be one of the codes in `app/study/currency.js`.
-- A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must be exactly as it is in `builtin.js`, so that a file cannot show other numbers under a workbook's name.
+- A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must be exactly as it is in `builtin.js`, so that a file cannot show other numbers under a workbook's name. The one exception is a Paradigm whose inputs are those of an earlier version of the app, listed in `EARLIER_INPUTS` in `builtin.js`: it is accepted, and opens with the inputs of today. When the inputs of a built-in Paradigm change, add the old ones there, or every Study saved before the change is refused.
 - A Scenario's `changes` are finite numbers for input cells. They are not run through the model: a person can type inputs that have no result, and that Scenario must still reopen.
 - `comparison.columns` and `study.excluded` hold ids from the same file, without repeats. `excluded` can also hold `"comparison"`.
 - `study.fullSheet` is `true` when the report is to have the full sheets, and is left out otherwise. No other value is accepted.
