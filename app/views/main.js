@@ -11,6 +11,7 @@ import { h, morph } from './dom.js';
 import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
 import { editableText, parseTyped } from './format.js';
+import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from './header.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { newsIn, resultStatus } from './result-status.js';
@@ -25,7 +26,10 @@ async function start() {
   const persistence = createPersistence(store);
   let language = remembered('language', languages.list.map((l) => l.id), languages.default);
   let i18n = languages.translator(language);
+  const narrow = window.matchMedia(NARROW);
   const ui = {
+    narrow: narrow.matches, // the header is folded into a menu
+    menu: false, // that menu is open
     display: rememberedDisplay(),
     screen: 'paradigm',
     paradigmId: 'NBM1',
@@ -43,10 +47,29 @@ async function start() {
     walk: newWalk(), // progress through the walkthrough
   };
 
+  const find = (selector) => document.querySelector(selector);
+  const focusById = (id) => document.getElementById(reachable(ui, id))?.focus();
+
   function context() {
     const state = store.get();
     const { paradigm, scenario } = selection(state, ui);
     return { store, persistence, state, paradigm, scenario, i18n, ui, display: ui.display };
+  }
+
+  // What a focused field is scrolled to must be below the header, not under it
+  // (WCAG 2.4.11). The header's height changes with the window, the language and
+  // the size of text, so it is measured.
+  let header = null;
+  const sizes = new ResizeObserver(() => {
+    // And a little more, for the focus frame.
+    document.documentElement.style.scrollPaddingTop = `${header.offsetHeight + FRAME}px`;
+  });
+  function watchHeader() {
+    const now = document.querySelector('.head');
+    if (now === header) return;
+    header = now;
+    sizes.disconnect();
+    sizes.observe(header);
   }
 
   let shown = null; // the results that were on screen after the last render
@@ -55,6 +78,7 @@ async function start() {
     const ctx = context();
     document.title = pageTitle(ctx);
     morph(document.getElementById('app'), page(ctx, languages.list, language));
+    watchHeader();
     const now = resultStatus(ctx);
     const news = newsIn(shown, now);
     shown = now;
@@ -99,7 +123,7 @@ async function start() {
       if (JSON.stringify(plan?.paradigm) !== JSON.stringify(asked.paradigm)) {
         ui.notice = { key: 'paradigm.deleteGone' };
         render();
-        document.getElementById('working-on')?.focus();
+        focusById('working-on');
         announce(ui.notice.key);
         return;
       }
@@ -122,7 +146,7 @@ async function start() {
         notice: saved ? null : { key: 'paradigm.deletedNotSaved', params: { name } } });
       ui.rejected.clear();
       render();
-      document.getElementById('working-on')?.focus();
+      focusById('working-on');
       announce(saved ? 'paradigm.deleted' : 'paradigm.deletedNotSaved',
         { name, next: nameOf(context(), next) });
       return;
@@ -227,7 +251,9 @@ async function start() {
       const { screen } = button.dataset;
       if (!Object.hasOwn(SCREENS, screen)) return;
       Object.assign(ui, { screen, fileError: null, notice: null });
+      closeMenu(ui, { render, find }); // choosing a tab closes the menu
     },
+    menu: () => { ui.menu = !ui.menu; },
     'walk-lower': () => { ui.walk.text = loweredText(i18n.locale); },
     'walk-back': () => walkTo(() => { ui.walk.step = Math.max(0, ui.walk.step - 1); }),
     'walk-next': () => {
@@ -238,7 +264,7 @@ async function start() {
     'walk-scenario': () => {
       ui.screen = 'scenario';
       render();
-      document.getElementById('screen-scenario')?.focus();
+      focusById('screen-scenario');
     },
     print: () => window.print(),
     save: () => withFile('study', () => persistence.saveFile()),
@@ -253,7 +279,7 @@ async function start() {
     'scenario-delete': () => {
       const ctx = context();
       if (!window.confirm(i18n.t('scenario.confirmDelete', { name: nameOf(ctx, ctx.scenario) }))) return;
-      deleteScenario(ctx, { render, find: (selector) => document.querySelector(selector) });
+      deleteScenario(ctx, { render, find });
     },
   };
 
@@ -287,6 +313,29 @@ async function start() {
     if (!event.target.closest?.('a.skip')) return;
     event.preventDefault();
     document.getElementById('main').focus();
+  });
+
+  document.addEventListener('keydown', (event) => menuKey(event, ui, { render, find }));
+  // Keyboard focus only: a click is on something that can be seen.
+  document.addEventListener('focusin', ({ target }) => {
+    if (header.contains(target) || target.closest('dialog, .skip') || !target.matches(':focus-visible')) return;
+    // After the browser has done its own scrolling.
+    setTimeout(() => {
+      const by = hiddenBy(target.getBoundingClientRect().top, header.getBoundingClientRect().bottom);
+      if (by < 0) window.scrollBy(0, by);
+    });
+  });
+  document.addEventListener('focusout', (event) => { if (leftMenu(ui, event.relatedTarget)) schedule(); });
+  document.addEventListener('click', (event) => { if (leftMenu(ui, event.target)) schedule(); });
+  narrow.addEventListener('change', () => {
+    const had = document.activeElement;
+    const wasInHeader = Boolean(had?.closest?.('.head'));
+    ui.narrow = narrow.matches;
+    ui.menu = false;
+    render();
+    // The header has been rebuilt, so what had the focus in it is a new element,
+    // or is now inside the closed menu.
+    if (wasInHeader) focusById(had.id);
   });
 
   render();

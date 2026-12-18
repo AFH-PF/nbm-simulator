@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Cogrips-NBM"
+type: software
+authors:
+  - name: "αναρχία.ελ"
+license: AGPL-3.0-only
+version: "0.9.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/AFH-PF/nbm-simulator"
+abstract: "A simulator of J. H. Østmoe's National Budgeting Model that runs in the web browser."
+references:
+  - type: software
+    title: "National Budgeting Model"
+    authors:
+      - family-names: "Østmoe"
+        given-names: "J. H."
+    publisher:
+      name: "NØI-INDECO"
+    url: "https://www.indeco.no/archive/samgrep.htm"
+    notes: "The workbooks are at the address above."

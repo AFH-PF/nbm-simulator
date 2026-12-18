@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 443 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 455 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -15,7 +15,19 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 
 | Key | English | Norwegian |
 |---|---|---|
-| `app.name` | NBM Simulator | NBM Simulator |
+| `app.name` | Cogrips-NBM | Cogrips-NBM |
+| `menu.label` | Menu | Meny |
+| `footer.about` | Cogrips-NBM: J. H. Østmoe’s National Budgeting Model (NØI-INDECO), produced by αναρχία.ελ | Cogrips-NBM: J. H. Østmoes National Budgeting Model (NØI-INDECO), produsert av αναρχία.ελ |
+| `footer.version` | Version {version} · {date} | Versjon {version} · {date} |
+| `footer.local` | Runs in your browser. Nothing you enter leaves this device. | Kjører i nettleseren din. Ingenting du skriver inn, forlater denne enheten. |
+| `footer.licence` | Licence AGPL-3.0 | Lisens AGPL-3.0 |
+| `footer.source` | Source code | Kildekode |
+| `footer.download` | Download | Last ned |
+| `footer.cite` | How to cite | Slik siterer du |
+| `footer.made` | How this was made | Slik ble dette laget |
+| `footer.report` | Report a problem | Meld fra om et problem |
+| `footer.security` | Security | Sikkerhet |
+| `footer.contact` | Contact | Kontakt |
 | `app.skip` | Skip to content | Hopp til innholdet |
 | `app.loadError` | The app could not be loaded. Reload the page to try again. | Appen kunne ikke lastes. Last siden på nytt for å prøve igjen. |
 | `notice.review` | {language} awaiting review | {language} venter på gjennomgang |
@@ -130,13 +142,13 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `scenario.higherRateInvestment` | Higher rate + investment | Høyere rente + investering |
 | `scenario.investment50` | Investment +50 bn | Investering +50 mrd. |
 | `scenario.changed` | Changed. In {paradigm}: | Endret. I {paradigm}: |
-| `title.paradigm` | Paradigm – NBM Simulator | Paradigme – NBM Simulator |
-| `title.scenario` | Scenario – NBM Simulator | Scenario – NBM Simulator |
-| `title.goal` | Goal seek – NBM Simulator | Målsøking – NBM Simulator |
-| `title.sweep` | Sweep – NBM Simulator | Følsomhetsanalyse – NBM Simulator |
-| `title.compare` | Comparison – NBM Simulator | Sammenligning – NBM Simulator |
-| `title.study` | Study – NBM Simulator | Studie – NBM Simulator |
-| `title.learn` | Learn – NBM Simulator | Lær – NBM Simulator |
+| `title.paradigm` | Paradigm – Cogrips-NBM | Paradigme – Cogrips-NBM |
+| `title.scenario` | Scenario – Cogrips-NBM | Scenario – Cogrips-NBM |
+| `title.goal` | Goal seek – Cogrips-NBM | Målsøking – Cogrips-NBM |
+| `title.sweep` | Sweep – Cogrips-NBM | Følsomhetsanalyse – Cogrips-NBM |
+| `title.compare` | Comparison – Cogrips-NBM | Sammenligning – Cogrips-NBM |
+| `title.study` | Study – Cogrips-NBM | Studie – Cogrips-NBM |
+| `title.learn` | Learn – Cogrips-NBM | Lær – Cogrips-NBM |
 | `scenario.results` | Results | Resultater |
 | `announce.scenario` | Results updated. {field}: {value}. | Resultatene er oppdatert. {field}: {value}. |
 | `announce.goal` | Results updated. Required {field}: {value}. | Resultatene er oppdatert. Nødvendig {field}: {value}. |
@@ -248,7 +260,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `file.error.study-file-type` | Choose a Study file. Its name ends in .json. Nothing was changed. | Velg en studiefil. Navnet slutter på .json. Ingenting ble endret. |
 | `file.error.study-too-large` | This file is larger than a Study file can be (5 MB). Nothing was changed. | Denne filen er større enn en studiefil kan være (5 MB). Ingenting ble endret. |
 | `file.error.study-not-json` | This is not a Study file, or it is damaged. Nothing was changed. | Dette er ikke en studiefil, eller den er skadet. Ingenting ble endret. |
-| `file.error.study-version` | This Study file was saved by a newer version of the NBM Simulator. Nothing was changed. | Denne studiefilen er lagret av en nyere versjon av NBM Simulator. Ingenting ble endret. |
+| `file.error.study-version` | This Study file was saved by a newer version of Cogrips-NBM. Nothing was changed. | Denne studiefilen er lagret av en nyere versjon av Cogrips-NBM. Ingenting ble endret. |
 | `file.error.study-invalid` | This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Denne filen har manglende eller ugyldige verdier, så den er ikke en brukbar studiefil. Ingenting ble endret. |
 | `file.error.study-too-large-to-save` | This Study is too large to save: a Study file can be at most 5 MB. No file was saved. Delete Scenarios you do not need and try again. | Denne studien er for stor til å lagres: en studiefil kan være på høyst 5 MB. Ingen fil ble lagret. Slett scenarier du ikke trenger, og prøv igjen. |
 | `file.error.csv-file-type` | Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Velg en CSV-fil. Navnet slutter på .csv. Regnearkfiler (.xls, .xlsx) må lagres som CSV først. |
@@ -280,7 +292,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `paradigm.deletedNotSaved` | “{name}” was deleted here, but what is saved in this browser could not be updated. It may come back when you reload the page. | «{name}» ble slettet her, men det som er lagret i denne nettleseren, kunne ikke oppdateres. Det kan komme tilbake når du laster siden på nytt. |
 | `paradigm.deleteGone` | That Paradigm is no longer in this Study. Nothing was deleted. | Det paradigmet er ikke lenger i denne studien. Ingenting ble slettet. |
 | `xp.kind.model` | What the model calculates | Hva modellen regner ut |
-| `xp.kind.ours` | Explanation by the NBM Simulator | Forklaring fra NBM Simulator |
+| `xp.kind.ours` | Explanation written for this app | Forklaring skrevet for denne appen |
 | `xp.kind.seminar` | From Østmoe’s seminar note | Fra Østmoes seminarnotat |
 | `xp.kind.report` | From the NBM report, edited by αναρχία.ελ | Fra NBM-rapporten, redigert av αναρχία.ελ |
 | `xp.kind.anarchia` | From αναρχία.ελ, not from Østmoe’s note | Fra αναρχία.ελ, ikke fra Østmoes notat |
@@ -454,7 +466,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.table.change` | Change in employment | Endring i sysselsettingen |
 | `guide.ex.table.changeProduct` | Change in nominal net product | Endring i nettoprodukt (verdi) |
 | `guide.made.title` | How this was made | Slik ble dette laget |
-| `guide.made.built` | PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
+| `guide.made.built` | αναρχία.ελ produced this app, indeco.no’s Cogrips-NBM, in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | αναρχία.ελ har produsert denne appen, Cogrips-NBM fra indeco.no, i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
 | `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |
 | `guide.made.core` | We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks. | Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark. |
 | `guide.made.claims` | The political-economic claims in the app are approved by PF. | De politisk-økonomiske påstandene i appen er godkjent av PF. |

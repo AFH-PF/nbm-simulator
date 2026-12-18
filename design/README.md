@@ -1,6 +1,6 @@
 # UI mock-ups
 
-Three static, clickable proposals for the NBM Simulator (package 5).
+Three static, clickable proposals for Cogrips-NBM (package 5).
 
 > **Decision (maintainer, 2026-12-16): build from A, Workbench** (changed from C, Guide, the same day). It is the starting point, not a frozen design: the maintainer will propose UI/UX features while working with it. B and C are kept for reference. The comparison and recommendation below were written before the choice.
 

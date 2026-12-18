@@ -1,6 +1,6 @@
 # Software notes
 
-How to run, test, change and publish the NBM Simulator. If you want to use the app, read the [user guide](user-guide.md). If you want to know what the model calculates, read the [model specification](model-spec.md).
+How to run, test, change and publish Cogrips-NBM, a simulator of J. H. Østmoe’s National Budgeting Model. If you want to use the app, read the [user guide](user-guide.md). If you want to know what the model calculates, read the [model specification](model-spec.md).
 
 ## Contents
 - [Run it](#run-it)
@@ -15,6 +15,7 @@ How to run, test, change and publish the NBM Simulator. If you want to use the a
 - [The equations](#the-equations)
 - [The printed report](#the-printed-report)
 - [Display settings](#display-settings)
+- [Header, foot and colours](#header-foot-and-colours)
 - [Explanations and claims](#explanations-and-claims)
 - [Text and languages](#text-and-languages)
 - [Make a change](#make-a-change)
@@ -78,6 +79,9 @@ What each test file is there to catch:
 | `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
 | `explanations.test.js` | A panel shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
 | `display.test.js` | A display setting is not remembered, takes a stored value it should not, or does not do what its control says. |
+| `header.test.js` | The header or the menu has the wrong things in it or in the wrong order, Esc or a chosen tab does not return the focus to the menu button, or the header, menu or foot would be printed. |
+| `footer.test.js` | A link in the foot is wrong or does not say that it opens a new tab, `CITATION.cff` and `app/version.js` disagree, the app gets a way to send data out, or a text says “simulator”. |
+| `colours.test.js` | A colour has too little contrast on what it sits on, or a colour is written outside `:root`. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |
 | `language-switch.test.js` | Switching language changes a number, or text on a screen is not from the language files. |
 | `add-language.test.js` | A new language would need a change to the app's code. |
@@ -100,7 +104,7 @@ The expected results in `tests/fixtures/` come from the workbooks: see its [READ
 |---|---|---|
 | `app/engine/` | The workbook formulas, input validation, goal seek, sweeps. No DOM, no text for users. | `engine` |
 | `app/study/` | The open Study: its state, validation, saving, opening, CSV import. | `study`, `engine` |
-| `app/views/` | Screens, charts, number formatting, warnings, explanations, the printed report. | `views`, `study`, `engine`, `i18n` |
+| `app/views/` | Screens, header and foot, charts, number formatting, warnings, explanations, the printed report. | `views`, `study`, `engine`, `i18n`, `app/version.js` |
 | `app/i18n/` | The language files and the translator. | `i18n` |
 | `app/plugins/` | Anything beyond the workbooks. Does not exist yet: see [below](#plug-ins). | `plugins`, `engine` |
 
@@ -345,7 +349,7 @@ Each screen is a file in `app/views/screens/` that exports a function from a con
 
 The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `display` settings, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it. The `scenario` is null unless one of the open Paradigm's Scenarios is picked: a screen must work with the Paradigm alone, as Goal seek and Sweep do (`ctx.scenario ?? ctx.paradigm`).
 
-The page is the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
+The page is the header, the screen and the foot. The header has the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
 
 The Paradigms and Scenarios in the Comparison and in the report are one selection, `comparison.columns`. `study.excluded` can only hold `'comparison'` now, the table and the figure of the report. A Study file from before, with a column left out of the report, is read with that column left out of the Comparison.
 
@@ -374,6 +378,17 @@ Four switches at the top say how the page shows things. None of them changes a n
 | `explanations` | on, off | on | The explanation panel, and the claims in the walkthrough on Learn. |
 
 They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/settings.js` reads and writes them in `localStorage`, as `nbm.<name>`, with `on` and `off` for the three switches. A stored value that is not one of those is ignored, and so is storage that refuses. A new switch needs a name in `SWITCHES` and `DEFAULT_DISPLAY` there, a text `display.<name>`, a handler in `main.js` and a case in `tests/display.test.js`. The first version kept a `nbm.role` here: nothing reads it now.
+
+## Header, foot and colours
+`page` in `app/views/page.js` builds the header in one of two ways, by `ui.narrow`. In a wide window it has the name and the settings in one row and the tabs and **Working on** in the next. In a window narrower than 1024 px, which `NARROW` in `app/views/header.js` says, it has a slim bar with the menu button, and a panel that holds the rest. The order in the page is the order on screen in both, so CSS does not move anything about. `main.js` watches the width and builds the page again when it changes.
+
+The menu closes on Esc or when a tab is chosen, and then the focus goes back to its button. It also closes when the focus or a click lands outside the header, so that it never covers what has the focus. Something that sends the focus to an element in the header has to go through `reachable` in `app/views/header.js`: inside a closed menu it cannot be focused.
+
+The header is sticky. `main.js` measures it and sets `scroll-padding-top` to its height, so that a field that gets the focus is not scrolled to under it. A browser does not scroll for a field that is in the window but behind the header, so `main.js` also moves the page then, by what `hiddenBy` in `header.js` says. The tests cannot see this: after a change to the header, tab forwards and back through the Study screen with the full sheet on.
+
+The foot is `app/views/footer.js`. Its version and date are in `app/version.js`, and `CITATION.cff` has the same two: change both in one commit. When a release is published, set `RELEASED` in `app/version.js` to `true`, and **Download** points to the latest release instead of the ZIP of `main`.
+
+Every colour is a variable in `:root` in `app/views/style.css`, and `tests/helpers/colours.js` lists which of them meet on screen. Add a pair there when you put a colour on a new background. `node tests/helpers/colours.js` prints the contrasts.
 
 ## The equations
 With **Equations** on, every formula can be opened as an equation. There is one source for all of it, [`model-spec.md`](model-spec.md): the formulas are its `As stored` lines, the NBM report's equations its `Report equation` lines, and the workbook labels come from its tables.

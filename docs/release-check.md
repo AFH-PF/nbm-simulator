@@ -77,7 +77,7 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 3, one point off the margin, with the equations
 - [ ] Sheet 4, the walkthrough
 - [ ] Sheet 5, one billion more, with and without the tax
-- [ ] Sheet 6, the layout and the display settings: tabs, Working on, one selection, width and size, the four switches
+- [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches
 
 ### The equations
 The vision promises "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
@@ -145,7 +145,7 @@ The check found five things to fix. They are fixed in the same pull request as t
 | Success criterion | Was | Now | Kept by |
 |---|---|---|---|
 | 1.3.1 Info and relationships | The unit beside a field was not announced with it, nor the "Changed. In NBM1: …" note under it | Both are the field's description | `tests/accessibility.test.js` |
-| 2.4.2 Page titled | The page title was "NBM Simulator" on every screen | Each screen has its own, such as "Goal seek – NBM Simulator" | `tests/accessibility.test.js` |
+| 2.4.2 Page titled | The page title was the name of the app on every screen | Each screen has its own, such as "Goal seek – Cogrips-NBM" | `tests/accessibility.test.js` |
 | 2.4.3 Focus order | Deleting the last Scenario of a Paradigm dropped the focus to the top of the page | The focus goes to **New Scenario** | `tests/accessibility.test.js` |
 | 3.3.1 Error identification | A goal seek target that was not a number got an error message, but the field was not marked | The field is `aria-invalid` and described by the message | `tests/accessibility.test.js` |
 | 4.1.3 Status messages | New results on Scenario, Goal seek and Sweep were not announced | A live region says what the new result is | `tests/accessibility.test.js` |

@@ -14,7 +14,7 @@ Until version 1.0 is released, only the `main` branch is supported. After that, 
 
 ## Scope
 
-The NBM Simulator runs entirely in the browser, with no server, accounts or tracking. Reports of particular interest include:
+Cogrips-NBM runs entirely in the browser, with no server, accounts or tracking. Reports of particular interest include:
 
 - script injection through imported spreadsheets, CSV files or Study files
 - any network request that sends a user's data off their device
