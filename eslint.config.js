@@ -7,7 +7,7 @@ const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'reado
 // `globals` package; add a name here when a module first needs it.
 const browser = readonly([
   'AbortController', 'Blob', 'CSS', 'CustomEvent', 'DOMParser', 'Element', 'Event',
-  'EventTarget', 'File', 'FileReader', 'FormData', 'HTMLElement', 'Intl', 'Node',
+  'EventTarget', 'File', 'FileReader', 'FormData', 'HTMLElement', 'Intl', 'Node', 'ResizeObserver',
   'TextDecoder', 'TextEncoder', 'URL', 'URLSearchParams',
   'cancelAnimationFrame', 'clearInterval', 'clearTimeout', 'console', 'document',
   'fetch', 'history', 'indexedDB', 'localStorage', 'location', 'matchMedia', 'navigator',

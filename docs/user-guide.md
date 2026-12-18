@@ -1,6 +1,6 @@
 # User guide
 
-Welcome to the NBM Simulator!
+Welcome to Cogrips-NBM!
 
 Here you can analyse the economy yourself. J. H. Østmoe argued that the steering of an economy must not be left only to the state, the ministers and parliament. The municipalities, the organisations and the People, experts included, should take part in the planning (Østmoe, Cogripsmodel-Notatet v. 3.4, p. 105). But if the People are to take part, the People must be able to do the sums.
 
@@ -85,14 +85,24 @@ Three Paradigms come with the app. Each holds the numbers from one of Østmoe's 
 The app opens with a Study that already has three Scenarios on Norway 1990, so you can start analysing straight away.
 
 ## Find your way around
-- The seven screens are tabs in a row along the top, numbered 1 to 7: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**. The one you are on is marked. Move between them with the Tab key and press Enter or Space. In a narrow window the row slides sideways.
-- **Working on**, beside the tabs, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
-- **Digits**, at the top, is how precisely you see the numbers: **Exact**, or **Rounded for quoting** when you want a number to put in a leaflet or an article.
-- **Show**, beside it, turns three things on or off. **Cell addresses**, such as C46, beside the names. **Equations**: under every result, the equation behind it. **Explanations**: the panel beside each screen, and what the sources say.
-- **Language**, also at the top, switches between **EN** and **NO**.
+The top of the page stays where it is while you scroll. In a window 1024 pixels wide or more it has two rows:
+
+- First the name, **Cogrips-NBM**. In the middle, **Digits** and **Show**. On the right, **Language**.
+- Below, the seven screens as tabs, numbered 1 to 7: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
+- **Working on**, at the right end of that row, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
+
+In a narrower window, on a phone, or when you zoom a long way in, the two rows fold into one slim bar. It has a menu button, `☰`, the name, and where you are: the number and name of the screen, and what you work on. Press `☰`, the **Menu** button, to find the tabs, **Working on**, **Digits**, **Show** and **Language**. Esc closes the menu, and so does choosing a screen.
+
+What the settings do:
+
+- **Digits** is how precisely you see the numbers: **Exact**, or **Rounded for quoting** when you want a number to put in a leaflet or an article.
+- **Show** turns three things on or off. **Cell addresses**, such as C46, beside the names. **Equations**: under every result, the equation behind it. **Explanations**: the panel beside each screen, and what the sources say.
+- **Language** switches between **EN** and **NO**.
 - None of these changes a single result. The numbers are the same for the top and for the grassroots. Your choices are remembered in this browser.
 - Beside each screen we explain what you are looking at, while **Explanations** is on. If the window is narrow, the explanation is below the screen.
 - A value you type is used when you press Enter or move to another field. Type it without thousands separators: `1130.5`, not `1,130.5`.
+
+At the bottom of every screen you find which version this is, where the source code is, and how to cite it. **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact** each open in a new tab, and need a connection.
 
 At the start you have **Exact** digits, **Cell addresses** on, **Equations** off and **Explanations** on. Here is the same unemployment rate, both ways:
 
@@ -550,7 +560,7 @@ It calculates on its own copy of the economy, so nothing you do there changes yo
 We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen has these parts:
 
 - **What the model calculates**: a sentence or two with the numbers you have on the screen now. Change the inputs, and it changes.
-- **Explanation by the NBM Simulator**: how to read or use the screen, in our own words.
+- **Explanation written for this app**: how to read or use the screen, in our own words.
 - **What the sources say**, which you press to open. Each statement in it is a short paraphrase, under the name of its source:
   - **From Østmoe’s seminar note**: what J. H. Østmoe argues, with the page in the seminar note, so you can look it up.
   - **From the NBM report, edited by αναρχία.ελ**: with the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
@@ -607,7 +617,7 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | Choose a Study file. Its name ends in .json. Nothing was changed. | Choose the `.json` file. |
 | This file is larger than a Study file can be (5 MB). Nothing was changed. | Check that it is the right file. |
 | This is not a Study file, or it is damaged. Nothing was changed. | Get the file again from where it was saved. |
-| This Study file was saved by a newer version of the NBM Simulator. Nothing was changed. | Get the newest version of the app. |
+| This Study file was saved by a newer version of Cogrips-NBM. Nothing was changed. | Get the newest version of the app. |
 | This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Somebody has probably edited the file outside the app. Get an unedited copy. |
 | The file could not be read. Nothing was changed. | Choose the file again. Check that it is still where it was. |
 | The file could not be used. Nothing was changed. | Try again, or try another copy of the file. |
@@ -821,7 +831,7 @@ Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om
 Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt for den, og rundt 2 000 når den er betalt til siste krone. NB! Modellen sier ikke hva milliarden kjøper, eller hvem som betaler skatten.
 
 ## How this was made
-- PF made this simulator in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.
+- PF made this app in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.
 - PF has reviewed and merged every single change.
 - We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks.
 - The political-economic claims in the app are approved by PF.
@@ -829,7 +839,7 @@ Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt
 ## Slik ble dette laget
 *Norwegian awaiting review · Norsk venter på gjennomgang*
 
-- Simulatoren er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.
+- Appen er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.
 - PF har kontrollert og flettet inn hver eneste endring.
 - Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark.
 - De politisk-økonomiske påstandene i appen er godkjent av PF.

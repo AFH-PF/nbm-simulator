@@ -32,7 +32,7 @@ describe('architecture', () => {
   const allowed = {
     engine: ['engine'],
     study: ['engine', 'study'],
-    views: ['engine', 'study', 'views', 'i18n'],
+    views: ['engine', 'study', 'views', 'i18n', 'version.js'],
     i18n: ['i18n'],
   };
   for (const { path, source } of modules) {

@@ -195,13 +195,18 @@ function factText(ctx, fact, paradigm) {
   return tx(ctx, fact.key, params);
 }
 
+/** A link that leaves the app. It opens in a new tab, and says so to a screen reader. */
+export function newTabLink(ctx, href, content) {
+  return h('a', { href, target: '_blank', rel: 'noopener noreferrer' },
+    content, h('span', { class: 'vh' }, ' ', ctx.i18n.t('cite.newTab')),
+    h('span', { 'aria-hidden': 'true' }, ' ↗'));
+}
+
 function citation(ctx, source) {
   switch (source.kind) {
     case 'seminar': return tx(ctx, source.pages.includes('–') ? 'cite.seminarRange' : 'cite.seminar', { pages: source.pages });
     case 'report': return tx(ctx, 'cite.report', { page: source.page });
-    default: return h('a', { href: source.href[ctx.i18n.lang] ?? source.href.en, target: '_blank', rel: 'noopener noreferrer' },
-      tx(ctx, `cite.${source.page}`), h('span', { class: 'vh' }, ' ', ctx.i18n.t('cite.newTab')),
-      h('span', { 'aria-hidden': 'true' }, ' ↗'));
+    default: return newTabLink(ctx, source.href[ctx.i18n.lang] ?? source.href.en, tx(ctx, `cite.${source.page}`));
   }
 }
 

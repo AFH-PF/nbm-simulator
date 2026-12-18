@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping with the NBM Simulator. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Report security problems as described in [SECURITY.md](SECURITY.md), not in an issue.
+Thank you for helping with Cogrips-NBM, a simulator of J. H. Østmoe’s National Budgeting Model. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Report security problems as described in [SECURITY.md](SECURITY.md), not in an issue.
 
 ## Workflow
 

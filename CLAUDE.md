@@ -1,4 +1,4 @@
-# NBM Simulator: project rules
+# Cogrips-NBM: project rules
 
 An open-source (AGPL v3) web app that lets people run J. H. Østmoe's National Budgeting Model in the browser. Background: `sources/step1-project.md`, `sources/step2-vision.md`, `sources/step3-plan.md`.
 
@@ -14,7 +14,7 @@ Keep the model engine, study data, views and language text in separate modules. 
 |---|---|---|
 | `app/engine/` | Model engine: workbook formulas, goal seek, sweeps. Pure JavaScript, no DOM. | nothing outside itself |
 | `app/study/` | Study data: Paradigms, Scenarios, Comparisons, Studies; save and import. | `engine` |
-| `app/views/` | Screens, display settings, charts, print. | `engine`, `study`, `i18n` |
+| `app/views/` | Screens, header, display settings, charts, print. | `engine`, `study`, `i18n`, `app/version.js` |
 | `app/i18n/` | Language text, one file per language. | nothing outside itself |
 | `app/plugins/` | Extensions beyond the workbooks. | `engine` |
 

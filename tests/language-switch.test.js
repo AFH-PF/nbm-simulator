@@ -156,6 +156,9 @@ const cases = {
   'Walkthrough, limits': { ui: walkAt({ step: 5, text: LOWER }) },
   'Walkthrough, finished': { ui: walkAt({ done: true }) },
 
+  'Narrow window, menu closed': { ui: { narrow: true } },
+  'Narrow window, menu open on a Scenario': { ui: on('scenario', { narrow: true, menu: true }) },
+
   ...Object.fromEntries([...FILE_ERROR_CODES, 'something-else'].map((code) => [`Paradigm, file error ${code}`,
     { views: ['as it starts'], ui: { fileError: { where: 'paradigm', code, params: { row: 7, cell: 'A9' } } } }])),
   'Study, file error': { views: ['as it starts'], ui: on('study', { fileError: { where: 'study', code: 'study-invalid', params: {} } }) },

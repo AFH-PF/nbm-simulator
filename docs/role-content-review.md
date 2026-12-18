@@ -1,6 +1,6 @@
 # Claims for approval
 
-Every political-economic claim the app makes is listed here. Nothing else in the explanation panels or the walkthrough is meant to be one: the rest is either a sentence filled in with the current results ("What the model calculates") or a description of how to read or use the screen ("Explanation by the NBM Simulator"). If you find a claim in one of those two, that is a bug.
+Every political-economic claim the app makes is listed here. Nothing else in the explanation panels or the walkthrough is meant to be one: the rest is either a sentence filled in with the current results ("What the model calculates") or a description of how to read or use the screen ("Explanation written for this app"). If you find a claim in one of those two, that is a bug.
 
 The app shows them when **Explanations** is on: in the explanation panel of each screen, and in the walkthrough on **Learn**. A claim with a ticked box is **approved**. The app shows a claim whose box is not ticked with the mark "Draft, awaiting approval". The maintainer approved all 29 claims of package 7 on 16 December 2026. R02 was reworded on 17 December 2026 and approved again the same day. On 18 December 2026 the role switcher was replaced by display settings: the texts of the claims did not change, but where each appears did.
 
