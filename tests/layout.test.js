@@ -28,15 +28,15 @@ describe('the screens as tabs', () => {
   const tabs = (ui = {}, i18n = english) => withTag(render(makeApp({ ui: { screen: 'paradigm', ...ui } }), i18n), 'button')
     .filter((button) => hasClass(button, 'tab'));
 
-  it('are seven buttons, numbered 1 to 7, in the order of the screens', () => {
+  it('are eight buttons, numbered 1 to 8, in the order of the screens', () => {
     const found = tabs();
-    assert.deepEqual(found.map((tab) => tab.attrs['data-screen']), ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn']);
+    assert.deepEqual(found.map((tab) => tab.attrs['data-screen']), ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn', 'sources']);
     assert.deepEqual(found.map((tab) => textOf(tab)),
-      ['1Paradigm', '2Scenario', '3Goal seek', '4Sweep', '5Comparison', '6Study', '7Learn']);
+      ['1Paradigm', '2Scenario', '3Goal seek', '4Sweep', '5Comparison', '6Study', '7Learn', '8Sources']);
     assert.ok(found.every((tab) => tab.attrs.type === 'button'));
   });
   it('mark the one that is open with aria-current, and no other', () => {
-    for (const screen of ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn']) {
+    for (const screen of ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn', 'sources']) {
       const current = tabs({ screen }).filter((tab) => 'aria-current' in tab.attrs);
       assert.deepEqual(current.map((tab) => tab.attrs['data-screen']), [screen]);
       assert.equal(current[0].attrs['aria-current'], 'page');
@@ -52,13 +52,13 @@ describe('the screens as tabs', () => {
     const root = render(makeApp(), english);
     const nav = withTag(root, 'nav')[0];
     assert.equal(nav.attrs['aria-label'], en['screens.label']);
-    assert.equal(withTag(nav, 'li').length, 7);
+    assert.equal(withTag(nav, 'li').length, 8);
   });
-  it('are all seven whatever the display settings', () => {
-    for (const display of Object.values(VIEWS)) assert.equal(tabs({ display }).length, 7);
+  it('are all eight whatever the display settings', () => {
+    for (const display of Object.values(VIEWS)) assert.equal(tabs({ display }).length, 8);
   });
   it('are in Norwegian too, with the same numbers', () => {
-    assert.deepEqual(tabs({}, norwegian).map((tab) => textOf(tab)[0]), ['1', '2', '3', '4', '5', '6', '7']);
+    assert.deepEqual(tabs({}, norwegian).map((tab) => textOf(tab)[0]), ['1', '2', '3', '4', '5', '6', '7', '8']);
   });
   it('are not radio buttons any more, and there is no side menu', () => {
     const root = render(makeApp(), english);

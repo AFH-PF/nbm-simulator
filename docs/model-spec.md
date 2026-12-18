@@ -25,7 +25,7 @@ The National Budgeting Model (NBM) by J. H. Østmoe, as implemented in sheet `NB
 | NBM2 | [`NBM2.xls`](../data/workbooks/NBM2.xls): Norway, preliminary 2026, 2025 prices |
 | NBM2025 | [`NBM2025.xls`](../data/workbooks/NBM2025.xls): Norway 2025, 2025 prices |
 | R p. N | [`NBM_Economic_Report.pdf`](../sources/NBM_Economic_Report.pdf), page N. The variable table is on p. 16. |
-| Seminar p. N | Østmoe, Cogripsmodel-Notatet v. 3.4, p. N (533-page PDF edition of `samgrip2.doc`; not distributed, see [`sources/README.md`](../sources/README.md)) |
+| Seminar p. N | Østmoe, Cogripsmodel-Notatet v. 3.4, p. N ([533-page PDF edition](../sources/Cogrips_Seminar_Source.pdf) of [`samgrip2.doc`](https://www.indeco.no/archive/samgrip2.doc); see [`sources/README.md`](../sources/README.md)) |
 
 Cell contents, formulas, defined names and stored results were read directly from the BIFF8 records of the `.xls` files. As a check, all 45 numeric formulas were re-evaluated in JavaScript from the non-formula cells alone: **all 135 results (45 × 3 workbooks) are bit-for-bit identical to the values Excel stored in the files.**
 

@@ -3,6 +3,7 @@
 import { WORKBOOK_CURRENCY } from '../study/currency.js';
 import { FILE_ERROR_CODES } from '../study/file-error.js';
 import { CLAIMS } from './claims.js';
+import { NBM_REPORT, SEMINAR_NOTE } from './documents.js';
 import { h } from './dom.js';
 import { explanation } from './explain.js';
 import { KIND, PRICE_INDEX, isMoney } from './fields.js';
@@ -202,10 +203,25 @@ export function newTabLink(ctx, href, content) {
     h('span', { 'aria-hidden': 'true' }, ' ↗'));
 }
 
+/**
+ * A reference to a page of a PDF that comes with the app. It opens at that page
+ * in a new tab, and says so, to the eye and to a screen reader.
+ */
+export function pdfLink(ctx, path, page, content) {
+  return h('a', { href: `${path}#page=${page}`, target: '_blank', rel: 'noopener noreferrer' },
+    content, h('span', { class: 'vh' }, ' ', ctx.i18n.t('link.pdf')),
+    h('span', { 'aria-hidden': 'true' }, ' ', tx(ctx, 'link.pdfMark'), ' ↗'));
+}
+
 function citation(ctx, source) {
   switch (source.kind) {
-    case 'seminar': return tx(ctx, source.pages.includes('–') ? 'cite.seminarRange' : 'cite.seminar', { pages: source.pages });
-    case 'report': return tx(ctx, 'cite.report', { page: source.page });
+    case 'seminar': {
+      const [first] = source.pages.split('–'); // a range opens at its first page
+      return pdfLink(ctx, SEMINAR_NOTE, first,
+        tx(ctx, source.pages.includes('–') ? 'cite.seminarRange' : 'cite.seminar', { pages: source.pages }));
+    }
+    case 'report': return [pdfLink(ctx, NBM_REPORT, source.page, tx(ctx, 'cite.report', { page: source.page })),
+      ' ', tx(ctx, 'cite.noSeminarPage')];
     default: return newTabLink(ctx, source.href[ctx.i18n.lang] ?? source.href.en, tx(ctx, `cite.${source.page}`));
   }
 }

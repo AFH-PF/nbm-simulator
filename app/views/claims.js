@@ -16,14 +16,19 @@ const seminar = (pages) => ({ kind: 'seminar', pages });
 const report = (page) => ({ kind: 'report', page });
 const site = 'https://www.αναρχια.ελ';
 const anarchia = (page, href) => ({ kind: 'anarchia', page, href });
-const plutarchy = (anchor) => anarchia('plutarchy', {
-  en: `${site}/economy/economic-plutarchy-en.html#${anchor}`,
-  nb: `${site}/economy/economic-plutarchy-no.html#${anchor}`,
+/** The pages on αναρχία.ελ and anarchy.no that are cited, by language. Tab 8 lists them too. */
+export const PAGES = Object.freeze({
+  plutarchy: { en: `${site}/economy/economic-plutarchy-en.html`, nb: `${site}/economy/economic-plutarchy-no.html` },
+  centre: { en: `${site}/progressive-centre/`, nb: `${site}/progressive-centre/progressive-centre-nb.html` },
+  pcpi: { en: `${site}/pcpi/` },
+  epmap: { en: `${site}/epmap/`, nb: 'https://www.anarchy.no/epmapx.html' },
 });
-const centre = anarchia('centre', {
-  en: `${site}/progressive-centre/#market-economies`,
-  nb: `${site}/progressive-centre/progressive-centre-nb.html#market-economies`,
-});
+
+/** A claim from one of those pages, at a place in it if it has one. */
+const cited = (page, anchor) => anarchia(page, Object.fromEntries(
+  Object.entries(PAGES[page]).map(([id, url]) => [id, anchor ? `${url}#${anchor}` : url])));
+const plutarchy = (chapter) => cited('plutarchy', chapter);
+const centre = cited('centre', 'market-economies');
 
 const sources = {
   S01: seminar('94'),
@@ -53,8 +58,8 @@ const sources = {
   A03: plutarchy('chapter-6'),
   A04: centre,
   A05: centre,
-  A06: anarchia('pcpi', { en: `${site}/pcpi/#pcpi-in-brief` }),
-  A07: anarchia('epmap', { en: `${site}/epmap/`, nb: 'https://www.anarchy.no/epmapx.html' }),
+  A06: cited('pcpi', 'pcpi-in-brief'),
+  A07: cited('epmap'),
 };
 
 // Ticked by the maintainer in the review document. A new claim, or one whose

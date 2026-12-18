@@ -29,6 +29,7 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
   - [5. Comparison](#5-comparison)
   - [6. Study](#6-study), with [printing](#print-or-save-as-pdf) and [saving and opening](#save-and-open)
   - [7. Learn](#7-learn)
+  - [8. Sources](#8-sources)
 - [Explanations and sources](#explanations-and-sources)
 - [Warnings](#warnings)
 - [Other messages](#other-messages)
@@ -37,16 +38,18 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
 - [How this was made](#how-this-was-made) · [Slik ble dette laget](#slik-ble-dette-laget)
 
 ## Open the app
-The app has no address on the web yet, so you run it yourself, on your own machine. All you need is Python 3 and a current web browser. Here is how you do it:
+The app has no address on the web yet, so you run it yourself, on your own machine. All you need is Node.js 22 or later, Python 3 and a current web browser. Here is how you do it:
 
 1. First, get the files. On [github.com/AFH-PF/nbm-simulator](https://github.com/AFH-PF/nbm-simulator), press Code, then Download ZIP, and unzip what you get.
 2. Then, open a terminal in the unzipped folder and run:
 
    ```sh
-   python3 -m http.server 8000 --bind 127.0.0.1 --directory app
+   node scripts/build-site.js && python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
    ```
 
 3. Finally, open <http://127.0.0.1:8000/> in your browser. That's it!
+
+The first part of the command puts the app, the workbooks and the PDFs together in a folder called `_site`, and the second serves that folder.
 
 Leave the terminal open while you use the app. When you are done, press Ctrl+C in it.
 
@@ -88,7 +91,7 @@ The app opens with a Study that already has three Scenarios on Norway 1990, so y
 The top of the page stays where it is while you scroll. In a window 1024 pixels wide or more it has two rows:
 
 - First the name, **Cogrips-NBM**. In the middle, **Digits** and **Show**. On the right, **Language**.
-- Below, the seven screens as tabs, numbered 1 to 7: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
+- Below, the eight screens as tabs, numbered 1 to 8: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study**, **Learn** and **Sources**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
 - **Working on**, at the right end of that row, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
 
 In a narrower window, on a phone, or when you zoom a long way in, the two rows fold into one slim bar. It has a menu button, `☰`, the name, and where you are: the number and name of the screen, and what you work on. Press `☰`, the **Menu** button, to find the tabs, **Working on**, **Digits**, **Show** and **Language**. Esc closes the menu, and so does choosing a screen.
@@ -521,7 +524,8 @@ Here you turn your analysis into a report that you can put in other people's han
 - **Findings**: the unemployment rate of each Paradigm and Scenario you have ticked. A warning about its results, or the reason it has no result, is printed directly under it. The bad news comes with the good.
 - **Table 1. Comparison**: unemployment rate, employment and price level of the net product, side by side. With more than four Paradigms and Scenarios, the table continues in numbered parts.
 - **Figure 1**: the unemployment rates as bars.
-- A last line that names the model and the workbooks the numbers come from, so your reader can check you.
+- A line that names the model and the workbooks the numbers come from, so your reader can check you.
+- At the very end, the version of the app, its date, and where the sources are.
 
 The table and the figure are included while **Comparison** is ticked. The heading of the report is the name of the Study. There is no way to change that name in the app yet.
 
@@ -556,14 +560,21 @@ Never done anything like this before? Start here. The walkthrough takes you thro
 
 It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place is kept while you visit other screens, and lost if you reload the page.
 
+### 8. Sources
+Don’t take our word for it. Here is everything the app is built on, so that you can check it, and us: **The model (J. H. Østmoe, NØI-INDECO)**, **Reports that use the model**, **αναρχία.ελ** and **This software**.
+
+Each entry says who made it, when and in which language, and each link says what it will do: open a web page or a PDF in a new tab, or download a Word document or a workbook. **Our copy** of a workbook or a PDF comes with the app, so it is there without the internet. Everything on other sites needs a connection.
+
+A page number anywhere in the app is a link too. Press it, and the PDF opens in a new tab at that page: the NBM report, or **Our copy** of Østmoe’s seminar note. The page numbers are those of our PDF. Opened in Word or LibreOffice, the original may break its pages a little differently.
+
 ## Explanations and sources
 We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen has these parts:
 
 - **What the model calculates**: a sentence or two with the numbers you have on the screen now. Change the inputs, and it changes.
 - **Explanation written for this app**: how to read or use the screen, in our own words.
 - **What the sources say**, which you press to open. Each statement in it is a short paraphrase, under the name of its source:
-  - **From Østmoe’s seminar note**: what J. H. Østmoe argues, with the page in the seminar note, so you can look it up.
-  - **From the NBM report, edited by αναρχία.ελ**: with the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
+  - **From Østmoe’s seminar note**: what J. H. Østmoe argues, with a link to the page in the seminar note, so you can look it up.
+  - **From the NBM report, edited by αναρχία.ελ**: with a link to the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
   - **From αναρχία.ελ, not from Østmoe’s note**: with a link to the web page. The links open in a new tab and need a connection.
 
 What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**. Under **Show**, untick **Explanations** if you would rather have the screen to yourself.

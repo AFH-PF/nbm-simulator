@@ -18,7 +18,7 @@ Keep the model engine, study data, views and language text in separate modules. 
 | `app/i18n/` | Language text, one file per language. | nothing outside itself |
 | `app/plugins/` | Extensions beyond the workbooks. | `engine` |
 
-Only `app/` is meant to be served as the website. Tests go in `tests/`, documentation in `docs/`, mock-ups in `design/`.
+The website is the folder `_site/`, which `node scripts/build-site.js` builds: `app/`, and the documents it links to, which `app/views/documents.js` lists. Nothing else is published. Tests go in `tests/`, documentation in `docs/`, mock-ups in `design/`, build scripts in `scripts/`.
 
 ## Vocabulary
 Use these words, with these meanings, in screens, code and documents:
@@ -61,5 +61,9 @@ Follow the [OpenSSF Security-Focused Guide for AI Code Assistant Instructions](h
 - Never merge a PR or push to main; only PF merges.
 - Before opening a PR, run `node --run test` and `node --run lint` and report the results as they are.
 
-## Sources that stay local
-`sources/Cogrips_Seminar_Source.pdf` and `sources/samgrip2.doc` contain private correspondence. They exist only on the maintainer's machine and are gitignored. Never commit them, never `git add -f` them, and never copy their text in bulk or any personal data from them into the repository, a PR or an issue. Cite the seminar by title, author and page as shown in `sources/README.md`. Tests and CI must not depend on these files. (`sources/step3-plan.md` predates this decision where it says they are published.)
+## The seminar note
+`sources/Cogrips_Seminar_Source.pdf` is published in this repository and with the app, with J. H. Østmoe's agreement (PF's decision of 2026-12-18). It is his text and is not covered by the AGPL. Do not copy personal data from it into anything else.
+
+`sources/samgrip2.doc`, the Word original, contains private correspondence. It exists only on the maintainer's machine and is gitignored. Never commit it, never `git add -f` it, and never copy its text in bulk or any personal data from it into the repository, a PR or an issue. Link to INDECO's copy instead: https://www.indeco.no/archive/samgrip2.doc. Tests and CI must not depend on this file. (`sources/step3-plan.md` predates this decision where it says the Word original is published.)
+
+Cite the seminar by title, author and page as shown in `sources/README.md`.

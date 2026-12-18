@@ -31,7 +31,7 @@ Build package 4: Studies save to the browser and to a JSON file, reopen without 
 - Call `validateInputs` before `runModel` on any user or imported input. `app/study/evaluate.js` does this; go through it.
 - Warn, never block, on implausible results. Show the numbers as calculated.
 - Keep all user-facing text in the `app/i18n/` files. Norwegian model terms come only from the workbook labels and `samgrip2.doc`, with cell or page references; never invent one. Other Norwegian is a draft (`"source": null, "approved": false`), shown with the "Norwegian awaiting review" note. Flag anything unsourced, and never set `approved` to `true` yourself.
-- `sources/samgrip2.doc` exists only on the maintainer's machine. Never commit it or copy its text in bulk, and keep tests and CI independent of it. If it is missing, say so; do not work from memory of it.
+- `sources/samgrip2.doc` exists only on the maintainer's machine. Never commit it or copy its text in bulk, link to it as https://www.indeco.no/archive/samgrip2.doc, and keep tests and CI independent of it. If it is missing, say so; do not work from memory of it.
 - Keep Study state behind the interfaces in `app/study/`.
 - Ask me before adding any dependency, runtime or development, including copied-in libraries.
 - Write tests, including negative tests for anything that reads untrusted input.

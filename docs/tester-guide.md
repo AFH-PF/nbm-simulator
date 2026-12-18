@@ -230,7 +230,7 @@ Anything wrong, unclear or missing: ____________
 
 No numbers in this one. It is about finding your way, about the size of things, about the colours and about the switches at the top. Do it in Chrome and in Firefox, if you can. Start with a window as wide as your screen.
 
-1. **The header.** At the top: **Cogrips-NBM** on the left, **Digits** and **Show** in the middle, **Language** on the right. Below, the seven screens as tabs, numbered 1 to 7: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**, with **Working on** at the right end. Scroll down a long screen. Do both rows stay where they are, and do they leave enough room for the rest?
+1. **The header.** At the top: **Cogrips-NBM** on the left, **Digits** and **Show** in the middle, **Language** on the right. Below, the eight screens as tabs, numbered 1 to 8: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study**, **Learn** and **Sources**, with **Working on** at the right end. Scroll down a long screen. Do both rows stay where they are, and do they leave enough room for the rest?
 2. **Colours.** Is the tab you are on filled with salmon, and is there a thin salmon line under the header? Are **Exact** and **EN** filled the same way, and the bars of the chart on **Comparison**? Are warnings still amber? Is any text hard to read?
 3. **Keyboard.** Click in the empty part of the page and press Tab until you are in the row of tabs. Is there a clear black frame around the tab you are on? Press Enter or Space on another one. Does the screen change, and is the new tab marked? With a screen reader, does it say that it is the current page?
 4. **Nothing under the header.** Open **Study** and tick **Full sheet**. Go to the bottom of the page, and press Shift+Tab again and again until you are back at the top. Can you always see what has the focus, or does it ever hide behind the header?
@@ -242,11 +242,14 @@ No numbers in this one. It is about finding your way, about the size of things, 
 10. **The display settings.** Change **Digits**, and untick or tick each of **Cell addresses**, **Equations** and **Explanations**, with the mouse and with the keyboard. Does the screen follow at once, and do the numbers stay the same apart from the digits? With **Explanations** off, does the screen use the room the explanation had? Reload the page: are your choices still there?
 11. **The foot.** At the bottom of the screen: the version and date, **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact**. Does each open the right page in a new tab?
 12. **Print.** On any screen, open the browser's print preview. Are the header and the foot left out?
+13. **Three references.** With **Explanations** on, open **Paradigm**, then **What the sources say**. Press the first reference to Østmoe's seminar note, **Østmoe, Cogripsmodel-Notatet v. 3.4, p. 94**. Does a PDF open in a new tab, at the page with the number 94? Press the reference to the **NBM report** further down the same list, at p. 3. Does the report open at page 3? Then tick **Equations**, and press **NBM report, p. 2** beside **Equation** under **Nominal net product**. Does it open at page 2? Some browsers download a PDF and do not show it: if yours does, write that down.
+14. **The sources.** Open **Sources**. Are there four groups? Try one link of each kind: a web page, a PDF, a Word document and a workbook. Does each do what it says it will?
 
 - [ ] I got to the end without help
 - [ ] The four display settings did what they say, and were remembered
 - [ ] The tabs and the menu worked with the keyboard, and nothing with the focus was hidden
 - [ ] Nothing was lost at 200 % or in a narrow window
+- [ ] All three references opened at the right page
 
 Browser and date: ____________
 

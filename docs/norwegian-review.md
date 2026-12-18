@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 455 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 526 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -149,6 +149,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `title.compare` | Comparison – Cogrips-NBM | Sammenligning – Cogrips-NBM |
 | `title.study` | Study – Cogrips-NBM | Studie – Cogrips-NBM |
 | `title.learn` | Learn – Cogrips-NBM | Lær – Cogrips-NBM |
+| `title.sources` | Sources – Cogrips-NBM | Kilder – Cogrips-NBM |
 | `scenario.results` | Results | Resultater |
 | `announce.scenario` | Results updated. {field}: {value}. | Resultatene er oppdatert. {field}: {value}. |
 | `announce.goal` | Results updated. Required {field}: {value}. | Resultatene er oppdatert. Nødvendig {field}: {value}. |
@@ -300,7 +301,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Hvert utsagn er en kort parafrase. Følg henvisningen for kildens egne ord. |
 | `xp.claimDraft` | Draft, awaiting approval | Utkast, venter på godkjenning |
 | `cite.seminar` | Østmoe, Cogripsmodel-Notatet v. 3.4, p. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |
-| `cite.report` | NBM report, 30 November 2026, p. {page}. No page in the seminar note. | NBM-rapporten, 30. november 2026, s. {page}. Ingen tilsvarende side i seminarnotatet. |
+| `cite.report` | NBM report, 30 November 2026, p. {page}. | NBM-rapporten, 30. november 2026, s. {page}. |
 | `cite.plutarchy` | αναρχία.ελ: On “middle-class capitalism” | αναρχία.ελ: Om «middelklassekapitalisme» |
 | `cite.centre` | αναρχία.ελ: The Progressive Centre | αναρχία.ελ: Det progressive sentrum |
 | `cite.pcpi` | αναρχία.ελ: The People’s Consumer Price Index (in English) | αναρχία.ελ: Folkets konsumprisindeks (på engelsk) |
@@ -369,6 +370,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `xp.learn.title` | How this works | Slik virker det |
 | `xp.learn.own` | Nothing you do here changes your Study. The walkthrough calculates on its own copy of the built-in economy, and you can go back a step at any time. | Ingenting du gjør her, endrer studien din. Gjennomgangen regner på sin egen kopi av den innebygde økonomien, og du kan gå et steg tilbake når som helst. |
 | `screen.learn` | Learn | Lær |
+| `screen.sources` | Sources | Kilder |
 | `walk.kicker` | Walkthrough | Gjennomgang |
 | `walk.title` | The {year} competition test | Konkurransetesten for {year} |
 | `walk.progress` | Step {n} of {total} | Steg {n} av {total} |
@@ -470,3 +472,72 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |
 | `guide.made.core` | We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks. | Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark. |
 | `guide.made.claims` | The political-economic claims in the app are approved by PF. | De politisk-økonomiske påstandene i appen er godkjent av PF. |
+| `link.pdf` | (PDF, opens in a new tab) | (PDF, åpnes i ny fane) |
+| `link.pdfMark` | PDF | PDF |
+| `cite.noSeminarPage` | No page in the seminar note. | Ingen tilsvarende side i seminarnotatet. |
+| `study.version` | Cogrips-NBM {version}, {date}. Sources: tab 8, or sources/README.md in the repository. | Cogrips-NBM {version}, {date}. Kilder: fane 8, eller sources/README.md i kodelageret. |
+| `sources.title` | Where it all comes from, so you can check it | Hvor alt kommer fra, så du kan sjekke det |
+| `sources.intro` | Don’t take our word for it: go to the sources! “Our copy” comes with the app. Everything on other sites needs a connection. | Ikke ta vårt ord for det: gå til kildene! «Vår kopi» følger med appen. Alt på andre nettsteder krever internettforbindelse. |
+| `sources.model.heading` | The model (J. H. Østmoe, NØI-INDECO) | Modellen (J. H. Østmoe, NØI-INDECO) |
+| `sources.reports.heading` | Reports that use the model | Rapporter som bruker modellen |
+| `sources.anarchia.heading` | αναρχία.ελ | αναρχία.ελ |
+| `sources.software.heading` | This software | Denne programvaren |
+| `sources.samgrep.title` | The Cogrips/Samgrep page | Cogrips/Samgrep-siden |
+| `sources.samgrep3.title` | Summary of the Cogrips-model & policy | Summary of the Cogrips-model & policy |
+| `sources.samgrep3.note` | This is where INDECO says how to use the NBM workbooks. | Her forklarer INDECO hvordan NBM-regnearkene brukes. |
+| `sources.NBM2025.note` | NB! The two files differ. INDECO’s has a profit margin (A28) of 0.2977343506, ours has 0.2977, and the app calculates with ours. So unemployment (C46) is 4.5145 % in INDECO’s file and 4.5083 % here. | NB! De to filene er ulike. INDECOs har en profittmargin (A28) på 0,2977343506, vår har 0,2977, og appen regner med vår. Derfor er arbeidsledigheten (C46) 4,5145 % i INDECOs fil og 4,5083 % her. |
+| `sources.seminar.title` | Samgripingsmodell for analyse og løsning av bl.a. resesjonsproblemet – Cogripsmodel (Cogripsmodel-Notatet, versjon 3.4) | Samgripingsmodell for analyse og løsning av bl.a. resesjonsproblemet – Cogripsmodel (Cogripsmodel-Notatet, versjon 3.4) |
+| `sources.seminar.note` | Page numbers in this app refer to this PDF, generated from the original Word document. Opened in Word or LibreOffice, the original may paginate slightly differently. | Sidetallene i denne appen viser til denne PDF-en, som er laget av det opprinnelige Word-dokumentet. Åpnet i Word eller LibreOffice kan originalen få litt andre sideskift. |
+| `sources.budget.title` | Statsbudsjettet for 2027: Dialog med en KI | Statsbudsjettet for 2027: Dialog med en KI |
+| `sources.rate.title` | Can the Federal Reserve’s December 2026 Rate Hike Lower Inflation? | Can the Federal Reserve’s December 2026 Rate Hike Lower Inflation? |
+| `sources.greek.title` | The Greek State Budget 2027 versus the COGRIPS Model and Policy | The Greek State Budget 2027 versus the COGRIPS Model and Policy |
+| `sources.report.title` | The National Budgeting Model (NBM Economic Report) | The National Budgeting Model (NBM Economic Report) |
+| `sources.seminarReport.title` | The Cogrips Model and Policy (Cogrips Seminar Report) | The Cogrips Model and Policy (Cogrips Seminar Report) |
+| `sources.plutarchy.title` | On “middle-class capitalism” | Om «middelklassekapitalisme» |
+| `sources.centre.title` | The Progressive Centre | Det progressive sentrum |
+| `sources.pcpi.title` | The People’s Consumer Price Index | Folkets konsumprisindeks |
+| `sources.epmap.title` | Interactive Economic-Political Map | Det interaktive økonomisk-politiske kartet |
+| `sources.guide.title` | User guide | Brukerveiledning |
+| `sources.tester.title` | Tester guide | Veiledning for testere |
+| `sources.glossary.title` | Glossary of the Norwegian terms | Ordliste for de norske begrepene |
+| `sources.spec.title` | Model specification | Modellspesifikasjon |
+| `sources.docs.title` | Software documentation | Programvaredokumentasjon |
+| `sources.licence.title` | Licence: GNU Affero General Public License, version 3 | Lisens: GNU Affero General Public License, versjon 3 |
+| `sources.notice.title` | NOTICE: whose work is what | NOTICE: hvem som har laget hva |
+| `sources.citation.title` | CITATION.cff: how to cite | CITATION.cff: slik siterer du |
+| `sources.by.ostmoe` | J. H. Østmoe, NØI-INDECO | J. H. Østmoe, NØI-INDECO |
+| `sources.by.indeco` | NØI-INDECO | NØI-INDECO |
+| `sources.by.indecoOse` | NØI-INDECO-OSE | NØI-INDECO-OSE |
+| `sources.by.seminar` | J. H. Østmoe. A note to the Ragnar Frisch seminar. Oslo: NØI–INDECO–OSE | J. H. Østmoe. Notat til Ragnar Frisch Seminaret. Oslo: NØI–INDECO–OSE |
+| `sources.by.budget` | Folkerådet – Skyggekabinettet – NACO (AQ and TS, eds.), Oslo | Folkerådet – Skyggekabinettet – NACO (AQ og TS, red.), Oslo |
+| `sources.by.anarchia` | αναρχία.ελ | αναρχία.ελ |
+| `sources.by.edited` | Edited by αναρχία.ελ | Redigert av αναρχία.ελ |
+| `sources.by.fsf` | Free Software Foundation | Free Software Foundation |
+| `sources.date.live` | kept up to date, last changed 13 December 2026 | holdes oppdatert, sist endret 13. desember 2026 |
+| `sources.date.saved2021` | last saved 2 June 2021 | sist lagret 2. juni 2021 |
+| `sources.date.saved2026` | last saved 30 November 2026 | sist lagret 30. november 2026 |
+| `sources.date.seminar` | dated entries up to 30 January 2023 | daterte innlegg til og med 30. januar 2023 |
+| `sources.date.november30` | 30 November 2026 | 30. november 2026 |
+| `sources.date.december9` | 9 December 2026 | 9. desember 2026 |
+| `sources.date.december10` | 10 December 2026 | 10. desember 2026 |
+| `sources.date.december11` | 11 December 2026 | 11. desember 2026 |
+| `sources.date.licence` | 19 November 2007 | 19. november 2007 |
+| `sources.date.none` | no date on the page | ingen dato på siden |
+| `sources.lang.nb` | Norwegian | norsk |
+| `sources.lang.en` | English | engelsk |
+| `sources.lang.both` | English and Norwegian | engelsk og norsk |
+| `sources.lang.nbMostly` | Norwegian, with parts in English | norsk, med deler på engelsk |
+| `sources.lang.nbSummary` | Norwegian, with an English summary | norsk, med sammendrag på engelsk |
+| `sources.lang.enPartNb` | English, with parts in Norwegian | engelsk, med deler på norsk |
+| `sources.link.page` | The page | Siden |
+| `sources.link.ours` | Our copy | Vår kopi |
+| `sources.link.indeco` | INDECO’s original | INDECOs original |
+| `sources.link.word` | The Word original at INDECO | Word-originalen hos INDECO |
+| `sources.link.en` | In English | På engelsk |
+| `sources.link.nb` | In Norwegian | På norsk |
+| `sources.link.anarchy` | The copy on anarchy.no | Kopien på anarchy.no |
+| `sources.link.github` | On GitHub | På GitHub |
+| `sources.does.web` | opens a web page in a new tab | åpner en nettside i ny fane |
+| `sources.does.pdf` | opens a PDF in a new tab | åpner en PDF i ny fane |
+| `sources.does.doc` | downloads a Word document | laster ned et Word-dokument |
+| `sources.does.xls` | downloads a workbook | laster ned et regneark |

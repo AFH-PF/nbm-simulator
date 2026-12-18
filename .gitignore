@@ -1,9 +1,10 @@
-# Seminar source: kept locally, must never be committed (contains private correspondence)
-/sources/Cogrips_Seminar_Source.pdf
+# The Word original of the seminar note: kept locally, never committed (contains private
+# correspondence). The PDF made from it is published; see sources/README.md.
 /sources/samgrip2.doc
 
 # Dependencies and build output
 node_modules/
+/_site/
 dist/
 build/
 coverage/

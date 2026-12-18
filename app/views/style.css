@@ -362,10 +362,24 @@ table tr.eqn-row > td { padding: 0 .6rem .3rem; text-align: left !important; fon
 /* An equation can be wider than its table. It scrolls in its own box and does not widen the columns.
    It is as wide as what can be seen of the table, and stays there when the table is scrolled sideways. */
 .scroll:has(.eqn-row) { container-type: inline-size; }
-details.eqn { border: 0; contain: inline-size; }
-tr.eqn-row details.eqn { position: sticky; left: .6rem; max-width: calc(100cqi - 1.2rem); }
+details.eqn { border: 0; }
+tr.eqn-row .eqn-box { position: sticky; left: .6rem; max-width: calc(100cqi - 1.2rem); }
 .eqn > summary { min-height: 1.75rem; padding: .2rem 0; background: transparent; font-weight: 500; font-size: .75rem; color: var(--accent); }
 .eqn-src { color: var(--muted); font-weight: 400; margin-left: .35rem; }
+/* Equation, and beside it the page of the report. Open, the equation has the row to itself. */
+.eqn-box { display: flex; flex-wrap: wrap; align-items: center; contain: inline-size; }
+.eqn-box > .eqn[open] { flex: 0 0 100%; min-width: 0; }
+.eqn[open] + .eqn-ref { display: none; }
+.eqn-ref { font-size: .75rem; }
+.eqn-ref a, .eqn-from a { display: inline-block; padding: .25rem 0; min-height: 1.5rem; }
+.sources ul { list-style: none; margin: 0; padding: 0; }
+/* Not in capitals: one of the headings is a domain name, and Greek capitals are written without its accent. */
+.sources h3 { text-transform: none; letter-spacing: normal; font-size: 1.05rem; }
+.src-list > li { max-width: 70ch; padding: .75rem 0; border-top: 1px solid var(--line); }
+.src-list h4 { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
+.src-by, .src-note { margin: .2rem 0 0; font-size: .82rem; }
+.src-by { color: var(--muted); }
+.src-list a { display: inline-block; padding: .25rem 0; min-height: 1.5rem; font-size: .88rem; }
 .eqn-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; margin: .1rem 0 .6rem; padding: .6rem .75rem; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; font-size: .8rem; }
 .eqn-body p, .eqn-cells { margin: 0; }
 .eqn-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }

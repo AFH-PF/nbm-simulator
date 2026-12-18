@@ -1,5 +1,5 @@
 // docs/glossary.md against the language files and the model spec. Nothing here
-// reads samgrip2.doc or the seminar PDF: they are private and not in the repository.
+// reads samgrip2.doc, which is not in the repository, or the seminar PDF.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
