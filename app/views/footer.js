@@ -28,6 +28,7 @@ export function footer(ctx) {
   return h('footer', { class: 'foot' },
     h('p', {}, tx(ctx, 'footer.about')),
     h('p', {}, tx(ctx, 'footer.version', { version: VERSION, date: DATE })),
-    h('p', {}, tx(ctx, 'footer.local')),
+    h('p', {}, tx(ctx, 'footer.local'), ' ',
+      h('button', { type: 'button', id: 'forget', 'data-action': 'forget' }, tx(ctx, 'footer.forget'))),
     h('ul', {}, links.map(([key, href]) => h('li', {}, newTabLink(ctx, href, tx(ctx, key))))));
 }

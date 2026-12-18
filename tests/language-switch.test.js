@@ -16,6 +16,7 @@ import { MAX_SCENARIOS } from '../app/study/study-file.js';
 import { askCurrency } from '../app/views/ask-currency.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
+import { confirmReset } from '../app/views/confirm-reset.js';
 import { h } from '../app/views/dom.js';
 import { FORMULAS, LABELS } from '../app/views/equations-data.js';
 import { switchLanguage } from '../app/views/page.js';
@@ -52,6 +53,12 @@ const withAllTheScenariosThereCanBe = (study) => {
     study.scenarios.push({ id: `x${study.scenarios.length}`, paradigmId: 'NBM2', name: 'x', changes: {} });
   }
 };
+const withManyColumns = (n) => (study) => {
+  while (study.scenarios.length < n - 1) {
+    study.scenarios.push({ id: `m${study.scenarios.length}`, paradigmId: 'NBM1', name: 'S9', changes: {} });
+  }
+  study.comparison.columns = ['NBM1', ...study.scenarios.map((s) => s.id)];
+};
 const on = (screen, ui = {}) => ({ screen, ...ui });
 const walkAt = (walk) => ({ screen: 'learn', walk });
 const LOWER = '7.74576';
@@ -67,6 +74,9 @@ const cases = {
   'Paradigm, unemployment below zero': { study: withImported({ A18: 157108000000 }), ui: { paradigmId: 'P1' } },
   'Paradigm, after a delete that was not saved': { ui: { notice: { key: 'paradigm.deletedNotSaved', params: { name: 'P1' } } } },
   'Paradigm, after a delete elsewhere': { ui: { notice: { key: 'paradigm.deleteGone' } } },
+  // Seven and twelve columns, so that the printed Comparison has parts.
+  'Comparison, printed in parts': { study: withManyColumns(7), ui: on('compare') },
+  'Comparison, printed with one column on the last page': { study: withManyColumns(12), ui: on('compare') },
 
   'Scenario, higher rate': { ui: on('scenario') },
   'Scenario, higher rate and investment': { ui: on('scenario', { scenarioId: 's2' }) },
@@ -419,6 +429,19 @@ describe('text on screen comes from the language files', () => {
     }
   });
 
+  describe('the question before a new Study, and before the data is removed', () => {
+    const questions = {
+      'New Study': { title: 'newStudy.title', text: ['newStudy.text', 'newStudy.stays'], confirm: 'newStudy.confirm' },
+      'Forget': { title: 'forget.title', text: ['forget.text', 'forget.tabs'], confirm: 'forget.confirm' },
+    };
+    for (const [name, question] of Object.entries(questions)) {
+      it(name, () => {
+        confirmReset(contextFor(makeApp(), drafts), question);
+        check(globalThis.document.body.children.at(-1));
+      });
+    }
+  });
+
   describe('the question about the currency of a file', () => {
     for (const unknown of [false, true]) {
       it(unknown ? 'for a file with a code the app does not know' : 'for a file that says nothing', () => {
@@ -442,6 +465,9 @@ describe('text on screen comes from the language files', () => {
   it('and between them these pages show every text there is, but for a known few', () => {
     const elsewhere = [
       'app.loadError', // before the app has started
+      'newStudy.done', 'forget.failed', // said after an answer
+      'reset.saved', // said when Save Study file has been pressed in a question
+      'print.page', // in the margin of a printed page, which the style sheet fills
       'scenario.confirmDelete', 'study.confirmOpen', // the browser's own confirm box
       'scenario.newName', // becomes the name of the new Scenario
       'paradigm.deleted', 'announce.scenario', 'announce.goal', 'announce.sweep', // read out by a screen reader

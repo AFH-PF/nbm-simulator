@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 530 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 547 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -20,6 +20,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `footer.about` | Cogrips-NBM: J. H. Østmoe’s National Budgeting Model (NØI-INDECO), produced by αναρχία.ελ | Cogrips-NBM: J. H. Østmoes National Budgeting Model (NØI-INDECO), produsert av αναρχία.ελ |
 | `footer.version` | Version {version} · {date} | Versjon {version} · {date} |
 | `footer.local` | Runs in your browser. Nothing you enter leaves this device. | Kjører i nettleseren din. Ingenting du skriver inn, forlater denne enheten. |
+| `footer.forget` | Forget this browser’s data | Glem dataene i denne nettleseren |
 | `footer.licence` | Licence AGPL-3.0 | Lisens AGPL-3.0 |
 | `footer.source` | Source code | Kildekode |
 | `footer.download` | Download | Last ned |
@@ -210,6 +211,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `study.print` | Print or save as PDF | Skriv ut eller lagre som PDF |
 | `study.save` | Save Study file | Lagre studiefil |
 | `study.open` | Open Study file | Åpne studiefil |
+| `study.new` | New Study | Ny studie |
 | `study.preview` | Print preview | Forhåndsvisning av utskrift |
 | `study.findings` | Findings | Funn |
 | `study.finding` | {name}: {field} {value} {unit} | {name}: {field} {value} {unit} |
@@ -220,6 +222,21 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `study.source` | Model: J. H. Østmoe, National Budgeting Model. | Modell: J. H. Østmoe, National Budgeting Model. |
 | `study.workbooks` | Workbooks: {files}. | Arbeidsbøker: {files}. |
 | `study.cells` | Cells refer to sheet NBM. | Celleadressene viser til arket NBM. |
+| `newStudy.title` | Start a new Study? | Starte en ny studie? |
+| `newStudy.text` | The Study you have open is replaced by a new one, with the built-in Paradigms, the three example Scenarios from the NBM report and nothing ticked in the Comparison. Your imported Paradigms and your own Scenarios are removed. | Studien du har åpen, erstattes av en ny, med de innebygde paradigmene, de tre eksempelscenariene fra NBM-rapporten og ingenting avhaket i sammenligningen. Paradigmene du har importert, og dine egne scenarier fjernes. |
+| `newStudy.stays` | Digits, Show and Language stay as they are. | Sifre, Vis og Språk blir stående som de er. |
+| `newStudy.confirm` | Start new Study | Start ny studie |
+| `newStudy.done` | A new Study was started. | En ny studie er startet. |
+| `forget.title` | Forget this browser’s data? | Glemme dataene i denne nettleseren? |
+| `forget.text` | Everything Cogrips-NBM has stored in this browser is removed: your Study, Digits, Show and Language. The app then loads as on a first visit. Study files you have saved are not changed. | Alt Cogrips-NBM har lagret i denne nettleseren, fjernes: studien din, Sifre, Vis og Språk. Deretter lastes appen som ved første besøk. Studiefiler du har lagret, endres ikke. |
+| `forget.tabs` | Other open tabs of the app are reloaded too. | Andre åpne faner med appen lastes også på nytt. |
+| `forget.confirm` | Forget and reload | Glem og last på nytt |
+| `forget.failed` | The data could not be removed. Clear the site’s data in your browser’s settings. | Dataene kunne ikke fjernes. Slett dataene for nettstedet i innstillingene i nettleseren. |
+| `reset.saveFirst` | To keep your work, save a Study file first. | Vil du beholde arbeidet ditt, så lagre en studiefil først. |
+| `reset.saved` | The browser is downloading {file}. | Nettleseren laster ned {file}. |
+| `print.page` | page {n} of {total} | side {n} av {total} |
+| `print.columns` | columns {from}–{to} of {total} | kolonnene {from}–{to} av {total} |
+| `print.column` | column {n} of {total} | kolonne {n} av {total} |
 | `study.empty` | Nothing is included in the report. | Ingenting er tatt med i rapporten. |
 | `study.fullSheet` | Full sheet | Hele arket |
 | `sheet.of` | Full sheet: {name} | Hele arket: {name} |
@@ -419,7 +436,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.common.title` | Print, change, print again | Skriv ut, endre, skriv ut igjen |
 | `guide.ex.common.method` | INDECO tells you how to analyse a measure with the NBM spreadsheet, in three steps. This is how they put it themselves, on [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm): | INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn. Slik sier de det selv, på [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm): |
 | `guide.ex.common.now` | Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %. | Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 6 til 6,88 %, og 48,193 milliarder kroner mer i private investeringer, som er det som skal til for at arbeidsledigheten blir nøyaktig 1,50 %. |
-| `guide.ex.common.step1` | First printout. Open \*\*Comparison\*\*. Under \*\*Columns\*\*, untick everything and tick \*\*Norway 1990, 1985 prices\*\*. Open \*\*Study\*\*, tick \*\*Full sheet\*\* and press \*\*Print or save as PDF\*\*. First you get the summary, and then the sheet itself: every input and every result, in the workbook’s order, under the workbook’s own labels. | Første utskrift. Åpne \*\*Sammenligning\*\*. Under \*\*Kolonner\*\* fjerner du alle hakene og haker av \*\*Norge 1990, 1985-priser\*\*. Åpne \*\*Studie\*\*, hak av \*\*Hele arket\*\* og trykk \*\*Skriv ut eller lagre som PDF\*\*. Først får du sammendraget, og så selve arket: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster. |
+| `guide.ex.common.step1` | First printout. Open \*\*Comparison\*\*. Under \*\*Columns\*\*, untick everything and tick \*\*Norway 1990, 1985 prices\*\*. Open \*\*Study\*\*, tick \*\*Full sheet\*\* and press \*\*Print or save as PDF\*\*. First you get the summary, and then the sheet itself, on A4 landscape: every input and every result, in the workbook’s order, under the workbook’s own labels. | Første utskrift. Åpne \*\*Sammenligning\*\*. Under \*\*Kolonner\*\* fjerner du alle hakene og haker av \*\*Norge 1990, 1985-priser\*\*. Åpne \*\*Studie\*\*, hak av \*\*Hele arket\*\* og trykk \*\*Skriv ut eller lagre som PDF\*\*. Først får du sammendraget, og så selve arket, på liggende A4: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster. |
 | `guide.ex.common.step2` | The measure. Open \*\*Scenario\*\*, choose \*\*Norway 1990, 1985 prices\*\* and press \*\*New Scenario\*\*. Change two of the inputs that have an arrow in the workbook, and nothing else: in \*\*Nominal annual return on capital\*\*, replace 6 with `6.88`, and in \*\*Private gross fixed investment\*\*, replace 107.108 with `155.300892`. | Tiltaket. Åpne \*\*Scenario\*\*, velg \*\*Norge 1990, 1985-priser\*\* og trykk \*\*Nytt scenario\*\*. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I \*\*RENTE/AVKASTNINGSRATE PÅ REALKAPITAL\*\* bytter du 6 med `6,88`, og i \*\*PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL\*\* bytter du 107,108 med `155,300892`. |
 | `guide.ex.common.step3` | Second printout. Open \*\*Comparison\*\*, untick \*\*Norway 1990, 1985 prices\*\* and tick your new Scenario. Open \*\*Study\*\* and press \*\*Print or save as PDF\*\* again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. With \*\*Exact\*\* digits it says `6.0000 → 6.8800`. So nobody has to take your word for what you changed. | Andre utskrift. Åpne \*\*Sammenligning\*\*, fjern haken ved \*\*Norge 1990, 1985-priser\*\* og hak av det nye scenarioet ditt. Åpne \*\*Studie\*\* og trykk \*\*Skriv ut eller lagre som PDF\*\* en gang til. Se på A27 i arket: variabelen slik den var, en pil, og variabelen slik den er nå. Med \*\*Nøyaktige\*\* sifre står det `6,0000 → 6,8800`. Så ingen trenger å ta ditt ord for hva du endret. |
 | `guide.ex.common.step4` | Compare. Lay the two printouts side by side. This is what they should say, with the \*\*Digits\*\* you have chosen: | Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, med de sifrene du har valgt under \*\*Sifre\*\*: |

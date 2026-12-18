@@ -3,10 +3,11 @@
 
 import { loadLanguages } from '../i18n/i18n.js';
 import { createPersistence } from '../study/persistence.js';
-import { createStore } from '../study/store.js';
+import { createStore, freshStudy } from '../study/store.js';
 import { MAX_SCENARIOS } from '../study/study-file.js';
 import { askCurrency } from './ask-currency.js';
 import { confirmDelete } from './confirm-delete.js';
+import { confirmReset } from './confirm-reset.js';
 import { h, morph } from './dom.js';
 import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
@@ -14,6 +15,7 @@ import { editableText, parseTyped } from './format.js';
 import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from './header.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
+import { pageNumberWords } from './print-words.js';
 import { newsIn, resultStatus } from './result-status.js';
 import { deleteScenario } from './screens/scenario.js';
 import { SWITCHES, remember, remembered, rememberedDisplay, setDisplay } from './settings.js';
@@ -27,10 +29,8 @@ async function start() {
   let language = remembered('language', languages.list.map((l) => l.id), languages.default);
   let i18n = languages.translator(language);
   const narrow = window.matchMedia(NARROW);
-  const ui = {
-    narrow: narrow.matches, // the header is folded into a menu
-    menu: false, // that menu is open
-    display: rememberedDisplay(),
+  // What is open and typed in at the start of a visit, and again after New Study.
+  const atStart = () => ({
     screen: 'paradigm',
     paradigmId: 'NBM1',
     scenarioId: 's1',
@@ -45,6 +45,12 @@ async function start() {
     notice: null, // { key, params } shown on the Paradigm screen until the person moves on
     rejected: new Map(), // input id -> text that could not be read as a number
     walk: newWalk(), // progress through the walkthrough
+  });
+  const ui = {
+    narrow: narrow.matches, // the header is folded into a menu
+    menu: false, // that menu is open
+    display: rememberedDisplay(),
+    ...atStart(),
   };
 
   const find = (selector) => document.querySelector(selector);
@@ -75,6 +81,9 @@ async function start() {
   let shown = null; // the results that were on screen after the last render
   function render() {
     document.documentElement.lang = i18n.lang;
+    for (const [name, value] of Object.entries(pageNumberWords(i18n))) {
+      document.documentElement.style.setProperty(name, value);
+    }
     const ctx = context();
     document.title = pageTitle(ctx);
     morph(document.getElementById('app'), page(ctx, languages.list, language));
@@ -150,6 +159,39 @@ async function start() {
       announce(saved ? 'paradigm.deleted' : 'paradigm.deletedNotSaved',
         { name, next: nameOf(context(), next) });
       return;
+    }
+  }
+
+  const saveFirst = () => persistence.saveFile();
+
+  async function newStudy() {
+    const sure = await confirmReset(context(), {
+      title: 'newStudy.title', text: ['newStudy.text', 'newStudy.stays'], confirm: 'newStudy.confirm', save: saveFirst,
+    });
+    if (!sure) {
+      document.getElementById('new-study')?.focus();
+      return;
+    }
+    store.replace(freshStudy());
+    Object.assign(ui, atStart());
+    render();
+    window.scrollTo(0, 0);
+    focusById('screen-paradigm');
+    announce('newStudy.done');
+  }
+
+  async function forgetData() {
+    const sure = await confirmReset(context(), {
+      title: 'forget.title', text: ['forget.text', 'forget.tabs'], confirm: 'forget.confirm', save: saveFirst,
+    });
+    if (!sure) {
+      document.getElementById('forget')?.focus();
+      return;
+    }
+    if (persistence.forget()) window.location.reload();
+    else {
+      window.alert(i18n.t('forget.failed'));
+      document.getElementById('forget')?.focus();
     }
   }
 
@@ -271,6 +313,8 @@ async function start() {
     open: () => document.getElementById('open-file').click(),
     import: () => document.getElementById('import-file').click(),
     'paradigm-delete': () => { deleteParadigm(); },
+    'study-new': () => { newStudy(); },
+    forget: () => { forgetData(); },
     'scenario-new': () => {
       const { paradigm, state } = context();
       if (state.scenarios.length >= MAX_SCENARIOS) return; // the screen says why

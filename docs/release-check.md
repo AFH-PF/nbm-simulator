@@ -82,7 +82,7 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 3, one point off the margin, with the equations
 - [ ] Sheet 4, the walkthrough
 - [ ] Sheet 5, one billion more, with and without the tax
-- [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches
+- [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches, New Study, Forget this browser’s data, the printed Comparison
 
 ### The equations
 The vision promises "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
