@@ -1,6 +1,6 @@
 # Tester guide
 
-Criterion 4 of version 1 says that each task can be completed. No script can tick that box. This guide is for doing it: five sheets, one per task and about one page each, a sixth about the layout and the display settings, and a seventh about choosing, making and exporting a Paradigm. PF tests them all. Sheet 6 has no numbers.
+Criterion 4 of version 1 says that each task can be completed. No script can tick that box. This guide is for doing it: five sheets, one per task and about one page each, a sixth about the layout and the display settings, a seventh about choosing, making and exporting a Paradigm, and an eighth about importing a spreadsheet. PF tests them all. Sheet 6 has no numbers.
 
 The exercises are the ones in the [user guide](user-guide.md#exercises), and the expected numbers are from the [NBM report](../sources/NBM_Economic_Report.pdf), pp. 5–7 and 15. A test keeps the two documents and the app in step (`tests/exercises.test.js`).
 
@@ -270,7 +270,7 @@ Start as on a first visit: press **Forget this browser’s data** at the bottom 
 1. **Choose a Paradigm.** Is this the screen you are on? Under **Workbooks**, are there three Paradigms, each with economy, year, price base year, currency and workbook, and three example Scenarios under Norway 1990? Does **Your Paradigms** say that there are none yet? Press **Higher rate**. Are you on **Scenario**, with it chosen under **Working on**? Choose **Choose a Paradigm…**, the first item there, to come back, and press **Norway · 2025 · 2025 prices · NOK**. Are you on **Paradigm**?
 2. **New Paradigm, empty.** Come back to **Choose a Paradigm** and press **Empty**. Do all 45 results show —? In **Aggregate profit margin**, type `20` and press Tab. Does one result appear, and is the cursor in the next field? Under **Working on**, is the Paradigm marked “incomplete”? Is **Save Paradigm** grey, and does the screen say what is missing? Open **Scenario**: does it say why there is none? Reload the page. Is what you typed still there? Press **Delete Paradigm**, and then confirm.
 3. **New Paradigm, a copy.** Come back to **Choose a Paradigm**. Under **Copy of**, choose **Norway 1990, 1985 prices** and press **Make the copy**. Are all 19 inputs filled in, and all 45 results shown? Then, in **Nominal annual return on capital**, replace 6 with `6.88` and press Enter. Compare with the table below, and press **Save Paradigm**.
-4. **Export and import.** On the **Paradigm** screen, press **Export Paradigm as CSV**. Open the file in LibreOffice Calc (decimals with a point: the language of the import is English (USA)). Are the inputs on the rows of the workbook, and is `NOK` in cell D5? Close it without saving. In the app, press **Import a Paradigm from CSV** and choose the file. Were you asked nothing? Is there a new Paradigm under **Your Paradigms** with the same inputs and the same results? Export **Norway 1990, 1985 prices** too, and import that.
+4. **Export and import.** On the **Paradigm** screen, press **Export Paradigm as CSV**. Open the file in LibreOffice Calc (decimals with a point: the language of the import is English (USA)). Are the inputs on the rows of the workbook, and is `NOK` in cell D5? Close it without saving. In the app, press **Import a Paradigm** and choose the file. Were you asked nothing? Is there a new Paradigm under **Your Paradigms** with the same inputs and the same results? Export **Norway 1990, 1985 prices** too, and import that.
 5. **Comparison.** Press **New Study** on **Study**, saving first if you want to keep your work, and open **Comparison**. Is nothing ticked, with three steps and a button at each? Press each of the three buttons in turn (come back to **Comparison** in between). Does the last one give you the table, with Norway 1990 and its three examples?
 
 |  | Cell | In the app |
@@ -293,6 +293,39 @@ Start as on a first visit: press **Forget this browser’s data** at the bottom 
 - [ ] Every number was as in the table
 - [ ] The export came back with every input unchanged
 - [ ] A draft was kept over a reload, and could not be used before it was saved
+
+Browser and date: ____________
+
+Where I stopped or hesitated: ____________
+
+Anything wrong, unclear or missing: ____________
+
+---
+
+## Sheet 8. Import a spreadsheet
+
+Start as on a first visit: press **Forget this browser’s data** at the bottom of the screen, or use a new private window. Choose **Exact** under **Digits**. Step 4 needs LibreOffice Calc.
+
+1. **Fetch the workbooks** straight from indeco.no: [`NBM1.xls`](https://www.indeco.no/archive/NBM1.xls), [`NBM2.xls`](https://www.indeco.no/archive/NBM2.xls) and [`NBM2025.xls`](https://www.indeco.no/archive/NBM2025.xls). Do not open or change them.
+2. **Import them.** On **Choose a Paradigm**, press **Import a Paradigm** and choose `NBM1.xls`. Are you asked which currency the amounts are in? Choose `NOK`. Are you on **Paradigm**, with `NBM1` under **Your Paradigms**, and does it say “The results stored in the file are those of the NBM formulas.”? Do the same with the other two, from the **Paradigm** screen.
+3. **Compare with the built-in Paradigms.** Open **Comparison** and tick `NBM1` beside **Norway 1990, 1985 prices**. Are the two columns the same in every row? Then the same for `NBM2` with **Norway 2026 (preliminary), 2025 prices**, and `NBM2025` with **Norway 2025**.
+4. **A changed copy.** Open `NBM1.xls` in LibreOffice Calc, go to the sheet `NBM`, double-click cell C44 and add `*1.01` at the end of its formula (`*1,01` if your LibreOffice writes decimals with a comma). Press Enter and save, keeping the `.xls` format. Import the copy. Is it imported, with a warning that the stored results are not all those of the NBM formulas and that the file’s formulas may not be Østmoe’s? Does the table below the warning name C44, with the two numbers below?
+
+|  | Cell | In the app |
+|---|---|---:|
+| Step 2, the **Unemployment rate** of each import, % |  |  |
+| **NBM1** | C46 | 11.3017 |
+| **NBM2** | C46 | 4.3897 |
+| **NBM2025** | C46 | 4.5145 |
+| Step 4, **Employment** in the changed copy, work-years |  |  |
+| **In the file** | C44 | 1,918,917.185119639 |
+| **By the NBM formulas** | C44 | 1,899,918.0050689494 |
+| **Cells that differ** |  | 20 |
+
+- [ ] I got to the end without help
+- [ ] Every number was as in the table
+- [ ] Each import was the same as its built-in Paradigm
+- [ ] The warning came, and said which cells differ
 
 Browser and date: ____________
 

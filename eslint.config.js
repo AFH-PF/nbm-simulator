@@ -6,7 +6,7 @@ const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'reado
 // Browser globals the app may use. Listed by hand to avoid a dependency on the
 // `globals` package; add a name here when a module first needs it.
 const browser = readonly([
-  'AbortController', 'Blob', 'CSS', 'CustomEvent', 'DOMParser', 'Element', 'Event',
+  'AbortController', 'Blob', 'CSS', 'CustomEvent', 'DOMParser', 'DecompressionStream', 'Element', 'Event',
   'EventTarget', 'File', 'FileReader', 'FormData', 'HTMLElement', 'Intl', 'Node', 'ResizeObserver',
   'TextDecoder', 'TextEncoder', 'URL', 'URLSearchParams',
   'cancelAnimationFrame', 'clearInterval', 'clearTimeout', 'console', 'document',

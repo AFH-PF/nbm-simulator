@@ -4,6 +4,7 @@
 
 import { MAX_PARADIGMS } from '../../study/study-file.js';
 import { h } from '../dom.js';
+import { importControls } from '../import-paradigm.js';
 import { paradigmGroups } from '../paradigm-groups.js';
 import { fileError, header, label, nameOf, tx, txWith } from '../parts.js';
 import { flagged, paradigmLine, paradigmLineMarked } from '../working-on.js';
@@ -57,10 +58,7 @@ export function startScreen(ctx) {
     fileError(ctx, 'start-open'));
 
   const load = can.importParadigm && section('start-import', tx(ctx, 'start.import'),
-    h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
-    h('input', { type: 'file', id: 'import-file', hidden: true, accept: '.csv,text/csv', 'data-action': 'import-paradigm' }),
-    h('p', { class: 'note', id: 'import-hint' }, tx(ctx, 'paradigm.importHint')),
-    fileError(ctx, 'start-import'));
+    importControls(ctx, 'start-import'));
 
   return [h('div', { class: 'work' },
     header(tx(ctx, 'app.name'), tx(ctx, 'start.title')),

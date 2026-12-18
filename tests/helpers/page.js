@@ -112,7 +112,7 @@ export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, local
     ui: {
       narrow: false, menu: false, screen: 'paradigm', paradigmId: 'NBM1', scenarioId: 's1', instrument: 'A18',
       targetText: editableText('C46', 1.5, locale), mode: 'values', measure: 'C46',
-      fileError: null, notice: null, rejected: new Map(), typed: new Map(), copyFrom: null,
+      fileError: null, notice: null, rejected: new Map(), typed: new Map(), copyFrom: null, checks: new Map(),
       ...ui,
       display: { ...DEFAULT_DISPLAY, ...ui.display },
       sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {}, ...ui.sweep },

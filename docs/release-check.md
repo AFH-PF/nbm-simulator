@@ -17,6 +17,7 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 - Later on 18 December 2026 INDECO's current `NBM2025.xls` replaced our earlier copy: the profit margin (A28) is 0.2977343506, where it was 0.2977. For the new file, the engine tests reproduce all 45 stored results, and LibreOffice 26.8.3, recalculating a copy with the stored results removed, agrees with them to within 3.4e-15 (relative). The Chrome checks below were not repeated with it.
 - Later again that day αναρχία.ελ's corrected edition of the NBM report replaced the one of 30 November. It is computed with INDECO's margin. Section 2 was checked again against it, in the repository and, for the 2025 and 2026 figures, in Chrome.
 - Later again that day came **Choose a Paradigm**, **New Paradigm**, **Export Paradigm as CSV** and a Comparison that opens with nothing ticked. The evidence below was not gathered again, so none of it, the WCAG checks included, covers the new screens. Sheet 7 of the [tester guide](tester-guide.md) is for them.
+- Later again that day **Import a Paradigm** came to read `.xls`, `.xlsx` and `.ods` files as well as CSV. In the repository, `node --test tests/spreadsheet.test.js` reads INDECO’s three workbooks, copies of them saved by LibreOffice, a changed copy, and damaged and hostile files. In Chrome 157 the app imported one file of each kind, named the 20 cells that differ in the changed copy, and did not scroll sideways at 390 px; each of the three workbooks was read in under 5 ms. No file saved by Excel has been tried, and no screen reader. Sheet 8 of the tester guide is for it.
 - Code: `main` at `7425b69`, plus the accessibility fixes and the exercises that are in the same pull request as this document. No formula and no study data is changed by them.
 - Machine: Ubuntu, Node 22.22.1, Google Chrome 157 (headless), LibreOffice 26.8.3.1.
 - `node --run test`: 2,717 tests, all pass. `node --run lint`: no findings.
@@ -85,6 +86,7 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 5, one billion more, with and without the tax
 - [ ] Sheet 6, the layout and the display settings: header, menu, tabs, Working on, one selection, width and size, colours, the foot, the four switches, New Study, Forget this browser’s data, the printed Comparison
 - [ ] Sheet 7, choose, make and export a Paradigm: the start screen, New Paradigm empty and as a copy, export and re-import, the Comparison’s three steps
+- [ ] Sheet 8, import a spreadsheet: INDECO’s three `.xls` files straight from indeco.no, and a changed copy with its warning
 
 ### The equations
 The vision promises "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
@@ -126,7 +128,7 @@ Six open findings on `main` at `7425b69`, from `gh api 'repos/AFH-PF/nbm-simulat
 |---|---:|---|---|
 | Security-Policy | 4 | The policy has no link in it | **Fixed in this pull request.** `SECURITY.md` links the private reporting form. The finding stays open until Scorecard has run on `main` after the merge. |
 | SAST | 0 | No static security analysis is run | **Fix.** Switch on CodeQL for JavaScript, under Settings, Code security, default setup. Free for a public repository, and nothing is added to the code. It is a new tool, so it is PF's decision. The score rises as new commits are scanned. |
-| Fuzzing | 0 | No fuzzer found | **Leave for version 1.** There is no server, and the two things that read untrusted files (CSV import, Study files) validate their input and have negative tests. Passing means a new development dependency such as fast-check. |
+| Fuzzing | 0 | No fuzzer found | **Leave for version 1.** There is no server, and what reads untrusted files (CSV and spreadsheet import, Study files) validates its input and has negative tests, among them spreadsheets with bytes changed at random. Passing means a new development dependency such as fast-check. |
 | Code-Review | 0 | 0 of 22 changes were approved by another account | **Leave.** GitHub does not let the author of a pull request approve it, and this project has one maintainer, who reviews and merges. It changes when a second person reviews. |
 | Maintained | 0 | The repository is less than 90 days old | **Leave.** Nothing can be done but wait. It clears by itself around 16 March 2027. |
 | CII-Best-Practices | 0 | No OpenSSF Best Practices badge | **Leave until after launch.** It is a self-certification questionnaire at bestpractices.dev, for PF to answer, and it asks about things that launch settles, such as releases. |

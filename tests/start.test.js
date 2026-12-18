@@ -69,7 +69,7 @@ describe('Choose a Paradigm', () => {
     assert.equal(textOf(actions(root, 'new-empty')[0]), 'Empty');
     assert.equal(actions(root, 'new-copy').length, 1);
     assert.equal(textOf(actions(root, 'open')[0]), 'Open Study file');
-    assert.equal(textOf(actions(root, 'import')[0]), 'Import a Paradigm from CSV');
+    assert.equal(textOf(actions(root, 'import')[0]), 'Import a Paradigm');
     assert.ok(elements(root).some((e) => e.attrs.id === 'open-file') && elements(root).some((e) => e.attrs.id === 'import-file'));
   });
 

@@ -75,6 +75,12 @@ export function formatCell(cell, value, digits, locale, { signed = false } = {})
   return signed ? `+${text}` : text;
 }
 
+/** A number as a cell of a spreadsheet holds it, with every digit and in the cell's own unit. */
+export function formatStored(value, locale) {
+  const text = localise(plainNumber(Math.abs(value)), locale, true);
+  return value < 0 ? MINUS + text : text;
+}
+
 /** A model value as the text an input field starts with. */
 export function editableText(cell, value, locale) {
   const x = Number(toDisplayUnit(value, KIND[cell]).toPrecision(12));

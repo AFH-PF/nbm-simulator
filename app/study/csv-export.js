@@ -1,5 +1,5 @@
 // A Paradigm as a CSV file in NBM layout: row N of the file is row N of sheet
-// `NBM`, so that "Import a Paradigm from CSV" reads it back (csv.js). The
+// `NBM`, so that "Import a Paradigm" reads it back (csv.js). The
 // inputs and the computed results are in their cells, with the labels and units
 // that the workbooks write beside them, the year in A5, the price base year in
 // C5 and the currency in D5.

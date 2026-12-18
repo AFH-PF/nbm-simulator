@@ -4,8 +4,9 @@ import { h } from '../dom.js';
 import { FORMULAS } from '../equations-data.js';
 import { equation, equationRow } from '../equations.js';
 import { GROUPS } from '../fields.js';
+import { importCheck, importControls } from '../import-paradigm.js';
 import {
-  cellRef, fieldName, fileError, header, inspector, label, num, pdfLink, tx, txMoney, txWith, unit, unitLabel, warnings,
+  cellRef, fieldName, header, inspector, label, num, pdfLink, tx, txMoney, txWith, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 import { draftScreen } from './draft.js';
@@ -60,11 +61,7 @@ export function paradigmScreen(ctx) {
         tx(ctx, 'paradigm.delete'))),
     run.ok && h('p', { class: 'note', id: 'export-hint' }, tx(ctx, 'paradigm.exportHint')),
     ctx.ui.notice && h('p', { class: 'field-error' }, tx(ctx, ctx.ui.notice.key, ctx.ui.notice.params)));
-  const importer = ctx.persistence.can.importParadigm && h('div', { class: 'file' },
-    h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
-    h('input', { type: 'file', id: 'import-file', hidden: true, accept: '.csv,text/csv', 'data-action': 'import-paradigm' }),
-    h('p', { class: 'note', id: 'import-hint' }, tx(ctx, 'paradigm.importHint')),
-    fileError(ctx, 'paradigm'));
+  const importer = ctx.persistence.can.importParadigm && h('div', { class: 'file' }, importControls(ctx, 'paradigm'));
 
   if (!run.ok) {
     return [h('div', { class: 'work' }, header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
@@ -81,6 +78,7 @@ export function paradigmScreen(ctx) {
   return [h('div', { class: 'work' },
     header(tx(ctx, 'paradigm.header', { id: paradigm.id }), label(ctx, paradigm)),
     manage, importer,
+    importCheck(ctx, paradigm),
     warnings(ctx, warningsFor(run.inputs, run.results)),
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
