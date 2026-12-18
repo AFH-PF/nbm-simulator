@@ -210,9 +210,9 @@ describe('what C53 is called', () => {
     assert.equal(norwegianTexts['field.C53'].text, 'Prisnivå for nettoproduktet');
     assert.equal(texts['field.C53'], 'Price level of the net product');
   });
-  it('the Norwegian note is a draft that awaits approval', () => {
+  it('the Norwegian note is approved, and is composed, not quoted', () => {
     const { source, approved } = norwegianTexts['paradigm.priceLevelNote'];
-    assert.deepEqual({ source, approved }, { source: null, approved: false });
+    assert.deepEqual({ source, approved }, { source: null, approved: true });
   });
   for (const [language, i18n, text] of languages) {
     const opening = text.split('{')[0];

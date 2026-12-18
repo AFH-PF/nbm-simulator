@@ -2,9 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 527 texts. No text is waiting to be translated.
-
-Where a row has […], a word of the textbook contrast is left out: read it under the same key in the language files.
+Every Norwegian text in the app that has no source and has not been approved yet: 526 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -243,7 +241,6 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sweep.tooMany` | A sweep on this screen can have at most {max} values. | En følsomhetsanalyse på dette skjermbildet kan ha høyst {max} verdier. |
 | `sweep.table` | Results for each value | Resultater for hver verdi |
 | `sweep.nearZero` | No result: 1 − (c − b) is zero or very close to it at this value. | Ikke noe resultat: 1 − (c − b) er null eller svært nær null ved denne verdien. |
-| `paradigm.priceLevelNote` | C53 is the workbook’s price level of the net product (Prisnivå for nettoproduktet). It is the seminar’s price equation (7), {equationPage}, applied to the net product: (wage + interest rate × capital intensity) ÷ (net labour productivity × (1 − profit margin)). The seminar measures the price level with the price index for GDP (prisindeksen for BNP), {indexPage}. The textbook GDP […], by contrast, is only the ratio nominal GDP ÷ real GDP. | C53 er arbeidsbokens prisnivå for nettoproduktet. Det er seminarets prisligning (7), {equationPage}, anvendt på nettoproduktet: (lønn + renten × kapitalintensiviteten) / (netto arbeidsproduktivitet × (1 − profittmarginen)). Seminaret måler prisnivået med prisindeksen for BNP, {indexPage}. Lærebokens BNP-[…] er derimot bare forholdet nominelt BNP / reelt BNP. |
 | `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Write the currency of the amounts in cell D5, for example NOK, SEK or EUR. If it is not there, you will be asked. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Skriv valutaen beløpene er i, i celle D5, for eksempel NOK, SEK eller EUR. Står den ikke der, blir du spurt. |
 | `currency.title` | Which currency are the amounts in? | Hvilken valuta er beløpene i? |
 | `currency.missing` | The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Filen sier det ikke. Velg valutaen beløpene er i, så blir paradigmet importert. |
