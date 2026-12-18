@@ -1,7 +1,8 @@
 // The seminar speaks of the price level and the price index for GDP, and the
 // model has no deflator. The word stands where the textbook measure is named as
 // the contrast, and nowhere else: once in each language file, and in the reports
-// of αναρχία.ελ. The seminar note is Østmoe's text and is not checked.
+// of αναρχία.ελ. The seminar note is Østmoe's text and is not checked. The ZIP
+// compression method has a like name, which code has to write as it is.
 
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -12,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const THIS_FILE = 'tests/price-level-wording.test.js';
 const WORD = /deflat/i;
+// The browser's and Node's names for that compression, and nothing wider.
+const COMPRESSION = /'deflate-raw'|\bdeflateRawSync\b/g;
 const ALLOWED = {
   'app/i18n/en.json': 'textbook GDP deflator',
   'app/i18n/no.json': 'Lærebokens BNP-deflator',
@@ -41,7 +44,7 @@ describe('the wording of the price level', () => {
   it('has the word nowhere else in any tracked text file', () => {
     const found = texts.flatMap((path) => {
       const allowed = ALLOWED[path];
-      const text = allowed ? read(path).replace(allowed, '') : read(path);
+      const text = (allowed ? read(path).replace(allowed, '') : read(path)).replace(COMPRESSION, '');
       return text.split('\n').flatMap((line, i) => (WORD.test(line) ? [`${path}:${i + 1}`] : []));
     });
     assert.deepEqual(found, []);
