@@ -5,9 +5,10 @@ import { examplesIn } from '../../study/store.js';
 import { chart, reportBars, valuesByCurrency } from '../chart.js';
 import { h } from '../dom.js';
 import { equationRow } from '../equations.js';
+import { explainer } from '../explainer.js';
 import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX, isMoney } from '../fields.js';
 import {
-  badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, newTabLink, num, reviewNote, seg,
+  badMark, cellRef, columnUnit, difference, fieldName, header, infoRow, label, nameOf, newTabLink, num, reviewNote, seg,
   svgLabel, tx, unit, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
@@ -131,23 +132,25 @@ function pivotOf(ctx, columns, base) {
       cells.length === 0 && h('tr', {}, h('td'), shown.map((column) => td(column, '—'))),
     ];
   };
-  /** The rows for the columns in `shown`. Paper has no use for equations that open. */
-  const rows = (shown, { paper = false } = {}) => [
+  /** The rows for the columns in `shown`. Paper has no use for explanations and equations that open. */
+  const rows = (shown, { paper = false, info } = {}) => [
     COMPARISON_ROWS.map((cell) => [h('tr', {},
-      h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), columnUnit(ctx, cell, anchor.paradigm, paradigms)),
-      shown.map((column) => value(column, cell))), !paper && equationRow(ctx, cell, shown.length + 1)]),
+      h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), !paper && info.button(cell),
+        columnUnit(ctx, cell, anchor.paradigm, paradigms)),
+      shown.map((column) => value(column, cell))),
+      !paper && [infoRow(info, cell, shown.length + 1), equationRow(ctx, cell, shown.length + 1)]]),
     paper ? inputRows(shown) : inputList(shown),
   ];
   return { caption, head, rows };
 }
 
-function pivot(ctx, columns, base) {
+function pivot(ctx, info, columns, base) {
   const { caption, head, rows } = pivotOf(ctx, columns, base);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('compare.table') },
     h('table', { class: 'pivot' },
       h('caption', {}, caption()),
       h('thead', {}, h('tr', {}, h('td'), columns.map(head))),
-      h('tbody', {}, rows(columns))));
+      h('tbody', {}, rows(columns, { info }))));
 }
 
 /** Columns beside the first one on a page of A4 landscape. */
@@ -242,8 +245,10 @@ export function compareScreen(ctx) {
   const base = columns.find((column) => column.id === baseId(columns.map((c) => c.id), ctx.ui.base));
   const items = [...ctx.state.paradigms.filter((p) => !p.draft), ...ctx.state.scenarios];
   const codes = [...new Set(columns.flatMap((column) => column.codes))];
+  const info = explainer(ctx, 'compare', { columns });
   const work = [
     header(tx(ctx, 'screen.compare'), tx(ctx, 'compare.title')),
+    info.intro(),
     h('div', { class: 'wells' },
       h('div', {}, h('h4', {}, tx(ctx, 'compare.rows')),
         h('ul', {}, COMPARISON_ROWS.map((cell) => h('li', {}, fieldName(ctx, cell))))),
@@ -276,7 +281,7 @@ export function compareScreen(ctx) {
           { id: 'difference', content: tx(ctx, 'compare.difference', { name: nameOf(ctx, base.item) }) },
         ],
       }),
-      pivot(ctx, columns, base),
+      pivot(ctx, info, columns, base),
       h('div', { class: 'chartbox' },
         seg(ctx, {
           legend: tx(ctx, 'compare.chart'), name: 'measure', value: measure, className: 'measure',
@@ -287,5 +292,5 @@ export function compareScreen(ctx) {
           : valuesByCurrency(ctx, measure, bars())),
       printed(ctx, columns, base, codes, mixed, bars()));
   }
-  return [h('div', { class: 'work' }, work), inspector(ctx, 'compare', { columns })];
+  return h('div', { class: 'work' }, work);
 }

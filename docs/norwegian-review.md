@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 619 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 620 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -388,6 +388,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `xp.sources` | What the sources say ({count}) | Hva kildene sier ({count}) |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Hvert utsagn er en kort parafrase. Følg henvisningen for kildens egne ord. |
 | `xp.claimDraft` | Draft, awaiting approval | Utkast, venter på godkjenning |
+| `info.name` | Explanation: {name} | Forklaring: {name} |
 | `cite.seminar` | Østmoe, Cogripsmodel-Notatet v. 3.4, p. {pages} | Østmoe, Cogripsmodel-Notatet v. 3.4, s. {pages} |
 | `cite.report` | NBM report, 30 November 2026, p. {page}. | NBM-rapporten, 30. november 2026, s. {page}. |
 | `cite.plutarchy` | αναρχία.ελ: On “middle-class capitalism” | αναρχία.ελ: Om «middelklassekapitalisme» |

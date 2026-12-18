@@ -3,10 +3,11 @@ import { evaluateSweep } from '../../study/evaluate.js';
 import { chart } from '../chart.js';
 import { h } from '../dom.js';
 import { equationList } from '../equations.js';
+import { explainer } from '../explainer.js';
 import { GOAL_ROWS, KIND } from '../fields.js';
 import { editableText, formatCell, parseTyped } from '../format.js';
 import {
-  badMark, cellRef, fieldName, header, inspector, nameOf, num, seg, svgNum, svgTx, tx, unit, unitLabel, unitOf, unitText,
+  badMark, cellRef, fieldName, header, infoRow, nameOf, num, seg, svgNum, svgTx, tx, unit, unitLabel, unitOf, unitText,
   warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
@@ -38,7 +39,7 @@ export function readRequest(cell, mode, texts, locale) {
   return { request: { cell, from, to, count: Number(texts.count) } };
 }
 
-function controls(ctx, texts) {
+function controls(ctx, info, texts) {
   const { cell, mode } = ctx.ui.sweep;
   const showCells = ctx.display.addresses;
   const unitShown = unitText(ctx, cell, ctx.paradigm) !== '';
@@ -51,10 +52,13 @@ function controls(ctx, texts) {
       after && h('span', { class: 'unit', id: `sweep-${key}-unit` }, after)));
   return h('div', { class: 'formula' },
     h('div', { class: 'f' },
-      h('label', { class: 'fk', for: 'sweep-cell' }, tx(ctx, 'sweep.vary')),
+      h('span', { class: 'beside' },
+        h('label', { class: 'fk', for: 'sweep-cell' }, tx(ctx, 'sweep.vary')), info.button(cell)),
       h('select', { id: 'sweep-cell', 'data-action': 'sweep-cell' },
         INPUT_CELLS.map((option) => h('option', { value: option, selected: option === cell },
-          ctx.i18n.t(`field.${option}`) + (showCells ? ` (${option})` : ''))))),
+          ctx.i18n.t(`field.${option}`) + (showCells ? ` (${option})` : '')))),
+      // Last, so that opening it moves nothing that was before it.
+      info.text(cell)),
     seg(ctx, {
       legend: tx(ctx, 'sweep.mode'), name: 'sweep-mode', value: mode,
       options: ['range', 'list'].map((id) => ({ id, content: tx(ctx, `sweep.${id}`) })),
@@ -68,15 +72,19 @@ function controls(ctx, texts) {
         box('count', 'numeric', null)));
 }
 
-function table(ctx, points) {
+function table(ctx, info, points) {
   const { cell } = ctx.ui.sweep;
   const { paradigm } = ctx;
+  const opened = GOAL_ROWS.map((result) => infoRow(info, result, GOAL_ROWS.length + 1)).filter(Boolean);
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t('sweep.table') },
     h('table', { class: 'pivot' },
       h('caption', {}, tx(ctx, 'sweep.table')),
       h('thead', {}, h('tr', {},
         h('th', { scope: 'col' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, paradigm)),
-        GOAL_ROWS.map((result) => h('th', { scope: 'col' }, fieldName(ctx, result), cellRef(ctx, result), unit(ctx, result, paradigm))))),
+        GOAL_ROWS.map((result) => h('th', { scope: 'col' }, fieldName(ctx, result), cellRef(ctx, result),
+          info.button(result), unit(ctx, result, paradigm))))),
+      // Under the head, the text of an ⓘ in one of the column heads.
+      opened.length > 0 && h('tbody', {}, opened),
       h('tbody', {}, points.map((point) => {
         const head = [num(ctx, cell, point.value)];
         if (point.error !== null) {
@@ -99,21 +107,22 @@ export function sweepScreen(ctx) {
   const read = readRequest(cell, mode, texts, ctx.i18n.locale);
   const run = read.error ? null : evaluateSweep(inputs, read.request);
 
+  const points = !run?.ok ? null : run.points.map((point) => ({
+    ...point,
+    codes: point.error === null ? warningsFor({ ...inputs, [cell]: point.value }, point.results) : [],
+  }));
+  const info = explainer(ctx, 'sweep', { paradigm: ctx.paradigm, cell, measure, points });
+
   let result;
-  let points = null;
   if (read.error) {
     result = h('p', { class: 'field-error', role: 'alert' }, tx(ctx, read.error, { max: MAX_VALUES }));
   } else if (!run.ok) {
     result = h('p', { class: 'field-error', role: 'alert' },
       tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs'));
   } else {
-    points = run.points.map((point) => ({
-      ...point,
-      codes: point.error === null ? warningsFor({ ...inputs, [cell]: point.value }, point.results) : [],
-    }));
     result = h('div', { class: 'outcome' },
       warnings(ctx, [...new Set(points.flatMap((point) => point.codes))]),
-      table(ctx, points),
+      table(ctx, info, points),
       equationList(ctx, GOAL_ROWS),
       h('div', { class: 'chartbox' },
         seg(ctx, {
@@ -130,7 +139,7 @@ export function sweepScreen(ctx) {
         }), 'sweep')));
   }
 
-  return [h('div', { class: 'work' },
+  return h('div', { class: 'work' },
     header(tx(ctx, 'sweep.kicker', { name: nameOf(ctx, item) }), tx(ctx, 'sweep.title')),
-    controls(ctx, texts), result), inspector(ctx, 'sweep', { paradigm: ctx.paradigm, cell, measure, points })];
+    info.intro(), controls(ctx, info, texts), result);
 }

@@ -40,7 +40,8 @@ const findings = (sheet) => withClass(sheet, 'finding');
 const bars = (sheet) => withClass(sheet, 'bar-row');
 const tables = (sheet) => withTag(sheet, 'table');
 // The rows of numbers. With Equations on each has a row with its equation under it.
-const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr').filter((row) => !hasClass(row, 'eqn-row'));
+const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr')
+  .filter((row) => !hasClass(row, 'eqn-row') && !hasClass(row, 'info-row'));
 const headsOf = (table) => withTag(withTag(table, 'thead')[0], 'th');
 
 /** The numbers of the report's tables: for each row, one number per column, over all parts. */
@@ -147,7 +148,7 @@ describe('the report holds what is ticked, and nothing else', () => {
   it('none of the Study screen around it', () => {
     const page = screen('study');
     const inside = new Set(elements(withClass(page, 'sheet')[0]));
-    for (const name of ['items', 'actions', 'inspector', 'tabs', 'top']) {
+    for (const name of ['items', 'actions', 'intro', 'tabs', 'top']) {
       const found = withClass(page, name);
       assert.ok(found.length > 0, name);
       assert.ok(found.every((element) => !inside.has(element)), name);

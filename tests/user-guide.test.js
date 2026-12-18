@@ -292,7 +292,7 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     const root = screen({ display: { equations: true }, paradigm: 'NBM2025', changes: { A27: typed(task, '4.23', 'A27') },
       ui: { screen: 'sweep', sweep: { cell: 'A27', mode: 'list', texts: { list } } } });
     const table = elements(root).find((e) => hasClass(e, 'pivot'));
-    const rows = elements(table).filter((e) => e.tag === 'tr').slice(1);
+    const rows = elements(table).filter((e) => e.tag === 'tr' && !hasClass(e, 'info-row')).slice(1);
     const said = tableRows(task).filter(([first]) => /^[\d.]+ %$/.test(first));
     assert.equal(rows.length, 6);
     assert.equal(said.length, 6);

@@ -47,7 +47,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `fact.noResult` | With these inputs the model has no result to explain. The message on the screen says why. | Intro of Paradigm | With no result the screen has no result fields to put it beside. | Yes |
 | `S01` | Østmoe describes the basic Cogrips model as accounting relations that are practically certain, and the extensions built on top of it as more uncertain and in need of testing. | Intro of Paradigm | About the model as a whole. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Paradigm: ⓘ
 
@@ -59,7 +59,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `A06` | αναρχία.ελ argues that an official consumer price index, being an average over the whole population, does not necessarily show the inflation experienced by the People, whose budgets are heavily tied up in necessities. | ⓘ beside field C53 (`Prisnivå for nettoproduktet:`) | About measuring the price level (C53). | Yes |
 | `R04` | The workbook gives totals and averages per resident. Saying which households gain or lose takes evidence about distribution from outside the workbook. | ⓘ beside heading “Income and shares” | About totals and averages per resident, which are that group (C60, C61, C67 and others). | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Paradigm: Labels
 
@@ -73,7 +73,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `xp.sources` | What the sources say ({count}) | Intro of Paradigm; and in every ⓘ above that has a claim | In the intro it stays the fold that it is today. In an ⓘ, which is itself a fold, it is a heading. {count} counts the claims in that place. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Paradigm; and in every ⓘ above that has a claim | Goes with the claims it qualifies. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **18 items today, 18 placed.**
 
@@ -95,7 +95,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `R01` | The NBM worksheet has no estimated rule linking the return on capital to investment, household spending or market power. An analyst who wants those responses has to change the inputs and justify the change. | Intro of Scenario | About what the worksheet as a whole leaves to the analyst. It would be the fourth text at A27. | Yes |
 | `A03` | αναρχία.ελ argues for economic development from the grassroots upwards, with the prosperity and purchasing power of the People as driving forces, rather than expecting their prosperity to follow from the top getting richer. | Intro of Scenario | About economic development in general, not about one input. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Scenario: ⓘ
 
@@ -107,7 +107,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `S11` | Østmoe argues that a higher profit margin and a higher real interest rate both reduce the real wage. | ⓘ beside field A28 (`<-- PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT (Ubenevnt)`) | About the profit margin and the real interest rate both lowering the real wage. A27 is full, so it goes to the other input it names. | Yes |
 | `S10` | As a provisional working hypothesis, NØI-INDECO reckons with a multiplier close to one for expansionary measures in Norway, because ripple effects are probably small and public demand may crowd out private demand. | ⓘ beside field C50 (`Nettoprodukt (verdi):`) | About the multiplier, which shows in how much Nominal net product moves. The multiplier’s own cell (C37) is not on this screen. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Scenario: Labels
 
@@ -121,7 +121,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `xp.sources` | What the sources say ({count}) | Intro of Scenario; and in ⓘ at A27, A28 and C50 | A fold in the intro, a heading in an ⓘ. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Scenario; and in ⓘ at A27, A28 and C50 | Goes with the claims. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **23 items today, 23 placed.**
 
@@ -140,7 +140,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `A05` | αναρχία.ελ holds that market regulations should be decided from below by the people concerned, rather than imposed from above through hierarchical government. | Intro of Goal seek | About who should decide: the whole screen. | Yes |
 | `A07` | αναρχία.ελ places economic and political systems on a map of economic democracy and political-administrative autonomy, and describes anarchism as real democracy, from the People, the grassroots, and upwards. | Intro of Goal seek | About economic and political systems, not about one input. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Goal seek: ⓘ
 
@@ -150,7 +150,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `S12` | Østmoe notes that which variables are taken as given and which the model determines can depend on policy. | ⓘ beside heading “By changing” | About which variable is taken as given and which is solved for. | Yes |
 | `S18` | Østmoe argues that recessions can only be solved with a broad set of measures on both the demand side and the supply side, democracy included, and that traditional Keynesian fiscal and monetary policy is not enough. | ⓘ beside heading “By changing” | About one measure not being enough, where this screen changes one input. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Goal seek: Labels
 
@@ -163,7 +163,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `xp.sources` | What the sources say ({count}) | Intro of Goal seek; and in ⓘ at C46 and “By changing” | A fold in the intro, a heading in an ⓘ. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Goal seek; and in ⓘ at C46 and “By changing” | Goes with the claims. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **17 items today, 17 placed.**
 
@@ -181,7 +181,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `A02` | αναρχία.ελ holds that a large concentration of capital can make it easier to concentrate market power and to influence economic policy, but that the size of a firm alone is not a sufficient criterion. | Intro of Sweep | About concentration of capital and market power. It would be the fourth text at A28, and is the least tied to the margin’s value. | Yes |
 | `A04` | αναρχία.ελ holds that profits and free competition are compatible with a socialist economy, provided economic concentration does not lead to undesirable monopolies and oligopolies. | Intro of Sweep | About profits and competition in an economy as a whole. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Sweep: ⓘ
 
@@ -192,7 +192,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `R03` | Turning a competition measure in one sector into a change in the profit margin of the whole economy would take sector weights, cost data and evidence on how far prices follow. | ⓘ beside field A28 (`<-- PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT (Ubenevnt)`), at “Vary” | About turning a competition measure into a change in the margin. | Yes |
 | `R02` | A claim about employment has to say what is held fixed. In this worksheet, higher productivity leaves employment unchanged if nominal demand (in the Paradigm’s currency), the annual labour cost, the capital charge and the profit margin are held fixed. The reason is the employment formula (C44): employment is nominal net product, less profit and the capital charge, divided by the annual labour cost. Productivity does not enter it. | ⓘ beside field C44 (`Sysselsetting:`), at its column head | About a claim on employment. The column C44 is in the results table whatever input is varied. At a column head, the text opens under the head row of the table. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Sweep: Labels
 
@@ -206,7 +206,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `xp.sources` | What the sources say ({count}) | Intro of Sweep; and in ⓘ at A28 and C44 | A fold in the intro, a heading in an ⓘ. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Sweep; and in ⓘ at A28 and C44 | Goes with the claims. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **18 items today, 18 placed.**
 
@@ -225,7 +225,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `S14` | Østmoe writes that the model can set out possible and probable scenarios, but that estimates of future inputs are uncertain, so one cannot decide with certainty in advance which scenario will happen. | Intro of Comparison | About how far scenarios can be relied on: the whole screen. | Yes |
 | `A01` | αναρχία.ελ defines capitalism as economic plutarchy, meaning significant economic hierarchy and concentration of economic power, and holds that it is not the same as markets, private initiative or entrepreneurship. | Intro of Comparison | About what capitalism is, not about one row. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Comparison: ⓘ
 
@@ -234,7 +234,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `S16` | Østmoe notes that high market power and a high profit margin are in principle compatible with full employment, but that the distribution of income can then become very unequal and be considered unfair. | ⓘ beside field C46 (`Arbeidsledighet i %:`) | About full employment being possible with a very unequal distribution: how to read a low Unemployment rate. | Yes |
 | `R04` | The workbook gives totals and averages per resident. Saying which households gain or lose takes evidence about distribution from outside the workbook. | ⓘ beside field C61 (`Nettoprodukt, vol. pr capita:`) | About averages per resident, and this is the row per resident. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Comparison: Labels
 
@@ -248,7 +248,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `xp.sources` | What the sources say ({count}) | Intro of Comparison; and in ⓘ at C46 and C61 | A fold in the intro, a heading in an ⓘ. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Comparison; and in ⓘ at C46 and C61 | Goes with the claims. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **17 items today, 17 placed.**
 
@@ -267,7 +267,7 @@ The walkthrough on **Learn** stays as it is, with its claims. So does that scree
 | `S15` | Østmoe proposes that the model be updated continuously with current data and rolling scenarios, so that an approaching crisis can be seen and met with measures. | Intro of Study | About keeping a model up to date: no field or heading here is about that. | Yes |
 | `S17` | When capacity is idle, Østmoe argues, income transfers to the People can be an effective way to full employment, because the grassroots as a rule spend a larger share than the top of society. | Intro of Study | About a measure, and the screen has no field of an input: the preview is the printed report, which gets no ⓘ. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 ### Study: ⓘ
 
@@ -283,9 +283,20 @@ None: every text on this screen is in the intro.
 | `xp.sources` | What the sources say ({count}) | Intro of Study | The fold that it is today. | Yes |
 | `xp.sourcesNote` | Each statement is a short paraphrase. Follow the reference for the source’s own words. | Intro of Study | Goes with the claims. | Yes |
 
-- [ ] Approved
+- [x] Approved
 
 **13 items today, 13 placed.**
+
+## Learn
+
+### Learn: Intro
+
+| Item (key or claim id) | Text today (English, word for word) | Proposed place | Why there | Moved as is? |
+|---|---|---|---|---|
+| `xp.learn.title` | How this works | Intro of Learn | Heading of the intro. | Yes |
+| `xp.learn.own` | Nothing you do here changes your Study. The walkthrough calculates on its own copy of the built-in economy, and you can go back a step at any time. | Intro of Learn | It is about the screen as a whole. | Yes |
+
+- [x] Approved
 
 ## Screens that would get an intro but have no text yet
 None of the six. Each has a title and an explanation of its own today.
@@ -314,15 +325,18 @@ The task takes it that the panel is not printed today. **That is so only in part
 
 **Proposal: intros and ⓘ texts are not printed, on any screen.** The printed report and the printed Comparison stay as they are. On the other screens this changes what Print gives today: the explanation would no longer come out on paper.
 
-- [ ] Approved: not printed on any screen
+- [x] Approved: not printed on any screen
 - [ ] Instead: keep them on paper where the panel is today (the intro, and any ⓘ that is open)
 
 ## What PF has to decide
 1. **Learn’s column.** Learn also has the column, with “How this works” and two sentences. The task leaves Learn as it is, so as planned it is the one screen that keeps a column. The other way is to make those two texts its intro. My advice: make them its intro, so that no screen has the column.
+   - **PF’s answer, 2026-12-18:** Learn’s two texts (`xp.learn.title`, `xp.learn.own`) become Learn’s intro, so no screen keeps the column.
 2. **A text beside a field is there only when the field is.** Today the panel shows all its claims whatever is on the screen. As planned:
    - **Scenario** with no Scenario yet: S07–S11 are not shown. With a Scenario that has no result, S10 is not.
    - **Sweep** of another input than the profit margin: S04, S05 and R03 are not shown. With no result, R02 is not either.
    - **Comparison** with nothing ticked: S16 and R04 are not shown.
 
    They concern what is not on the screen then, so my advice is to accept this.
+   - **PF’s answer, 2026-12-18:** a text beside a field is shown only when that field is on the screen, as listed.
 3. **Printing**, above.
+   - **PF’s answer, 2026-12-18:** intros and ⓘ texts are not printed on any screen.

@@ -46,7 +46,7 @@ function screenData() {
   };
 }
 
-describe('explanation panels', () => {
+describe('the explanation of each screen', () => {
   for (const screen of screens) {
     it(`${screen}: has a title, an explanation and facts, all in the language files`, () => {
       const content = explanation(screen, screenData()[screen]);
@@ -58,7 +58,7 @@ describe('explanation panels', () => {
   }
 });
 
-describe('a panel shows the numbers that were calculated', () => {
+describe('the facts show the numbers that were calculated', () => {
   const numbersIn = (content) => content.facts.flatMap((f) => Object.values(f.values).filter((v) => v.cell));
 
   it('every number a panel shows is the calculated value', () => {
@@ -93,19 +93,22 @@ describe('a panel shows the numbers that were calculated', () => {
 describe('the Explanations switch', () => {
   const places = [
     ...screens.map((screen) => [screen, { screen }]),
+    ['learn, done', { screen: 'learn', walk: { done: true } }],
     ...STEPS.map((step, i) => [`learn, step ${i + 1}`, { screen: 'learn', walk: { step: i, text: '7.74576' } }]),
   ];
   const shown = (ui) => elements(render(makeApp({ ui }), createTranslator(en, en)));
 
   for (const [name, ui] of places) {
-    it(`off leaves no panel and no claim: ${name}`, () => {
+    it(`off leaves no intro, no ⓘ and no claim: ${name}`, () => {
       const off = shown({ ...ui, display: { explanations: false } });
-      assert.equal(off.some((e) => hasClass(e, 'inspector') || hasClass(e, 'xp-claims') || 'data-claim' in e.attrs), false);
-      assert.equal(shown(ui).some((e) => hasClass(e, 'inspector')), true);
+      const explains = (e) => ['intro', 'info', 'info-at', 'info-text', 'info-row', 'xp-claims'].some((c) => hasClass(e, c))
+        || 'data-claim' in e.attrs;
+      assert.equal(off.some(explains), false);
+      assert.equal(shown(ui).some((e) => hasClass(e, 'intro')), true);
     });
   }
 
-  it('each panel has the claims of its screen', () => {
+  it('each screen has the claims that are its own, and no other', () => {
     for (const screen of screens) {
       const ids = shown({ screen }).filter((e) => 'data-claim' in e.attrs).map((e) => e.attrs['data-claim']);
       assert.deepEqual(ids.sort(), [...PANEL_CLAIMS[screen]].sort(), screen);

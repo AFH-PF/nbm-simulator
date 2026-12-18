@@ -5,7 +5,6 @@ import { FILE_ERROR_CODES } from '../study/file-error.js';
 import { CLAIMS } from './claims.js';
 import { NBM_REPORT, SEMINAR_NOTE } from './documents.js';
 import { h } from './dom.js';
-import { explanation } from './explain.js';
 import { KIND, PRICE_INDEX, isMoney } from './fields.js';
 import { formatCell } from './format.js';
 
@@ -134,9 +133,11 @@ export function svgLabel(ctx, item) {
 }
 
 /** A segmented control of radio buttons, as in the mock-up. */
-export function seg(ctx, { legend, name, options, value, className = '' }) {
-  return h('fieldset', { class: `seg ${className}` },
-    h('legend', {}, legend),
+export function seg(ctx, { legend, name, options, value, className = '', beside = false }) {
+  // With a button beside the heading, the group is still called by the heading alone.
+  const named = beside && `${name}-legend`;
+  return h('fieldset', { class: `seg ${className}`, 'aria-labelledby': named },
+    h('legend', {}, beside ? [h('span', { id: named }, legend), ' ', beside] : legend),
     options.map((option) => h('label', {},
       h('input', { type: 'radio', name, id: `${name}-${option.id}`, value: option.id,
         'data-action': name, checked: option.id === value }),
@@ -187,7 +188,8 @@ export function valueText(ctx, cell, value, paradigm) {
   return text === null ? ctx.i18n.t('value.undefined') : `${text} ${unitText(ctx, cell, paradigm)}`.trim();
 }
 
-function factText(ctx, fact, paradigm) {
+/** A fact of explain.js, filled in with its values, which are in the units of `paradigm`. */
+export function factText(ctx, fact, paradigm) {
   const params = Object.fromEntries(Object.entries(fact.values).map(([name, v]) => {
     if (v.item) return [name, nameOf(ctx, v.item)];
     if (v.field) return [name, ctx.i18n.t(`field.${v.field}`)];
@@ -227,47 +229,50 @@ function citation(ctx, source) {
   }
 }
 
-/** Claims from the sources, grouped by whose they are, each with its reference. */
-export function claimList(ctx, ids) {
+/**
+ * Claims from the sources, grouped by whose they are, each with its reference.
+ * With `fold` they are behind a summary that opens. Without it, where they are
+ * already inside something that was opened, under a heading.
+ */
+export function claimList(ctx, ids, { fold = true } = {}) {
   if (ids.length === 0) return false;
   const draftMark = () => h('span', { class: 'claim-draft' }, tx(ctx, 'xp.claimDraft'));
-  return h('details', { class: 'xp-claims' },
-    h('summary', {}, tx(ctx, 'xp.sources', { count: String(ids.length) }),
-      ids.some((id) => !CLAIMS[id].approved) && [' ', draftMark()]),
-    h('p', { class: 'xp-note' }, tx(ctx, 'xp.sourcesNote')),
+  const heading = [tx(ctx, 'xp.sources', { count: String(ids.length) }),
+    ids.some((id) => !CLAIMS[id].approved) && [' ', draftMark()]];
+  const kindHeading = fold ? 'h4' : 'h5';
+  const body = [h('p', { class: 'xp-note' }, tx(ctx, 'xp.sourcesNote')),
     ['seminar', 'report', 'anarchia'].map((kind) => {
       const own = ids.filter((id) => CLAIMS[id].source.kind === kind);
       return own.length > 0 && h('section', { class: 'xp-part' },
-        h('h4', {}, tx(ctx, `xp.kind.${kind}`)),
+        h(kindHeading, {}, tx(ctx, `xp.kind.${kind}`)),
         h('ul', {}, own.map((id) => h('li', { 'data-claim': id },
           h('p', {}, tx(ctx, `claim.${id}`)),
           h('p', { class: 'cite' }, citation(ctx, CLAIMS[id].source)),
           !CLAIMS[id].approved && h('p', {}, draftMark())))));
-    }));
+    })];
+  return fold
+    ? h('details', { class: 'xp-claims' }, h('summary', {}, heading), body)
+    : h('div', { class: 'xp-claims' }, h('h4', { class: 'xp-sources' }, heading), body);
 }
 
 /**
- * The explanation beside a screen. `data` is what the screen has already
- * calculated; see explain.js.
+ * The row under a row of a table of `columns` columns, with the ⓘ text of the
+ * cell. Nothing when there is none.
  */
-export function inspector(ctx, screen, data) {
-  if (!ctx.display.explanations) return false;
-  const content = explanation(screen, data);
-  const paradigm = data.paradigm ?? data.columns?.[0]?.paradigm ?? ctx.paradigm;
-  const part = (kind, body) => h('section', { class: `xp-part ${kind}` },
-    h('h4', {}, tx(ctx, `xp.kind.${kind}`)), body);
-  return h('div', { class: 'inspector' }, h('aside', { class: 'xp', 'aria-labelledby': 'xp-title' },
-    h('h3', { id: 'xp-title' }, tx(ctx, content.title)),
-    content.facts.length > 0 && part('model', content.facts.map((f) => h('p', {}, factText(ctx, f, paradigm)))),
-    part('ours', h('p', {}, tx(ctx, content.own))),
-    claimList(ctx, content.claims)));
+export function infoRow(info, place, columns) {
+  const text = info.text(place);
+  return text && h('tr', { class: 'info-row', id: `info-row-${place}`, hidden: !info.opened(place) },
+    h('td', { colspan: columns }, text));
 }
 
 /**
  * Before / after / change for a list of result cells. `caption` is [key, params].
- * `below` gives what goes under the row of a cell, if anything.
+ * `beside` gives what goes beside the name of a cell, and `below` what goes under
+ * its row, if anything.
  */
-export function changeTable(ctx, { caption: [key, params], rows, paradigm, before, after, heads, below = () => false }) {
+export function changeTable(ctx, {
+  caption: [key, params], rows, paradigm, before, after, heads, beside = () => false, below = () => false,
+}) {
   return h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': ctx.i18n.t(key, params) },
     h('table', { class: 'res' },
       h('caption', {}, tx(ctx, key, params)),
@@ -275,7 +280,8 @@ export function changeTable(ctx, { caption: [key, params], rows, paradigm, befor
       h('tbody', {}, rows.map((cell) => {
         const bad = cell === 'C46' && after[cell] !== null && after[cell] < 0;
         return [h('tr', {},
-          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), unit(ctx, cell, paradigm), bad && badMark(ctx)),
+          h('th', { scope: 'row' }, fieldName(ctx, cell), cellRef(ctx, cell), beside(cell), unit(ctx, cell, paradigm),
+            bad && badMark(ctx)),
           h('td', {}, num(ctx, cell, before[cell])),
           h('td', { class: bad ? 'bad' : null }, num(ctx, cell, after[cell])),
           h('td', {}, num(ctx, cell, difference(before[cell], after[cell]), { signed: true }))), below(cell)];

@@ -39,10 +39,10 @@ The website is the folder `_site/`, which `scripts/build-site.js` builds: `app/`
 
 To see a change, edit the file, run `node scripts/build-site.js` again and reload the page. If nothing has changed, the browser has probably used its cache: reload without it (Ctrl+Shift+R in Chrome and Firefox).
 
-The open Study, the language and the [display settings](#display-settings) are kept in `localStorage`, under `nbm.study`, `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations` and `nbm.explanations`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
+The open Study, the language and the [display settings](#display-settings) are kept in `localStorage`, under `nbm.study`, `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations` and `nbm.explanations`, and which [introductions](#explanations-and-claims) are folded under `nbm.intro.<screen>`, for example `nbm.intro.paradigm`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
 
 ```js
-['nbm.study', 'nbm.language', 'nbm.digits', 'nbm.addresses', 'nbm.equations', 'nbm.explanations'].forEach((key) => localStorage.removeItem(key));
+Object.keys(localStorage).filter((key) => key.startsWith('nbm.')).forEach((key) => localStorage.removeItem(key));
 ```
 
 ## Test and lint it
@@ -84,7 +84,9 @@ What each test file is there to catch:
 | `print.test.js` | A wide Comparison is printed with a column lost or without its first column, the wrong pages lie on their side, or “page N of M” has its words from somewhere else. |
 | `reset.test.js` | New Study or **Forget this browser’s data** replaces or removes what it should not, leaves something behind, or goes ahead without a yes. |
 | `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
-| `explanations.test.js` | A panel shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
+| `explanations.test.js` | An explanation shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
+| `placement.test.js` | [`explanation-mapping.md`](explanation-mapping.md) and `app/views/placement.js` disagree, a text is shown at another place or nowhere, or an approved claim has other words. |
+| `explainer.test.js` | An introduction or an ⓘ button has the wrong state or name for a keyboard or a screen reader, a fold is not remembered or not forgotten, Esc does something else, or an explanation would be printed. |
 | `display.test.js` | A display setting is not remembered, takes a stored value it should not, or does not do what its control says. |
 | `header.test.js` | The header or the menu has the wrong things in it or in the wrong order, Esc or a chosen tab does not return the focus to the menu button, or the header, menu or foot would be printed. |
 | `footer.test.js` | A link in the foot is wrong or does not say that it opens a new tab, `CITATION.cff` and `app/version.js` disagree, the app gets a way to send data out, or a text says “simulator”. |
@@ -445,7 +447,7 @@ Four switches at the top say how the page shows things. None of them changes a n
 | `digits` | `exact`, `rounded` | `exact` | The precision, in `app/views/format.js`. |
 | `addresses` | on, off | on | Cell addresses beside names, and the Cell column of the field list. The full sheet keeps its column. |
 | `equations` | on, off | off | The equations, and the lines on the Paradigm screen about the formulas that return text and the price level note. |
-| `explanations` | on, off | on | The explanation panel, and the claims in the walkthrough on Learn. |
+| `explanations` | on, off | on | The introductions under the titles, the ⓘ buttons, and the claims in the walkthrough on Learn. |
 
 They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/settings.js` reads and writes them in `localStorage`, as `nbm.<name>`, with `on` and `off` for the three switches. A stored value that is not one of those is ignored, and so is storage that refuses. A new switch needs a name in `SWITCHES` and `DEFAULT_DISPLAY` there, a text `display.<name>`, a handler in `main.js` and a case in `tests/display.test.js`. The first version kept a `nbm.role` here: nothing reads it now.
 
@@ -496,8 +498,14 @@ After the summary comes the full sheet of each Paradigm and Scenario, when **Ful
 The tests cannot see where a page ends. After a change to the report or to the printed Comparison, print to PDF in Chrome and in Firefox with 2, 6 and 12 columns, long names and warnings, in both languages, with **Full sheet** ticked and without.
 
 ## Explanations and claims
-- `app/views/explain.js` decides what the explanation panel says for a screen. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.
-- `app/views/claims.js` is the registry of political-economic claims: id, source and whether the maintainer has approved it. The text of claim `X` is `claim.X`. Which panel shows which claim is in `PANEL_CLAIMS` in `explain.js`, and in `STEPS` in `app/views/walkthrough.js`.
+Each of seven screens has an introduction under its title, and ⓘ buttons beside some fields and headings. [`explanation-mapping.md`](explanation-mapping.md) is the plan that PF approved: which text goes where.
+
+- `app/views/placement.js` is that plan as data: `PLACEMENT`, for each screen a list of items per place. A place is `intro`, the cell of a field (`C44`) or the text key of a heading (`group.income`). An item is a text key or the id of a claim. `tests/placement.test.js` fails when it and the document disagree: change both, and only with PF's approval.
+- `app/views/explain.js` decides which facts are true of a screen and fills them in. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.
+- `app/views/explainer.js` draws them. A screen calls `explainer(ctx, screen, data)` with what `explain.js` needs, puts `intro()` under its title, and for each of its places `button(place)` beside the name and `text(place)` directly under that row. In a table, the text has a row of its own, `infoRow` in `app/views/parts.js`. All of them give nothing when **Explanations** is off, and nothing of them is printed.
+- A new place needs an entry in `PLACEMENT`, a `button` and a `text` on the screen, and the document changed. A heading that is a place is named by its key, so that the button's name, `info.name`, is the heading's text.
+- Which introductions are folded is in `ui.folded`, and which texts are open in `ui.info`. The folds are saved by `app/views/settings.js`, so **Forget this browser’s data** removes them with everything under `nbm.`. The open texts are not saved. Esc is `infoKey` in `explainer.js`, which `main.js` asks after the menu has had the key.
+- `app/views/claims.js` is the registry of political-economic claims: id, source and whether the maintainer has approved it. The text of claim `X` is `claim.X`. Which screen shows which claim is in `PLACEMENT`, from which `explain.js` makes `PANEL_CLAIMS`, and in `STEPS` in `app/views/walkthrough.js`.
 - [`role-content-review.md`](role-content-review.md) lists every claim with its text, placement and reference. Change it in the same commit as a claim. A claim is approved when the maintainer has ticked its box there and its id is in `approvedIds` in `claims.js`. The tests fail if the two disagree.
 - `app/views/walkthrough.js` holds the steps and logic of the walkthrough on **Learn**, and `app/views/screens/walkthrough.js` draws it. It evaluates the built-in `NBM1` and never writes to the store.
 
@@ -547,7 +555,7 @@ Where to start, for the usual changes:
 | How precise a number is, or its unit | `app/views/format.js` and `app/views/fields.js` | `tests/views.test.js` |
 | Which results a table shows | `app/views/fields.js` | |
 | Which currencies a Paradigm can be in | `app/study/currency.js` | Only add to the list. A code that is taken out makes the Study files that use it invalid. |
-| What is explained beside a screen | `app/views/explain.js` | See [Explanations and claims](#explanations-and-claims). |
+| What is explained on a screen, and where | `app/views/placement.js` and `app/views/explain.js` | See [Explanations and claims](#explanations-and-claims). |
 | A formula | Nowhere. | The core is the workbooks as they are, including what looks wrong. Report it instead. The known cases are under [Findings for review](model-spec.md#findings-for-review). |
 
 ### The user guide

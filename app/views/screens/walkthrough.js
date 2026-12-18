@@ -1,6 +1,7 @@
 import { h } from '../dom.js';
+import { explainer } from '../explainer.js';
 import {
-  changeTable, claimList, header, inspector, seg, tx, unitLabel, valueText,
+  changeTable, claimList, header, seg, tx, unitLabel, valueText,
 } from '../parts.js';
 import {
   CANDIDATES, PARADIGM, PREDICTIONS, STEPS, UNCHANGED,
@@ -110,7 +111,7 @@ export function walkthroughScreen(ctx) {
         button(last ? 'walk-finish' : 'walk-next', last ? 'walk.finish' : 'walk.next',
           { id: 'walk-forward', class: 'primary', disabled: !canContinue(walk, ctx.i18n.locale) })));
   }
-  return [h('div', { class: 'work' },
-    header(tx(ctx, 'walk.kicker'), tx(ctx, 'walk.title', { year: PARADIGM.year })), content),
-  inspector(ctx, 'learn', {})];
+  return h('div', { class: 'work' },
+    header(tx(ctx, 'walk.kicker'), tx(ctx, 'walk.title', { year: PARADIGM.year })),
+    explainer(ctx, 'learn').intro(), content);
 }

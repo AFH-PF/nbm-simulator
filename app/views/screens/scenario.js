@@ -3,10 +3,12 @@ import { evaluate } from '../../study/evaluate.js';
 import { MAX_SCENARIOS } from '../../study/study-file.js';
 import { h } from '../dom.js';
 import { equationRow } from '../equations.js';
+import { explainer } from '../explainer.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, tx, txWith, unit, unitLabel, unitText, warnings,
+  cellRef, changeTable, fieldName, header, infoRow, label, nameOf, num, tx, txWith, unit, unitLabel, unitText,
+  warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -29,7 +31,7 @@ export function deleteScenario(ctx, { render, find }) {
   if (!find('button[data-action="scenario-delete"]')) find('button[data-action="scenario-new"]')?.focus();
 }
 
-function field(ctx, scenario, cell) {
+function field(ctx, info, scenario, cell) {
   const { paradigm } = ctx;
   const id = `in-${scenario.id}-${cell}`;
   const changed = Object.hasOwn(scenario.changes, cell);
@@ -41,8 +43,10 @@ function field(ctx, scenario, cell) {
     rejected !== undefined && `${id}-error`,
     changed && `${id}-was`,
   ].filter(Boolean).join(' ');
-  return h('div', { class: `field${changed ? ' changed' : ''}` },
-    h('label', { for: id }, fieldName(ctx, cell), cellRef(ctx, cell)),
+  const name = h('label', { for: id }, fieldName(ctx, cell), cellRef(ctx, cell));
+  const button = info.button(cell);
+  return [h('div', { class: `field${changed ? ' changed' : ''}` },
+    button ? h('div', { class: 'beside' }, name, button) : name,
     h('span', { class: 'ctl' },
       h('input', { id, type: 'text', inputmode: 'decimal', autocomplete: 'off',
         value: rejected ?? editableText(cell, value, ctx.i18n.locale),
@@ -53,7 +57,8 @@ function field(ctx, scenario, cell) {
     rejected !== undefined && h('span', { class: 'field-error', id: `${id}-error`, role: 'alert' }, tx(ctx, 'input.invalid')),
     changed && h('span', { class: 'was', id: `${id}-was` },
       tx(ctx, 'scenario.changed', { paradigm: paradigm.id }), ' ',
-      num(ctx, cell, paradigm.inputs[cell]), ' ', unit(ctx, cell, paradigm)));
+      num(ctx, cell, paradigm.inputs[cell]), ' ', unit(ctx, cell, paradigm))),
+  info.text(cell)];
 }
 
 export function scenarioScreen(ctx) {
@@ -63,8 +68,11 @@ export function scenarioScreen(ctx) {
   const base = evaluate(ctx.store.inputsOf(paradigm.id));
   const run = scenario ? evaluate(ctx.store.inputsOf(scenario.id)) : null;
 
+  const info = explainer(ctx, 'scenario', { paradigm, scenario, base, run });
+
   const work = [
     header(tx(ctx, 'scenario.kicker'), tx(ctx, 'scenario.title')),
+    info.intro(),
     // Which Scenario is open is chosen under Working on. Here is what it is working on.
     h('p', { class: 'on' }, scenario
       ? txWith(ctx, 'scenario.on', { name: label(ctx, scenario), paradigm: label(ctx, paradigm) })
@@ -88,7 +96,7 @@ export function scenarioScreen(ctx) {
       h('div', { class: 'split' },
         h('div', {},
           h('h3', {}, tx(ctx, 'group.inputs'), ' ', h('span', { class: 'count' }, INPUT_CELLS.length)),
-          h('div', { class: 'grid-in' }, INPUT_CELLS.map((cell) => field(ctx, scenario, cell)))),
+          h('div', { class: 'grid-in' }, INPUT_CELLS.map((cell) => field(ctx, info, scenario, cell)))),
         h('div', { class: 'live' },
           h('h3', {}, tx(ctx, 'scenario.results')),
           run.ok && base.ok
@@ -96,10 +104,11 @@ export function scenarioScreen(ctx) {
               caption: ['scenario.caption', { scenario: nameOf(ctx, scenario), paradigm: paradigm.id }],
               rows: RESULT_ROWS, paradigm, before: base.results, after: run.results,
               heads: [paradigm.id, tx(ctx, 'table.scenario'), tx(ctx, 'table.change')],
-              below: (cell) => equationRow(ctx, cell, 4),
+              beside: (cell) => info.button(cell),
+              below: (cell) => [infoRow(info, cell, 4), equationRow(ctx, cell, 4)],
             })
             : h('p', { class: 'field-error', role: 'alert' },
               tx(ctx, run.code === 'near-zero-multiplier-divisor' ? 'error.near-zero-multiplier-divisor' : 'error.inputs')))));
   }
-  return [h('div', { class: 'work' }, work), inspector(ctx, 'scenario', { paradigm, scenario, base, run })];
+  return h('div', { class: 'work' }, work);
 }

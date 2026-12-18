@@ -6,7 +6,7 @@ import { createTranslator } from '../app/i18n/i18n.js';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore } from '../app/study/store.js';
 import { MAX_SCENARIOS } from '../app/study/study-file.js';
-import { VIEWS, elements, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { VIEWS, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 import { GROUPS, KIND } from '../app/views/fields.js';
 import { DIGITS, editableText, formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
@@ -203,7 +203,8 @@ describe('what C53 is called', () => {
     ['Norwegian', createTranslator(texts, norwegianTexts), norwegianTexts['paradigm.priceLevelNote'].text],
   ];
   const paradigm = (i18n, display) => render(makeApp({ ui: { screen: 'paradigm', display } }, i18n.locale), i18n);
-  const noteOf = (root) => elements(root).find((e) => e.tag === 'p'
+  // Not the reference line of a claim, which links to the seminar note too.
+  const noteOf = (root) => elements(root).find((e) => e.tag === 'p' && !hasClass(e, 'cite')
     && elements(e).some((part) => part.tag === 'a' && part.attrs.href.startsWith('sources/Cogrips_Seminar_Source.pdf')));
 
   it('the label of the workbook, in Norwegian and translated', () => {

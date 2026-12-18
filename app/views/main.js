@@ -13,17 +13,21 @@ import { confirmReset } from './confirm-reset.js';
 import { h, morph } from './dom.js';
 import { LABELS, UNITS } from './equations-data.js';
 import { toggleMessage } from './equations.js';
+import { infoKey } from './explainer.js';
 import { KIND } from './fields.js';
 import { editableText, parseTyped } from './format.js';
 import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from './header.js';
 import { checkKey } from './import-paradigm.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
+import { PLACEMENT } from './placement.js';
 import { pageNumberWords } from './print-words.js';
 import { newsIn, resultStatus } from './result-status.js';
 import { fieldId, parseYear, stillNeeded } from './screens/draft.js';
 import { deleteScenario } from './screens/scenario.js';
-import { SWITCHES, remember, remembered, rememberedDisplay, setDisplay } from './settings.js';
+import {
+  SWITCHES, remember, remembered, rememberedDisplay, rememberedFolds, setDisplay, toggleFold,
+} from './settings.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
 import { START, choose, selection } from './working-on.js';
 
@@ -53,11 +57,13 @@ async function start() {
     copyFrom: null, // the Paradigm chosen to be copied on Choose a Paradigm
     checks: new Map(), // id of an imported Paradigm -> what the check of its stored results found
     walk: newWalk(), // progress through the walkthrough
+    info: new Set(), // the ⓘ texts that are open, as screen.place
   });
   const ui = {
     narrow: narrow.matches, // the header is folded into a menu
     menu: false, // that menu is open
     display: rememberedDisplay(),
+    folded: rememberedFolds(Object.keys(PLACEMENT)), // the intros that are folded away
     ...atStart(),
     // A first visit begins by choosing. With a Study saved here, the app opens as it did.
     ...(!persistence.restored() && { screen: START }),
@@ -425,6 +431,18 @@ async function start() {
       closeMenu(ui, { render, find }); // choosing a tab closes the menu
     },
     menu: () => { ui.menu = !ui.menu; },
+    intro: (button) => {
+      const { screen } = button.dataset;
+      if (Object.hasOwn(PLACEMENT, screen)) toggleFold(ui.folded, screen);
+    },
+    info: (button) => {
+      const id = button.dataset.info;
+      if (ui.info.delete(id)) return;
+      ui.info.add(id);
+      // In a group of fields that is closed, the text is shown with the group.
+      const group = document.getElementById(button.getAttribute('aria-controls'))?.closest('details');
+      if (group) group.open = true;
+    },
     'walk-lower': () => { ui.walk.text = loweredText(i18n.locale); },
     'walk-back': () => walkTo(() => { ui.walk.step = Math.max(0, ui.walk.step - 1); }),
     'walk-next': () => {
@@ -484,6 +502,12 @@ async function start() {
   document.addEventListener('toggle', (event) => {
     const message = toggleMessage(context(), event.target);
     if (message !== null) say(message);
+    // Closing a group closes the ⓘ whose text it holds, so that its button does not say it is shown.
+    if (event.target.tagName === 'DETAILS' && !event.target.open) {
+      for (const text of event.target.querySelectorAll('.info-text')) {
+        if (ui.info.delete(text.dataset.info)) schedule();
+      }
+    }
   }, true);
   document.addEventListener('change', (event) => {
     const handler = onChange[event.target.dataset?.action];
@@ -510,7 +534,10 @@ async function start() {
     document.getElementById('main').focus();
   });
 
-  document.addEventListener('keydown', (event) => menuKey(event, ui, { render, find }));
+  document.addEventListener('keydown', (event) => {
+    menuKey(event, ui, { render, find });
+    infoKey(event, ui, { render, find });
+  });
   // Keyboard focus only: a click is on something that can be seen.
   document.addEventListener('focusin', ({ target }) => {
     if (header.contains(target) || target.closest('dialog, .skip') || !target.matches(':focus-visible')) return;

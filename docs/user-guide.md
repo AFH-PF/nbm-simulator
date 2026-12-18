@@ -100,10 +100,10 @@ In a narrower window, on a phone, or when you zoom a long way in, the two rows f
 What the settings do:
 
 - **Digits** is how precisely you see the numbers: **Exact**, or **Rounded for quoting** when you want a number to put in a leaflet or an article.
-- **Show** turns three things on or off. **Cell addresses**, such as C46, beside the names. **Equations**: under every result, the equation behind it. **Explanations**: the panel beside each screen, and what the sources say.
+- **Show** turns three things on or off. **Cell addresses**, such as C46, beside the names. **Equations**: under every result, the equation behind it. **Explanations**: a short introduction under the title of each screen, and ⓘ buttons beside some names, with [what the sources say](#explanations-and-sources).
 - **Language** switches between **EN** and **NO**.
 - None of these changes a single result. The numbers are the same for the top and for the grassroots. Your choices are remembered in this browser.
-- Beside each screen we explain what you are looking at, while **Explanations** is on. If the window is narrow, the explanation is below the screen.
+- While **Explanations** is on, we explain what you are looking at, under the title and behind the ⓘ buttons: see [Explanations and sources](#explanations-and-sources).
 - A value you type is used when you press Enter or move to another field. Type it without thousands separators: `1130.5`, not `1,130.5`.
 
 At the bottom of every screen you find which version this is, where the source code is, and how to cite it. **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact** each open in a new tab, and need a connection. There, beside the line that says that nothing leaves your device, is also [**Forget this browser’s data**](#your-data).
@@ -184,7 +184,7 @@ From 2025 to 2026 the return on capital falls and employment rises. So was it th
    | **Employment** | 2,635,399.264 work-years | 2,647,516.442 work-years | +12,117.179 |
 
    There is your answer: the rate alone gives 12,117 work-years. For the rest, you have to look at the other inputs that changed.
-6. What does Østmoe say about it? With **Explanations** on, in the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
+6. What does Østmoe say about it? With **Explanations** on, press the ⓘ beside **Nominal annual return on capital**. There you find Østmoe's argument about the rate, with pages in the seminar note. Then, at the top of the screen, under **What if?**, open **What the sources say**: there is what the worksheet leaves for you, the analyst, to justify.
 7. And how steep is it? Open **Sweep**. It starts from the Scenario you just made, which is the one chosen under **Working on**. Under **Vary**, choose **Nominal annual return on capital (A27)**. Under **Values from**, choose **A list**. Replace the values with `3.5; 4; 4.23; 4.29; 4.5; 5` and press Enter.
 8. Read the table. It has six results for each value. Here are the first two:
 
@@ -394,7 +394,7 @@ Then fill in, from the top: **Name**, **Year (may be left empty)**, **Price base
 What you type is kept as you go, so you can stop and come back. Until you save it, the Paradigm is marked “incomplete” under **Working on**, and **Scenario**, **Goal seek**, **Sweep** and **Comparison** are not offered for it. **Save Paradigm** is grey until all 19 inputs, the price base year and the currency are there, and the app says what is still missing. After that the Paradigm is like any other: its numbers are fixed, and you make Scenarios on it.
 
 ### 1. Paradigm
-This is the economy as it is, before anybody has taken any measures. Choose which one under **Working on**. From the top, you see:
+This is the economy as it is, before anybody has taken any measures. Choose which one under **Working on**. With **Explanations** on, **Start here** stands under the title, and there is an ⓘ beside **Employment** and **Price level of the net product** among the headline results, beside **3. Demand needed for full employment**, and beside the group **Income and shares**. From the top, you also see:
 
 - Four headline results: **Unemployment rate**, **Employment**, **Nominal net product** and **Price level of the net product**. In short: how large a share are without work, how much work gets done, how big the cake is, and what has happened to prices.
 - **Balance checks**: three sums that show you how it all hangs together. The first adds consumption, net investment and exports, less imports, up to the nominal net product. The second adds production and unused capacity up to production capacity. The third is how much more direct demand it would take to give everybody in the labour force a job.
@@ -456,7 +456,7 @@ The file is named after the Paradigm. Columns are separated by commas, and decim
 NB! Deleting cannot be undone. Study files you saved earlier still contain the Paradigm. The three Paradigms that come with the app cannot be deleted.
 
 ### 2. Scenario
-This is where you take your measures, and see what comes of them. Here is how:
+This is where you take your measures, and see what comes of them. With **Explanations** on, **What if?** stands under the title, and while a Scenario is chosen there is an ⓘ beside the inputs **Nominal annual return on capital** and **Aggregate profit margin**, and beside **Nominal net product** in the results. Here is how:
 
 1. First, choose the economy you want to start from, under **Working on**. Its Scenarios stand under it in the same list.
 2. Then choose one of them, also under **Working on**, or press **New Scenario**. If you have chosen only the Paradigm, the screen says that no Scenario is chosen. A new Scenario starts with no changes. To rename it, edit **Scenario name** and press Enter.
@@ -508,7 +508,7 @@ And here is what you get back.
 The rest are in the **Field list** on the Paradigm screen, and in the [model specification](model-spec.md).
 
 ### 3. Goal seek
-Usually you take a measure and see what it gives. Goal seek turns the question around. You start by saying how low unemployment should be, and then you ask the model: what will it take?
+Usually you take a measure and see what it gives. Goal seek turns the question around. You start by saying how low unemployment should be, and then you ask the model: what will it take? With **Explanations** on, **What would it take?** stands under the title, and there is an ⓘ beside **Unemployment rate** and beside **By changing**.
 
 1. First, check where it starts from. Above the title it says, for example, **Goal seek · from Higher rate**. That is what you have chosen under **Working on**: a Scenario, or the Paradigm if you have chosen only that.
 2. Under **To**, type the unemployment rate you want, in per cent, and press Enter.
@@ -526,7 +526,7 @@ To start from a Paradigm's own numbers, choose the Paradigm itself under **Worki
 NB! Algebra will happily give you an answer that is impossible in real life, such as imports below zero. The app shows you such an answer, with a [warning](#warnings).
 
 ### 4. Sweep
-One answer is good. A whole row of answers is better. A sweep gives one input several values in turn and shows you the results for each, so you can see how much of a measure it takes.
+One answer is good. A whole row of answers is better. A sweep gives one input several values in turn and shows you the results for each, so you can see how much of a measure it takes. With **Explanations** on, **How much does it matter?** stands under the title. There is an ⓘ beside **Vary** while the input chosen there is **Aggregate profit margin**, and one beside **Employment** at the head of its column.
 
 1. First, check where it starts from. It is the same as for goal seek, and it is named above the title. All inputs except the one you vary stay as they are there.
 2. Under **Vary**, choose the input. Any of the 19 will do.
@@ -538,7 +538,7 @@ One answer is good. A whole row of answers is better. A sweep gives one input se
 A sweep can have at most 50 values. It does not change your Study, so sweep away.
 
 ### 5. Comparison
-In the old days you printed out the NBM spreadsheet, made your changes, printed it out again and laid the two printouts side by side. Then you could see the consequences of the measure. This screen does it for you.
+In the old days you printed out the NBM spreadsheet, made your changes, printed it out again and laid the two printouts side by side. Then you could see the consequences of the measure. This screen does it for you. With **Explanations** on, **Reading the table** stands under the title, and there is an ⓘ beside the rows **Unemployment rate** and **Real net product per resident**.
 
 Nothing is ticked until you tick it. Meanwhile the screen shows INDECO’s procedure in [three steps](https://www.indeco.no/archive/samgrep3.htm), each with a button: **Choose a Paradigm…**, **Open Scenario** and **Compare Norway 1990 with the NBM report’s examples**. The last one ticks Norway 1990 and its three example Scenarios for you.
 
@@ -562,7 +562,7 @@ But there is no currency in unemployment or employment, so for those you still g
 Print the Comparison with your browser’s own print command (Ctrl+P, or ⌘P). It is printed on A4 landscape, with the warnings, the table and the chart, and without the boxes you tick. A page takes the first column and five more. With more columns than that, the table continues on the next page: the row names and the first column are there again, and each part says which columns it has, for example “columns 7–11 of 12”.
 
 ### 6. Study
-Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
+Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work. With **Explanations** on, **To share** stands under the title. It is not part of the report.
 
 #### Choose what goes into the report
 **Include in report** lists every Paradigm, with its Scenarios under it, and then the Comparison itself and **Full sheet**. What you tick among the Paradigms and Scenarios is the same selection as **Columns** on the Comparison screen: tick one here and it is a column there, and the other way round.
@@ -611,7 +611,7 @@ Do you want a clean sheet? **New Study** gives you the built-in Paradigms and th
 NB! If the app says that there is a saved Study that it cannot read, New Study leaves that one where it is, and your changes are still not saved.
 
 ### 7. Learn
-Never done anything like this before? Start here. The walkthrough takes you through one experiment on the 1990 economy in six steps, as in the [task on competition and jobs](#does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning.
+Never done anything like this before? Start here. The walkthrough takes you through one experiment on the 1990 economy in six steps, as in the [task on competition and jobs](#does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning. With **Explanations** on, **How this works** stands under the title.
 
 It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place is kept while you visit other screens, and lost if you reload the page.
 
@@ -623,16 +623,23 @@ Each entry says who made it, when and in which language, and each link says what
 A page number anywhere in the app is a link too. Press it, and the PDF opens in a new tab at that page: the NBM report, or **Our copy** of Østmoe’s seminar note. The page numbers are those of our PDF. Opened in Word or LibreOffice, the original may break its pages a little differently.
 
 ## Explanations and sources
-We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen has these parts:
+Under **Show**, **Explanations** is on from the start. It puts two things on the screens:
+
+- An introduction under the title of each of the screens **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**. It says what the screen is for. It is open until you press its heading, such as **Start here**, and then it stays folded on that screen, also the next time you come. Press the heading again to open it.
+- ⓘ buttons, beside a name or a heading where there is more to say about that one thing. Press one, or go to it with the Tab key and press Enter or Space, and the text opens directly under that row. Press the button again to close it, or press Esc while you are on the button or in the text. A screen reader calls the button “Explanation:” and the name it stands beside. An ⓘ is there only when what it explains is on the screen. On **Paradigm**, the ⓘ of a closed group of fields opens the group too.
+
+We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the texts, in an introduction and behind an ⓘ, stand under these headings:
 
 - **What the model calculates**: a sentence or two with the numbers you have on the screen now. Change the inputs, and it changes.
 - **Explanation written for this app**: how to read or use the screen, in our own words.
-- **What the sources say**, which you press to open. Each statement in it is a short paraphrase, under the name of its source:
+- **What the sources say**, which in an introduction you press to open. Each statement in it is a short paraphrase, under the name of its source:
   - **From Østmoe’s seminar note**: what J. H. Østmoe argues, with a link to the page in the seminar note, so you can look it up.
   - **From the NBM report, edited by αναρχία.ελ**: with a link to the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
   - **From αναρχία.ελ, not from Østmoe’s note**: with a link to the web page. The links open in a new tab and need a connection.
 
-What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**. Under **Show**, untick **Explanations** if you would rather have the screen to yourself.
+What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**.
+
+The introductions and the ⓘ buttons are never printed. Under **Show**, untick **Explanations** if you would rather have the screens without them.
 
 ## Warnings
 The model does as it is told, also when the answer is *riv ruskende galt*, as the Norwegians say: utterly wrong. We do not hide that, and we do not tidy up the numbers. The app always shows what the formulas give. But when that is unlikely to make sense, it says so. A warning stops nothing and corrects nothing. A Scenario, a column or a row with a warning is also marked **Implausible** or ⚠, and in a report the warning is printed under the finding.
@@ -760,7 +767,7 @@ What you calculate is your own business.
 - Nothing is sent anywhere: not to us, not to the top, not to anybody. There are no accounts and no tracking.
 - Your Study, your display settings and your language are saved in this browser, so they are there when you come back.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
-- **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show** and **Language**. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
+- **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show**, **Language** and which introductions you have folded. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
 - If you clear the browser's data for the site, it is gone too, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
 
 ## Øvelser
