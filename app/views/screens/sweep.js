@@ -40,7 +40,7 @@ export function readRequest(cell, mode, texts, locale) {
 
 function controls(ctx, texts) {
   const { cell, mode } = ctx.ui.sweep;
-  const showCells = ctx.role === 'insider' || ctx.role === 'academic';
+  const showCells = ctx.display.addresses;
   const unitShown = unitText(ctx, cell, ctx.paradigm) !== '';
   const box = (key, inputmode, after) => h('div', { class: 'f' },
     h('label', { class: 'fk', for: `sweep-${key}` }, tx(ctx, `sweep.${key}`)),
@@ -122,7 +122,7 @@ export function sweepScreen(ctx) {
         }),
         chart(ctx, measure, ctx.paradigm, points.filter((point) => point.error === null).map((point) => {
           return {
-            name: `${formatCell(cell, point.value, ctx.role, ctx.i18n.locale)} ${unitText(ctx, cell, ctx.paradigm)}`.trim(),
+            name: `${formatCell(cell, point.value, ctx.display.digits, ctx.i18n.locale)} ${unitText(ctx, cell, ctx.paradigm)}`.trim(),
             label: [num(ctx, cell, point.value), ' ', unitLabel(ctx, cell, ctx.paradigm)],
             svg: [svgNum(ctx, cell, point.value), ' ', svgTx(ctx, ...unitOf(cell, ctx.paradigm))],
             value: point.results[measure], bad: point.codes.length > 0,

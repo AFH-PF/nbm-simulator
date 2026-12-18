@@ -145,7 +145,7 @@ All 48 formula cells in sheet order. For A-column cells the label is in column B
 
 Each section gives the equation in words, the same equation in cell addresses, and the formula exactly as stored. “Seminar” says where the relation or its terms appear in the seminar note; most accounting formulas are specific to the workbook and have no counterpart there.
 
-The equations that the app shows in the Academic role are read from this section: the formulas from the `As stored` lines, the report's equations from the `Report equation` lines, and the workbook's labels from the two tables above. After changing any of them, run `node tests/helpers/equations.js`. `tests/equations.test.js` fails until you have, and it also fails if a formula here does not give the value stored in the workbooks, or if a report equation does not come to the same number.
+The equations that the app shows when **Equations** is on are read from this section: the formulas from the `As stored` lines, the report's equations from the `Report equation` lines, and the workbook's labels from the two tables above. After changing any of them, run `node tests/helpers/equations.js`. `tests/equations.test.js` fails until you have, and it also fails if a formula here does not give the value stored in the workbooks, or if a report equation does not come to the same number.
 
 ### B3
 

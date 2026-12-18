@@ -1,4 +1,4 @@
-// The equations in the Academic role, against docs/model-spec.md and against the
+// The equations that Equations turns on, against docs/model-spec.md and against the
 // workbooks. A failure after a change to the spec usually means that
 // app/views/equations-data.js has to be written again: node tests/helpers/equations.js
 
@@ -9,10 +9,9 @@ import { createTranslator } from '../app/i18n/i18n.js';
 import { RESULT_ROWS, GOAL_ROWS, COMPARISON_ROWS } from '../app/views/fields.js';
 import { toggleMessage } from '../app/views/equations.js';
 import { FORMULAS } from '../app/views/equations-data.js';
-import { ROLES } from '../app/views/format.js';
 import { SCREENS } from '../app/views/page.js';
 import { moduleText, parseEquation, parseExpression } from './helpers/equations.js';
-import { elements, hasClass, installDom, makeApp, render, textNodes, textOf } from './helpers/page.js';
+import { elements, hasClass, VIEWS, installDom, makeApp, render, textNodes, textOf } from './helpers/page.js';
 
 installDom();
 
@@ -47,8 +46,8 @@ const byId = (root, id) => {
   assert.equal(found.length, 1, `#${id} is on the page once`);
   return found[0];
 };
-const page = (screen, { role = 'academic', language = 'en', ...ui } = {}) => (
-  render(makeApp({ ui: { screen, role, ...ui } }, languages[language].locale), languages[language]));
+const page = (screen, { display = { equations: true }, language = 'en', ...ui } = {}) => (
+  render(makeApp({ ui: { screen, display, ...ui } }, languages[language].locale), languages[language]));
 const equationOf = (root, cell) => byId(root, `eqn-${cell}`);
 
 function calculate(tree, values) {
@@ -325,28 +324,33 @@ describe('equations: beside the numbers', () => {
   });
 });
 
-describe('equations: the other roles are unchanged', () => {
+describe('equations: only where Equations turns them on', () => {
   const hasEquations = (root) => elements(root).some((e) => e.tag === 'math' || (e.attrs.class ?? '').includes('eqn'));
 
-  for (const role of ROLES.filter((role) => role !== 'academic')) {
+  for (const [view, display] of Object.entries(VIEWS).filter(([, display]) => !display.equations)) {
     for (const screen of Object.keys(SCREENS)) {
-      if (screen === 'walkthrough' && role !== 'student') continue;
       for (const language of Object.keys(languages)) {
-        it(`no equations for ${role} on ${screen} (${language})`, () => {
-          assert.equal(hasEquations(page(screen, { role, language })), false);
+        it(`none ${view} on ${screen} (${language})`, () => {
+          assert.equal(hasEquations(page(screen, { display, language })), false);
         });
       }
     }
   }
 
   for (let step = 0; step < 6; step += 1) {
-    it(`no equations in step ${step + 1} of the walkthrough`, () => {
-      assert.equal(hasEquations(page('walkthrough', { role: 'student', walk: { step, text: '7.74576' } })), false);
+    it(`no equations in step ${step + 1} of the walkthrough, even with Equations on`, () => {
+      assert.equal(hasEquations(page('learn', { walk: { step, text: '7.74576' } })), false);
     });
   }
 
-  it('nor in the printed report, in any role', () => {
-    for (const role of ROLES) assert.equal(hasEquations(withClass(page('study', { role }), 'sheet')[0]), false, role);
+  it('nor in the printed report', () => {
+    assert.equal(hasEquations(withClass(page('study'), 'sheet')[0]), false);
+  });
+
+  it('are there without cell addresses too', () => {
+    const root = page('paradigm', { display: { equations: true, addresses: false } });
+    assert.equal(withClass(root, 'cell').length, 0);
+    assert.ok(withClass(root, 'eqn').length > 40);
   });
 });
 

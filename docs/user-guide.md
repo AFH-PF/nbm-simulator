@@ -6,7 +6,7 @@ Here you can analyse the economy yourself. J. H. Østmoe argued that the steerin
 
 So do them! This app runs Østmoe's National Budgeting Model in your own web browser. Take a measure, for example 50 billion kroner more public investment in Norway, and see for yourself what it does to jobs, prices and trade, for the economy as a whole. From the bottom up.
 
-You do not need to be an economist. First read the four short sections below. Then take the [task for your role](#analyse-it-yourself-four-tasks). The rest of the guide is there for when you need it.
+You do not need to be an economist. First read the four short sections below. Then take one of the [four tasks](#analyse-it-yourself-four-tasks). The rest of the guide is there for when you need it.
 
 Words in **bold** are words you see on the screen. Text in `this style` is something you type, or the name of a file.
 
@@ -16,10 +16,10 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
 - [Four words](#four-words)
 - [Find your way around](#find-your-way-around)
 - [Analyse it yourself: four tasks](#analyse-it-yourself-four-tasks)
-  - [Public: what would more public investment do?](#public-what-would-more-public-investment-do)
-  - [Student: does stronger competition give more jobs?](#student-does-stronger-competition-give-more-jobs)
-  - [Academic: how much does the return on capital matter?](#academic-how-much-does-the-return-on-capital-matter)
-  - [Insider: can you reproduce a result from the NBM report?](#insider-can-you-reproduce-a-result-from-the-nbm-report)
+  - [What would more public investment do?](#what-would-more-public-investment-do)
+  - [Does stronger competition give more jobs?](#does-stronger-competition-give-more-jobs)
+  - [How much does the return on capital matter?](#how-much-does-the-return-on-capital-matter)
+  - [Can you reproduce a result from the NBM report?](#can-you-reproduce-a-result-from-the-nbm-report)
 - [Exercises](#exercises), also in Norwegian: [Øvelser](#øvelser)
 - [The screens](#the-screens)
   - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv)
@@ -28,7 +28,7 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
   - [4. Sweep](#4-sweep)
   - [5. Comparison](#5-comparison)
   - [6. Study](#6-study), with [printing](#print-or-save-as-pdf) and [saving and opening](#save-and-open)
-  - [7. Walkthrough](#7-walkthrough)
+  - [7. Learn](#7-learn)
 - [Explanations and sources](#explanations-and-sources)
 - [Warnings](#warnings)
 - [Other messages](#other-messages)
@@ -85,31 +85,31 @@ Three Paradigms come with the app. Each holds the numbers from one of Østmoe's 
 The app opens with a Study that already has three Scenarios on Norway 1990, so you can start analysing straight away.
 
 ## Find your way around
-- The six screens are tabs in a row along the top, numbered 1 to 6: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison** and **Study**. The one you are on is marked. Move between them with the Tab key and press Enter or Space. In a narrow window the row slides sideways.
+- The seven screens are tabs in a row along the top, numbered 1 to 7: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study** and **Learn**. The one you are on is marked. Move between them with the Tab key and press Enter or Space. In a narrow window the row slides sideways.
 - **Working on**, beside the tabs, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
-- **View as**, at the top, is where you say who you are today: **Insider**, **Academic**, **Student** or **Public**. No role is above another. A role is not an account and locks nothing. It changes how many digits you see and how the numbers are explained to you, but it never changes a result. The numbers are the same for the top and for the grassroots.
-- **Language**, also at the top, switches between **EN** and **NO**. That does not change a single result either.
-- Beside each screen we explain what you are looking at. If the window is narrow, the explanation is below the screen.
+- **Digits**, at the top, is how precisely you see the numbers: **Exact**, or **Rounded for quoting** when you want a number to put in a leaflet or an article.
+- **Show**, beside it, turns three things on or off. **Cell addresses**, such as C46, beside the names. **Equations**: under every result, the equation behind it. **Explanations**: the panel beside each screen, and what the sources say.
+- **Language**, also at the top, switches between **EN** and **NO**.
+- None of these changes a single result. The numbers are the same for the top and for the grassroots. Your choices are remembered in this browser.
+- Beside each screen we explain what you are looking at, while **Explanations** is on. If the window is narrow, the explanation is below the screen.
 - A value you type is used when you press Enter or move to another field. Type it without thousands separators: `1130.5`, not `1,130.5`.
 
-Here is the same unemployment rate, seen in the four roles:
+At the start you have **Exact** digits, **Cell addresses** on, **Equations** off and **Explanations** on. Here is the same unemployment rate, both ways:
 
-| Role | Norway 1990 reads | Cell addresses such as C46 |
-|---|---|---|
-| **Insider** | 11.3017 % | Shown |
-| **Academic** | 11.30 % | Shown |
-| **Student** | 11.30 % | Hidden |
-| **Public** | 11.3 % | Hidden |
+| Digits | Norway 1990 reads |
+|---|---|
+| **Exact** | 11.3017 % |
+| **Rounded for quoting** | 11.3 % |
 
 A cell address tells you where the number is on sheet `NBM` of Østmoe's workbooks, so you can go there and check it.
 
 ## Analyse it yourself: four tasks
-Enough reading. Now analyse for yourself! Each task starts with a simple question and ends with an answer, and you need nothing but what comes with the app. Take the one for your role, or do all four, in any order.
+Enough reading. Now analyse for yourself! Each task starts with a simple question and ends with an answer, and you need nothing but what comes with the app. Take the question that interests you, or do all four, in any order.
 
-### Public: what would more public investment do?
+### What would more public investment do?
 The question is simple: if the public sector had invested 50 billion kroner more in 2025, what would the People have got out of it, according to the model? Here is how you find out.
 
-1. Under **View as**, choose **Public**.
+1. Under **Digits**, choose **Rounded for quoting**.
 2. Open **Paradigm**. Under **Working on**, choose **Norway · 2025 · 2025 prices · NOK**. This is the economy as it is, before you have done anything: unemployment is 4.5 %.
 3. Now for the measure. Open **Scenario** and press **New Scenario**.
 4. In **Scenario name**, replace the name with `More public investment` and press Enter.
@@ -129,11 +129,11 @@ The question is simple: if the public sector had invested 50 billion kroner more
 
 NB! When you quote a number from it, say which year it is for, and that it comes from a model calculation.
 
-### Student: does stronger competition give more jobs?
+### Does stronger competition give more jobs?
 The question is simple: if stronger competition cuts the slice of the cake that goes to profit, do more people get work? Guess first. Then test whether you are right.
 
-1. Under **View as**, choose **Student**. A seventh screen appears in the list.
-2. Open **Walkthrough**. You are at **Step 1 of 6**, **Meet the economy**: Norway in 1990, with a lot of people out of work. Read it and press **Next**.
+1. Under **Digits**, choose **Exact**.
+2. Open **Learn**. You are at **Step 1 of 6**, **Meet the economy**: Norway in 1990, with a lot of people out of work. Read it and press **Next**.
 3. **Make a prediction**. What do you think happens to unemployment if the profit margin falls by one percentage point? Choose. **Next** is grey until you have. Then press it.
 4. **Run the test**. Press **Lower it by one percentage point**. See what happened, and whether you guessed right. Press **Next**.
 5. **What stayed the same?** One of the three results did not move at all. Which one? If you pick another, the app shows you how much that one moved, and you can try again. Press **Next**.
@@ -145,48 +145,48 @@ The question is simple: if stronger competition cuts the slice of the cake that 
 
     | | Norway 1990 | Your Scenario | Change |
     |---|---:|---:|---:|
-    | **Unemployment rate** | 11.30 % | 9.92 % | −1.38 percentage points |
-    | **Employment** | 1,899,918 work-years | 1,929,561 work-years | +29,643 |
-    | **Nominal net product** | 567.7 NOK bn | 567.7 NOK bn | 0 |
+    | **Unemployment rate** | 11.3017 % | 9.9178 % | −1.3839 percentage points |
+    | **Employment** | 1,899,918.005 work-years | 1,929,561.121 work-years | +29,643.116 |
+    | **Nominal net product** | 567.722000 NOK bn | 567.722000 NOK bn | 0 |
 
     There it is: the same cake, a thinner slice to profit, and almost 30,000 more work-years for the People.
 
 11. Finally, write two sentences underneath: what you changed, and what the model held still to get this answer. If you can write both, nobody can fool you with this number.
 
-### Academic: how much does the return on capital matter?
+### How much does the return on capital matter?
 From 2025 to 2026 the return on capital falls and employment rises. So was it the return on capital that did it? The question is simple: how much does the model attribute to the rate alone, and how steep is the response?
 
-1. Under **View as**, choose **Academic**. Cell addresses appear beside the names, and under every result there is an **Equation** you can open, so you can check us against the workbooks and against the report.
+1. Under **Digits**, choose **Exact**, and under **Show**, tick **Cell addresses** and **Equations**. Under every result there is now an **Equation** you can open, so you can check us against the workbooks and against the report.
 2. Open **Comparison**. Under **Columns**, untick everything that is ticked. Then tick **Norway 2025** first and **Norway 2026 (preliminary), 2025 prices** second. The first column is the one the others are measured against, unless you choose another under **Count differences from**.
-3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 16 inputs, so this table cannot tell you what the rate did by itself.
+3. Under **Table shows**, choose **Difference from Norway 2025**. Employment is 43,429.477 work-years higher. Case closed? Not so fast! The row **Inputs that differ from Norway 2025** lists 16 inputs, so this table cannot tell you what the rate did by itself.
 4. So change only the rate. Open **Scenario**, choose **Norway · 2025 · 2025 prices · NOK** under **Working on**, and press **New Scenario**. In **Scenario name**, type `2025 with the 2026 rate` and press Enter.
 5. In **Nominal annual return on capital**, replace 4.29 with `4.23` and press Enter. The other 18 inputs stay at their 2025 values, so what you see now is the model's response to the rate, and to nothing else:
 
    | | Norway 2025 | Your Scenario | Change |
    |---|---:|---:|---:|
-   | **Unemployment rate** | 4.51 % | 4.07 % | −0.44 percentage points |
-   | **Employment** | 2,635,571 work-years | 2,647,688 work-years | +12,117 |
+   | **Unemployment rate** | 4.5083 % | 4.0693 % | −0.4390 percentage points |
+   | **Employment** | 2,635,570.549 work-years | 2,647,687.728 work-years | +12,117.179 |
 
    There is your answer: the rate alone gives 12,117 work-years. For the rest, you have to look at the other inputs that changed.
-6. What does Østmoe say about it? In the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
+6. What does Østmoe say about it? With **Explanations** on, in the explanation, open **What the sources say**. There you find Østmoe's argument about the rate, with pages in the seminar note, and what the worksheet leaves for you, the analyst, to justify.
 7. And how steep is it? Open **Sweep**. It starts from the Scenario you just made, which is the one chosen under **Working on**. Under **Vary**, choose **Nominal annual return on capital (A27)**. Under **Values from**, choose **A list**. Replace the values with `3.5; 4; 4.23; 4.29; 4.5; 5` and press Enter.
 8. Read the table. It has six results for each value. Here are the first two:
 
    | Return on capital (A27) | Unemployment rate (C46) | Employment (C44) |
    |---:|---:|---:|
-   | 3.50 % | −1.27 % | 2,795,113 work-years |
-   | 4.00 % | 2.39 % | 2,694,137 work-years |
-   | 4.23 % | 4.07 % | 2,647,688 work-years |
-   | 4.29 % | 4.51 % | 2,635,571 work-years |
-   | 4.50 % | 6.04 % | 2,593,160 work-years |
-   | 5.00 % | 9.70 % | 2,492,184 work-years |
+   | 3.5000 % | −1.2722 % | 2,795,113.400 work-years |
+   | 4.0000 % | 2.3863 % | 2,694,136.912 work-years |
+   | 4.2300 % | 4.0693 % | 2,647,687.728 work-years |
+   | 4.2900 % | 4.5083 % | 2,635,570.549 work-years |
+   | 4.5000 % | 6.0449 % | 2,593,160.425 work-years |
+   | 5.0000 % | 9.7035 % | 2,492,183.937 work-years |
 
 9. Finally, look at the first row. It is marked **Implausible**: at 3.5 % the formulas put more people to work than there are. Employment is linear in the rate in this model, and nothing in the formulas stops it at full employment. Use the series by all means, but say where it stops being usable!
 
-### Insider: can you reproduce a result from the NBM report?
+### Can you reproduce a result from the NBM report?
 The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 2026 economy, sets the return on capital to 4.44577614 %, and finds the private investment that brings unemployment down to 1.5 %. You do not have to take the report's word for it, or ours. The question is simple: do you get the same? Here is how you check.
 
-1. Under **View as**, choose **Insider**.
+1. Under **Digits**, choose **Exact**, and under **Show**, tick **Cell addresses**.
 2. Open **Paradigm** and choose **Norway 2026 (preliminary), 2025 prices**. These are the stored values of `NBM2.xls`, the economy before you have touched it: **Unemployment rate** (C46) is 4.3897 %.
 3. First, the higher return. Open **Scenario** and press **New Scenario**. In **Scenario name**, type `2027 proposal` and press Enter. In **Nominal annual return on capital** (A27), replace 4.23 with `4.44577614` and press Enter. Unemployment rises to 5.9357 %. So far the measure costs jobs.
 4. Then, the investment. Open **Goal seek**. Above the title it says **Goal seek · from 2027 proposal**. Under **To** you want `1.5`, and under **By changing** you want **Private gross fixed investment**. Both are already set, unless you have changed them on this visit.
@@ -208,11 +208,11 @@ The [NBM report](../sources/NBM_Economic_Report.pdf), pp. 10–11, takes the 202
 
 ## Exercises
 
-Five exercises on Norway in 1990: one that is the same for everybody, and one for each role. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM_Economic_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself!
+Five exercises on Norway in 1990, each on a task of its own. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM_Economic_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself!
 
-The page numbers are pages of the report, in its English edition. Some roles show fewer digits than the report prints. That is rounding, and nothing else.
+The page numbers are pages of the report, in its English edition. With **Rounded for quoting** you see fewer digits than the report prints. That is rounding, and nothing else.
 
-### For everybody: print, change, print again
+### Print, change, print again
 
 INDECO tells you how to analyse a measure with the NBM spreadsheet, in three steps. This is how they put it themselves, on [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm):
 
@@ -226,31 +226,31 @@ Now do the same in the app. The measure is INDECO’s own: the return on capital
 
 1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study**, tick **Full sheet** and press **Print or save as PDF**. First you get the summary, and then the sheet itself: every input and every result, in the workbook’s order, under the workbook’s own labels.
 2. The measure. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**. Change two of the inputs that have an arrow in the workbook, and nothing else: in **Nominal annual return on capital**, replace 6 with `6.88`, and in **Private gross fixed investment**, replace 107.108 with `155.300892`.
-3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. In **Academic** it says `6.00 → 6.88`. So nobody has to take your word for what you changed.
-4. Compare. Lay the two printouts side by side. This is what they should say, in your role:
+3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. With **Exact** digits it says `6.0000 → 6.8800`. So nobody has to take your word for what you changed.
+4. Compare. Lay the two printouts side by side. This is what they should say, with the **Digits** you have chosen:
 
-|  | Report | **Insider** | **Academic** | **Student** | **Public** |
-|---|---:|---:|---:|---:|---:|
-| First printout |  |  |  |  |  |
-| **Unemployment rate**, % | 11.302 (p. 5) | 11.3017 | 11.30 | 11.30 | 11.3 |
-| **Employment**, work-years | 1,899,918 (p. 5) | 1,899,918.005 | 1,899,918 | 1,899,918 | 1.90 million |
-| **Price level of the net product** | 1.26912 (p. 5) | 1.269118 | 1.2691 | 1.27 | 1.27 |
-| Second printout |  |  |  |  |  |
-| **Unemployment rate**, % | 1.500 (p. 5) | 1.5000 | 1.50 | 1.50 | 1.5 |
-| **Employment**, work-years | 2,109,870 (p. 5) | 2,109,870.000 | 2,109,870 | 2,109,870 | 2.11 million |
-| **Price level of the net product** | 1.28142 (p. 5) | 1.281419 | 1.2814 | 1.28 | 1.28 |
+|  | Report | **Exact** | **Rounded for quoting** |
+|---|---:|---:|---:|
+| First printout |  |  |  |
+| **Unemployment rate**, % | 11.302 (p. 5) | 11.3017 | 11.3 |
+| **Employment**, work-years | 1,899,918 (p. 5) | 1,899,918.005 | 1.90 million |
+| **Price level of the net product** | 1.26912 (p. 5) | 1.269118 | 1.27 |
+| Second printout |  |  |  |
+| **Unemployment rate**, % | 1.500 (p. 5) | 1.5000 | 1.5 |
+| **Employment**, work-years | 2,109,870 (p. 5) | 2,109,870.000 | 2.11 million |
+| **Price level of the net product** | 1.28142 (p. 5) | 1.281419 | 1.28 |
 
 Those are the consequences of the measure: 209,952 more work-years (p. 7), unemployment down from 11.3 to 1.5 %, and a price level 0.97 % higher (p. 5).
 
-5. You can let the app lay them side by side too. Open **Comparison**, tick **Norway 1990, 1985 prices** again, so that both are ticked, and open **Study**. Your Scenario’s sheet now has one column more: the difference from **Norway 1990, 1985 prices**, cell by cell. Go down to C44, employment. In **Academic** it says `+209,952`. Then follow the rest of the column, and see for yourself how far two changed inputs reach!
+5. You can let the app lay them side by side too. Open **Comparison**, tick **Norway 1990, 1985 prices** again, so that both are ticked, and open **Study**. Your Scenario’s sheet now has one column more: the difference from **Norway 1990, 1985 prices**, cell by cell. Go down to C44, employment. With **Exact** digits it says `+209,951.995`. Then follow the rest of the column, and see for yourself how far two changed inputs reach!
 
 NB! INDECO’s page gives the investment as 48.23 billion. Type `155.338` instead and you get 1.4882 % unemployment, which the report prints too (p. 7). 48.193 is the amount that gives exactly 1.50 %.
 
-### Insider: let goal seek find the investment
+### Let goal seek find the investment
 
 The report says it takes 48.193 billion. Does the app find that by itself?
 
-1. Under **View as**, choose **Insider**. Open **Scenario**, choose **Norway 1990, 1985 prices** and the Scenario **Higher rate**. Only the return on capital has changed, to 6.88 %, and unemployment has gone up.
+1. Under **Digits**, choose **Exact**. Open **Scenario**, choose **Norway 1990, 1985 prices** and the Scenario **Higher rate**. Only the return on capital has changed, to 6.88 %, and unemployment has gone up.
 2. Open **Goal seek**. Under **To** you want `1.5`, and under **By changing** you want **Private gross fixed investment**.
 3. Read **Required**, **Forward run, as a check** and **Before and after**, and compare with the report:
 
@@ -267,11 +267,11 @@ The report says it takes 48.193 billion. Does the app find that by itself?
 | **Price level of the net product** | C53 | 1.28142 (p. 5) | 1.281419 |
 | **Net financial investment abroad**, NOK bn | C56 | −6.961 (p. 7) | −6.960795 |
 
-### Academic: one point off the margin, with the equations
+### One point off the margin, with the equations
 
 What does one percentage point less profit margin do to employment? You can get the answer with a pocket calculator, and then see whether the app agrees with you.
 
-1. Under **View as**, choose **Academic**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
+1. Under **Digits**, choose **Exact**, and under **Show**, tick **Equations**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
 2. In **Aggregate profit margin** (A28), replace 8.74576 with `7.74576` and press Enter.
 3. Now work it through. You don’t have to take the equations from us: in the **Results**, under **Employment**, open **Equation**. At the top is the equation, with the page of the report it is from. Under it is the workbook’s own formula, with its cells under the workbook’s own labels. Open the others the same way. Here is the whole chain, with the numbers for 1990 in it. Amounts are in kroner, and bn is billions.
 
@@ -306,20 +306,20 @@ Notice where A28 is, and where it is not. It is not in the first line, so the no
 
 |  | Cell | Report | In the app |
 |---|---|---:|---:|
-| **Nominal net product**, NOK bn | C50 | 567.722 | 567.722 |
-| **Employment**, work-years | C44 | 1,929,561 | 1,929,561 |
-| **Unemployment rate**, % | C46 | 9.918 | 9.92 |
-| **Real net product**, 1985 NOK bn | C51 | 454.315 | 454.315 |
-| **Price level of the net product** | C53 | 1.24962 | 1.2496 |
-| **Imports**, NOK bn | C54 | 245.391 | 245.391 |
+| **Nominal net product**, NOK bn | C50 | 567.722 | 567.722000 |
+| **Employment**, work-years | C44 | 1,929,561 | 1,929,561.121 |
+| **Unemployment rate**, % | C46 | 9.918 | 9.9178 |
+| **Real net product**, 1985 NOK bn | C51 | 454.315 | 454.315166 |
+| **Price level of the net product** | C53 | 1.24962 | 1.249622 |
+| **Imports**, NOK bn | C54 | 245.391 | 245.391000 |
 
 The **Labour share** (C63) is not among the results of a Scenario, so that one you check against your own calculation. Its equation is on **Paradigm**, under **Income and shares**. The report has 65.093 %.
 
-### Student: the walkthrough
+### The walkthrough
 
 If profit takes a thinner slice, do more people get work? Guess before you look!
 
-1. Under **View as**, choose **Student**. Open **Walkthrough** and press **Next**.
+1. Under **Digits**, choose **Exact**. Open **Learn** and press **Next**.
 2. **Make a prediction**. Choose what you think happens to unemployment, and press **Next**.
 3. **Run the test**. Press **Lower it by one percentage point**. Compare **Before and after** with the table below, and press **Next**.
 4. **What stayed the same?** Choose the result you think did not move, and press **Next**.
@@ -327,19 +327,19 @@ If profit takes a thinner slice, do more people get work? Guess before you look!
 
 |  | Report: Before | Report: After | In the app: Before | In the app: After |
 |---|---:|---:|---:|---:|
-| **Unemployment rate**, % | 11.302 | 9.918 | 11.30 | 9.92 |
-| **Employment**, work-years | 1,899,918 | 1,929,561 | 1,899,918 | 1,929,561 |
-| **Price level of the net product** | 1.26912 | 1.24962 | 1.27 | 1.25 |
-| **Labour share**, % | 64.093 | 65.093 | 64.09 | 65.09 |
-| **Nominal net product**, NOK bn | 567.722 | 567.722 | 567.7 | 567.7 |
+| **Unemployment rate**, % | 11.302 | 9.918 | 11.3017 | 9.9178 |
+| **Employment**, work-years | 1,899,918 | 1,929,561 | 1,899,918.005 | 1,929,561.121 |
+| **Price level of the net product** | 1.26912 | 1.24962 | 1.269118 | 1.249622 |
+| **Labour share**, % | 64.093 | 65.093 | 64.0931 | 65.0931 |
+| **Nominal net product**, NOK bn | 567.722 | 567.722 | 567.722000 | 567.722000 |
 
 The nominal net product is the one that stayed the same. The cake is as big as before, profit takes a thinner slice of it, and what that frees pays for 29,643 more work-years.
 
-### Public: one billion more, with and without the tax
+### One billion more, with and without the tax
 
 The public sector spends one billion kroner more. How many get work? And what if it takes the billion back in taxes?
 
-1. Under **View as**, choose **Public**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
+1. Under **Digits**, choose **Rounded for quoting**. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**.
 2. In **Public consumption**, replace 139.291 with `140.291` and press Enter. Read the **Results**: the billion is spent, and nobody has been taxed for it.
 3. Now send the bill. In **Public disposable income (T)**, replace 168.272 with `169.272` and press Enter. Read the **Results** again, and compare both with the report, p. 15:
 
@@ -520,14 +520,14 @@ The summary tells your reader what came out. But perhaps they want to check you,
 
 Then tick **Full sheet**. After the summary you now get one sheet for each Paradigm and Scenario you have ticked. Each starts on a new page and takes about two A4 pages, so it fits on one piece of paper, front and back.
 
-- All 19 inputs and all 45 results are there, in the workbook’s order, each with its cell address and the workbook’s own label. The digits are those of your role.
-- An input that a Scenario has changed says what it was and what it is now, for example `6.00 → 6.88`. If your role rounds the two to the same number, you get more digits, so the change shows. The same goes for every column that shows a change or a difference: a change that is not zero is never written as `0`. Where the digits of your role would hide it, you get two significant digits instead, for example `+0.43` in **Public**.
+- All 19 inputs and all 45 results are there, in the workbook’s order, each with its cell address and the workbook’s own label. The digits are the ones you have chosen. The cell addresses are on the full sheet also when **Cell addresses** is off: they are what you check it by.
+- An input that a Scenario has changed says what it was and what it is now, for example `6.0000 → 6.8800`. If your digits round the two to the same number, you get more digits, so the change shows. The same goes for every column that shows a change or a difference: a change that is not zero is never written as `0`. Where your digits would hide it, you get two significant digits instead, for example `+0.43` with **Rounded for quoting**.
 - Is the Scenario’s own Paradigm ticked as well? Then the Scenario’s sheet has one column more: the difference, cell by cell, the Scenario minus the Paradigm.
 
-**Full sheet** is not ticked until you tick it, and it is saved with your Study. There is an [exercise](#for-everybody-print-change-print-again) where you try it on INDECO’s own measure.
+**Full sheet** is not ticked until you tick it, and it is saved with your Study. There is an [exercise](#print-change-print-again) where you try it on INDECO’s own measure.
 
 #### Print or save as PDF
-1. First, choose **View as** and **Language**. The report has the digits, the cell addresses and the language you have chosen.
+1. First, choose **Digits**, **Cell addresses** and **Language**. The report has the digits, the cell addresses and the language you have chosen.
 2. Then, press **Print or save as PDF**. Your browser's print dialog opens, with the report on A4 pages.
 3. For paper, choose your printer. For a PDF file, choose **Save as PDF** as the destination (in Firefox, **Save to PDF**). And then send it to whoever ought to read it!
 
@@ -541,13 +541,13 @@ The app saves your Study in this browser as you work. A Study file is a copy tha
 
 A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
 
-### 7. Walkthrough
-Never done anything like this before? Start here. This screen is there when **View as** is **Student**, and it takes you through one experiment on the 1990 economy in six steps, as in the [Student task](#student-does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning.
+### 7. Learn
+Never done anything like this before? Start here. The walkthrough takes you through one experiment on the 1990 economy in six steps, as in the [task on competition and jobs](#does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning.
 
 It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place is kept while you visit other screens, and lost if you reload the page.
 
 ## Explanations and sources
-We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen, written for your role under **View as**, has these parts:
+We keep apart who says what. What the model calculates is one thing, what Østmoe argues is another, and what αναρχία.ελ argues is a third. You should always be able to see which is which, and make up your own mind. So the explanation beside each screen has these parts:
 
 - **What the model calculates**: a sentence or two with the numbers you have on the screen now. Change the inputs, and it changes.
 - **Explanation by the NBM Simulator**: how to read or use the screen, in our own words.
@@ -556,7 +556,7 @@ We keep apart who says what. What the model calculates is one thing, what Østmo
   - **From the NBM report, edited by αναρχία.ελ**: with the page in the [NBM report](../sources/NBM_Economic_Report.pdf).
   - **From αναρχία.ελ, not from Østmoe’s note**: with a link to the web page. The links open in a new tab and need a connection.
 
-What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**.
+What the sources argue is not a result of the model, and we do not dress it up as one. A statement that the maintainer has not approved yet is marked **Draft, awaiting approval**. Under **Show**, untick **Explanations** if you would rather have the screen to yourself.
 
 ## Warnings
 The model does as it is told, also when the answer is *riv ruskende galt*, as the Norwegians say: utterly wrong. We do not hide that, and we do not tidy up the numbers. The app always shows what the formulas give. But when that is unlikely to make sense, it says so. A warning stops nothing and corrects nothing. A Scenario, a column or a row with a warning is also marked **Implausible** or ⚠, and in a report the warning is printed under the finding.
@@ -667,18 +667,18 @@ The [glossary](glossary.md) lists the Norwegian terms and where each one comes f
 What you calculate is your own business.
 
 - Nothing is sent anywhere: not to us, not to the top, not to anybody. There are no accounts and no tracking.
-- Your Study, your role and your language are saved in this browser, so they are there when you come back.
+- Your Study, your display settings and your language are saved in this browser, so they are there when you come back.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
 - If you clear the browser's data for the site, it is gone, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
 
 ## Øvelser
 *Norwegian awaiting review · Norsk venter på gjennomgang*
 
-Fem øvelser på Norge i 1990: én som er lik for alle, og én for hver rolle. Hver av dem ender i tall som står på trykk i [NBM-rapporten](../sources/NBM_Economic_Report.pdf), så du trenger ikke ta vårt ord for noe. Legg rapporten ved siden av deg, regn, og se selv!
+Fem øvelser på Norge i 1990, hver med sin egen oppgave. Hver av dem ender i tall som står på trykk i [NBM-rapporten](../sources/NBM_Economic_Report.pdf), så du trenger ikke ta vårt ord for noe. Legg rapporten ved siden av deg, regn, og se selv!
 
-Sidetallene viser til den engelske utgaven av rapporten. Noen roller viser færre siffer enn rapporten. Det er avrunding, og ikke noe annet.
+Sidetallene viser til den engelske utgaven av rapporten. Med **Avrundet for sitering** ser du færre siffer enn rapporten. Det er avrunding, og ikke noe annet.
 
-### For alle: skriv ut, endre, skriv ut igjen
+### Skriv ut, endre, skriv ut igjen
 
 INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn. Slik sier de det selv, på [indeco.no/archive/samgrep3.htm](https://indeco.no/archive/samgrep3.htm):
 
@@ -692,31 +692,31 @@ Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 
 
 1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie**, hak av **Hele arket** og trykk **Skriv ut eller lagre som PDF**. Først får du sammendraget, og så selve arket: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster.
 2. Tiltaket. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I **RENTE/AVKASTNINGSRATE PÅ REALKAPITAL** bytter du 6 med `6,88`, og i **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL** bytter du 107,108 med `155,300892`.
-3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til. Se på A27 i arket: variabelen slik den var, en pil, og variabelen slik den er nå. I **Akademiker** står det `6,00 → 6,88`. Så ingen trenger å ta ditt ord for hva du endret.
-4. Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, i din rolle:
+3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til. Se på A27 i arket: variabelen slik den var, en pil, og variabelen slik den er nå. Med **Nøyaktige** sifre står det `6,0000 → 6,8800`. Så ingen trenger å ta ditt ord for hva du endret.
+4. Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, med de sifrene du har valgt under **Sifre**:
 
-|  | Rapporten | **Innvidd** | **Akademiker** | **Student** | **Allmennheten** |
-|---|---:|---:|---:|---:|---:|
-| Første utskrift |  |  |  |  |  |
-| **Arbeidsledighet i %** | 11,302 (s. 5) | 11,3017 | 11,30 | 11,30 | 11,3 |
-| **Sysselsetting**, årsverk | 1 899 918 (s. 5) | 1 899 918,005 | 1 899 918 | 1 899 918 | 1,90 millioner |
-| **Prisnivå for nettoproduktet** | 1,26912 (s. 5) | 1,269118 | 1,2691 | 1,27 | 1,27 |
-| Andre utskrift |  |  |  |  |  |
-| **Arbeidsledighet i %** | 1,500 (s. 5) | 1,5000 | 1,50 | 1,50 | 1,5 |
-| **Sysselsetting**, årsverk | 2 109 870 (s. 5) | 2 109 870,000 | 2 109 870 | 2 109 870 | 2,11 millioner |
-| **Prisnivå for nettoproduktet** | 1,28142 (s. 5) | 1,281419 | 1,2814 | 1,28 | 1,28 |
+|  | Rapporten | **Nøyaktige** | **Avrundet for sitering** |
+|---|---:|---:|---:|
+| Første utskrift |  |  |  |
+| **Arbeidsledighet i %** | 11,302 (s. 5) | 11,3017 | 11,3 |
+| **Sysselsetting**, årsverk | 1 899 918 (s. 5) | 1 899 918,005 | 1,90 millioner |
+| **Prisnivå for nettoproduktet** | 1,26912 (s. 5) | 1,269118 | 1,27 |
+| Andre utskrift |  |  |  |
+| **Arbeidsledighet i %** | 1,500 (s. 5) | 1,5000 | 1,5 |
+| **Sysselsetting**, årsverk | 2 109 870 (s. 5) | 2 109 870,000 | 2,11 millioner |
+| **Prisnivå for nettoproduktet** | 1,28142 (s. 5) | 1,281419 | 1,28 |
 
 Det er konsekvensene av tiltaket: 209 952 flere årsverk (s. 7), arbeidsledigheten ned fra 11,3 til 1,5 %, og et prisnivå som er 0,97 % høyere (s. 5).
 
-5. Du kan la appen legge dem ved siden av hverandre også. Åpne **Sammenligning**, hak av **Norge 1990, 1985-priser** igjen, så begge er haket av, og åpne **Studie**. Arket til scenarioet ditt har nå én kolonne til: differansen fra **Norge 1990, 1985-priser**, celle for celle. Gå ned til C44, sysselsettingen. I **Akademiker** står det `+209 952`. Følg så resten av kolonnen, og se selv hvor langt to endrede variabler rekker!
+5. Du kan la appen legge dem ved siden av hverandre også. Åpne **Sammenligning**, hak av **Norge 1990, 1985-priser** igjen, så begge er haket av, og åpne **Studie**. Arket til scenarioet ditt har nå én kolonne til: differansen fra **Norge 1990, 1985-priser**, celle for celle. Gå ned til C44, sysselsettingen. Med **Nøyaktige** sifre står det `+209 951,995`. Følg så resten av kolonnen, og se selv hvor langt to endrede variabler rekker!
 
 NB! På INDECOs side står det 48,23 milliarder. Skriver du `155,338` i stedet, får du 1,4882 % arbeidsledighet, og det står også i rapporten (s. 7). 48,193 er beløpet som gir nøyaktig 1,50 %.
 
-### Innvidd: la målsøkingen finne investeringen
+### La målsøkingen finne investeringen
 
 Rapporten sier at det skal 48,193 milliarder til. Finner appen det på egen hånd?
 
-1. Under **Vis som** velger du **Innvidd**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og scenarioet **Høyere rente**. Bare avkastningsraten er endret, til 6,88 %, og arbeidsledigheten har gått opp.
+1. Under **Sifre** velger du **Nøyaktige**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og scenarioet **Høyere rente**. Bare avkastningsraten er endret, til 6,88 %, og arbeidsledigheten har gått opp.
 2. Åpne **Målsøking**. Under **Til** skal det stå `1,5`, og under **Ved å endre** velger du **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL**.
 3. Les **Nødvendig**, **Beregning forover, som kontroll** og **Før og etter**, og sammenlign med rapporten:
 
@@ -733,11 +733,11 @@ Rapporten sier at det skal 48,193 milliarder til. Finner appen det på egen hån
 | **Prisnivå for nettoproduktet** | C53 | 1,28142 (s. 5) | 1,281419 |
 | **Netto finansinvestering**, mrd. kr | C56 | −6,961 (s. 7) | −6,960795 |
 
-### Akademiker: ett poeng av marginen, med ligningene
+### Ett poeng av marginen, med ligningene
 
 Hva gjør ett prosentpoeng lavere profittmargin med sysselsettingen? Svaret kan du regne ut med en lommekalkulator, og så se om appen er enig med deg.
 
-1. Under **Vis som** velger du **Akademiker**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
+1. Under **Sifre** velger du **Nøyaktige**, og under **Vis** haker du av **Ligninger**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
 2. I **PROFITTMARGIN = MARKEDSMAKT + SKALAKOEFFISIENT** (A28) bytter du 8,74576 med `7,74576` og trykker Enter.
 3. Regn det nå igjennom. Ligningene trenger du ikke ta fra oss: Under **Sysselsetting** i **Resultater** åpner du **Ligning**. Øverst står ligningen, med siden i rapporten den er fra. Under den står arbeidsbokens egen formel, med cellene under arbeidsbokens egne ledetekster. De andre åpner du på samme måte. Her er hele kjeden, med tallene for 1990 satt inn. Beløpene er i kroner, og mrd. er milliarder.
 
@@ -772,20 +772,20 @@ Se hvor A28 står, og hvor den ikke står. Den er ikke i første linje, så det 
 
 |  | Celle | Rapporten | I appen |
 |---|---|---:|---:|
-| **Nettoprodukt (verdi)**, mrd. kr | C50 | 567,722 | 567,722 |
-| **Sysselsetting**, årsverk | C44 | 1 929 561 | 1 929 561 |
-| **Arbeidsledighet i %** | C46 | 9,918 | 9,92 |
-| **Nettoprodukt (volum)**, mrd. 1985-kr | C51 | 454,315 | 454,315 |
-| **Prisnivå for nettoproduktet** | C53 | 1,24962 | 1,2496 |
-| **Import**, mrd. kr | C54 | 245,391 | 245,391 |
+| **Nettoprodukt (verdi)**, mrd. kr | C50 | 567,722 | 567,722000 |
+| **Sysselsetting**, årsverk | C44 | 1 929 561 | 1 929 561,121 |
+| **Arbeidsledighet i %** | C46 | 9,918 | 9,9178 |
+| **Nettoprodukt (volum)**, mrd. 1985-kr | C51 | 454,315 | 454,315166 |
+| **Prisnivå for nettoproduktet** | C53 | 1,24962 | 1,249622 |
+| **Import**, mrd. kr | C54 | 245,391 | 245,391000 |
 
 **Arbeidsinntekt/kost i %** (C63) står ikke blant resultatene for et scenario, så den kontrollerer du mot din egen utregning. Ligningen står på **Paradigme**, under **Inntekt og andeler**. Rapporten har 65,093 %.
 
-### Student: gjennomgangen
+### Gjennomgangen
 
 Hvis profitten tar et tynnere stykke, får flere arbeid da? Gjett før du ser etter!
 
-1. Under **Vis som** velger du **Student**. Åpne **Gjennomgang** og trykk **Neste**.
+1. Under **Sifre** velger du **Nøyaktige**. Åpne **Lær** og trykk **Neste**.
 2. **Gjett først**. Velg hva du tror skjer med arbeidsledigheten, og trykk **Neste**.
 3. **Kjør testen**. Trykk **Senk den med ett prosentpoeng**. Sammenlign **Før og etter** med tabellen under, og trykk **Neste**.
 4. **Hva forble uendret?** Velg resultatet du tror ikke rørte seg, og trykk **Neste**.
@@ -793,19 +793,19 @@ Hvis profitten tar et tynnere stykke, får flere arbeid da? Gjett før du ser et
 
 |  | Rapporten: Før | Rapporten: Etter | I appen: Før | I appen: Etter |
 |---|---:|---:|---:|---:|
-| **Arbeidsledighet i %** | 11,302 | 9,918 | 11,30 | 9,92 |
-| **Sysselsetting**, årsverk | 1 899 918 | 1 929 561 | 1 899 918 | 1 929 561 |
-| **Prisnivå for nettoproduktet** | 1,26912 | 1,24962 | 1,27 | 1,25 |
-| **Arbeidsinntekt/kost i %** | 64,093 | 65,093 | 64,09 | 65,09 |
-| **Nettoprodukt (verdi)**, mrd. kr | 567,722 | 567,722 | 567,7 | 567,7 |
+| **Arbeidsledighet i %** | 11,302 | 9,918 | 11,3017 | 9,9178 |
+| **Sysselsetting**, årsverk | 1 899 918 | 1 929 561 | 1 899 918,005 | 1 929 561,121 |
+| **Prisnivå for nettoproduktet** | 1,26912 | 1,24962 | 1,269118 | 1,249622 |
+| **Arbeidsinntekt/kost i %** | 64,093 | 65,093 | 64,0931 | 65,0931 |
+| **Nettoprodukt (verdi)**, mrd. kr | 567,722 | 567,722 | 567,722000 | 567,722000 |
 
 Det nominelle nettoproduktet er det som forble uendret. Kaken er like stor som før, profitten tar et tynnere stykke av den, og det som blir frigjort, betaler for 29 643 flere årsverk.
 
-### Allmennheten: én milliard mer, med og uten skatten
+### Én milliard mer, med og uten skatten
 
 Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om det tar milliarden tilbake i skatt?
 
-1. Under **Vis som** velger du **Allmennheten**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
+1. Under **Sifre** velger du **Avrundet for sitering**. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**.
 2. I **OFFENTLIG KONSUM** bytter du 139,291 med `140,291` og trykker Enter. Les **Resultater**: Milliarden er brukt, og ingen er skattlagt for den.
 3. Send så regningen. I **OFF.DISP.INNTEKT (T=skatt&avgift-overføringer&subsidier o.a)** bytter du 168,272 med `169,272` og trykker Enter. Les **Resultater** en gang til, og sammenlign begge med rapporten, s. 15:
 

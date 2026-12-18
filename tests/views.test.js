@@ -6,9 +6,9 @@ import { createTranslator } from '../app/i18n/i18n.js';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore } from '../app/study/store.js';
 import { MAX_SCENARIOS } from '../app/study/study-file.js';
-import { elements, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { VIEWS, elements, installDom, makeApp, render, textOf } from './helpers/page.js';
 import { GROUPS, KIND } from '../app/views/fields.js';
-import { ROLES, editableText, formatCell, parseTyped } from '../app/views/format.js';
+import { DIGITS, editableText, formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
 import { solve } from '../app/views/screens/goal.js';
 import { MAX_VALUES, defaultTexts, readRequest } from '../app/views/screens/sweep.js';
@@ -37,34 +37,33 @@ describe('fields', () => {
 
 describe('number formatting', () => {
   const cases = [
-    ['C46', 11.301680435623275, ['11.3017', '11.30', '11.30', '11.3']],
-    ['C44', 1899918.0050689494, ['1,899,918.005', '1,899,918', '1,899,918', '1.90 million']],
-    ['C50', 567722000000.0001, ['567.722000', '567.722', '567.7', '568']],
-    ['C53', 1.2691184880666688, ['1.269118', '1.2691', '1.27', '1.27']],
-    ['A27', 0.06, ['6.0000', '6.00', '6.00', '6.0']],
-    ['C61', 105259.98985214754, ['105,259.99', '105,260', '105,260', '105,300']],
-    ['C39', 4.780806e-6, ['4.780806e-6', '4.781e-6', '4.78e-6', '4.8e-6']],
+    ['C46', 11.301680435623275, ['11.3017', '11.3']],
+    ['C44', 1899918.0050689494, ['1,899,918.005', '1.90 million']],
+    ['C50', 567722000000.0001, ['567.722000', '568']],
+    ['C53', 1.2691184880666688, ['1.269118', '1.27']],
+    ['A27', 0.06, ['6.0000', '6.0']],
+    ['C61', 105259.98985214754, ['105,259.99', '105,300']],
+    ['C39', 4.780806e-6, ['4.780806e-6', '4.8e-6']],
   ];
-  const roles = ['insider', 'academic', 'student', 'public'];
   for (const [cell, value, expected] of cases) {
-    it(`${cell} in each role`, () => {
-      assert.deepEqual(roles.map((role) => formatCell(cell, value, role, en)), expected);
+    it(`${cell}, exact and rounded for quoting`, () => {
+      assert.deepEqual(DIGITS.map((digits) => formatCell(cell, value, digits, en)), expected);
     });
   }
   it('uses a decimal comma in Norwegian', () => {
-    assert.equal(formatCell('C46', 11.3017, 'academic', no), '11,30');
-    assert.equal(formatCell('C44', 1899918, 'academic', no), '1 899 918');
+    assert.equal(formatCell('C46', 11.3017, 'exact', no), '11,3017');
+    assert.equal(formatCell('C44', 1899918, 'exact', no), '1\u00a0899\u00a0918,000');
   });
   it('uses a real minus sign, and signs differences', () => {
-    assert.equal(formatCell('C46', -4.587214, 'academic', en), '−4.59');
-    assert.equal(formatCell('C46', 5.513, 'academic', en, { signed: true }), '+5.51');
-    assert.equal(formatCell('C50', 0, 'academic', en, { signed: true }), '0');
+    assert.equal(formatCell('C46', -4.587214, 'exact', en), '−4.5872');
+    assert.equal(formatCell('C46', 5.513, 'exact', en, { signed: true }), '+5.5130');
+    assert.equal(formatCell('C50', 0, 'exact', en, { signed: true }), '0');
   });
   it('does not print a minus sign on a value that rounds to zero', () => {
-    assert.equal(formatCell('C46', -0.0001, 'academic', en), '0.00');
+    assert.equal(formatCell('C46', -0.00001, 'exact', en), '0.0000');
   });
   it('gives null for an undefined result', () => {
-    assert.equal(formatCell('C46', null, 'insider', en), null);
+    assert.equal(formatCell('C46', null, 'exact', en), null);
   });
 });
 
@@ -208,7 +207,7 @@ describe('what C53 is called', () => {
     assert.equal(norwegianTexts['field.C53'].text, 'Prisnivå for nettoproduktet');
     assert.equal(texts['field.C53'], 'Price level of the net product');
   });
-  it('no text in the app says deflator, except the line for the Academic role', () => {
+  it('no text in the app says deflator, except the line that comes with the equations', () => {
     const all = [
       ...Object.entries(texts).map(([key, text]) => [key, text]),
       ...Object.entries(norwegianTexts).map(([key, entry]) => [key, entry.text]),
@@ -217,10 +216,10 @@ describe('what C53 is called', () => {
     assert.deepEqual(saying, ['paradigm.economistsTerm', 'paradigm.economistsTerm']);
   });
   for (const [language, i18n, line] of languages) {
-    for (const role of ROLES) {
-      const shown = role === 'academic';
-      it(`${language}, ${role}: ${shown ? 'says' : 'does not say'} what economists would call it`, () => {
-        const root = render(makeApp({ ui: { screen: 'paradigm', role } }, i18n.locale), i18n);
+    for (const [view, display] of Object.entries(VIEWS)) {
+      const shown = display.equations === true;
+      it(`${language}, ${view}: ${shown ? 'says' : 'does not say'} what economists would call it`, () => {
+        const root = render(makeApp({ ui: { screen: 'paradigm', display } }, i18n.locale), i18n);
         assert.equal(textOf(root).includes(line), shown);
       });
     }

@@ -65,7 +65,7 @@ describe('WCAG 1.3.1: what is written around a field belongs to the field', () =
     });
 
     it(`the margin in the walkthrough is described by its unit (${language})`, () => {
-      const root = render(makeApp({ ui: { role: 'student', screen: 'walkthrough', walk: { step: 2 } } }), i18n);
+      const root = render(makeApp({ ui: { screen: 'learn', walk: { step: 2 } } }), i18n);
       assert.deepEqual(described(root, 'walk-margin'), ['%']);
     });
   }
@@ -151,8 +151,8 @@ describe('WCAG 4.1.3: new results are announced', () => {
   it('renaming a Scenario is not', () => {
     assert.equal(after(scenario, (app) => app.store.renameScenario('s1', 'Another name')), null);
   });
-  it('a change of role is not', () => {
-    assert.equal(after(scenario, (app) => { app.ui.role = 'public'; }), null);
+  it('a change of display setting is not', () => {
+    assert.equal(after(scenario, (app) => { app.ui.display = { ...app.ui.display, digits: 'rounded' }; }), null);
   });
   it('arriving at a screen is not', () => {
     assert.equal(after(goal, (app) => { app.ui.screen = 'scenario'; }), null);

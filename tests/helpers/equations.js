@@ -1,4 +1,4 @@
-// The equations that the app shows in the Academic role, as the module
+// The equations that the app shows when Equations is on, as the module
 // app/views/equations-data.js. docs/model-spec.md is the only source of them.
 // After changing the spec, write the module again with
 //

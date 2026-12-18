@@ -71,9 +71,9 @@ describe('a language added as a file and a line in languages.json', () => {
 
   for (const screen of Object.keys(SCREENS)) {
     it(`has its own words on the ${screen} screen`, () => {
-      const root = show({ ui: { screen, role: 'student' } });
+      const root = show({ ui: { screen } });
       assert.match(textOf(elements(root).find((e) => e.tag === 'main')), /¤/);
-      assert.match(textOf(root), /¤ View as/);
+      assert.match(textOf(root), /¤ Digits/);
     });
   }
 
@@ -88,9 +88,9 @@ describe('a language added as a file and a line in languages.json', () => {
   });
 
   it('writes numbers with its own decimal sign and grouping', () => {
-    const numbers = elements(show({ ui: { role: 'academic' } })).filter((e) => hasClass(e, 'n')).map(textOf);
-    assert.ok(numbers.includes('11,30'), numbers.join(' | '));
-    assert.ok(numbers.includes('1.899.918'), numbers.join(' | '));
+    const numbers = elements(show({ ui: {} })).filter((e) => hasClass(e, 'n')).map(textOf);
+    assert.ok(numbers.includes('11,3017'), numbers.join(' | '));
+    assert.ok(numbers.includes('1.899.918,005'), numbers.join(' | '));
   });
 
   it('reads numbers typed with its decimal sign', () => {
@@ -112,7 +112,7 @@ describe('a language added as a file and a line in languages.json', () => {
   });
 
   it('gets the English version of a linked page it has no link of its own for', () => {
-    const root = show({ ui: { screen: 'compare', role: 'public' } });
+    const root = show({ ui: { screen: 'compare', display: { digits: 'rounded' } } });
     const links = elements(root).filter((e) => e.tag === 'a' && e.attrs.href.startsWith('https:'));
     assert.ok(links.some((e) => e.attrs.href.endsWith('/economy/economic-plutarchy-en.html#chapter-1')));
   });

@@ -206,13 +206,13 @@ describe('user guide: the worked tasks give the numbers it says', () => {
   }
 
   /** A screen with the Scenario of a task made and selected. */
-  function screen({ role, paradigm, changes, columns, ui }) {
+  function screen({ display, paradigm, changes, columns, ui }) {
     const app = makeApp({
       study: (study) => {
         study.scenarios.push({ id: 's9', paradigmId: paradigm, name: 'S9', changes });
         if (columns) study.comparison.columns = columns;
       },
-      ui: { role, paradigmId: paradigm, scenarioId: 's9', ...ui },
+      ui: { display, paradigmId: paradigm, scenarioId: 's9', ...ui },
     });
     return render(app, english);
   }
@@ -244,53 +244,52 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     return elements(row.children.at(-1)).filter((e) => hasClass(e, 'chg')).map(textOf);
   }
 
-  it('the roles read unemployment in Norway 1990 as in the table', () => {
+  it('both kinds of digits read unemployment in Norway 1990 as in the table', () => {
     const rows = namedRows(section('Find your way around'));
-    assert.deepEqual(rows.map((row) => row.name), ['Insider', 'Academic', 'Student', 'Public']);
-    for (const { name, cells: [reads, addresses] } of rows) {
-      const root = render(makeApp({ ui: { role: name.toLowerCase() } }), english);
+    assert.deepEqual(rows.map((row) => row.name), [en['display.exact'], en['display.rounded']]);
+    rows.forEach(({ name, cells: [reads] }, i) => {
+      const root = render(makeApp({ ui: { display: { digits: ['exact', 'rounded'][i] } } }), english);
       const strip = elements(root).find((e) => hasClass(e, 'strip'));
       assert.equal(textOf(elements(strip).find((e) => e.tag === 'b')), reads, name);
-      assert.equal(elements(root).some((e) => hasClass(e, 'cell')), addresses === 'Shown', name);
-    }
+    });
   });
 
-  it('Public', () => {
-    const task = section('Public: what would more public investment do?');
-    const root = screen({ role: 'public', paradigm: 'NBM2025',
+  it('what would more public investment do?', () => {
+    const task = section('What would more public investment do?');
+    const root = screen({ display: { digits: 'rounded' }, paradigm: 'NBM2025',
       changes: { A17: typed(task, '355', 'A17') }, ui: { screen: 'scenario' } });
     sameResults(task, root, 4);
   });
 
-  it('Student', () => {
-    const task = section('Student: does stronger competition give more jobs?');
-    const root = screen({ role: 'student', paradigm: 'NBM1',
+  it('does stronger competition give more jobs?', () => {
+    const task = section('Does stronger competition give more jobs?');
+    const root = screen({ paradigm: 'NBM1',
       changes: { A28: typed(task, '7.74576', 'A28') }, ui: { screen: 'scenario' } });
     sameResults(task, root, 3);
   });
 
-  it('Academic: the two Paradigms', () => {
-    const task = section('Academic: how much does the return on capital matter?');
-    const root = screen({ role: 'academic', paradigm: 'NBM2025', changes: {},
+  it('the return on capital: the two Paradigms', () => {
+    const task = section('How much does the return on capital matter?');
+    const root = screen({ display: { equations: true }, paradigm: 'NBM2025', changes: {},
       columns: ['NBM2025', 'NBM2'], ui: { screen: 'compare', mode: 'difference' } });
-    assert.deepEqual(onScreen(root, 'C44'), ['—', '+43,429']);
-    assert.match(task, /Employment is 43,429 work-years higher/);
+    assert.deepEqual(onScreen(root, 'C44'), ['—', '+43,429.477']);
+    assert.match(task, /Employment is 43,429\.477 work-years higher/);
     assert.equal(changedInputs(root).length, 16);
     assert.match(task, /lists 16 inputs/);
   });
 
-  it('Academic: the Scenario', () => {
-    const task = section('Academic: how much does the return on capital matter?');
-    const root = screen({ role: 'academic', paradigm: 'NBM2025',
+  it('the return on capital: the Scenario', () => {
+    const task = section('How much does the return on capital matter?');
+    const root = screen({ display: { equations: true }, paradigm: 'NBM2025',
       changes: { A27: typed(task, '4.23', 'A27') }, ui: { screen: 'scenario' } });
     sameResults(task, root, 2);
   });
 
-  it('Academic: the sweep', () => {
-    const task = section('Academic: how much does the return on capital matter?');
+  it('the return on capital: the sweep', () => {
+    const task = section('How much does the return on capital matter?');
     const list = '3.5; 4; 4.23; 4.29; 4.5; 5';
     assert.ok(task.includes(`\`${list}\``));
-    const root = screen({ role: 'academic', paradigm: 'NBM2025', changes: { A27: typed(task, '4.23', 'A27') },
+    const root = screen({ display: { equations: true }, paradigm: 'NBM2025', changes: { A27: typed(task, '4.23', 'A27') },
       ui: { screen: 'sweep', sweep: { cell: 'A27', mode: 'list', texts: { list } } } });
     const table = elements(root).find((e) => hasClass(e, 'pivot'));
     const rows = elements(table).filter((e) => e.tag === 'tr').slice(1);
@@ -308,18 +307,18 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     });
   });
 
-  it('Insider: the Paradigm, and the Scenario with the new rate', () => {
-    const task = section('Insider: can you reproduce a result from the NBM report?');
-    const root = screen({ role: 'insider', paradigm: 'NBM2',
+  it('the NBM report: the Paradigm, and the Scenario with the new rate', () => {
+    const task = section('Can you reproduce a result from the NBM report?');
+    const root = screen({ paradigm: 'NBM2',
       changes: { A27: typed(task, '4.44577614', 'A27') }, ui: { screen: 'scenario' } });
     const [before, after] = onScreen(root, 'C46');
     assert.ok(task.includes(`(C46) is ${before} %`), before);
     assert.ok(task.includes(`Unemployment rises to ${after} %`), after);
   });
 
-  it('Insider: goal seek', () => {
-    const task = section('Insider: can you reproduce a result from the NBM report?');
-    const root = screen({ role: 'insider', paradigm: 'NBM2',
+  it('the NBM report: goal seek', () => {
+    const task = section('Can you reproduce a result from the NBM report?');
+    const root = screen({ paradigm: 'NBM2',
       changes: { A27: typed(task, '4.44577614', 'A27') }, ui: { screen: 'goal' } });
     const answer = textOf(elements(root).find((e) => hasClass(e, 'answer')));
     for (const number of ['1,130.990339', '115.990339']) {
@@ -328,9 +327,9 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     }
   });
 
-  it('Insider: the results to compare with the report', () => {
-    const task = section('Insider: can you reproduce a result from the NBM report?');
-    const root = screen({ role: 'insider', paradigm: 'NBM2',
+  it('the NBM report: the results to compare', () => {
+    const task = section('Can you reproduce a result from the NBM report?');
+    const root = screen({ paradigm: 'NBM2',
       changes: { A27: typed(task, '4.44577614', 'A27'), A18: typed(task, '1130.990339', 'A18') },
       ui: { screen: 'scenario' } });
     const said = namedRows(task);
@@ -342,9 +341,9 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     }
   });
 
-  it('Insider: only two inputs differ from the Paradigm', () => {
-    const task = section('Insider: can you reproduce a result from the NBM report?');
-    const root = screen({ role: 'insider', paradigm: 'NBM2',
+  it('the NBM report: only two inputs differ from the Paradigm', () => {
+    const task = section('Can you reproduce a result from the NBM report?');
+    const root = screen({ paradigm: 'NBM2',
       changes: { A27: typed(task, '4.44577614', 'A27'), A18: typed(task, '1130.990339', 'A18') },
       columns: ['NBM2', 's9'], ui: { screen: 'compare' } });
     const changed = changedInputs(root);

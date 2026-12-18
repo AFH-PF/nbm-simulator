@@ -1,4 +1,4 @@
-// The model's equations, for the Academic role. What is shown comes from
+// The model's equations, shown when Equations is on. What is shown comes from
 // docs/model-spec.md by way of equations-data.js, and nothing here calculates.
 //
 // An equation is drawn in MathML, and said in words for screen readers. Both
@@ -139,17 +139,17 @@ export function equation(ctx, cell) {
 
 /**
  * The row under a row of numbers, in a table of `columns` columns, with the
- * equation of `cell`. Nothing in the other roles, and nothing for an input.
+ * equation of `cell`. Nothing when Equations is off, and nothing for an input.
  */
 export function equationRow(ctx, cell, columns) {
-  if (ctx.role !== 'academic' || !Object.hasOwn(BY_CELL, cell)) return false;
+  if (!ctx.display.equations || !Object.hasOwn(BY_CELL, cell)) return false;
   return h('tr', { class: 'eqn-row', id: `eqn-row-${cell}` },
     h('td', { colspan: columns }, equation(ctx, cell)));
 }
 
 /** The equations of the results that are the columns of a table, to go under it. */
 export function equationList(ctx, list) {
-  if (ctx.role !== 'academic') return false;
+  if (!ctx.display.equations) return false;
   return h('section', { class: 'eqn-list' },
     h('h3', {}, tx(ctx, 'eqn.list')),
     list.map((cell) => h('div', {},

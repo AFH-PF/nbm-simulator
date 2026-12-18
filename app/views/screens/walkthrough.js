@@ -82,7 +82,8 @@ function body(ctx, id, test) {
       });
     }
     default:
-      return p('walk.limits.text');
+      // The second paragraph points at the sources, which are under it only with Explanations on.
+      return [p('walk.limits.text'), ctx.display.explanations && p('walk.limits.sources')];
   }
 }
 
@@ -103,7 +104,7 @@ export function walkthroughScreen(ctx) {
       h('p', { class: 'walk-progress' }, tx(ctx, 'walk.progress', { n: walk.step + 1, total: STEPS.length })),
       h('h3', { id: `walk-${id}`, class: 'walk-head', tabindex: -1 }, tx(ctx, `walk.${id}.title`)),
       h('div', { class: 'walk-body', id: `walk-body-${id}` }, body(ctx, id, readTest(walk.text, ctx.i18n.locale))),
-      claimList(ctx, claims),
+      ctx.display.explanations && claimList(ctx, claims),
       h('div', { class: 'actions walk-nav' },
         walk.step > 0 && button('walk-back', 'walk.back', { id: 'walk-back' }),
         button(last ? 'walk-finish' : 'walk-next', last ? 'walk.finish' : 'walk.next',
@@ -111,5 +112,5 @@ export function walkthroughScreen(ctx) {
   }
   return [h('div', { class: 'work' },
     header(tx(ctx, 'walk.kicker'), tx(ctx, 'walk.title', { year: PARADIGM.year })), content),
-  inspector(ctx, 'walkthrough', {})];
+  inspector(ctx, 'learn', {})];
 }

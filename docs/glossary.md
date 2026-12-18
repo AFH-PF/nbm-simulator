@@ -100,12 +100,12 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 |---|---|---|---|
 | `Nasjonalbudsjett` | National budget | `samgrip2.doc`, p. 358 | `group.budget` |
 | `arbeidshypotese` | working hypothesis | `samgrip2.doc`, p. 96 | `claim.S10` |
-| `arbeidskraft` | labour | `samgrip2.doc`, p. 100 | `fact.paradigm.public`, `walk.meet.fact` |
-| `arbeidsledigheten` | unemployment | `samgrip2.doc`, p. 95 | `fact.paradigm.public`, `fact.scenario.up`, `fact.scenario.down`, `fact.scenario.same`, `fact.goal.other`, `fact.compare.range`, `xp.goal.public.own`, `walk.meet.fact`, `walk.predict.question`, `walk.run.down`, `walk.run.same`, `walk.run.up` |
-| `arbeidsledighetsrate` | rate of unemployment | `samgrip2.doc`, p. 103 | `claim.S06`, `fact.paradigm.insider`, `fact.scenario.insider` |
+| `arbeidskraft` | labour | `samgrip2.doc`, p. 100 | `fact.paradigm.headline`, `walk.meet.fact` |
+| `arbeidsledigheten` | unemployment | `samgrip2.doc`, p. 95 | `fact.paradigm.headline`, `fact.scenario.up`, `fact.scenario.down`, `fact.scenario.same`, `fact.goal.answer`, `fact.compare.range`, `xp.goal.own`, `walk.meet.fact`, `walk.predict.question`, `walk.run.down`, `walk.run.same`, `walk.run.up` |
+| `arbeidsledighetsrate` | rate of unemployment | `samgrip2.doc`, p. 103 | `claim.S06` |
 | `arbeidsplass` | job, workplace | `samgrip2.doc`, p. 103 | `claim.S03`, `walk.meet.text`, `walk.why.title`, `walk.done.text` |
 | `arbeidsproduktivitet` | labour productivity | `samgrip2.doc`, p. 95 | `claim.S02`, `claim.R02` |
-| `arbeidsstyrke` | labour force | `samgrip2.doc`, p. 95 | `warning.unemployment-below-zero.text`, `claim.S02`, `fact.overCapacity`, `fact.paradigm.academic` |
+| `arbeidsstyrke` | labour force | `samgrip2.doc`, p. 95 | `warning.unemployment-below-zero.text`, `claim.S02`, `fact.overCapacity`, `fact.paradigm.relation` |
 | `autonomi` | autonomy | `samgrip2.doc`, p. 30 | `claim.A07` |
 | `basis-samgripingsmodellen` | the basic Cogrips model | `samgrip2.doc`, p. 105 | `claim.S01` |
 | `bruttorealinvestering` | gross real investment | `samgrip2.doc`, p. 96 | `warning.negative-investment.text` |
@@ -113,7 +113,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `eksogent og endogent` | exogenous and endogenous | `samgrip2.doc`, p. 104 | `claim.S12` |
 | `etterspørselen` | demand | `samgrip2.doc`, p. 98 | `claim.S08`, `claim.R02` |
 | `etterspørselssiden` | the demand side | `samgrip2.doc`, p. 104 | `claim.S18` |
-| `faste priser` | constant prices | `samgrip2.doc`, p. 183 | `xp.compare.academic.own` |
+| `faste priser` | constant prices | `samgrip2.doc`, p. 183 | `xp.compare.own` |
 | `finans- og pengepolitikk` | fiscal and monetary policy | `samgrip2.doc`, p. 94 | `claim.S18` |
 | `fortjeneste` | profits | `samgrip2.doc`, p. 194 | `claim.A04` |
 | `fortrenge` | crowd out | `samgrip2.doc`, p. 96 | `claim.S10` |
@@ -138,7 +138,7 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `markedsmakt` | market power | `samgrip2.doc`, p. 102 | `claim.S04`, `claim.S06`, `claim.S16`, `claim.R01`, `claim.A02` |
 | `markedsmaktkoeffisient` | market-power coefficient | `samgrip2.doc`, p. 102 | `claim.S04` |
 | `monopoler` | monopolies | `samgrip2.doc`, p. 194 | `claim.A04` |
-| `multiplikator` | multiplier | `samgrip2.doc`, p. 96 | `error.near-zero-multiplier-divisor`, `warning.propensities-above-one.text`, `claim.S10`, `fact.paradigm.insider` |
+| `multiplikator` | multiplier | `samgrip2.doc`, p. 96 | `error.near-zero-multiplier-divisor`, `warning.propensities-above-one.text`, `claim.S10` |
 | `oligopoler` | oligopolies | `samgrip2.doc`, p. 194 | `claim.A04` |
 | `omsetningen` | turnover | `samgrip2.doc`, p. 103 | `claim.S03` |
 | `overbygningene` | the extensions built on the basic model | `samgrip2.doc`, p. 94 | `claim.S01` |
@@ -146,9 +146,9 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `plutarki` | plutarchy | `samgrip2.doc`, p. 29 | `claim.A01` |
 | `prisnivået` | the price level | `samgrip2.doc`, p. 95 | `claim.S02`, `claim.S07` |
 | `profitt` | profit | `samgrip2.doc`, p. 103 | `claim.S03`, `walk.why.less`, `walk.why.more` |
-| `profittmarginen` | the profit margin | `samgrip2.doc`, p. 101 | `claim.S04`, `claim.S05`, `claim.R02`, `claim.R03`, `fact.paradigm.academic`, `xp.paradigm.academic.own`, `walk.meet.fact`, `walk.meet.term`, `walk.predict.question`, `walk.same.right` |
+| `profittmarginen` | the profit margin | `samgrip2.doc`, p. 101 | `claim.S04`, `claim.S05`, `claim.R02`, `claim.R03`, `fact.paradigm.relation`, `xp.paradigm.own`, `walk.meet.fact`, `walk.meet.term`, `walk.predict.question`, `walk.same.right` |
 | `prosentpoeng` | percentage point | `samgrip2.doc`, p. 106 | `walk.predict.question`, `walk.run.lower` |
-| `realkapital` | real capital | `samgrip2.doc`, p. 101 | `claim.R01`, `fact.paradigm.academic`, `xp.paradigm.academic.own` |
+| `realkapital` | real capital | `samgrip2.doc`, p. 101 | `claim.R01`, `fact.paradigm.relation`, `xp.paradigm.own` |
 | `reallønnen` | the real wage | `samgrip2.doc`, p. 103 | `claim.S11` |
 | `realrente` | real interest rate | `samgrip2.doc`, p. 103 | `claim.S11` |
 | `regnskapsmessige sammenhenger` | accounting relations | `samgrip2.doc`, p. 104 | `claim.S01` |
@@ -160,12 +160,11 @@ Model and economic terms, most of them used inside draft sentences. Norwegian in
 | `stordriftsfordeler` | economies of scale | `samgrip2.doc`, p. 103 | `claim.S05` |
 | `styringsrente` | policy rate | `samgrip2.doc`, p. 104 | `claim.S08` |
 | `svekket konkurranse` | weaker competition | `samgrip2.doc`, p. 103 | `claim.S05` |
-| `sysselsettingen` | employment | `samgrip2.doc`, p. 95 | `warning.unemployment-below-zero.text`, `claim.S03`, `claim.R02`, `xp.paradigm.academic.own` |
-| `sysselsettings-relasjonen` | the employment relation | `samgrip2.doc`, p. 103 | `xp.paradigm.academic.title` |
+| `sysselsettingen` | employment | `samgrip2.doc`, p. 95 | `warning.unemployment-below-zero.text`, `claim.S03`, `claim.R02`, `xp.paradigm.own` |
 | `tilbudssiden` | the supply side | `samgrip2.doc`, p. 129 | `claim.S18` |
 | `toppen av pyramiden` | the top of the pyramid | `samgrip2.doc`, p. 105 | `claim.S17` |
 | `total etterspørsel nominelt` | total nominal demand | `samgrip2.doc`, p. 95 | `claim.S02` |
-| `virkemidler` | measures, instruments | `samgrip2.doc`, p. 94 | `claim.S18`, `xp.goal.academic.title` |
+| `virkemidler` | measures, instruments | `samgrip2.doc`, p. 94 | `claim.S18` |
 | `økonomisk demokrati` | economic democracy | `samgrip2.doc`, p. 93 | `claim.A07` |
 
 ## Unsourced terms
@@ -181,8 +180,8 @@ References for the choices:
 ### Model and economic terms
 | Norwegian in the app | English | Why this word | For example in |
 |---|---|---|---|
-| `nominelle nettoproduktet` | nominal net product | The workbook's `Nettoprodukt (verdi)` (A50), as it is said in a sentence. Østmoe: *nominelt* means *i løpende priser*, at current prices (p. 96). | `xp.paradigm.academic.own` |
-| `arbeidsgodtgjørelsen` | the labour cost | The workbook's term (B9), with the article. Østmoe writes *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.academic` |
+| `nominelle nettoproduktet` | nominal net product | The workbook's `Nettoprodukt (verdi)` (A50), as it is said in a sentence. Østmoe: *nominelt* means *i løpende priser*, at current prices (p. 96). | `xp.paradigm.own` |
+| `arbeidsgodtgjørelsen` | the labour cost | The workbook's term (B9), with the article. Østmoe writes *lønn* and *lønnskostnader* (p. 101). | `fact.paradigm.relation` |
 | `lønnskostnaden per årsverk` | the annual labour cost | The maintainer's wording for the workbook's term (B9) in a sentence. Østmoe has *lønnskostnader* (p. 101), and *per årsverk* says that it is the cost of one work-year. | `claim.R02` |
 | `avkastningsraten på realkapital` | the return on real capital | The workbook's term (B27), with the article. Østmoe writes *renten* (p. 101). | `claim.R01` |
 | `marginale konsumtilbøyeligheten` | the marginal propensity to consume | The workbook's term (B29), inflected. Østmoe has *konsumtilbøyelighet* (p. 99). *Tilbøyelighet* is a leaning towards something, the same image as Latin *propensio*. | `warning.propensities-above-one.text` |
@@ -219,7 +218,6 @@ References for the choices:
 | `følsomhetsanalyse` | Sweep, sensitivity analysis | The term for varying one assumption and reading off how the results respond. Norwegian has no word for *sweep* in this sense. | `screen.sweep` |
 | `invers beregning` | inverse run | The inverse problem: from the result back to the input. | `goal.inverse` |
 | `beregning forover` | forward run | The forward problem: from the input to the result. | `goal.forward` |
-| `ligningsløser` | solver | *Ligning*, equation, in Østmoe's spelling, and *løser*, solver. | `xp.goal.insider.title` |
 | `balansekontroller` | Balance checks | Checks that the two sides of an account balance. | `checks.title` |
 | `inndata` | inputs | Standard, and Excel's Norwegian. | `group.inputs` |
 | `valuta` | currency | The standard word for the money of a country, from Italian *valuta*, value. *Myntenhet* is the unit that coins and notes are counted in. | `currency.label` |
@@ -230,7 +228,7 @@ References for the choices:
 | `konkurransetesten` | the competition test | From the NBM report's *competition experiment*. | `walk.title` |
 | `Lagre celleinnholdet som vist` | Save cell content as shown | Not ours to translate: the name of the option in LibreOffice's Norwegian export dialog, so that a reader can find it. | `paradigm.importHint` |
 | `KI-assistent` | AI assistant | *KI* is *kunstig intelligens*, artificial intelligence, and is what Norwegian writes where English writes *AI*. | `guide.made.built` |
-| `ligning` | Equation | In Østmoe's spelling, as in *ligningsløser*. | `eqn.summary` |
+| `ligning` | Equation | In Østmoe's spelling, *ligning* rather than *likning*. | `eqn.summary` |
 | `ledetekst` | label, in a spreadsheet | The text that says what the field beside it is: *lede*, to lead, and *tekst*. The usual word for a field label in Norwegian software. | `eqn.cells` |
 | `identitetsrad` | identity row | *Identitet*, an equation that holds by definition, and *rad*, a row of a spreadsheet. The workbooks have two: rows 71 and 75. | `eqn.group` |
 | `parentes slutt` | close bracket | How brackets are read aloud in Norwegian: *parentes … parentes slutt*. Only heard, by someone who has an equation read to them. | `eqn.say.brackets` |

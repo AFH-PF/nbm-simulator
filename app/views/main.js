@@ -1,4 +1,4 @@
-// Entry point: holds what is on screen (role, language, selection), renders the
+// Entry point: holds what is on screen (display settings, language, selection), renders the
 // current screen from the Study store, and turns events into store calls.
 
 import { loadLanguages } from '../i18n/i18n.js';
@@ -10,31 +10,14 @@ import { confirmDelete } from './confirm-delete.js';
 import { h, morph } from './dom.js';
 import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
-import { ROLES, editableText, parseTyped } from './format.js';
-import { SCREENS, available, page, pageTitle, switchLanguage } from './page.js';
+import { editableText, parseTyped } from './format.js';
+import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { newsIn, resultStatus } from './result-status.js';
 import { deleteScenario } from './screens/scenario.js';
+import { SWITCHES, remember, remembered, rememberedDisplay, setDisplay } from './settings.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
 import { choose, selection } from './working-on.js';
-
-// Only the role and the language are remembered, on this device. Stored values
-// are untrusted and are used only if they are in the allowed list.
-function remembered(key, allowed, fallback) {
-  try {
-    const value = window.localStorage.getItem(`nbm.${key}`);
-    return allowed.includes(value) ? value : fallback;
-  } catch {
-    return fallback;
-  }
-}
-function remember(key, value) {
-  try {
-    window.localStorage.setItem(`nbm.${key}`, value);
-  } catch {
-    // Storage can be switched off. The choice then lasts for this visit.
-  }
-}
 
 async function start() {
   const languages = await loadLanguages();
@@ -43,7 +26,7 @@ async function start() {
   let language = remembered('language', languages.list.map((l) => l.id), languages.default);
   let i18n = languages.translator(language);
   const ui = {
-    role: remembered('role', ROLES, 'insider'),
+    display: rememberedDisplay(),
     screen: 'paradigm',
     paradigmId: 'NBM1',
     scenarioId: 's1',
@@ -57,13 +40,13 @@ async function start() {
     fileError: null, // { where, code, params } after a file could not be used
     notice: null, // { key, params } shown on the Paradigm screen until the person moves on
     rejected: new Map(), // input id -> text that could not be read as a number
-    walk: newWalk(), // progress through the Student walkthrough
+    walk: newWalk(), // progress through the walkthrough
   };
 
   function context() {
     const state = store.get();
     const { paradigm, scenario } = selection(state, ui);
-    return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
+    return { store, persistence, state, paradigm, scenario, i18n, ui, display: ui.display };
   }
 
   let shown = null; // the results that were on screen after the last render
@@ -157,11 +140,8 @@ async function start() {
   }
 
   const onChange = {
-    role: (el) => {
-      ui.role = el.value;
-      if (!available(ui.screen, ui.role)) ui.screen = 'paradigm';
-      remember('role', ui.role);
-    },
+    digits: (el) => setDisplay(ui.display, 'digits', el.value),
+    ...Object.fromEntries(SWITCHES.map((name) => [name, (el) => setDisplay(ui.display, name, el.checked)])),
     language: (el) => {
       const from = i18n.locale;
       language = el.value;
@@ -245,7 +225,7 @@ async function start() {
   const onClick = {
     screen: (button) => {
       const { screen } = button.dataset;
-      if (!Object.hasOwn(SCREENS, screen) || !available(screen, ui.role)) return;
+      if (!Object.hasOwn(SCREENS, screen)) return;
       Object.assign(ui, { screen, fileError: null, notice: null });
     },
     'walk-lower': () => { ui.walk.text = loweredText(i18n.locale); },

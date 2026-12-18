@@ -10,8 +10,9 @@ import { warningsFor } from '../warnings.js';
 
 // The formulas that are in none of the groups of fields: the cells of the
 // workbook's two identity rows, each of which shows another cell again, and the
-// three formulas that return text. For the Academic role, which gets every formula.
+// three formulas that return text. With Equations on, every formula is shown.
 function otherFormulas(ctx, values) {
+  const { addresses } = ctx.display;
   const listed = new Set(GROUPS.flatMap((group) => group.cells));
   const others = FORMULAS.filter((formula) => !listed.has(formula.cell));
   const repeats = others.filter((formula) => formula.tree !== null);
@@ -21,16 +22,16 @@ function otherFormulas(ctx, values) {
       h('table', { class: 'fields' },
         h('caption', { class: 'vh' }, tx(ctx, 'eqn.group')),
         h('thead', {}, h('tr', {},
-          h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
+          addresses && h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
           h('th', { scope: 'col' }, tx(ctx, 'table.field')),
           h('th', { scope: 'col', class: 'r' }, tx(ctx, 'table.value')),
           h('th', { scope: 'col' }, tx(ctx, 'table.unit')))),
         // The formula of such a cell is the address of the cell it shows again.
         h('tbody', {}, repeats.map(({ cell, tree }) => [h('tr', {},
-          h('td', {}, h('code', {}, cell)),
+          addresses && h('td', {}, h('code', {}, cell)),
           h('th', { scope: 'row' }, fieldName(ctx, tree)),
           h('td', { class: 'r' }, num(ctx, tree, values[cell])),
-          h('td', {}, unit(ctx, tree, ctx.paradigm))), equationRow(ctx, cell, 4)])))),
+          h('td', {}, unit(ctx, tree, ctx.paradigm))), equationRow(ctx, cell, addresses ? 4 : 3)])))),
     others.filter((formula) => formula.tree === null).map(({ cell }) => h('div', { class: 'eqn-text' },
       h('p', { class: 'eqn-of' }, h('code', {}, cell)), equation(ctx, cell))));
 }
@@ -54,6 +55,7 @@ export function paradigmScreen(ctx) {
       manage, importer, h('p', { class: 'field-error', role: 'alert' }, tx(ctx, 'error.inputs'))), inspector(ctx, 'paradigm', { paradigm, run })];
   }
   const values = { ...run.inputs, ...run.results };
+  const { addresses, equations } = ctx.display;
   const row = (cell, op, total) => h('div', { class: total ? 'total' : null },
     h('dt', {}, op !== null && [h('span', { class: 'op' }, op), ' '], fieldName(ctx, cell), cellRef(ctx, cell)),
     h('dd', {}, num(ctx, cell, values[cell])));
@@ -67,7 +69,7 @@ export function paradigmScreen(ctx) {
     h('div', { class: 'strip' }, ['C46', 'C44', 'C50', 'C53'].map((cell) => h('div', {},
       h('span', {}, fieldName(ctx, cell), cellRef(ctx, cell)),
       h('b', {}, num(ctx, cell, values[cell]), ' ', unit(ctx, cell, paradigm))))),
-    ctx.role === 'academic' && h('p', { class: 'note' }, tx(ctx, 'paradigm.economistsTerm')),
+    equations && h('p', { class: 'note' }, tx(ctx, 'paradigm.economistsTerm')),
     h('h3', {}, tx(ctx, 'checks.title')),
     h('ul', { class: 'checks' },
       check('checks.expenditure', unitLabel(ctx, 'C50', paradigm), [
@@ -84,15 +86,15 @@ export function paradigmScreen(ctx) {
         h('table', { class: 'fields' },
           h('caption', { class: 'vh' }, tx(ctx, `group.${group.key}`)),
           h('thead', {}, h('tr', {},
-            (ctx.role === 'insider' || ctx.role === 'academic') && h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
+            addresses && h('th', { scope: 'col' }, tx(ctx, 'table.cell')),
             h('th', { scope: 'col' }, tx(ctx, 'table.field')),
             h('th', { scope: 'col', class: 'r' }, tx(ctx, 'table.value')),
             h('th', { scope: 'col' }, tx(ctx, 'table.unit')))),
           h('tbody', {}, group.cells.map((cell) => [h('tr', {},
-            (ctx.role === 'insider' || ctx.role === 'academic') && h('td', {}, h('code', {}, cell)),
+            addresses && h('td', {}, h('code', {}, cell)),
             h('th', { scope: 'row' }, fieldName(ctx, cell)),
             h('td', { class: 'r' }, num(ctx, cell, values[cell])),
-            h('td', {}, unit(ctx, cell, paradigm))), equationRow(ctx, cell, 4)])))))),
-    ctx.role === 'academic' && otherFormulas(ctx, values),
+            h('td', {}, unit(ctx, cell, paradigm))), equationRow(ctx, cell, addresses ? 4 : 3)])))))),
+    equations && otherFormulas(ctx, values),
     h('p', { class: 'note' }, tx(ctx, 'fields.note'))), inspector(ctx, 'paradigm', { paradigm, run })];
 }
