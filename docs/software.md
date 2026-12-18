@@ -24,19 +24,19 @@ How to run, test, change and publish Cogrips-NBM, a simulator of J. H. Østmoe�
 - [Known bugs](#known-bugs)
 
 ## Run it
-You need Git, Python 3 and a current web browser. There is no build step.
+You need Git, Node.js 22 or later, Python 3 and a current web browser.
 
 ```sh
 git clone https://github.com/AFH-PF/nbm-simulator.git
 cd nbm-simulator
-python3 -m http.server 8000 --bind 127.0.0.1 --directory app
+node scripts/build-site.js && python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
 Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C.
 
-The website is the folder `app/`, as it is. Python is only there to serve it, and any static file server will do. There has to be one, though: the app uses ES modules and loads its language files with `fetch`, and a browser allows neither from a page opened from disk.
+The website is the folder `_site/`, which `scripts/build-site.js` builds: `app/` as it is, and beside it the PDFs and workbooks that the app links to, which `app/views/documents.js` lists. Nothing else of the repository goes in, and `_site/` is not committed. Python is only there to serve it, and any static file server will do. There has to be one, though: the app uses ES modules and loads its language files with `fetch`, and a browser allows neither from a page opened from disk.
 
-To see a change, edit the file and reload the page. If nothing has changed, the browser has probably used its cache: reload without it (Ctrl+Shift+R in Chrome and Firefox).
+To see a change, edit the file, run `node scripts/build-site.js` again and reload the page. If nothing has changed, the browser has probably used its cache: reload without it (Ctrl+Shift+R in Chrome and Firefox).
 
 The open Study, the language and the [display settings](#display-settings) are kept in `localStorage`, under `nbm.study`, `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations` and `nbm.explanations`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
 
@@ -82,6 +82,8 @@ What each test file is there to catch:
 | `header.test.js` | The header or the menu has the wrong things in it or in the wrong order, Esc or a chosen tab does not return the focus to the menu button, or the header, menu or foot would be printed. |
 | `footer.test.js` | A link in the foot is wrong or does not say that it opens a new tab, `CITATION.cff` and `app/version.js` disagree, the app gets a way to send data out, or a text says “simulator”. |
 | `colours.test.js` | A colour has too little contrast on what it sits on, or a colour is written outside `:root`. |
+| `sources.test.js` | A link in tab 8 or a reference to a page leads somewhere else or does not say what it does, or the printed Study does not end with the version. |
+| `build.test.js` | The built website holds more or less than `app/` and the listed documents, or git would take in `samgrip2.doc`. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |
 | `language-switch.test.js` | Switching language changes a number, or text on a screen is not from the language files. |
 | `add-language.test.js` | A new language would need a change to the app's code. |
@@ -355,6 +357,10 @@ The Paradigms and Scenarios in the Comparison and in the report are one selectio
 
 The sizes in `style.css` are in `rem`. The text of the page grows with the window by `clamp()` on `html`, so that a person's own size in the browser is what grows. `tests/layout.test.js` fails for a size in `px` on text, or `vw` outside `clamp()`.
 
+Tab 8, `app/views/screens/sources.js`, is a list of entries with links. A new source is a new entry there, with its title, author, date and language in the language files. A title that is quoted as its work has it is the same in every language file, is given a `titleLang`, and goes in the list of unchanged texts in `tests/language-switch.test.js`. A new document that is published with the app goes in `app/views/documents.js` and in the list in `tests/build.test.js`.
+
+A reference to a page is a link made by `pdfLink` in `app/views/parts.js`. It cannot go inside a `<summary>`.
+
 A screen only draws. To react to something, give the element a `data-action` and handle that name in `onChange` or `onClick` in `main.js`.
 
 - Write text with `tx(ctx, key)` from `app/views/parts.js`, which marks drafts and untranslated text. Use `txWith` where a placeholder is filled with an element and `svgTx` inside an SVG `<text>`. Plain `ctx.i18n.t` is for places that cannot hold markup: attributes and `<option>`.
@@ -393,7 +399,7 @@ Every colour is a variable in `:root` in `app/views/style.css`, and `tests/helpe
 ## The equations
 With **Equations** on, every formula can be opened as an equation. There is one source for all of it, [`model-spec.md`](model-spec.md): the formulas are its `As stored` lines, the NBM report's equations its `Report equation` lines, and the workbook labels come from its tables.
 
-Only `app/` is served, so the app has its own copy, `app/views/equations-data.js`. It is generated. After changing the specification, run
+`docs/` is not served, so the app has its own copy, `app/views/equations-data.js`. It is generated. After changing the specification, run
 
 ```sh
 node tests/helpers/equations.js
@@ -483,7 +489,7 @@ Where to start, for the usual changes:
 - *How this was made* is in both languages. Its texts are the `guide.made.*` keys in the language files, so that the Norwegian is reviewed like the other drafts. The app does not show them.
 
 ## Publish it on GitHub Pages
-The app has not been published yet. Publishing it means serving the contents of `app/`, unchanged.
+The app has not been published yet. Publishing it means serving the contents of `_site/`, as `scripts/build-site.js` builds it.
 
 This takes a workflow. When GitHub Pages deploys from a branch, it can serve only the root of the branch or its `/docs` folder, so it would either put the whole repository on the web or serve these documents.
 
@@ -497,7 +503,7 @@ The app uses only relative paths, so it works from a subfolder as it is. To see 
 
 ```sh
 site=$(mktemp -d)
-cp -R app "$site/nbm-simulator"
+node scripts/build-site.js && cp -R _site "$site/nbm-simulator"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$site"
 ```
 
@@ -515,6 +521,9 @@ on:
     branches: [main]
     paths:
       - app/**
+      - data/workbooks/**
+      - sources/*.pdf
+      - scripts/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -540,9 +549,11 @@ jobs:
           package-manager-cache: false
       - name: Test
         run: node --run test
+      - name: Build the website
+        run: node scripts/build-site.js
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: app
+          path: _site
 
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -560,7 +571,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 ```
 
-3. Merge it. That starts the first run, and from then on every change to `app/` that reaches `main` is tested and published. The address is shown on the run and under Settings > Pages.
+3. Merge it. That starts the first run, and from then on every change to the website that reaches `main` is tested and published. The address is shown on the run and under Settings > Pages.
 4. Open the address. Switch language, make a Scenario and reload the page: the Scenario should still be there.
 
 This workflow has not been run yet, so the first publish is also its first test. The actions are pinned to the commits of their releases as of 17 December 2026. Dependabot will propose newer ones.
@@ -568,7 +579,7 @@ This workflow has not been run yet, so the first publish is also its first test.
 ### 4. Afterwards
 - The user guide says that the app has no web address, and tells people to run it on their own computer. Change [Open the app](user-guide.md#open-the-app), and the row for "The app could not be loaded" under [Other messages](user-guide.md#other-messages), which mentions a terminal.
 - File names have no version in them. For a while after a change is published, a browser can still be using files it cached before.
-- To take the site down, unpublish it under Settings > Pages and disable the workflow under Actions. With the workflow left on, the next change to `app/` publishes the app again.
+- To take the site down, unpublish it under Settings > Pages and disable the workflow under Actions. With the workflow left on, the next change to the website publishes the app again.
 
 ## Known limitations
 As of 17 December 2026.

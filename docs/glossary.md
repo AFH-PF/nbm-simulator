@@ -6,7 +6,7 @@ Sentences, buttons and explanations are draft Norwegian, even where they contain
 
 ## Sources
 - **Workbook cell**: a cell of sheet `NBM` in the workbooks in [`data/workbooks/`](../data/workbooks/). All three workbooks have the words in the cell named. The labels are also recorded in [`model-spec.md`](model-spec.md).
-- **`samgrip2.doc`, p. N**: Østmoe, Cogripsmodel-Notatet v. 3.4. The page is the page in the 533-page PDF edition, as everywhere else in this repository. The file is private and is not in the repository: see [`sources/README.md`](../sources/README.md).
+- **`samgrip2.doc`, p. N**: Østmoe, Cogripsmodel-Notatet v. 3.4. The page is the page in the 533-page PDF edition, as everywhere else in this repository. The Word file is not in the repository: it is at <https://www.indeco.no/archive/samgrip2.doc>, and the PDF of those pages is [`sources/Cogrips_Seminar_Source.pdf`](../sources/Cogrips_Seminar_Source.pdf). See [`sources/README.md`](../sources/README.md).
 
 ## How this list is checked
 `tests/glossary.test.js` reads the tables below. It runs in CI and needs neither `samgrip2.doc` nor the PDF. It fails if

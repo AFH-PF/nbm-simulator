@@ -78,10 +78,10 @@ describe('the menu of a narrow window', () => {
     assert.deepEqual(order(headerOf(root)), ['menu', 'name', 'here', 'tabs', 'working', 'digits', 'show', 'language']);
   });
 
-  it('has all seven tabs, on every screen', () => {
+  it('has all eight tabs, on every screen', () => {
     for (const screen of Object.keys(SCREENS)) {
       const tabs = elements(panel(narrow({ screen, menu: true }))).filter((e) => hasClass(e, 'tab'));
-      assert.equal(tabs.length, 7, screen);
+      assert.equal(tabs.length, 8, screen);
       assert.deepEqual(tabs.filter((tab) => 'aria-current' in tab.attrs).map((tab) => tab.attrs['data-screen']), [screen]);
     }
   });

@@ -194,8 +194,11 @@ describe('software notes: examples', () => {
     for (const action of uses) assert.match(action, /^[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
   });
 
-  it('the workflow publishes app/ and nothing else', () => {
-    assert.deepEqual(firstGroups(codeBlock(section('3. Turn it on'), 'yaml'), /^\s*path: (.+)$/gm), ['app']);
+  it('the workflow publishes the built website and nothing else', () => {
+    const yaml = codeBlock(section('3. Turn it on'), 'yaml');
+    assert.deepEqual(firstGroups(yaml, /^\s*path: (.+)$/gm), ['_site']);
+    assert.ok(yaml.indexOf('run: node scripts/build-site.js') < yaml.indexOf('path: _site'));
+    assert.ok(yaml.indexOf('run: node scripts/build-site.js') > 0);
   });
 });
 

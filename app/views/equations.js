@@ -8,7 +8,8 @@
 
 import { h } from './dom.js';
 import { FORMULAS, LABELS, LETTERS } from './equations-data.js';
-import { cellRef, fieldName, tx } from './parts.js';
+import { NBM_REPORT } from './documents.js';
+import { cellRef, fieldName, pdfLink, tx } from './parts.js';
 
 const BY_CELL = Object.fromEntries(FORMULAS.map((formula) => [formula.cell, formula]));
 
@@ -81,7 +82,8 @@ function one(ctx, formula, tree, from, note) {
 function economic(ctx, formula) {
   if (formula.report.length === 0) return [one(ctx, formula, formula.tree, tx(ctx, 'eqn.from.workbook'), false)];
   return formula.report.map((equation) => one(ctx, formula, equation.tree,
-    tx(ctx, equation.words ? 'eqn.from.words' : 'eqn.from.printed', { page: String(equation.page) }),
+    pdfLink(ctx, NBM_REPORT, equation.page,
+      tx(ctx, equation.words ? 'eqn.from.words' : 'eqn.from.printed', { page: String(equation.page) })),
     !sameCells(equation.tree, formula.tree) && tx(ctx, 'eqn.otherTerms')));
 }
 
@@ -102,10 +104,10 @@ function cells(ctx, formula) {
   }));
 }
 
+/** What is said beside Equation where no page of the report is. */
 function short(ctx, formula) {
   if (formula.tree === null) return tx(ctx, 'eqn.short.text');
-  if (formula.report.length === 0) return tx(ctx, 'eqn.short.workbook');
-  return tx(ctx, 'eqn.short.report', { page: String(formula.report[0].page) });
+  return formula.report.length === 0 && tx(ctx, 'eqn.short.workbook');
 }
 
 /**
@@ -124,10 +126,12 @@ export function toggleMessage(ctx, details) {
 /** The equation and the workbook formula of one cell, closed until it is asked for. */
 export function equation(ctx, cell) {
   const formula = BY_CELL[cell];
-  return h('details', { class: 'eqn', id: `eqn-${cell}`, 'data-cell': cell },
+  const own = short(ctx, formula);
+  const [first] = formula.report;
+  const details = h('details', { class: 'eqn', id: `eqn-${cell}`, 'data-cell': cell },
     h('summary', {}, tx(ctx, 'eqn.summary'),
       h('span', { class: 'vh' }, ' ', ctx.i18n.t('eqn.summaryFor', { name: nameOf(ctx, cell) })),
-      ' ', h('span', { class: 'eqn-src' }, short(ctx, formula))),
+      own && [' ', h('span', { class: 'eqn-src' }, own)]),
     h('div', { class: 'eqn-body' },
       formula.tree === null
         ? h('p', { class: 'eqn-note' }, tx(ctx, 'eqn.text'))
@@ -135,6 +139,10 @@ export function equation(ctx, cell) {
       h('p', { class: 'eqn-head' }, tx(ctx, 'eqn.formula')),
       h('p', { class: 'eqn-stored' }, h('code', { 'data-quote': 'workbook' }, formula.stored)),
       formula.tree !== null && [h('p', { class: 'eqn-head' }, tx(ctx, 'eqn.cells')), cells(ctx, formula)]));
+  // A link cannot be inside a <summary>, which is a button. So the page is
+  // beside it, and gives way to the ones inside when the equation is open.
+  return h('div', { class: 'eqn-box' }, details, first && h('span', { class: 'eqn-src eqn-ref' },
+    pdfLink(ctx, NBM_REPORT, first.page, tx(ctx, 'eqn.short.report', { page: String(first.page) }))));
 }
 
 /**

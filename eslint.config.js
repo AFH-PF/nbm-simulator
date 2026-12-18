@@ -16,7 +16,7 @@ const browser = readonly([
 ]);
 
 export default defineConfig([
-  globalIgnores(['dist/', 'build/', 'coverage/']),
+  globalIgnores(['_site/', 'dist/', 'build/', 'coverage/']),
   js.configs.recommended,
   {
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
@@ -29,8 +29,8 @@ export default defineConfig([
     languageOptions: { globals: browser },
   },
   {
-    // Tests run in Node.
-    files: ['tests/**/*.js'],
+    // Tests and build scripts run in Node.
+    files: ['tests/**/*.js', 'scripts/**/*.js'],
     languageOptions: { globals: readonly(['URL']) },
   },
 ]);

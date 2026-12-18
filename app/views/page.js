@@ -9,6 +9,7 @@ import { compareScreen } from './screens/compare.js';
 import { goalScreen } from './screens/goal.js';
 import { paradigmScreen } from './screens/paradigm.js';
 import { scenarioScreen } from './screens/scenario.js';
+import { sourcesScreen } from './screens/sources.js';
 import { studyScreen } from './screens/study.js';
 import { sweepScreen } from './screens/sweep.js';
 import { walkthroughScreen } from './screens/walkthrough.js';
@@ -17,7 +18,7 @@ import { SCREENS_WORKING_ON, workingOn } from './working-on.js';
 
 export const SCREENS = {
   paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
-  compare: compareScreen, study: studyScreen, learn: walkthroughScreen,
+  compare: compareScreen, study: studyScreen, learn: walkthroughScreen, sources: sourcesScreen,
 };
 
 /** The title of the page, which is what a browser tab says and what a screen reader says first. */

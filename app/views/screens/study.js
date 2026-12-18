@@ -1,3 +1,4 @@
+import { DATE, VERSION } from '../../version.js';
 import { reportBars } from '../chart.js';
 import { h } from '../dom.js';
 import { REPORT_ROWS } from '../fields.js';
@@ -92,6 +93,7 @@ function sheet(ctx) {
       ctx.display.addresses && [' ', tx(ctx, 'study.cells')]));
     if (ctx.state.study.fullSheet) body.push(fullSheets(ctx, columns, notes));
   }
+  body.push(h('p', { class: 'src' }, tx(ctx, 'study.version', { version: VERSION, date: DATE })));
   return h('article', { class: 'sheet', 'aria-label': ctx.i18n.t('study.preview') }, body);
 }
 

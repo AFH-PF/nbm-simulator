@@ -6,21 +6,21 @@ import { h } from './dom.js';
 import { newTabLink, tx } from './parts.js';
 
 export const REPOSITORY = 'https://github.com/AFH-PF/nbm-simulator';
-const file = (path) => `${REPOSITORY}/blob/main/${path}`;
+export const repositoryFile = (path) => `${REPOSITORY}/blob/main/${path}`;
 
 // The guide has this section in English and in Norwegian.
-const MADE = { en: '#how-this-was-made', nb: '#slik-ble-dette-laget' };
+export const MADE = { en: '#how-this-was-made', nb: '#slik-ble-dette-laget' };
 
 /** The links, each with the key of its text, in the order they are shown. */
 export const footerLinks = (lang) => [
-  ['footer.licence', file('LICENSE')],
+  ['footer.licence', repositoryFile('LICENSE')],
   ['footer.source', REPOSITORY],
   ['footer.download', RELEASED ? `${REPOSITORY}/releases/latest` : `${REPOSITORY}/archive/refs/heads/main.zip`],
-  ['footer.cite', file('CITATION.cff')],
+  ['footer.cite', repositoryFile('CITATION.cff')],
   ['footer.report', `${REPOSITORY}/issues`],
-  ['footer.security', file('SECURITY.md')],
-  ['footer.made', file(`docs/user-guide.md${MADE[lang] ?? MADE.en}`)],
-  ['footer.contact', file('CODE_OF_CONDUCT.md#enforcement')],
+  ['footer.security', repositoryFile('SECURITY.md')],
+  ['footer.made', repositoryFile(`docs/user-guide.md${MADE[lang] ?? MADE.en}`)],
+  ['footer.contact', repositoryFile('CODE_OF_CONDUCT.md#enforcement')],
 ];
 
 export function footer(ctx) {

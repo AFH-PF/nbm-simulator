@@ -16,7 +16,7 @@ The project rules are in [CLAUDE.md](CLAUDE.md) and apply to people as well as A
 - The core is exactly the workbook formulas. Anything else is a labelled plug-in.
 - User-facing text goes in the language files.
 - No server, no tracking, and no new dependency without the maintainer's agreement.
-- Never commit the seminar source (see [sources/README.md](sources/README.md)), secrets or personal data.
+- Never commit `sources/samgrip2.doc` (see [sources/README.md](sources/README.md)), secrets or personal data.
 
 ## AI-assisted contributions
 

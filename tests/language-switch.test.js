@@ -129,6 +129,7 @@ const cases = {
   'Comparison of a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['s9']; }, ui: on('compare') },
   'Comparison with nothing ticked': { study: withColumns([]), ui: on('compare') },
 
+  'Sources': { ui: on('sources') },
   'Study': { ui: on('study') },
   'Study, not saved in the browser': { status: 'unavailable', ui: on('study') },
   'Study, unreadable in the browser': { status: 'unreadable', ui: on('study') },
@@ -288,6 +289,11 @@ describe('switching to Norwegian changes every label', () => {
     'eqn.say.minus', // the word is the same
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
     'study.finding', 'study.warning', 'working.scenario', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
+    // Names of people and organisations, and titles quoted as their works have them.
+    'link.pdfMark', 'sources.anarchia.heading',
+    'sources.by.anarchia', 'sources.by.fsf', 'sources.by.indeco', 'sources.by.indecoOse', 'sources.by.ostmoe',
+    'sources.budget.title', 'sources.greek.title', 'sources.rate.title', 'sources.report.title',
+    'sources.samgrep3.title', 'sources.seminar.title', 'sources.seminarReport.title',
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {

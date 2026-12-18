@@ -244,7 +244,7 @@ describe('WCAG 2.4.2: every screen has a title of its own', () => {
 
     it(`no two screens have the same title (${language})`, () => {
       const titles = Object.keys(SCREENS).map(titleOf);
-      assert.equal(new Set(titles).size, 7);
+      assert.equal(new Set(titles).size, 8);
     });
 
     for (const screen of Object.keys(SCREENS)) {

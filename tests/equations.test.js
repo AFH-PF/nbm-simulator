@@ -49,6 +49,14 @@ const byId = (root, id) => {
 const page = (screen, { display = { equations: true }, language = 'en', ...ui } = {}) => (
   render(makeApp({ ui: { screen, display, ...ui } }, languages[language].locale), languages[language]));
 const equationOf = (root, cell) => byId(root, `eqn-${cell}`);
+/** The equation with what stands beside it. */
+const boxOf = (root, cell) => withClass(root, 'eqn-box').find((box) => box.children.includes(equationOf(root, cell)));
+/** What is said beside Equation: the page of the report, as a link, or where else it is from. */
+const besideOf = (root, cell) => {
+  const [said] = withClass(boxOf(root, cell), 'eqn-src');
+  const [a] = withTag(said, 'a');
+  return textOf(a ? a.children[0] : said);
+};
 
 function calculate(tree, values) {
   if (typeof tree === 'number') return tree;
@@ -182,8 +190,12 @@ describe('equations: where each one is from', () => {
       const cited = numeric.filter((section) => section.reported.length > 0);
       assert.ok(cited.length >= 16);
       for (const { cell, reported } of cited) {
-        assert.deepEqual(withClass(equationOf(root, cell), 'eqn-from').map(textOf), reported.map((r) => (
+        // Each is a link into the report, and says after its words that it opens a PDF.
+        const links = withClass(equationOf(root, cell), 'eqn-from').map((from) => withTag(from, 'a')[0]);
+        assert.deepEqual(links.map((a) => textOf(a.children[0])), reported.map((r) => (
           i18n.t(r.words ? 'eqn.from.words' : 'eqn.from.printed', { page: String(r.page) }))), cell);
+        assert.deepEqual(links.map((a) => a.attrs.href),
+          reported.map((r) => `sources/NBM_Economic_Report.pdf#page=${r.page}`), cell);
       }
     });
 
@@ -281,8 +293,11 @@ describe('equations: screen readers', () => {
   });
 
   it('each disclosure says which cell its equation is for', () => {
-    const summary = withTag(equationOf(page('paradigm'), 'C44'), 'summary')[0];
-    assert.equal(textOf(summary), 'Equation for Employment NBM report, p. 3');
+    const root = page('paradigm');
+    const summary = withTag(equationOf(root, 'C44'), 'summary')[0];
+    assert.equal(textOf(summary), 'Equation for Employment');
+    assert.equal(besideOf(root, 'C44'), 'NBM report, p. 3');
+    assert.equal(withTag(summary, 'a').length, 0, 'a link inside a summary cannot be reached');
   });
 });
 
@@ -399,7 +414,7 @@ describe('equations: tester guide, sheet 3', () => {
   for (const { name, cell, from } of rows) {
     it(`and the app says the same of ${cell}: ${from}`, () => {
       assert.equal(name, en[`field.${cell}`]);
-      assert.equal(textOf(withClass(equationOf(root, cell), 'eqn-src')[0]), from);
+      assert.equal(besideOf(root, cell), from);
     });
   }
 });
