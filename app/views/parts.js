@@ -152,13 +152,13 @@ export function switches(ctx, { legend, options }) {
       h('span', {}, option.content))));
 }
 
-const icon = () => h('svg', { class: 'warn-icon', width: 24, height: 24, viewBox: '0 0 24 24', 'aria-hidden': 'true' },
+export const warnIcon = () => h('svg', { class: 'warn-icon', width: 24, height: 24, viewBox: '0 0 24 24', 'aria-hidden': 'true' },
   h('path', { d: 'M12 3 22 20H2Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round' }),
   h('path', { d: 'M12 9v5M12 17v.5', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' }));
 
 /** Always rendered, empty when there is nothing to say, so the live region exists. */
 export function warnings(ctx, codes) {
-  return h('div', { role: 'status' }, codes.map((code) => h('div', { class: 'warn' }, icon(),
+  return h('div', { role: 'status' }, codes.map((code) => h('div', { class: 'warn' }, warnIcon(),
     h('div', {},
       h('strong', {}, tx(ctx, `warning.${code}.title`)),
       h('p', {}, tx(ctx, `warning.${code}.text`))))));

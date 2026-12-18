@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 595 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 619 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -102,9 +102,9 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `paradigm.NBM2025` | Norway 2025 | Norge 2025 |
 | `paradigm.NBM2` | Norway 2026 (preliminary), 2025 prices | Norge 2026 (foreløpig), 2025-priser |
 | `paradigm.header` | Paradigm · {id} | Paradigme · {id} |
-| `paradigm.import` | Import a Paradigm from CSV | Importer et paradigme fra CSV |
+| `paradigm.import` | Import a Paradigm | Importer et paradigme |
 | `paradigm.export` | Export Paradigm as CSV | Eksporter paradigmet som CSV |
-| `paradigm.exportHint` | The inputs and results in NBM layout, which “Import a Paradigm from CSV” reads back. | Inndata og resultater i NBM-oppsett, som «Importer et paradigme fra CSV» leser inn igjen. |
+| `paradigm.exportHint` | The inputs and results in NBM layout, which “Import a Paradigm” reads back. | Inndata og resultater i NBM-oppsett, som «Importer et paradigme» leser inn igjen. |
 | `checks.title` | Balance checks | Balansekontroller |
 | `checks.expenditure` | 1. Expenditure | 1. Anvendelse |
 | `checks.capacity` | 2. Capacity | 2. Kapasitet |
@@ -306,7 +306,16 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sweep.tooMany` | A sweep on this screen can have at most {max} values. | En følsomhetsanalyse på dette skjermbildet kan ha høyst {max} verdier. |
 | `sweep.table` | Results for each value | Resultater for hver verdi |
 | `sweep.nearZero` | No result: 1 − (c − b) is zero or very close to it at this value. | Ikke noe resultat: 1 − (c − b) er null eller svært nær null ved denne verdien. |
-| `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Write the currency of the amounts in cell D5, for example NOK, SEK or EUR. If it is not there, you will be asked. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Skriv valutaen beløpene er i, i celle D5, for eksempel NOK, SEK eller EUR. Står den ikke der, blir du spurt. |
+| `paradigm.importHint` | The file is sheet NBM of a workbook, as .xls, .xlsx or .ods, or saved as .csv with “Save cell content as shown” switched off. Write the currency of the amounts in cell D5, for example NOK, SEK or EUR. If it is not there, you will be asked. | Filen er arket NBM fra en arbeidsbok, som .xls, .xlsx eller .ods, eller lagret som .csv med «Lagre celleinnholdet som vist» slått av. Skriv valutaen beløpene er i, i celle D5, for eksempel NOK, SEK eller EUR. Står den ikke der, blir du spurt. |
+| `import.agree` | The results stored in the file are those of the NBM formulas. | Resultatene som er lagret i filen, er de NBM-formlene gir. |
+| `import.none` | The file has no stored results, so it could not be checked whether its formulas are those of the NBM. | Filen har ingen lagrede resultater, så det kunne ikke kontrolleres om formlene i den er de i NBM. |
+| `import.differ` | The results stored in the file are not all those of the NBM formulas. | Ikke alle resultatene som er lagret i filen, er de NBM-formlene gir. |
+| `import.differ.text` | The file’s formulas may not be Østmoe’s. The Paradigm was imported with the inputs of the file, and the results the app shows are computed from them with the NBM formulas. Cells that differ: {count}. | Formlene i filen er kanskje ikke Østmoes. Paradigmet ble importert med inndataene i filen, og resultatene appen viser, er beregnet av dem med NBM-formlene. Celler som avviker: {count}. |
+| `import.differ.caption` | The stored results that differ, as the cells hold them | De lagrede resultatene som avviker, slik de står i cellene |
+| `import.inFile` | In the file | I filen |
+| `import.byFormulas` | By the NBM formulas | Etter NBM-formlene |
+| `import.nothing` | nothing | ingenting |
+| `import.notNumber` | not a number | ikke et tall |
 | `currency.title` | Which currency are the amounts in? | Hvilken valuta er beløpene i? |
 | `currency.missing` | The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Filen sier det ikke. Velg valutaen beløpene er i, så blir paradigmet importert. |
 | `currency.unknown` | Cell D5 is where a file says its currency, and what is written there is not a currency code we know. Choose the currency the amounts are in, and the Paradigm will be imported. | En fil sier hvilken valuta den er i, i celle D5, og det som står der, er ikke en valutakode vi kjenner. Velg valutaen beløpene er i, så blir paradigmet importert. |
@@ -328,7 +337,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `file.error.study-version` | This Study file was saved by a newer version of Cogrips-NBM. Nothing was changed. | Denne studiefilen er lagret av en nyere versjon av Cogrips-NBM. Ingenting ble endret. |
 | `file.error.study-invalid` | This file has missing or invalid values, so it is not a usable Study file. Nothing was changed. | Denne filen har manglende eller ugyldige verdier, så den er ikke en brukbar studiefil. Ingenting ble endret. |
 | `file.error.study-too-large-to-save` | This Study is too large to save: a Study file can be at most 5 MB. No file was saved. Delete Scenarios you do not need and try again. | Denne studien er for stor til å lagres: en studiefil kan være på høyst 5 MB. Ingen fil ble lagret. Slett scenarier du ikke trenger, og prøv igjen. |
-| `file.error.csv-file-type` | Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Velg en CSV-fil. Navnet slutter på .csv. Regnearkfiler (.xls, .xlsx) må lagres som CSV først. |
+| `file.error.paradigm-file-type` | Choose a .csv, .xls, .xlsx or .ods file. Nothing was imported. | Velg en .csv-, .xls-, .xlsx- eller .ods-fil. Ingenting ble importert. |
 | `file.error.csv-too-large` | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Denne filen er større enn en paradigmefil kan være (1 MB). Ingenting ble importert. |
 | `file.error.csv-malformed` | The file is not valid CSV: a quotation mark is not closed. Nothing was imported. | Filen er ikke gyldig CSV: et anførselstegn er ikke lukket. Ingenting ble importert. |
 | `file.error.csv-not-nbm` | This CSV file is not in NBM layout: none of the input labels from sheet NBM are in its second column. Nothing was imported. | Denne CSV-filen har ikke NBM-oppsett: ingen av inndataetikettene fra arket NBM står i den andre kolonnen. Ingenting ble importert. |
@@ -339,6 +348,21 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `file.error.csv-decimal-comma` | The value of input {cell} has a comma where the rest of the file does not use one as the decimal sign. Use a point, or save with semicolons between columns and commas in all decimals. Nothing was imported. | Verdien for inndata {cell} har et komma der resten av filen ikke bruker komma som desimaltegn. Bruk punktum, eller lagre med semikolon mellom kolonnene og komma i alle desimaltall. Ingenting ble importert. |
 | `file.error.csv-base-year` | The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported. | Basisåret for prisene mangler. Skriv det i celle C5, for eksempel 2025. Ingenting ble importert. |
 | `file.error.csv-near-zero` | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | I denne filen er 1 − (c − b) null eller svært nær null, så modellen har ikke noe brukbart resultat. Kontroller c (A29) og b (A30). Ingenting ble importert. |
+| `file.error.sheet-too-large` | This spreadsheet is larger than 1 MB, the most that is read. A workbook with sheet NBM alone is much smaller. Nothing was imported. | Dette regnearket er større enn 1 MB, som er det meste som leses. En arbeidsbok med bare arket NBM er mye mindre. Ingenting ble importert. |
+| `file.error.sheet-damaged` | This file could not be read as a spreadsheet. It may be damaged, or not a .xls, .xlsx or .ods file. Nothing was imported. | Denne filen kunne ikke leses som et regneark. Den kan være skadet, eller ikke være en .xls-, .xlsx- eller .ods-fil. Ingenting ble importert. |
+| `file.error.sheet-bad-length` | This file gives a length or a position that cannot be right, so it was not read further. It may be damaged. Nothing was imported. | Denne filen oppgir en lengde eller en plassering som ikke kan stemme, så den ble ikke lest videre. Den kan være skadet. Ingenting ble importert. |
+| `file.error.sheet-chain` | The parts of this .xls file do not link up: a chain of its sectors leaves the file or comes back on itself. It may be damaged. Nothing was imported. | Delene av denne .xls-filen henger ikke sammen: en kjede av sektorer går ut av filen eller tilbake til seg selv. Den kan være skadet. Ingenting ble importert. |
+| `file.error.sheet-unpacked-too-large` | This file unpacks to more than is read: 8 MB for one part of it, 16 MB in all. Nothing was imported. | Denne filen pakkes ut til mer enn det som leses: 8 MB for én del av den, 16 MB til sammen. Ingenting ble importert. |
+| `file.error.sheet-ratio` | A part of this file unpacks to more than 100 times its size, as a file made to fill the memory does. Nothing was imported. | En del av denne filen pakkes ut til mer enn 100 ganger sin størrelse, slik en fil som er laget for å fylle minnet, gjør. Ingenting ble importert. |
+| `file.error.sheet-encrypted` | This file is protected with a password. Save it without one and import that. Nothing was imported. | Denne filen er beskyttet med passord. Lagre den uten, og importer den. Ingenting ble importert. |
+| `file.error.sheet-old-format` | This .xls file is in a format older than Excel 97. Open it and save it again, as .xls (Excel 97–2003), .xlsx or .ods. Nothing was imported. | Denne .xls-filen har et format som er eldre enn Excel 97. Åpne den og lagre den på nytt, som .xls (Excel 97–2003), .xlsx eller .ods. Ingenting ble importert. |
+| `file.error.sheet-no-nbm` | This spreadsheet has no sheet named NBM. Nothing was imported. | Dette regnearket har ikke noe ark med navnet NBM. Ingenting ble importert. |
+| `file.error.sheet-not-nbm` | Sheet NBM of this file is not in NBM layout: none of the input labels of the workbooks are in its column B. Nothing was imported. | Arket NBM i denne filen har ikke NBM-oppsett: ingen av inndataetikettene i arbeidsbøkene står i kolonne B. Ingenting ble importert. |
+| `file.error.sheet-wrong-row` | Row {row} of sheet NBM should be input {cell}, but its label is not the one of the workbooks. Check that no rows were added, removed or moved. Nothing was imported. | Rad {row} i arket NBM skulle ha vært inndata {cell}, men etiketten er ikke den samme som i arbeidsbøkene. Kontroller at ingen rader er lagt til, fjernet eller flyttet. Ingenting ble importert. |
+| `file.error.sheet-missing-value` | Input {cell} has no value in sheet NBM. Nothing was imported. | Inndata {cell} har ingen verdi i arket NBM. Ingenting ble importert. |
+| `file.error.sheet-not-a-number` | Cell {cell} of sheet NBM is not a number. A number typed as text does not count. Nothing was imported. | Celle {cell} i arket NBM er ikke et tall. Et tall som er skrevet inn som tekst, teller ikke. Ingenting ble importert. |
+| `file.error.sheet-base-year` | The price base year is missing. Put it in cell C5 of sheet NBM, for example 2025. Nothing was imported. | Basisåret for prisene mangler. Skriv det i celle C5 i arket NBM, for eksempel 2025. Ingenting ble importert. |
+| `file.error.sheet-near-zero` | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | I denne filen er 1 − (c − b) null eller svært nær null, så modellen har ikke noe brukbart resultat. Kontroller c (A29) og b (A30). Ingenting ble importert. |
 | `file.error.too-many-paradigms` | This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Denne studien har allerede det høyeste antallet paradigmer en studie kan inneholde. Ingenting ble importert. |
 | `paradigm.delete` | Delete Paradigm | Slett paradigme |
 | `paradigm.delete.title` | Delete {name}? | Slette {name}? |

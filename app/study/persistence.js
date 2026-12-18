@@ -4,8 +4,8 @@
 //   and restored the next time the app is opened.
 // - saveFile and openFile write and read the same state as a JSON file.
 // - forget removes everything the app has stored in this browser.
-// - importParadigm adds a Paradigm from a CSV file in NBM layout, and
-//   exportParadigm writes one.
+// - importParadigm adds a Paradigm from a CSV file or a spreadsheet in NBM
+//   layout, and exportParadigm writes a CSV file.
 //
 // Files and stored data are untrusted and are validated in full before they
 // reach the store. Methods reject with a FileError, whose code the views
@@ -16,6 +16,7 @@ import { readParadigmCsv } from './csv.js';
 import { isCurrency } from './currency.js';
 import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
+import { SPREADSHEET_EXTENSIONS, readParadigmSpreadsheet } from './spreadsheet.js';
 import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
 
 export const STORAGE_KEY = 'nbm.study';
@@ -23,6 +24,8 @@ export const STORAGE_KEY = 'nbm.study';
 export const STORAGE_PREFIX = 'nbm.';
 export const MAX_STUDY_BYTES = 5 * 1024 * 1024;
 export const MAX_CSV_BYTES = 1024 * 1024;
+/** A spreadsheet to import a Paradigm from may be as large as a CSV file may be. */
+export const MAX_SPREADSHEET_BYTES = MAX_CSV_BYTES;
 export const FILE_NAME = 'nbm-study.json';
 
 function browserStorage() {
@@ -65,9 +68,24 @@ async function readText(file, extension, maxBytes, prefix) {
   }
 }
 
+/** What `readParadigmCsv` or `readParadigmSpreadsheet` finds in the file, by what its name ends in. */
+async function readParadigmFile(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.csv')) return readParadigmCsv(await readText(file, '.csv', MAX_CSV_BYTES, 'csv'));
+  if (!SPREADSHEET_EXTENSIONS.some((extension) => name.endsWith(extension))) throw new FileError('paradigm-file-type');
+  if (file.size > MAX_SPREADSHEET_BYTES) throw new FileError('sheet-too-large');
+  let buffer;
+  try {
+    buffer = await file.arrayBuffer();
+  } catch {
+    throw new FileError('file-unreadable');
+  }
+  return readParadigmSpreadsheet(new Uint8Array(buffer));
+}
+
 /** A Paradigm's name from its file name: printable, and not too long. */
 export function nameFromFile(fileName) {
-  return fileName.replace(/\.csv$/i, '').replace(/\p{C}/gu, '').trim().slice(0, 200).trim();
+  return fileName.replace(/\.(csv|xls|xlsx|ods)$/i, '').replace(/\p{C}/gu, '').trim().slice(0, 200).trim();
 }
 
 /**
@@ -229,13 +247,15 @@ export function createPersistence(store, {
      *   called if the file does not say which currency its amounts are in.
      *   `unknown` is true if it says something that is not a code the app knows.
      *   Resolves to the code the person chose, or to null to import nothing.
+     * @param {(report: {id: string, inputs: Object<string, number>, status: string,
+     *   differences: object[]}) => void} [report] called after the import with
+     *   how the file's stored results compare with those of its inputs, see
+     *   `compareResults` in nbm-sheet.js
      * @returns {Promise<string|null>} the id of the new Paradigm, or null if the
      *   person chose not to import the file
      */
-    async importParadigm(file, askCurrency) {
-      const { currency: stated, unknownCurrency = false, ...read } = readParadigmCsv(
-        await readText(file, '.csv', MAX_CSV_BYTES, 'csv'),
-      );
+    async importParadigm(file, askCurrency, report = () => {}) {
+      const { currency: stated, unknownCurrency = false, check, ...read } = await readParadigmFile(file);
       const checkRoom = (state) => {
         if (state.paradigms.length >= MAX_PARADIGMS) throw new FileError('too-many-paradigms');
       };
@@ -251,6 +271,7 @@ export function createPersistence(store, {
       while (taken.has(`P${n}`)) n += 1;
       const id = `P${n}`;
       store.addParadigm({ id, name: nameFromFile(file.name) || id, ...read, currency });
+      report({ id, inputs: read.inputs, ...check });
       return id;
     },
   };

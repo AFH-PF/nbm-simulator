@@ -70,6 +70,15 @@ const walkAt = (walk) => ({ screen: 'learn', walk });
 const LOWER = '7.74576';
 const HIGHER = '10.25';
 
+/** A Paradigm imported in this visit, with what the check of its file found. */
+function imported(status, differences = []) {
+  const { inputs } = BUILTIN_PARADIGMS[0];
+  return {
+    study: (study) => { study.paradigms.push({ id: 'P1', name: 'P1', baseYear: 1985, currency: 'NOK', inputs: { ...inputs } }); },
+    ui: on('paradigm', { paradigmId: 'P1', scenarioId: null, checks: new Map([['P1', { inputs, status, differences }]]) }),
+  };
+}
+
 const cases = {
   'Paradigm, 1990': {},
   'Paradigm, 2025': { ui: { paradigmId: 'NBM2025' } },
@@ -209,6 +218,15 @@ const cases = {
 
   'Narrow window, menu closed': { ui: { narrow: true } },
   'Narrow window, menu open on a Scenario': { ui: on('scenario', { narrow: true, menu: true }) },
+
+  'Paradigm, imported, the stored results agree': imported('agree'),
+  'Paradigm, imported, no stored results': imported('none'),
+  'Paradigm, imported, stored results that differ': imported('differ', [
+    { cell: 'C44', file: 1918917.18511964, computed: 1899918.0050689494 },
+    { cell: 'C35', file: null, computed: -1352689.9545892416 },
+    { cell: 'D71', file: Number.NaN, computed: 1.2691184880666688 },
+    { cell: 'C49', file: 0.000004828613765992204, computed: null },
+  ]),
 
   ...Object.fromEntries([...FILE_ERROR_CODES, 'something-else'].map((code) => [`Paradigm, file error ${code}`,
     { views: ['as it starts'], ui: { fileError: { where: 'paradigm', code, params: { row: 7, cell: 'A9' } } } }])),

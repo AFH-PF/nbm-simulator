@@ -23,7 +23,7 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
 - [Exercises](#exercises), also in Norwegian: [Øvelser](#øvelser)
 - [The screens](#the-screens)
   - [Choose a Paradigm](#choose-a-paradigm) and [New Paradigm](#new-paradigm)
-  - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv) and [exporting](#export-a-paradigm-as-csv)
+  - [1. Paradigm](#1-paradigm), with [importing a file](#importing-a-paradigm) and [exporting](#export-a-paradigm-as-csv)
   - [2. Scenario](#2-scenario), with [the 19 inputs](#the-19-inputs) and [the main results](#the-main-results)
   - [3. Goal seek](#3-goal-seek)
   - [4. Sweep](#4-sweep)
@@ -381,7 +381,7 @@ Beside the lists you can get a Paradigm that is not there yet:
 
 - [**New Paradigm**](#new-paradigm): type the numbers in yourself.
 - **Open Study file**: continue with a Study that you or somebody else has saved, see [Save and open](#save-and-open).
-- **Import a Paradigm from CSV**: from a spreadsheet, see [importing](#importing-a-paradigm-from-csv).
+- **Import a Paradigm**: from a spreadsheet or a CSV file, see [importing](#importing-a-paradigm).
 
 ### New Paradigm
 Do you have the numbers of another country, another year or another municipality? Then you do not need a spreadsheet. Under **New Paradigm** you have two ways:
@@ -404,33 +404,47 @@ A ⚑ after a name means that the maintainer has not approved that English name 
 
 You cannot change the numbers of a saved Paradigm. To try a measure, make a [Scenario](#2-scenario). To analyse an economy that does not come with the app, Norway in another year for example, make a [New Paradigm](#new-paradigm) or import one.
 
-#### Importing a Paradigm from CSV
-The file is sheet `NBM` of one of the workbooks, saved as CSV. Here is how you make it with LibreOffice Calc, which is free:
+#### Importing a Paradigm
+**Import a Paradigm** reads sheet `NBM` of one of the workbooks from a file of yours: a `.xls`, `.xlsx` or `.ods` spreadsheet, or the sheet saved as `.csv`. You can import INDECO’s own `.xls` files just as they are on indeco.no, or a copy with your own numbers in it. Here is how you make one:
 
-1. First, open a copy of a workbook from `data/workbooks/` and put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows. Then write which currency your amounts are in, as its three-letter code, in cell D5: `NOK` for Norwegian kroner, `SEK` for Swedish kronor, `EUR` for euro.
-2. Open the sheet called `NBM`. Choose **File** > **Save As**, choose the file type **Text CSV (.csv)**, and tick **Edit filter settings**.
-3. Press Save. In the dialog that opens, untick **Save cell content as shown**. NB! This matters. With it ticked, LibreOffice rounds the numbers to what is displayed, and a profit margin of 0.0874576 is saved as 0.09. The app refuses such files.
-4. Finally, in the app, open **Paradigm**, press **Import a Paradigm from CSV** and choose the file.
+1. First, open a copy of a workbook from `data/workbooks/` in a spreadsheet program, for instance LibreOffice Calc, which is free. Put your numbers in the input cells, which are the rows marked `<--`. Do not add, remove or move rows, and keep the sheet’s name. Then write which currency your amounts are in, as its three-letter code, in cell D5: `NOK` for Norwegian kroner, `SEK` for Swedish kronor, `EUR` for euro.
+2. Save it, as `.ods`, `.xlsx` or `.xls`. Let the program calculate before you save, as it does unless you have told it not to.
+3. In the app, open **Paradigm**, press **Import a Paradigm** and choose the file.
 
-The new Paradigm is named after the file and opens straight away. Want to try it before you make a file of your own? Import [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv).
+The new Paradigm is named after the file and opens straight away. The app never runs the formulas or the macros of your file. It reads what is stored in the cells, and nothing else.
 
-Forgot D5? No harm done. When a file does not say which currency it is in, the app asks you: **Which currency are the amounts in?** Choose the code under **Currency** and press **Import**, or press **Cancel** and nothing is imported. We will not guess for you. Østmoe's sums are the same in kroner, in euro and in drachmas, so nothing in the numbers says which it is.
+##### Are the formulas Østmoe’s?
+A spreadsheet keeps the result of every formula. So the app takes your 19 inputs, computes the 45 results itself with the NBM formulas, and compares them with the results your file has stored. You do not have to take anybody’s word for it. Above the Paradigm it then says one of three things:
+
+| The app says | What it means |
+|---|---|
+| The results stored in the file are those of the NBM formulas. | All 45 agree, to within one part in a thousand million. |
+| The results stored in the file are not all those of the NBM formulas. | Some do not. The Paradigm is imported all the same, with the inputs of your file, and the results you see are the app’s own. A table below the message names every cell that differs, with what the file has and what the NBM formulas give. The file’s formulas may not be Østmoe’s: somebody, perhaps you, has changed one or typed a number over it, or the file was saved without calculating. |
+| The file has no stored results, so it could not be checked whether its formulas are those of the NBM. | There was nothing to compare with, as in a CSV file that holds the inputs only. |
+
+The message is there during the visit in which you imported the file. It is not saved with your Study.
+
+Forgot D5? No harm done. When a file does not say which currency it is in, the app asks you: **Which currency are the amounts in?** Choose the code under **Currency** and press **Import**, or press **Cancel** and nothing is imported. We will not guess for you. Østmoe's sums are the same in kroner, in euro and in drachmas, so nothing in the numbers says which it is. INDECO’s own workbooks leave D5 empty.
 
 From then on, every amount in that Paradigm and in its Scenarios is shown in its currency: `SEK bn`, `SEK / work-year` and so on. NB! Nothing is converted. No exchange rate touches your numbers, and a billion kronor stays a billion kronor. Is the code wrong? Delete the Paradigm, put D5 right or leave it empty, and import the file again.
 
-If something is wrong with the file, the app tells you what, and imports nothing: see [the messages](#when-a-csv-file-is-not-imported). Numbers that are valid but implausible are imported, with the usual [warnings](#warnings). Excel files (`.xls`, `.xlsx`) cannot be imported directly. Save them as CSV first.
+If something is wrong with the file, the app tells you what, and imports nothing: see [the messages](#when-a-file-is-not-imported). Numbers that are valid but implausible are imported, with the usual [warnings](#warnings). A file may be at most 1 MB, which is far more than sheet `NBM` needs.
+
+##### Saving as CSV
+If you would rather import a CSV file, choose **File** > **Save As** with the sheet `NBM` open, choose the file type **Text CSV (.csv)**, and tick **Edit filter settings**. Press Save, and in the dialog that opens, untick **Save cell content as shown**. NB! This matters. With it ticked, LibreOffice rounds the numbers to what is displayed, and a profit margin of 0.0874576 is saved as 0.09. The app refuses such files. Want to try an import before you make a file of your own? Import [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv), which holds the inputs only.
 
 If you make the file some other way, this is the layout:
 
-- Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
+- Row *N* of a CSV file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. The labels are how the app checks that the rows are in the right place.
 - The 19 inputs are in rows 6–12, 14, 17–20, 22, 23, 25 and 27–30. Other rows are ignored.
 - Row 5 holds the year in the first column and the price base year in the third, for example `2025`. If the third is empty, the base year is read from the label, as in NBM1: `<-- PERIODE (Basisår 1985)`.
 - The fourth column of row 5, cell D5, holds the currency as an ISO 4217 code, for example `SEK`. If it is empty, or holds something that is not such a code, the app asks you.
-- Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, kronor, euro or whatever your currency is, not in billions of them. Rates and margins are fractions: `0.06` is 6 %.
-- Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
+- In a spreadsheet, a number has to be stored as a number: one typed as text does not count.
+- In a CSV file, numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, kronor, euro or whatever your currency is, not in billions of them. Rates and margins are fractions: `0.06` is 6 %.
+- In a CSV file, columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
 
 #### Export a Paradigm as CSV
-**Export Paradigm as CSV** saves the Paradigm that is open, one of yours or one that came with the app: its 19 inputs and 45 results, laid out as sheet `NBM`, with the workbook’s labels and units, and the currency in cell D5. Open the file in a spreadsheet, or send it to somebody who imports it with **Import a Paradigm from CSV** and gets exactly the same inputs. The results in the file are the numbers as they are calculated, not formulas, so changing an input in the spreadsheet does not change them.
+**Export Paradigm as CSV** saves the Paradigm that is open, one of yours or one that came with the app: its 19 inputs and 45 results, laid out as sheet `NBM`, with the workbook’s labels and units, and the currency in cell D5. Open the file in a spreadsheet, or send it to somebody who imports it with **Import a Paradigm** and gets exactly the same inputs. The results in the file are the numbers as they are calculated, not formulas, so changing an input in the spreadsheet does not change them.
 
 The file is named after the Paradigm. Columns are separated by commas, and decimals have a point, whatever language you use. If your spreadsheet expects a decimal comma, say in the import dialog that the file is in English (USA).
 
@@ -674,12 +688,12 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | The file could not be read. Nothing was changed. | Choose the file again. Check that it is still where it was. |
 | The file could not be used. Nothing was changed. | Try again, or try another copy of the file. |
 
-### When a CSV file is not imported
+### When a file is not imported
 *N* stands for the number of the row or cell that the app names.
 
 | The app says | What to do |
 |---|---|
-| Choose a CSV file. Its name ends in .csv. Spreadsheet files (.xls, .xlsx) must be saved as CSV first. | Save sheet `NBM` as CSV, as described under [importing](#importing-a-paradigm-from-csv). |
+| Choose a .csv, .xls, .xlsx or .ods file. Nothing was imported. | Choose a spreadsheet or a CSV file of sheet `NBM`, as described under [importing](#importing-a-paradigm). |
 | The numbers in this file are formatted for display, which rounds them. Save the CSV again with “Save cell content as shown” switched off. Nothing was imported. | Save the file again, and untick that option this time. |
 | The file is not valid CSV: a quotation mark is not closed. Nothing was imported. | Save the file again from the spreadsheet. |
 | This CSV file is not in NBM layout: none of the input labels from sheet NBM are in its second column. Nothing was imported. | Check that it was sheet `NBM` you saved, and not one of the other sheets. |
@@ -690,6 +704,21 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported. | Type the year that the fixed prices are from in cell C5. |
 | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
 | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Check that it is the right file. |
+| This spreadsheet is larger than 1 MB, the most that is read. A workbook with sheet NBM alone is much smaller. Nothing was imported. | Save a copy with sheet `NBM` alone, without pictures and the like. |
+| This file could not be read as a spreadsheet. It may be damaged, or not a .xls, .xlsx or .ods file. Nothing was imported. | Open it in your spreadsheet program and save it again, or fetch the file once more. |
+| This file gives a length or a position that cannot be right, so it was not read further. It may be damaged. Nothing was imported. | The same: open it and save it again. |
+| The parts of this .xls file do not link up: a chain of its sectors leaves the file or comes back on itself. It may be damaged. Nothing was imported. | The same: open it and save it again. |
+| This file unpacks to more than is read: 8 MB for one part of it, 16 MB in all. Nothing was imported. | Save a copy with sheet `NBM` alone. |
+| A part of this file unpacks to more than 100 times its size, as a file made to fill the memory does. Nothing was imported. | No workbook does this. Where did the file come from? Save a copy of sheet `NBM` alone, or leave the file be. |
+| This file is protected with a password. Save it without one and import that. Nothing was imported. | Save a copy without the password. |
+| This .xls file is in a format older than Excel 97. Open it and save it again, as .xls (Excel 97–2003), .xlsx or .ods. Nothing was imported. | Save it again in your spreadsheet program, in one of the newer formats. |
+| This spreadsheet has no sheet named NBM. Nothing was imported. | Name the sheet `NBM`, or choose the file that has it. |
+| Sheet NBM of this file is not in NBM layout: none of the input labels of the workbooks are in its column B. Nothing was imported. | Check that it is the right file. The inputs stand in column A with their labels in column B, as in the workbooks. |
+| Row *N* of sheet NBM should be input A*N*, but its label is not the one of the workbooks. Check that no rows were added, removed or moved. Nothing was imported. | Start again from a fresh copy of the workbook, and change nothing but the numbers. |
+| Input A*N* has no value in sheet NBM. Nothing was imported. | Fill in that cell. |
+| Cell A*N* of sheet NBM is not a number. A number typed as text does not count. Nothing was imported. | Type the number again, without spaces, units or a `%` sign. A formula must have been calculated before the file was saved. |
+| The price base year is missing. Put it in cell C5 of sheet NBM, for example 2025. Nothing was imported. | Type the year that the fixed prices are from in cell C5. |
+| In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
 | This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete one of your own Paradigms that you no longer need. |
 
 A file that does not say which currency it is in is not refused. The app asks you, and here is what it can say:

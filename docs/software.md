@@ -11,6 +11,7 @@ How to run, test, change and publish Cogrips-NBM, a simulator of J. H. Østmoe�
 - [Saving, opening and importing](#saving-opening-and-importing)
 - [The Study file](#the-study-file)
 - [The CSV layout](#the-csv-layout)
+- [Spreadsheet files](#spreadsheet-files)
 - [Screens](#screens)
 - [The equations](#the-equations)
 - [The printed report](#the-printed-report)
@@ -71,6 +72,7 @@ What each test file is there to catch:
 | `engine-sweep.test.js` | A sweep gives other results or accepts a request it should refuse. |
 | `study.test.js` | A built-in Paradigm differs from its workbook, or the store misbehaves. |
 | `persistence.test.js` | Saving and reopening changes a Study, or an invalid file or CSV gets in. |
+| `spreadsheet.test.js` | A spreadsheet gives other inputs than its workbook, a changed formula goes unnoticed, or a damaged or hostile file is taken, hangs or is refused with the wrong reason. |
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
 | `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
 | `draft.test.js` | A result depends on another set of inputs than the app says, a draft is lost, saved too soon or changes its original, a Study file with a wrong draft gets in, or the editor for a new Paradigm shows a result it cannot know. |
@@ -111,7 +113,7 @@ The expected results in `tests/fixtures/` come from the workbooks: see its [READ
 | Folder | What is in it | May import from |
 |---|---|---|
 | `app/engine/` | The workbook formulas, input validation, goal seek, sweeps. No DOM, no text for users. | `engine` |
-| `app/study/` | The open Study: its state, validation, saving, opening, CSV import. | `study`, `engine` |
+| `app/study/` | The open Study: its state, validation, saving, opening, CSV and spreadsheet import. | `study`, `engine` |
 | `app/views/` | Screens, header and foot, charts, number formatting, warnings, explanations, the printed report. | `views`, `study`, `engine`, `i18n`, `app/version.js` |
 | `app/i18n/` | The language files and the translator. | `i18n` |
 | `app/plugins/` | Anything beyond the workbooks. Does not exist yet: see [below](#plug-ins). | `plugins`, `engine` |
@@ -265,7 +267,7 @@ The display settings, the language, the open screen and what has been typed on t
 |---|---|
 | `saveFile()` | Downloads the Study as `nbm-study.json`: indented, or without indentation if only that is small enough to open again. Rejects if neither is. |
 | `openFile(file)` | Replaces the Study with the one in a `File`, if all of it is valid. |
-| `importParadigm(file, askCurrency)` | Adds a Paradigm from a CSV `File` and returns its id. If the file does not say which currency it is in, it calls `askCurrency({ unknown })` first, which resolves to a code, or to `null` to import nothing. Then it returns `null`. |
+| `importParadigm(file, askCurrency, report)` | Adds a Paradigm from a `.csv`, `.xls`, `.xlsx` or `.ods` `File` and returns its id. If the file does not say which currency it is in, it calls `askCurrency({ unknown })` first, which resolves to a code, or to `null` to import nothing. Then it returns `null`. After an import it calls `report({ id, inputs, status, differences })` with how the file’s [stored results](#the-stored-results) compare with the computed ones. |
 | `exportParadigm(id, { name, workbook })` | Downloads a Paradigm as CSV in the [NBM layout](#the-csv-layout), with its results. `name` becomes the file name, without the characters a file name cannot have. `workbook` is `{ labels, units }`, the workbook’s own words from `app/views/equations-data.js`. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
 | `restored()` | Whether there was a saved Study when the page was opened, readable or not. Where there was none, the app starts on **Choose a Paradigm**. |
@@ -327,7 +329,7 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 Study files, and the Studies saved in people's browsers, outlive the code that wrote them. A change to the format that older code cannot read needs a new `VERSION`, and the new code still has to read every version before it.
 
 ## The CSV layout
-A Paradigm can be imported from sheet `NBM` of a workbook, saved as CSV. How to save one is in the [user guide](user-guide.md#importing-a-paradigm-from-csv), and [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv) is a file that works.
+A Paradigm can be imported from sheet `NBM` of a workbook, saved as CSV. How to save one is in the [user guide](user-guide.md#importing-a-paradigm), and [`examples/paradigm-nbm1.csv`](examples/paradigm-nbm1.csv) is a file that works.
 
 Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the first column and its label from the workbook in the second. `readParadigmCsv` in `app/study/csv.js` checks that each input is where it should be by how its label begins:
 
@@ -360,12 +362,51 @@ Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the f
 - Values are as in the workbook: money in units of the currency (not billions), rates and margins as fractions. They are plain numbers, with no thousands separators, no `%` and no exponent.
 - Columns are separated by commas or by semicolons. A decimal comma is accepted only in a semicolon file that has no decimal points.
 - A file whose numbers look formatted for display is refused, because the spreadsheet will have rounded them.
+- Results in the other cells are not imported. They are only [compared](#the-stored-results) with the computed ones.
 - The file's name ends in `.csv`, and the file is at most 1 MB.
 - The 19 values must pass `validateInputs`.
 
 **Export Paradigm as CSV** writes the same layout, with `paradigmCsv` in `app/study/csv-export.js`: the 76 rows of the sheet in columns A to E, separated by commas, with CRLF and a byte order mark, so that a spreadsheet reads the Norwegian letters. Each input and result is in its own cell, with the workbook’s label and unit; row 5 has the year, the price base year and the currency in D5. A result that is not defined is an empty field. Nothing that a person typed is written, so nothing in the file can be taken for a formula. Numbers are written in full, so that they come back bit for bit, which `tests/export.test.js` checks. The file does not hold the name: the import asks for none and takes it from the file name.
 
 The files in `tests/fixtures/csv/` were saved by LibreOffice from the three workbooks, plus one saved "as shown" that must be refused.
+
+## Spreadsheet files
+`readParadigmSpreadsheet` in `app/study/spreadsheet.js` reads sheet `NBM` of a `.xls`, `.xlsx` or `.ods` file. Which of the three a file is shows from its contents. The name of the sheet may be in any case. The result goes the same way as a CSV file’s: `paradigmFromSheet` in `app/study/nbm-sheet.js` checks the labels in column B, takes the 19 inputs, reads row 5 and compares the stored results, for both. So the [layout](#the-csv-layout) above holds for a spreadsheet too, and a change to it changes both imports.
+
+Only what is stored is read. No formula is evaluated and no macro is run: they are not even looked at. A number is the stored double. A number that is typed as text is not a number.
+
+| File | What is read | Where |
+|---|---|---|
+| `.xls` | The container (a Compound File: sector table, mini stream, directory), and in its `Workbook` stream the list of sheets, the shared strings with their `CONTINUE` records, and the cell records `LABELSST`, `LABEL`, `NUMBER`, `RK`, `MULRK` and the stored result of `FORMULA`. Excel 97 to 2003 (BIFF8). Every other record is passed over. | `cfb.js`, `xls.js` |
+| `.xlsx` | The ZIP directory, then only the workbook, its relationships, sheet `NBM` and, if it uses them, the shared strings. | `zip.js`, `xml.js`, `xlsx.js` |
+| `.ods` | The ZIP directory, then only `content.xml`, as far as row 76 of sheet `NBM`. | `zip.js`, `xml.js`, `ods.js` |
+
+One thing is read from a formula itself. LibreOffice, when it saves a `.xls`, stores 0 as the result of a formula that is nothing but a quoted text, as `B14` of the workbooks is (`="<-- (3) FAST PRIVAT KONSUM (kr)"`). The reader takes the text from the formula then, which needs no evaluation.
+
+### The stored results
+`compareResults` sets the 45 results that the file has stored beside those that the engine computes from the file’s 19 inputs.
+
+- `agree`: every one is the same, to a relative difference of at most 1e-9, which is what the fixtures are tested with.
+- `differ`: the Paradigm is imported all the same, and the screen names every cell that differs, with both values. A result that the file does not have, or has as a text or an error, differs, unless the model has no value there either.
+- `none`: the file has none of the results, so nothing could be checked.
+
+A CSV file is checked in the same way. What was found is shown during the visit and is not part of the Study.
+
+### Limits
+A file that someone else made can be made to do harm. Each limit below refuses the file with its own code, `file.error.sheet-*`, and `tests/spreadsheet.test.js` has a file for each.
+
+- The file is at most 1 MB, checked before it is read.
+- A ZIP archive has at most 1000 entries. An entry inflates to at most 8 MB, all that are read to at most 16 MB, and one that inflates to more than 1 MB to at most 100 times its size. This is checked against what the directory says, and again as the bytes come out. ZIP64 is not read. Each entry’s length and CRC-32 must be right.
+- In a Compound File, a chain of sectors that leaves the file or comes back on itself is refused, and so is a directory tree that does. At most 109 sector tables are read, which is all the header can name.
+- Every length and position is checked against what is there before it is used.
+- Of a sheet, only rows 1 to 76 and columns A to E are kept, however many times a `.ods` file says that a row or a cell is repeated.
+- XML with a document type declaration, and so with entities of its own, is refused. A tag is at most 64 KB and elements are at most 100 deep.
+- A file protected with a password, and a `.xls` older than Excel 97, are refused and said so.
+
+Whatever else goes wrong while a file is read is reported as a damaged file.
+
+### Why there is no library
+Libraries that read spreadsheets are large, read far more than the 19 inputs and 45 results that are wanted here, and would be code from elsewhere to trust with files from anywhere. A library would be a new dependency, which the project adds only when the maintainer has agreed, see [CONTRIBUTING.md](../CONTRIBUTING.md). What the browser already has is used: `DecompressionStream` to inflate and `TextDecoder` to decode. The XML is read by `xml.js`, a page of code, and not by `DOMParser`, so that the tests run in Node the very code that the browser runs.
 
 ## Screens
 Each screen is a file in `app/views/screens/` that exports a function from a context to DOM nodes. `SCREENS` in `app/views/page.js` lists those that have a tab.
@@ -502,7 +543,7 @@ Where to start, for the usual changes:
 |---|---|---|
 | Words on a screen | `app/i18n/en.json` and `app/i18n/no.json` | See [Add or change a text](#add-or-change-a-text). |
 | When a warning is shown, or add one | `app/views/warnings.js` | A new one needs `warning.<code>.title` and `warning.<code>.text`, and a row in the user guide. |
-| What a file is refused for | `app/study/study-file.js` or `app/study/csv.js` | A new reason needs a code in `app/study/file-error.js`, a text `file.error.<code>`, a row in the user guide and a test with a file that is refused. |
+| What a file is refused for | `app/study/study-file.js`, `app/study/nbm-sheet.js`, `app/study/csv.js` or a reader | A new reason needs a code in `app/study/file-error.js`, a text `file.error.<code>`, a row in the user guide and a test with a file that is refused. |
 | How precise a number is, or its unit | `app/views/format.js` and `app/views/fields.js` | `tests/views.test.js` |
 | Which results a table shows | `app/views/fields.js` | |
 | Which currencies a Paradigm can be in | `app/study/currency.js` | Only add to the list. A code that is taken out makes the Study files that use it invalid. |
@@ -634,7 +675,9 @@ The app itself:
 - It works offline only while the page stays open. There is no service worker, so reloading or reopening the page needs the server.
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.
-- A spreadsheet file can be imported as CSV only. CSV saved from Excel has not been tested.
+- No file saved by Excel itself has been imported, in any of the four formats. The spreadsheets tested are INDECO’s `.xls` files, copies saved by LibreOffice 26.8, and files written by the tests.
+- LibreOffice writes 15 significant digits to `.xlsx`, `.ods` and CSV. In a copy of `NBM1.xls` saved so, `A14` differs from the workbook in its last digit.
+- A `.xls` in a format older than Excel 97 is not read, nor a file protected with a password.
 - A new Paradigm cannot be edited after it has been saved. Make a copy of it and change that.
 - Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again or making a copy of it.
 - The screens offer less than the engine can do. Goal seek on screen targets the unemployment rate, with three instruments to choose from, and a sweep on screen has at most 50 values.

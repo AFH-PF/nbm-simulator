@@ -8,9 +8,10 @@ import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { evaluate } from '../app/study/evaluate.js';
+import { readParadigmSpreadsheet } from '../app/study/spreadsheet.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
 import { KIND } from '../app/views/fields.js';
-import { parseTyped } from '../app/views/format.js';
+import { formatCell, formatStored, parseTyped } from '../app/views/format.js';
 import { loweredText } from '../app/views/walkthrough.js';
 import { elements, hasClass, installDom, makeApp, render, textNodes, textOf } from './helpers/page.js';
 
@@ -207,10 +208,22 @@ describe('tester guide', () => {
     assert.deepEqual(blocks.filter((block) => !sheets.includes(block.trim())), []);
   });
 
-  it('has seven sheets, each with somewhere to write down how it went', () => {
-    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 7);
-    assert.equal(sheets.match(/^Browser and date: /gm).length, 7);
-    assert.equal(sheets.match(/^- \[ \] Every number was as in the table$/gm).length, 6);
+  it('has eight sheets, each with somewhere to write down how it went', () => {
+    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 8);
+    assert.equal(sheets.match(/^Browser and date: /gm).length, 8);
+    assert.equal(sheets.match(/^- \[ \] Every number was as in the table$/gm).length, 7);
+  });
+
+  it('sheet 8 has the numbers that the app shows', async () => {
+    const table = rows(under(sheets, 2, 'Sheet 8. Import a spreadsheet')).map((row) => row.at(-1));
+    const { locale } = createTranslator(files.en, files.en);
+    const rates = BUILTIN_PARADIGMS.map((p) => [p.id, formatCell('C46', evaluate(p.inputs).results.C46, 'exact', locale)]);
+    const changed = new URL('./fixtures/spreadsheets/NBM1-changed-C44.xls', import.meta.url);
+    const { check } = await readParadigmSpreadsheet(new Uint8Array(readFileSync(changed)));
+    const c44 = check.differences.find((d) => d.cell === 'C44');
+    const rate = Object.fromEntries(rates);
+    assert.deepEqual(table, [rate.NBM1, rate.NBM2, rate.NBM2025,
+      formatStored(c44.file, locale), formatStored(c44.computed, locale), String(check.differences.length)]);
   });
 
   it('sheet 7 has the numbers that the app shows', () => {

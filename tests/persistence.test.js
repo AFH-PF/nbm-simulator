@@ -259,7 +259,9 @@ describe('CSV import', () => {
   const margin = (value) => withRow(28, `${value},<-- PROFITTMARGIN,`);
 
   it('the example file gives exactly the inputs of NBM1, in kroner', () => {
-    assert.deepStrictEqual(readParadigmCsv(example), { inputs: fixture('NBM1'), baseYear: 1985, year: 1990, currency: 'NOK' });
+    assert.deepStrictEqual(readParadigmCsv(example), {
+      inputs: fixture('NBM1'), baseYear: 1985, year: 1990, currency: 'NOK', check: { status: 'none', differences: [] },
+    });
   });
 
   // Saved by LibreOffice from the workbooks in data/workbooks/, "as shown" off.
@@ -355,7 +357,9 @@ describe('importing a Paradigm', () => {
 
   it('checks the extension and the size', async () => {
     const { persistence } = setup();
-    await assert.rejects(persistence.importParadigm(csvFile(example, 'x.xls')), { code: 'csv-file-type' });
+    await assert.rejects(persistence.importParadigm(csvFile(example, 'x.txt')), { code: 'paradigm-file-type' });
+    // The ending of the name says how the file is read.
+    await assert.rejects(persistence.importParadigm(csvFile(example, 'x.xls')), { code: 'sheet-damaged' });
     const big = { name: 'big.csv', size: MAX_CSV_BYTES + 1, text: () => assert.fail('was read') };
     await assert.rejects(persistence.importParadigm(big), { code: 'csv-too-large' });
   });

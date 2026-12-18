@@ -181,6 +181,11 @@ thead th .bad-mark { margin-left: auto; }
 .warn { display: flex; gap: .75rem; align-items: flex-start; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-left-width: 5px; padding: .75rem 1rem; margin: 1rem 0; }
 .warn p { margin: .25rem 0 0; }
 .warn-icon { flex: none; }
+/* The table of differences inside a warning scrolls in its own box. */
+.warn > div { min-width: 0; flex: 1 1 0; }
+.differences { min-width: 30rem; }
+.differences tbody th code, .differences .n { white-space: nowrap; }
+.import-check { margin: 1rem 0; font-weight: 600; }
 .sum { margin: 0; }
 .sum > div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
 .sum dt { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; hyphens: auto; }

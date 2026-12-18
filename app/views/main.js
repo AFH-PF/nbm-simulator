@@ -16,6 +16,7 @@ import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
 import { editableText, parseTyped } from './format.js';
 import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from './header.js';
+import { checkKey } from './import-paradigm.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { pageNumberWords } from './print-words.js';
@@ -50,6 +51,7 @@ async function start() {
     rejected: new Map(), // input id -> text that could not be read as a number
     typed: new Map(), // field id of a draft -> what was typed in it
     copyFrom: null, // the Paradigm chosen to be copied on Choose a Paradigm
+    checks: new Map(), // id of an imported Paradigm -> what the check of its stored results found
     walk: newWalk(), // progress through the walkthrough
   });
   const ui = {
@@ -158,6 +160,7 @@ async function start() {
         changed = true;
         continue; // ask again, with what would be deleted now
       }
+      ui.checks.delete(id);
       const { paradigms } = store.get();
       const next = paradigms[Math.min(Math.max(index - 1, 0), paradigms.length - 1)];
       Object.assign(ui, { paradigmId: next.id, scenarioId: null, fileError: null,
@@ -191,7 +194,8 @@ async function start() {
       name = i18n.t('draft.copyName', { name: nameOf(context(), source) }).slice(0, 200).trim();
     }
     const id = store.addDraft(name, from);
-    // An id can be one that a deleted draft had.
+    // An id can be one that a deleted draft, or an imported Paradigm, had.
+    ui.checks.delete(id);
     ui.typed.clear();
     ui.rejected.clear();
     go({ screen: 'paradigm', paradigmId: id, scenarioId: null });
@@ -379,6 +383,7 @@ async function start() {
         Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null, base: null, copyFrom: null });
         ui.rejected.clear();
         ui.typed.clear();
+        ui.checks.clear();
         ui.sweep.texts = {};
         // On Choose a Paradigm the lists change: say why.
         if (starting) ui.notice = { key: 'start.opened', params: { file: file.name } };
@@ -390,13 +395,17 @@ async function start() {
       if (!file) return;
       const starting = ui.screen === START;
       withFile(starting ? 'start-import' : 'paradigm', async () => {
-        const id = await persistence.importParadigm(file, (question) => askCurrency(context(), question));
+        let found;
+        const id = await persistence.importParadigm(file, (question) => askCurrency(context(), question),
+          (report) => { found = report; });
         if (id === null) {
           document.querySelector('button[data-action="import"]')?.focus();
           return;
         }
+        ui.checks.set(id, found);
         Object.assign(ui, { paradigmId: id, scenarioId: null });
         if (starting) go({ screen: 'paradigm' });
+        announce(checkKey(found.status));
       });
     },
   };
