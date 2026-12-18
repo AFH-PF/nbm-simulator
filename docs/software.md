@@ -45,7 +45,7 @@ The open Study, the language and the [display settings](#display-settings) are k
 ```
 
 ## Test and lint it
-You need Node.js 22.13 or later. The tests need nothing else:
+You need Node.js 22.13 or later. The tests need Git, and one of them reads the PDFs in `sources/` with `pdftotext`, from the package `poppler-utils`. Without `pdftotext` that check is skipped, and the run says so. CI installs it.
 
 ```sh
 node --run test                     # all of them, in a few seconds
@@ -93,7 +93,7 @@ What each test file is there to catch:
 | `comparison-order.test.js` | The columns of the Comparison or the Study are in another order than a Paradigm before its Scenarios, or differences and changed inputs are counted from another column than the one chosen. |
 | `layout.test.js` | A tab is not marked, Working on lists or picks the wrong thing, the Comparison and the report no longer share their selection, or the style sheet has text in `px` or `vw` alone. |
 | `change-digits.test.js` | A column that shows a change writes 0 for a change that is not zero. |
-| `price-level-wording.test.js` | A tracked text file uses the textbook word for a price level outside the one contrast that each language file makes. |
+| `price-level-wording.test.js` | A tracked text file, or a published report in `sources/`, uses the textbook word for a price level other than to name the textbook measure. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
 | `equations.test.js` | A formula in the model specification has no equation when **Equations** is on, the generated equations are out of date, or an equation does not give the number in the workbooks. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |

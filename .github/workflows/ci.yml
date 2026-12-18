@@ -25,6 +25,9 @@ jobs:
           package-manager-cache: false
       - name: Install
         run: npm ci --ignore-scripts
+      # The tests read the PDFs in sources/ with pdftotext.
+      - name: Install pdftotext
+        run: command -v pdftotext || { sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils; }
       - name: Test
         run: node --run test
       - name: Lint

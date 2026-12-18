@@ -49,6 +49,7 @@ const EXPECTED = {
     centre: [`${SITE}/progressive-centre/`, `${SITE}/progressive-centre/progressive-centre-nb.html`],
     pcpi: [`${SITE}/pcpi/`],
     epmap: [`${SITE}/epmap/`, 'https://www.anarchy.no/epmapx.html'],
+    ssb: ['https://www.anarchy.no/ssbfeil.html'],
   },
   software: {
     guide: [project('docs/user-guide.md')],
@@ -132,6 +133,17 @@ describe('tab 8, Sources', () => {
       assert.equal(spoken('seminar'), 'nb', language);
       assert.equal(spoken('budget'), 'nb', language);
       assert.equal(spoken('rate'), 'en', language);
+    }
+  });
+
+  it('dates the two corrected reports, and says the SSB page needs a connection', () => {
+    for (const language of ['en', 'no']) {
+      const t = (key) => languages[language].t(key);
+      const entries = entriesOf(tab(language));
+      for (const id of ['report', 'seminarReport']) assert.ok(textOf(entries[id]).includes(t('sources.date.corrected18')), id);
+      assert.ok(textOf(entries.ssb).includes(t('sources.ssb.note')), language);
+      assert.ok(textOf(withTag(entries.ssb, 'a')[0]).endsWith(t('sources.does.web')), language);
+      assert.equal(elements(withTag(entries.ssb, 'h4')[0]).find((e) => e.attrs.lang)?.attrs.lang, 'nb', language);
     }
   });
 

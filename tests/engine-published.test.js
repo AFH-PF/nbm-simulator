@@ -40,15 +40,26 @@ const nbm1 = inputsOf('NBM1');
 const nbm2 = inputsOf('NBM2');
 const nbm2025 = inputsOf('NBM2025');
 
-// The report was computed with a 2025 profit margin of 29.77 %. INDECO's current
-// NBM2025.xls has 29.77343506 %. Where a printed figure no longer matches with
-// the file's margin, the test gives the run the report's own input and says so.
-const report2025 = { ...nbm2025, A28: 0.2977 };
-
 const base1990 = run(nbm1);
 const rateOnly = run(nbm1, { A27: 0.0688 });
 const exact1990 = run(nbm1, { A27: 0.0688, A18: 155_300_891_949 });
 const published1990 = run(nbm1, { A27: 0.0688, A18: 155_338_000_000 });
+
+describe('report p. 1: the abstract', () => {
+  test('one point off the margin, 2025 to 2026, and the 2027 scenario', () => {
+    const [a, b] = [run(nbm2025), run(nbm2)];
+    const proposal = run(nbm2, { A27: 0.0444577614, A18: 1_130_990_339_000 });
+    assertPrinted([
+      ['employment, one point off the margin', run(nbm1, { A28: 0.0774576 }).C44 - base1990.C44, '29,643'],
+      ['inputs that change together', INPUT_CELLS.filter((cell) => nbm2[cell] !== nbm2025[cell]).length, '17'],
+      ['real net product growth, %', pct(b.C51, a.C51), '2.67'],
+      ['unemployment 2025, %', a.C46, '4.51'],
+      ['unemployment 2026, %', b.C46, '4.39'],
+      ['additional investment, NOK bn', bn(proposal.A18 - nbm2.A18), '115.99'],
+      ['additional work-years', proposal.C44 - b.C44, '80,970'],
+    ]);
+  });
+});
 
 describe('report p. 5: investment and the cost of capital (NBM1)', () => {
   const column = (r, p) => assertPrinted([
@@ -96,13 +107,8 @@ describe('report p. 5: investment and the cost of capital (NBM1)', () => {
       ['capital growth, combined case %', pct(exact1990.C36, nbm1.A22), '3.62'],
       ['capital growth, initially %', pct(base1990.C36, nbm1.A22), '1.74'],
       ['imports, rise at exact target', bn(exact1990.C54 - base1990.C54), '27.539'],
-      // "About 118,087" is the difference of the two levels as printed in the
-      // table. Unrounded it is 118,087.5005, which would round to 118,088.
-      [
-        'employment lost to the rate alone',
-        Math.round(base1990.C44) - Math.round(rateOnly.C44),
-        '118,087',
-      ],
+      // Unrounded it is 118,087.5005.
+      ['employment lost to the rate alone', base1990.C44 - rateOnly.C44, '118,088'],
       ['employment gained from investment', exact1990.C44 - rateOnly.C44, '328,039'],
       ['48.23 bn added: unemployment %', published1990.C46, '1.4882'],
       ['48.23 bn added: employment', published1990.C44, '2,110,123'],
@@ -162,16 +168,18 @@ describe('report p. 6: the published 1990 investment scenario (NBM1)', () => {
     ]);
   });
 
-  test("INDECO's split of the NOK 48.23 bn: 30.84 is computed, 17.39 is the remainder", () => {
+  test('of the NOK 48.193 bn, 17.348 offsets the capital charge and 30.844 adds employment', () => {
     const offset = (base1990.C44 - rateOnly.C44) * nbm1.A9 / (1 - nbm1.A28) / base1990.C37;
-    const further = exact1990.A18 - nbm1.A18 - offset;
+    const total = exact1990.A18 - nbm1.A18;
     assertPrinted([
-      ['supports the additional employment', bn(further), '30.84'],
-      ['remainder of 48.23', 48.23 - bn(further), '17.39'],
+      ['the investment INDECO\u2019s results match', bn(total), '48.193'],
+      ['offsets the higher capital charge', bn(offset), '17.348'],
+      ['supports the additional employment', bn(total - offset), '30.844'],
     ]);
   });
 
-  test('KNOWN DISCREPANCY: real GDP per resident is printed as 135,217; the formulas give 135,218', () => {
+  // The table is INDECO's published one, and the report's footnote says so.
+  test('footnote: INDECO prints real GDP per resident as 135,217; recalculated it is 135,218', () => {
     // Neither run gives the printed figure (the 48.23 bn run gives 135,233).
     // The printed change, +11,453, is off by the same krone. +9.25% holds.
     assertPrinted([
@@ -223,26 +231,26 @@ describe('report p. 7: two ways to reproduce the example (NBM1)', () => {
   ]));
 });
 
-test("the app's NBM2025 now uses INDECO's margin, 0.2977343506, not the report's 0.2977", () => {
+test("the app's NBM2025 uses INDECO's margin, 0.2977343506, which the report prints", () => {
   assert.equal(BUILTIN_PARADIGMS.find((p) => p.id === 'NBM2025').inputs.A28, 0.2977343506);
   assert.equal(nbm2025.A28, 0.2977343506);
 });
 
 describe('report p. 8: Norway in 2025 and preliminary 2026', () => {
-  const a = run(report2025);
+  const a = run(nbm2025);
   const b = run(nbm2);
 
-  test("2025 column (NBM2025 with the report's A28 = 0.2977)", () => assertPrinted([
+  test('2025 column (NBM2025)', () => assertPrinted([
     ['A7', a.A7, '2,760,000'],
-    ['C44', a.C44, '2,635,571'],
-    ['C45', a.C45, '124,429'],
-    ['C46', a.C46, '4.508'],
+    ['C44', a.C44, '2,635,399'],
+    ['C45', a.C45, '124,601'],
+    ['C46', a.C46, '4.515'],
     ['C50', bn(a.C50), '4,472.038'],
-    ['C51', bn(a.C51), '4,472.329'],
-    ['C53', a.C53, '0.999935'],
-    ['C61', a.C61, '794,742'],
-    ['C48', bn(a.C48), '211.146'],
-    ['C57', bn(a.C57), '111.229'],
+    ['C51', bn(a.C51), '4,472.038'],
+    ['C53', a.C53, '1.000000'],
+    ['C61', a.C61, '794,690'],
+    ['C48', bn(a.C48), '211.436'],
+    ['C57', bn(a.C57), '111.387'],
     ['C55', bn(a.C55), '650.399'],
     ['C56', bn(a.C56), '804.399'],
   ]));
@@ -262,23 +270,23 @@ describe('report p. 8: Norway in 2025 and preliminary 2026', () => {
     ['C56', bn(b.C56), '819.913'],
   ]));
 
-  test("change column (2025 with the report's A28 = 0.2977)", () => assertPrinted([
+  test('change column', () => assertPrinted([
     ['A7', b.A7 - a.A7, '+42,000'],
-    ['C44', b.C44 - a.C44, '+43,429'],
-    ['C45', b.C45 - a.C45, '−1,429'],
-    ['C46, pp', b.C46 - a.C46, '−0.119'],
+    ['C44', b.C44 - a.C44, '+43,601'],
+    ['C45', b.C45 - a.C45, '−1,601'],
+    ['C46, pp', b.C46 - a.C46, '−0.125'],
     ['C50, %', pct(b.C50, a.C50), '+5.18'],
-    ['C51, %', pct(b.C51, a.C51), '+2.66'],
+    ['C51, %', pct(b.C51, a.C51), '+2.67'],
     ['C53, %', pct(b.C53, a.C53), '+2.45'],
-    ['C61, %', pct(b.C61, a.C61), '+2.25'],
-    ['C48', bn(b.C48 - a.C48), '−0.339'],
-    ['C57', bn(b.C57 - a.C57), '+3.560'],
+    ['C61, %', pct(b.C61, a.C61), '+2.26'],
+    ['C48', bn(b.C48 - a.C48), '−0.629'],
+    ['C57', bn(b.C57 - a.C57), '+3.401'],
     ['C55', bn(b.C55 - a.C55), '−5.486'],
     ['C56', bn(b.C56 - a.C56), '+15.514'],
   ]));
 
   test('full-employment demand = unused work-years × labour cost / (multiplier × (1 − margin))', () => {
-    for (const r of [run(nbm2025), a, b]) {
+    for (const r of [a, b]) {
       const described = r.C45 * r.A9 / (r.C37 * (1 - r.A28));
       assert.ok(Math.abs(described / r.C57 - 1) < 1e-9);
     }
@@ -304,7 +312,7 @@ describe('report p. 9: inputs and the one-change test', () => {
     ['A23', 1e9, '2,511.847', '2,599.762'],
     ['A25', 1e9, '11.0328', '3.3362'],
     ['A27', 0.01, '4.29', '4.23'],
-    ['A28', 0.01, '29.77', '29.77'],
+    ['A28', 0.01, '29.77343506', '29.77'],
     ['A29', 1, '0.70', '0.70'],
     ['A30', 1, '0.40', '0.40'],
   ];
@@ -317,19 +325,17 @@ describe('report p. 9: inputs and the one-change test', () => {
     ]));
   });
 
-  test("16 inputs differ; margin, c and b are held fixed (with the report's A28 = 0.2977 for 2025)", () => {
-    assert.deepEqual(
-      INPUT_CELLS.filter((cell) => nbm2[cell] === report2025[cell]),
-      ['A28', 'A29', 'A30'],
-    );
+  test('17 inputs differ; only c and b are held fixed', () => {
+    assert.deepEqual(INPUT_CELLS.filter((cell) => nbm2[cell] === nbm2025[cell]), ['A29', 'A30']);
+    assert.equal(INPUT_CELLS.filter((cell) => nbm2[cell] !== nbm2025[cell]).length, 17);
   });
 
-  test("NBM2025 with only the rate changed to 4.23% (with the report's A28 = 0.2977)", () => {
-    const before = run(report2025);
-    const after = run(report2025, { A27: 0.0423 });
+  test('NBM2025 with only the rate changed to 4.23%', () => {
+    const before = run(nbm2025);
+    const after = run(nbm2025, { A27: 0.0423 });
     assertPrinted([
-      ['C44 before', before.C44, '2,635,571'],
-      ['C44 after', after.C44, '2,647,688'],
+      ['C44 before', before.C44, '2,635,399'],
+      ['C44 after', after.C44, '2,647,516'],
       ['gain', after.C44 - before.C44, '12,117'],
       ['C44 in NBM2', run(nbm2).C44, '2,679,000'],
     ]);
@@ -364,14 +370,14 @@ describe('report p. 11: reproducing the 2027 targets (NBM2)', () => {
     '4.45000000', '1,131.781682', '116.781682', '2,759,970', '42,030', '1.5000', '1.029672', '753.18',
   ]));
 
-  test("figures in the running text (price growth from 2025 with the report's A28 = 0.2977)", () => {
+  test('figures in the running text', () => {
     const rateOnly2027 = run(nbm2, { A27: 0.0444577614 });
     const offset = (base.C44 - rateOnly2027.C44) * nbm2.A9 / (1 - nbm2.A28) / base.C37;
     const total = reconstructed.A18 - nbm2.A18;
     assertPrinted([
       ['starting price level', base.C53, '1.0244577614'],
       ['price growth on a base of 1, %', 100 * (base.C53 - 1), '2.44577614'],
-      ['price growth 2025 to 2026, %', pct(base.C53, run(report2025).C53), '2.4524'],
+      ['price growth 2025 to 2026, %', pct(base.C53, run(nbm2025).C53), '2.4458'],
       ['employment, rate only', rateOnly2027.C44, '2,635,682'],
       ['investment that offsets the higher charge', bn(offset), '40.43'],
       ['further investment', bn(total - offset), '75.56'],
