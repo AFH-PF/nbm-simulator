@@ -108,7 +108,7 @@ describe('importing a Paradigm in a currency', () => {
       getItem: (key) => (items.has(key) ? items.get(key) : null),
       setItem: (key, value) => { items.set(key, String(value)); },
     };
-    const store = createStore();
+    const store = createStore(defaultStudy());
     return { store, storage, items, persistence: createPersistence(store, { storage, events: null }) };
   }
   const csvFile = (text) => new File([text], 'Sverige 2001.csv');
@@ -198,7 +198,7 @@ describe('importing a Paradigm in a currency', () => {
   it('the currency is there on the next visit', async () => {
     const app = setup();
     await app.persistence.importParadigm(csvFile(silent), async () => 'ISK');
-    const next = createStore();
+    const next = createStore(defaultStudy());
     createPersistence(next, { storage: app.storage, events: null });
     assert.equal(next.get().paradigms.at(-1).currency, 'ISK');
   });
@@ -262,18 +262,18 @@ describe('the currency in a Study file', () => {
       assert.throws(() => parseStudy(before((s) => { s.paradigms[3].extra = 1; })), { code: 'study-invalid' });
     });
 
-    it('is picked up from the browser, and saved as version 2 after the next change', () => {
+    it('is picked up from the browser, and saved as version 3 after the next change', () => {
       const items = new Map([[STORAGE_KEY, before()]]);
       const storage = {
         getItem: (key) => (items.has(key) ? items.get(key) : null),
         setItem: (key, value) => { items.set(key, String(value)); },
       };
-      const store = createStore();
+      const store = createStore(defaultStudy());
       const persistence = createPersistence(store, { storage, events: null });
       assert.equal(persistence.status(), 'on');
       assert.equal(store.get().paradigms[3].currency, 'NOK');
       store.renameScenario('s1', 'Mine');
-      assert.equal(JSON.parse(items.get(STORAGE_KEY)).version, 2);
+      assert.equal(JSON.parse(items.get(STORAGE_KEY)).version, 3);
     });
   });
 });

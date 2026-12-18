@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { evaluate } from '../app/study/evaluate.js';
-import { createStore } from '../app/study/store.js';
+import { createStore, defaultStudy } from '../app/study/store.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { PANEL_CLAIMS, explanation } from '../app/views/explain.js';
 import { comparisonColumns } from '../app/views/screens/compare.js';
@@ -23,7 +23,7 @@ const no = JSON.parse(read('../app/i18n/no.json'));
 const review = read('../docs/role-content-review.md');
 const screens = Object.keys(PANEL_CLAIMS);
 
-const store = createStore();
+const store = createStore(defaultStudy());
 const nbm1 = store.get().paradigms[0];
 const run = evaluate(nbm1.inputs);
 const scenario = store.get().scenarios[0];

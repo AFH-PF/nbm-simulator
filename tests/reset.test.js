@@ -62,7 +62,7 @@ describe('where the two buttons are', () => {
     const main = read('../app/views/main.js');
     assert.match(main, /if \(!sure\) \{\s*document\.getElementById\('new-study'\)\?\.focus\(\);\s*return;\s*\}\s*store\.replace\(freshStudy\(\)\);/);
     assert.match(main, /if \(!sure\) \{\s*document\.getElementById\('forget'\)\?\.focus\(\);\s*return;\s*\}\s*if \(persistence\.forget\(\)\) window\.location\.reload\(\);/);
-    assert.match(main, /store\.replace\(freshStudy\(\)\);\s*Object\.assign\(ui, atStart\(\)\);/);
+    assert.match(main, /store\.replace\(freshStudy\(\)\);\s*go\(\{ \.\.\.atStart\(\), screen: START \}\);/);
     assert.doesNotMatch(main.slice(main.indexOf('async function newStudy'), main.indexOf('async function forgetData')), /display|language|remember/);
   });
 });

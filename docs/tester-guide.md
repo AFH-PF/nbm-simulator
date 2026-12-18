@@ -1,12 +1,12 @@
 # Tester guide
 
-Criterion 4 of version 1 says that each task can be completed. No script can tick that box. This guide is for doing it: five sheets, one per task and about one page each, and a sixth about the layout and the display settings. PF tests them all. Sheet 6 has no numbers.
+Criterion 4 of version 1 says that each task can be completed. No script can tick that box. This guide is for doing it: five sheets, one per task and about one page each, a sixth about the layout and the display settings, and a seventh about choosing, making and exporting a Paradigm. PF tests them all. Sheet 6 has no numbers.
 
 The exercises are the ones in the [user guide](user-guide.md#exercises), and the expected numbers are from the [NBM report](../sources/NBM_Economic_Report.pdf), pp. 5–7 and 15. A test keeps the two documents and the app in step (`tests/exercises.test.js`).
 
 ## Before you start
 1. Start the app as in the user guide, under [Open the app](user-guide.md#open-the-app).
-2. Use a private window, or clear the site's data first. The sheets assume the Study the app opens with.
+2. Use a private window, or clear the site's data first. The sheets assume the Study the app opens with. The app starts on **Choose a Paradigm**: each sheet begins by going to one of the tabs from there.
 3. Choose **EN** under **Language**. Sheet 1 has a column for each of the **Digits**: do it with **Exact**, then switch to **Rounded for quoting** and print again.
 4. Use Chrome or Firefox. Safari is deferred: there is nothing to test there for now.
 5. When you are done, record the outcome in [release-check.md](release-check.md#4-each-task-can-be-completed).
@@ -235,17 +235,17 @@ No numbers in this one. It is about finding your way, about the size of things, 
 3. **Keyboard.** Click in the empty part of the page and press Tab until you are in the row of tabs. Is there a clear black frame around the tab you are on? Press Enter or Space on another one. Does the screen change, and is the new tab marked? With a screen reader, does it say that it is the current page? On **Comparison**, Tab on until the black frame is around the whole table. Can you see it against the green head?
 4. **Nothing under the header.** Open **Study** and tick **Full sheet**. Go to the bottom of the page, and press Shift+Tab again and again until you are back at the top. Can you always see what has the focus, or does it ever hide behind the header?
 5. **The menu.** Make the window about 400 pixels wide, or zoom to 200 % or more. Do the two rows fold into one slim bar, with `☰`, **Cogrips-NBM** and where you are? Using the keyboard only: Tab to `☰` and press Enter. Are the tabs, **Working on**, **Digits**, **Show** and **Language** there, in that order? Press Esc. Does the menu close, with the focus back on `☰`? Open it again and choose a tab. Does the same happen, on the new screen? With Orca or another screen reader, is the button called **Menu**, and does it say whether it is expanded?
-6. **Working on.** Open **Paradigm**. **Working on** has two groups, **Workbooks** and, once you have imported a Paradigm, **Imported**. Each Paradigm says the economy, the year, the price base year and the currency, for example **Norway · 1990 · 1985 prices · NOK**. The Scenarios stand under it, a little to the right. Choose **Norway · 2025 · 2025 prices · NOK**. Open **Scenario**. Is it the same one there, and does the screen say that no Scenario is chosen? Choose one of the Scenarios under **Norway · 1990 · 1985 prices · NOK** and open **Goal seek** and **Sweep**. Do both say its name above the title, without you choosing again? **Comparison** and **Study** have no **Working on**.
-7. **One selection.** Open **Comparison** and look under **Columns**. Open **Study** and look under **Include in report**. Each has a line that says that it is one selection. Untick a Scenario on **Comparison**. Is it unticked on **Study** too? Tick a Paradigm on **Study**. Is it a column on **Comparison**? On **Study**, does each Scenario stand under its own Paradigm, also those that are not ticked?
-8. **Width.** Open **Comparison** with all four columns ticked, in a window as wide as your screen. Do the table and the chart use the width, and does the explanation stand beside them? Are the sentences of the explanation still short enough to read without losing your place?
+6. **Working on.** Open **Paradigm**. The first item of **Working on** is **Choose a Paradigm…**, and under it are two groups, **Workbooks** and, once you have made or imported a Paradigm, **Your Paradigms**. Each Paradigm says the economy, the year, the price base year and the currency, for example **Norway · 1990 · 1985 prices · NOK**. The Scenarios stand under it, a little to the right. Choose **Norway · 2025 · 2025 prices · NOK**. Open **Scenario**. Is it the same one there, and does the screen say that no Scenario is chosen? Choose one of the Scenarios under **Norway · 1990 · 1985 prices · NOK** and open **Goal seek** and **Sweep**. Do both say its name above the title, without you choosing again? **Comparison** and **Study** have no **Working on**.
+7. **One selection.** Open **Comparison**, press **Compare Norway 1990 with the NBM report’s examples** if nothing is ticked, and look under **Columns**. Open **Study** and look under **Include in report**. Each has a line that says that it is one selection. Untick a Scenario on **Comparison**. Is it unticked on **Study** too? Tick a Paradigm on **Study**. Is it a column on **Comparison**? On **Study**, does each Scenario stand under its own Paradigm, also those that are not ticked?
+8. **Width.** Open **Comparison** with Norway 1990 and its three examples ticked, in a window as wide as your screen. Do the table and the chart use the width, and does the explanation stand beside them? Are the sentences of the explanation still short enough to read without losing your place?
 9. **Size.** Zoom the browser to 200 %. Is any text cut off, hidden behind something else or too small to read? Does the page scroll sideways anywhere other than inside a table?
 10. **The display settings.** Change **Digits**, and untick or tick each of **Cell addresses**, **Equations** and **Explanations**, with the mouse and with the keyboard. Does the screen follow at once, and do the numbers stay the same apart from the digits? With **Explanations** off, does the screen use the room the explanation had? Reload the page: are your choices still there?
 11. **The foot.** At the bottom of the screen: the version and date, **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact**. Does each open the right page in a new tab?
 12. **Print the Comparison.** Open **Comparison**, tick six Paradigms and Scenarios (make more Scenarios if you need them) and open the browser's print preview with Ctrl+P. Are the header and the foot left out, and is the page A4 landscape? Then tick twelve. Does the table continue on the next page, with the row names and the first column there again, and does each part say which columns it has? Does every page say which page it is? Then turn on black and white in the print dialog: can you read the heads of the tables? Tick two, and it should fit on one page. Do this in Chrome and in Firefox.
 13. **Three references.** With **Explanations** on, open **Paradigm**, then **What the sources say**. Press the first reference to Østmoe's seminar note, **Østmoe, Cogripsmodel-Notatet v. 3.4, p. 94**. Does a PDF open in a new tab, at the page with the number 94? Press the reference to the **NBM report** further down the same list, at p. 3. Does the report open at page 3? Then tick **Equations**, and press **NBM report, p. 2** beside **Equation** under **Nominal net product**. Does it open at page 2? Some browsers download a PDF and do not show it: if yours does, write that down.
 14. **The sources.** Open **Sources**. Are there four groups? Try one link of each kind: a web page, a PDF, a Word document and a workbook. Does each do what it says it will?
-15. **New Study.** Change **Digits** to **Rounded for quoting**, make a Scenario and then open **Study** and press **New Study**. Is there a question, with **Save Study file** in it? Press Esc. Is nothing changed, and is the focus back on **New Study**? Press it again, save the file, and then **Start new Study**. Are you on **Paradigm**, is your Scenario gone, is nothing ticked on **Comparison**, and are your **Digits** still **Rounded for quoting**? Open the file you saved. Is your work back?
-16. **Forget this browser’s data.** Open the app in a second tab. In the first, press **Forget this browser’s data** at the bottom, then **Cancel**: nothing happens, and the focus is back on the button. Press it again and then **Forget and reload**. Is the app as on a first visit, with **Exact**, **EN** and the four columns of the example? Did the second tab reload too?
+15. **New Study.** Change **Digits** to **Rounded for quoting**, make a Scenario and then open **Study** and press **New Study**. Is there a question, with **Save Study file** in it? Press Esc. Is nothing changed, and is the focus back on **New Study**? Press it again, save the file, and then **Start new Study**. Are you on **Choose a Paradigm**, is your Scenario gone, is nothing ticked on **Comparison**, and are your **Digits** still **Rounded for quoting**? Open the file you saved. Is your work back?
+16. **Forget this browser’s data.** Open the app in a second tab. In the first, press **Forget this browser’s data** at the bottom, then **Cancel**: nothing happens, and the focus is back on the button. Press it again and then **Forget and reload**. Is the app as on a first visit, on **Choose a Paradigm**, with **Exact**, **EN** and nothing ticked on **Comparison**? Did the second tab reload too?
 
 - [ ] I got to the end without help
 - [ ] The four display settings did what they say, and were remembered
@@ -254,6 +254,45 @@ No numbers in this one. It is about finding your way, about the size of things, 
 - [ ] All three references opened at the right page
 - [ ] The two buttons asked first, removed what they said and nothing else
 - [ ] The printed Comparison had every column, and the first one on every page
+
+Browser and date: ____________
+
+Where I stopped or hesitated: ____________
+
+Anything wrong, unclear or missing: ____________
+
+---
+
+## Sheet 7. Choose, make and export a Paradigm
+
+Start as on a first visit: press **Forget this browser’s data** at the bottom of the screen, or use a new private window. Choose **Exact** under **Digits**.
+
+1. **Choose a Paradigm.** Is this the screen you are on? Under **Workbooks**, are there three Paradigms, each with economy, year, price base year, currency and workbook, and three example Scenarios under Norway 1990? Does **Your Paradigms** say that there are none yet? Press **Higher rate**. Are you on **Scenario**, with it chosen under **Working on**? Choose **Choose a Paradigm…**, the first item there, to come back, and press **Norway · 2025 · 2025 prices · NOK**. Are you on **Paradigm**?
+2. **New Paradigm, empty.** Come back to **Choose a Paradigm** and press **Empty**. Do all 45 results show —? In **Aggregate profit margin**, type `20` and press Tab. Does one result appear, and is the cursor in the next field? Under **Working on**, is the Paradigm marked “incomplete”? Is **Save Paradigm** grey, and does the screen say what is missing? Open **Scenario**: does it say why there is none? Reload the page. Is what you typed still there? Press **Delete Paradigm**, and then confirm.
+3. **New Paradigm, a copy.** Come back to **Choose a Paradigm**. Under **Copy of**, choose **Norway 1990, 1985 prices** and press **Make the copy**. Are all 19 inputs filled in, and all 45 results shown? Then, in **Nominal annual return on capital**, replace 6 with `6.88` and press Enter. Compare with the table below, and press **Save Paradigm**.
+4. **Export and import.** On the **Paradigm** screen, press **Export Paradigm as CSV**. Open the file in LibreOffice Calc (decimals with a point: the language of the import is English (USA)). Are the inputs on the rows of the workbook, and is `NOK` in cell D5? Close it without saving. In the app, press **Import a Paradigm from CSV** and choose the file. Were you asked nothing? Is there a new Paradigm under **Your Paradigms** with the same inputs and the same results? Export **Norway 1990, 1985 prices** too, and import that.
+5. **Comparison.** Press **New Study** on **Study**, saving first if you want to keep your work, and open **Comparison**. Is nothing ticked, with three steps and a button at each? Press each of the three buttons in turn (come back to **Comparison** in between). Does the last one give you the table, with Norway 1990 and its three examples?
+
+|  | Cell | In the app |
+|---|---|---:|
+| Step 2, the empty Paradigm with its margin |  |  |
+| **Price-to-average-cost ratio** | C38 | 1.250000 |
+| Step 3, the copy as it was made |  |  |
+| **Unemployment rate**, % | C46 | 11.3017 |
+| **Employment**, work-years | C44 | 1,899,918.005 |
+| Step 3, the copy at 6.88 %, and step 4, the same after import |  |  |
+| **Unemployment rate**, % | C46 | 16.8146 |
+| **Employment**, work-years | C44 | 1,781,830.505 |
+| Step 5, the **Unemployment rate** of each column, % |  |  |
+| **Norway 1990, 1985 prices** | C46 | 11.3017 |
+| **Higher rate** | C46 | 16.8146 |
+| **Higher rate + investment** | C46 | 1.5000 |
+| **Investment +50 bn** | C46 | −4.5872 |
+
+- [ ] I got to the end without help
+- [ ] Every number was as in the table
+- [ ] The export came back with every input unchanged
+- [ ] A draft was kept over a reload, and could not be used before it was saved
 
 Browser and date: ____________
 

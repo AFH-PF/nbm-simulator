@@ -164,7 +164,8 @@ describe('the name of the app', () => {
       const texts = Object.fromEntries(interfaceText(dict));
       assert.equal(texts['app.name'], 'Cogrips-NBM');
       const titles = Object.keys(texts).filter((key) => key.startsWith('title.'));
-      assert.equal(titles.length, Object.keys(SCREENS).length);
+      // One for each tab, and one for Choose a Paradigm, which is not a tab.
+      assert.equal(titles.length, Object.keys(SCREENS).length + 1);
       for (const key of titles) assert.match(texts[key], / – Cogrips-NBM$/, key);
       assert.match(texts['file.error.study-version'], /Cogrips-NBM/);
     });

@@ -116,6 +116,19 @@ function readLetters(markdown) {
 const cellsIn = (tree) => (Array.isArray(tree) ? [...cellsIn(tree[1]), ...cellsIn(tree[2])]
   : typeof tree === 'string' ? [tree] : []);
 
+/** The unit that the workbooks write beside a cell of rows 35 to 67, in column D. */
+function readUnits(markdown) {
+  const tables = between(markdown, 'Inputs', 'Equations, one section per formula');
+  const units = {};
+  for (const line of tables.split('\n')) {
+    const columns = line.split('|').map((column) => column.trim());
+    const cell = columns[1]?.match(/^(?:\[(C\d+)\]\(#c\d+\)|(C\d+))$/)?.slice(1).find(Boolean);
+    const unit = columns[6]?.match(/^`([^`]+)`$/);
+    if (cell && unit && Number(cell.slice(1)) < 70) units[cell] = unit[1];
+  }
+  return units;
+}
+
 /** The contents of app/views/equations-data.js, for the spec in `markdown`. */
 export function moduleText(markdown) {
   const formulas = between(markdown, 'Equations, one section per formula', 'Evaluation')
@@ -139,6 +152,9 @@ export const LETTERS = ${JSON.stringify(readLetters(markdown))};
 /** What the workbooks write beside each cell, and the cell it is written in. */
 export const LABELS = {
 ${labels.join('')}};
+
+/** The unit that the workbooks write in column D, beside the cells of rows 35 to 67. */
+export const UNITS = ${JSON.stringify(readUnits(markdown))};
 
 /** All ${formulas.length} formulas, in sheet order. */
 export const FORMULAS = [

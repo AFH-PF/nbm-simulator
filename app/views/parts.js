@@ -176,8 +176,9 @@ export function badMark(ctx) {
   return h('span', { class: 'bad-mark' }, h('span', { 'aria-hidden': 'true' }, '⚠'), ' ', tx(ctx, 'warning.implausible'));
 }
 
+/** The heading of a screen. The focus is put on it when a choice leads to the screen. */
 export function header(kicker, title) {
-  return h('header', { class: 'sh' }, h('p', {}, kicker), h('h2', {}, title));
+  return h('header', { class: 'sh' }, h('p', {}, kicker), h('h2', { id: 'screen-title', tabindex: -1 }, title));
 }
 
 /** A value from the current results as text, with its unit. */

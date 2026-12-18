@@ -22,7 +22,8 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
   - [Can you reproduce a result from the NBM report?](#can-you-reproduce-a-result-from-the-nbm-report)
 - [Exercises](#exercises), also in Norwegian: [Øvelser](#øvelser)
 - [The screens](#the-screens)
-  - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv)
+  - [Choose a Paradigm](#choose-a-paradigm) and [New Paradigm](#new-paradigm)
+  - [1. Paradigm](#1-paradigm), with [importing from CSV](#importing-a-paradigm-from-csv) and [exporting](#export-a-paradigm-as-csv)
   - [2. Scenario](#2-scenario), with [the 19 inputs](#the-19-inputs) and [the main results](#the-main-results)
   - [3. Goal seek](#3-goal-seek)
   - [4. Sweep](#4-sweep)
@@ -85,14 +86,14 @@ Three Paradigms come with the app. Each holds the numbers from one of Østmoe's 
 | **Norway 2025** | `NBM2025.xls` | 2025 |
 | **Norway 2026 (preliminary), 2025 prices** | `NBM2.xls` | 2025 |
 
-The app opens with a Study that already has three Scenarios on Norway 1990, so you can start analysing straight away.
+The first time you open the app, it asks you to [choose a Paradigm](#choose-a-paradigm). The Study already has three Scenarios on Norway 1990, the NBM report’s examples, so you can start analysing straight away.
 
 ## Find your way around
 The top of the page stays where it is while you scroll. In a window 1024 pixels wide or more it has two rows:
 
 - First the name, **Cogrips-NBM**. In the middle, **Digits** and **Show**. On the right, **Language**.
 - Below, in the middle, the eight screens as tabs, numbered 1 to 8: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study**, **Learn** and **Sources**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
-- **Working on**, at the right end of that row (where the window has no room for the tabs in the middle beside it, they stand a little to the left), is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
+- **Working on**, at the right end of that row (where the window has no room for the tabs in the middle beside it, they stand a little to the left), is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Your Paradigms** (the ones you make or import). Each says which economy it is, the year, the price base year and the currency. The first item in the list, **Choose a Paradigm…**, takes you to [the screen with the same name](#choose-a-paradigm). You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
 
 In a narrower window, on a phone, or when you zoom a long way in, the two rows fold into one slim bar. It has a menu button, `☰`, the name, and where you are: the number and name of the screen, and what you work on. Press `☰`, the **Menu** button, to find the tabs, **Working on**, **Digits**, **Show** and **Language**. Esc closes the menu, and so does choosing a screen.
 
@@ -371,6 +372,27 @@ So, according to the model, the billion gives about 7,000 work-years when nobody
 
 ## The screens
 
+### Choose a Paradigm
+This is where you begin: the first time you open the app, after [New Study](#new-study), and after [Forget this browser’s data](#your-data). Come back to it at any time with **Choose a Paradigm…**, the first item under **Working on**. It has no number among the tabs. When you have work saved in this browser, the app opens where the work is, not here.
+
+On the left are the Paradigms. Under **Workbooks** are the three that come with the app, each with its economy, year, price base year, currency and workbook. Under Norway 1990 stand the NBM report’s three example Scenarios. Under **Your Paradigms** are the ones you have made or imported. Press a Paradigm to open it, or a Scenario to open that.
+
+Beside the lists you can get a Paradigm that is not there yet:
+
+- [**New Paradigm**](#new-paradigm): type the numbers in yourself.
+- **Open Study file**: continue with a Study that you or somebody else has saved, see [Save and open](#save-and-open).
+- **Import a Paradigm from CSV**: from a spreadsheet, see [importing](#importing-a-paradigm-from-csv).
+
+### New Paradigm
+Do you have the numbers of another country, another year or another municipality? Then you do not need a spreadsheet. Under **New Paradigm** you have two ways:
+
+- **Empty**: every input is for you to fill in.
+- **Copy of**: choose any Paradigm in your Study and press **Make the copy**. You get its numbers, and change the ones that differ. The original is not touched. This is also the way to change a Paradigm that you have saved.
+
+Then fill in, from the top: **Name**, **Year (may be left empty)**, **Price base year**, **Currency**, and the 19 inputs, grouped and named as on the **Paradigm** screen, each with the label it has in the workbook. You type no results. All 45 stand beside the inputs from the start, showing —, and each appears as soon as every input it is computed from has a value, as in Østmoe’s sheet. Those that need the most inputs come last.
+
+What you type is kept as you go, so you can stop and come back. Until you save it, the Paradigm is marked “incomplete” under **Working on**, and **Scenario**, **Goal seek**, **Sweep** and **Comparison** are not offered for it. **Save Paradigm** is grey until all 19 inputs, the price base year and the currency are there, and the app says what is still missing. After that the Paradigm is like any other: its numbers are fixed, and you make Scenarios on it.
+
 ### 1. Paradigm
 This is the economy as it is, before anybody has taken any measures. Choose which one under **Working on**. From the top, you see:
 
@@ -380,7 +402,7 @@ This is the economy as it is, before anybody has taken any measures. Choose whic
 
 A ⚑ after a name means that the maintainer has not approved that English name yet.
 
-You cannot change the numbers of a Paradigm. To try a measure, make a [Scenario](#2-scenario). To analyse an economy that does not come with the app, Norway in another year for example, import it.
+You cannot change the numbers of a saved Paradigm. To try a measure, make a [Scenario](#2-scenario). To analyse an economy that does not come with the app, Norway in another year for example, make a [New Paradigm](#new-paradigm) or import one.
 
 #### Importing a Paradigm from CSV
 The file is sheet `NBM` of one of the workbooks, saved as CSV. Here is how you make it with LibreOffice Calc, which is free:
@@ -407,7 +429,12 @@ If you make the file some other way, this is the layout:
 - Numbers are plain: no thousands separators, no `%`, no scientific notation. Amounts are in kroner, kronor, euro or whatever your currency is, not in billions of them. Rates and margins are fractions: `0.06` is 6 %.
 - Columns are separated by commas, with a point as the decimal sign. Semicolons between columns also work, with either a point or a comma as the decimal sign, but not both in one file.
 
-#### Deleting an imported Paradigm
+#### Export a Paradigm as CSV
+**Export Paradigm as CSV** saves the Paradigm that is open, one of yours or one that came with the app: its 19 inputs and 45 results, laid out as sheet `NBM`, with the workbook’s labels and units, and the currency in cell D5. Open the file in a spreadsheet, or send it to somebody who imports it with **Import a Paradigm from CSV** and gets exactly the same inputs. The results in the file are the numbers as they are calculated, not formulas, so changing an input in the spreadsheet does not change them.
+
+The file is named after the Paradigm. Columns are separated by commas, and decimals have a point, whatever language you use. If your spreadsheet expects a decimal comma, say in the import dialog that the file is in English (USA).
+
+#### Deleting one of your Paradigms
 1. Open the Paradigm and press **Delete Paradigm**.
 2. Read what will go with it: every Scenario made from the Paradigm, and the columns in the Comparison that show the Paradigm or one of those Scenarios. Only those columns go. The rest of your Comparison stays as you built it, in the same order. Is one of them the column your differences are counted from? Then the app also tells you which column they will be counted from afterwards.
 3. Press **Delete Paradigm** again if you mean it, or **Cancel** (or Esc) to keep everything.
@@ -499,6 +526,8 @@ A sweep can have at most 50 values. It does not change your Study, so sweep away
 ### 5. Comparison
 In the old days you printed out the NBM spreadsheet, made your changes, printed it out again and laid the two printouts side by side. Then you could see the consequences of the measure. This screen does it for you.
 
+Nothing is ticked until you tick it. Meanwhile the screen shows INDECO’s procedure in [three steps](https://www.indeco.no/archive/samgrep3.htm), each with a button: **Choose a Paradigm…**, **Open Scenario** and **Compare Norway 1990 with the NBM report’s examples**. The last one ticks Norway 1990 and its three example Scenarios for you.
+
 1. Under **Columns**, tick the Paradigms and Scenarios to put side by side. They become columns in the order you tick them, except that a Paradigm always stands before its own Scenarios. Tick a Scenario first, and its Paradigm comes first anyway.
 2. Read the table. It has the nine results listed under **Rows**.
 3. Under **Count differences from**, choose the column that the others are measured against. It is the first column until you choose another. Under **Table shows**, choose **Values**, or the differences from that column.
@@ -563,7 +592,7 @@ The app saves your Study in this browser as you work. A Study file is a copy tha
 A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
 
 #### New Study
-Do you want a clean sheet? **New Study** gives you the built-in Paradigms and the three example Scenarios from the NBM report, with nothing ticked in the Comparison, and opens **Paradigm**. Your imported Paradigms and your own Scenarios are removed. **Digits**, **Show** and **Language** stay as they are. The app asks you first, and offers **Save Study file**, so that you can keep what you have.
+Do you want a clean sheet? **New Study** gives you the built-in Paradigms and the three example Scenarios from the NBM report, with nothing ticked in the Comparison, and opens [Choose a Paradigm](#choose-a-paradigm). Your own Paradigms and Scenarios are removed. **Digits**, **Show** and **Language** stay as they are. The app asks you first, and offers **Save Study file**, so that you can keep what you have.
 
 NB! If the app says that there is a saved Study that it cannot read, New Study leaves that one where it is, and your changes are still not saved.
 
@@ -661,7 +690,7 @@ Sometimes the app cannot calculate something, or cannot use a file. Then it tell
 | The price base year is missing. Put it in cell C5, for example 2025. Nothing was imported. | Type the year that the fixed prices are from in cell C5. |
 | In this file 1 − (c − b) is zero or very close to it, so the model has no usable result. Check c (A29) and b (A30). Nothing was imported. | Change A29 or A30 in the file. |
 | This file is larger than a Paradigm file can be (1 MB). Nothing was imported. | Check that it is the right file. |
-| This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete an imported Paradigm that you no longer need. |
+| This Study already has as many Paradigms as a Study can hold. Nothing was imported. | Delete one of your own Paradigms that you no longer need. |
 
 A file that does not say which currency it is in is not refused. The app asks you, and here is what it can say:
 

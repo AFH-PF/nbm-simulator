@@ -1,15 +1,18 @@
 import { DATE, VERSION } from '../../version.js';
 import { INPUT_CELLS } from '../../engine/nbm.js';
 import { evaluate } from '../../study/evaluate.js';
+import { examplesIn } from '../../study/store.js';
 import { chart, reportBars, valuesByCurrency } from '../chart.js';
 import { h } from '../dom.js';
 import { equationRow } from '../equations.js';
 import { CHART_CELLS, COMPARISON_ROWS, KIND, PRICE_INDEX, isMoney } from '../fields.js';
 import {
-  badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, num, reviewNote, seg, svgLabel,
-  tx, unit, warnings,
+  badMark, cellRef, columnUnit, difference, fieldName, header, inspector, label, nameOf, newTabLink, num, reviewNote, seg,
+  svgLabel, tx, unit, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
+import { START } from '../working-on.js';
+import { SAMGREP3 } from './sources.js';
 
 /**
  * The ids of the columns in the order they are shown: the order they were
@@ -218,10 +221,26 @@ function baseChoice(ctx, columns, base) {
       columns.map((column) => h('option', { value: column.id, selected: column === base }, plain(column)))));
 }
 
+/** INDECO's way of analysing a measure, in three steps, for a Comparison with nothing in it. */
+function procedure(ctx) {
+  const step = (key, ...action) => h('li', {}, h('p', {}, tx(ctx, key)), action);
+  const button = (attrs, key) => h('button', { type: 'button', ...attrs }, tx(ctx, key));
+  return h('div', { class: 'steps' },
+    h('p', {}, tx(ctx, 'compare.empty')),
+    h('ol', {},
+      step('compare.step1', button({ 'data-action': 'goto', 'data-screen': START }, 'working.start')),
+      step('compare.step2', button({ 'data-action': 'goto', 'data-screen': 'scenario' }, 'compare.toScenario')),
+      // The examples that are still as the app made them. A changed one is not the report's.
+      step('compare.step3', examplesIn(ctx.state).length > 0
+        && button({ class: 'primary', 'data-action': 'compare-examples' }, 'compare.examples'))),
+    h('p', { class: 'note' }, tx(ctx, 'compare.stepsSource'), ' ',
+      newTabLink(ctx, SAMGREP3, h('span', { lang: 'en' }, tx(ctx, 'sources.samgrep3.title')))));
+}
+
 export function compareScreen(ctx) {
   const columns = comparisonColumns(ctx);
   const base = columns.find((column) => column.id === baseId(columns.map((c) => c.id), ctx.ui.base));
-  const items = [...ctx.state.paradigms, ...ctx.state.scenarios];
+  const items = [...ctx.state.paradigms.filter((p) => !p.draft), ...ctx.state.scenarios];
   const codes = [...new Set(columns.flatMap((column) => column.codes))];
   const work = [
     header(tx(ctx, 'screen.compare'), tx(ctx, 'compare.title')),
@@ -236,7 +255,7 @@ export function compareScreen(ctx) {
           h('span', {}, label(ctx, item)))))))),
   ];
   if (columns.length === 0) {
-    work.push(h('p', {}, tx(ctx, 'compare.empty')));
+    work.push(procedure(ctx));
   } else {
     const mixed = columns.some((column) => column.paradigm.currency !== columns[0].paradigm.currency);
     const { measure } = ctx.ui;

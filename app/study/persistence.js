@@ -4,14 +4,17 @@
 //   and restored the next time the app is opened.
 // - saveFile and openFile write and read the same state as a JSON file.
 // - forget removes everything the app has stored in this browser.
-// - importParadigm adds a Paradigm from a CSV file in NBM layout.
+// - importParadigm adds a Paradigm from a CSV file in NBM layout, and
+//   exportParadigm writes one.
 //
 // Files and stored data are untrusted and are validated in full before they
 // reach the store. Methods reject with a FileError, whose code the views
 // translate. A file that is rejected changes nothing.
 
+import { csvFileName, paradigmCsv } from './csv-export.js';
 import { readParadigmCsv } from './csv.js';
 import { isCurrency } from './currency.js';
+import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
 import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
 
@@ -43,8 +46,8 @@ function studyFileText(state) {
   throw new FileError('study-too-large-to-save');
 }
 
-function browserDownload(text, name) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+function browserDownload(text, name, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
@@ -109,10 +112,12 @@ export function createPersistence(store, {
     }
   }
 
+  let restored = false; // something was saved here when the app started
   if (storage) {
     let saved = null;
     try {
       saved = storage.getItem(STORAGE_KEY);
+      restored = saved !== null;
     } catch {
       status = 'unavailable';
     }
@@ -147,6 +152,9 @@ export function createPersistence(store, {
 
   return {
     can: { save: true, open: true, importParadigm: true },
+
+    /** Whether a Study was saved in this browser when the app started. A first visit has none. */
+    restored: () => restored,
 
     /** 'on', 'unavailable' or 'unreadable': whether changes are saved in this browser. */
     status: () => status,
@@ -200,6 +208,19 @@ export function createPersistence(store, {
       } catch {
         return false;
       }
+    },
+
+    /**
+     * Save a Paradigm's inputs and results as a CSV file in NBM layout.
+     * @param {string} id
+     * @param {object} about `name`, what the Paradigm is called, and `workbook`,
+     *   the `labels` and `units` of the workbooks by cell
+     */
+    async exportParadigm(id, { name, workbook }) {
+      const paradigm = store.get().paradigms.find((p) => p.id === id && !p.draft);
+      const run = paradigm && evaluate(paradigm.inputs);
+      if (!run?.ok) throw new Error('unknown-paradigm');
+      download(paradigmCsv({ ...paradigm, results: run.results }, workbook), csvFileName(name, id), 'text/csv');
     },
 
     /**

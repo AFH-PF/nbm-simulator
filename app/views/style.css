@@ -124,6 +124,7 @@ summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weigh
   .screen:not(:has(> .inspector)) { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .split.study { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
+  .start { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .live { order: 0; }
   .wells { grid-template-columns: 2fr 1fr; }
 }
@@ -266,6 +267,38 @@ thead th .bad-mark { margin-left: auto; }
 .sheet .full-sheet tr.changed > :first-child { border-left: 5px solid var(--accent); }
 .sheet .full-sheet tr.changed .full-value { font-weight: 600; }
 .sheet .full-sheet .full-diff, .sheet .full-sheet.with-diff thead tr + tr th:last-child { border-left: 2px solid var(--control); }
+/* Choose a Paradigm: the lists, and beside them the ways to get another Paradigm. */
+.start { display: grid; gap: 1.5rem; }
+.start > * { min-width: 0; }
+.start h3, .start-more h3 { margin-top: 0; }
+.start section + section { margin-top: 1.5rem; }
+.choices, .choices ul { list-style: none; margin: 0; padding: 0; }
+.choices > li + li { margin-top: .5rem; }
+.choices ul { padding-left: 1.75rem; }
+.choices ul li { margin-top: .25rem; }
+.pick-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; width: 100%; text-align: left; border-radius: 6px; }
+.pick-item:hover { border-color: var(--accent); }
+.choices > li > .pick-item { font-weight: 600; }
+.pick-file { font: 400 .8rem ui-monospace, "DejaVu Sans Mono", monospace; color: var(--muted); }
+.start-more { font-size: .88rem; }
+.start-more section { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.start-more select { font: inherit; color: inherit; width: 100%; min-height: 2.75rem; padding: .4rem .5rem; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); }
+.start-more .f { width: 100%; }
+.start-more .note { margin: 0; }
+/* A Paradigm that is being made. */
+.about { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); margin-top: 1rem; align-items: start; }
+.about .field.name { max-width: none; margin: 0; }
+.about select { font: inherit; color: inherit; width: 100%; min-height: 2.5rem; padding: .3rem .5rem; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); }
+.wb { display: block; font-size: .72rem; color: var(--muted); margin-bottom: .25rem; overflow-wrap: anywhere; }
+.making .grid-in { align-items: end; }
+.making .fields { min-width: 24rem; }
+.save-draft { margin-top: 1.25rem; }
+/* The steps of an analysis, numbered in circles. */
+.steps ol { list-style: none; margin: 1rem 0; padding: 0; counter-reset: step; display: grid; gap: 1rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 2.75rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.steps li p { margin: .2rem 0 .5rem; }
+
 /* The Comparison as it is printed. It is not on the screen. */
 .cmp-sheet { display: none; }
 .foot { font-size: .75rem; color: var(--muted); padding: 1.25rem 1rem 2rem; text-align: center; border-top: 1px solid var(--control); }
@@ -342,7 +375,7 @@ thead th .bad-mark { margin-left: auto; }
 }
 
 /* ---- what the app adds to the mock-up ---- */
-#main:focus { outline: none; }
+#main:focus, #screen-title:focus { outline: none; }
 /* Prose keeps a line a person can read, however wide the window is. Tables and work areas do not. */
 .work p, .inspector p, .note, .draft { max-width: 70ch; }
 .unreviewed { text-decoration: underline dotted; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -375,6 +408,7 @@ button:disabled, button[aria-disabled="true"] { color: var(--muted); border-styl
 .chart-values b .unit { font-weight: 400; }
 .file { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; font-size: .8rem; margin-bottom: 1rem; }
 .file .note { margin: 0; max-width: 42rem; }
+#paradigm-manage + .file { margin-top: 1rem; }
 
 /* ---- explanation panel and walkthrough ---- */
 .xp-part { margin-top: 1rem; padding-top: .6rem; border-top: 1px solid var(--line); }

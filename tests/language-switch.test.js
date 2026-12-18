@@ -12,7 +12,7 @@ import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { CURRENCIES } from '../app/study/currency.js';
 import { FILE_ERROR_CODES } from '../app/study/file-error.js';
-import { MAX_SCENARIOS } from '../app/study/study-file.js';
+import { MAX_PARADIGMS, MAX_SCENARIOS } from '../app/study/study-file.js';
 import { askCurrency } from '../app/views/ask-currency.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
@@ -60,6 +60,12 @@ const withManyColumns = (n) => (study) => {
   study.comparison.columns = ['NBM1', ...study.scenarios.map((s) => s.id)];
 };
 const on = (screen, ui = {}) => ({ screen, ...ui });
+// A Paradigm that is being made: `has` is what it has so far, beside its name.
+const withDraft = (has = {}) => (study) => {
+  study.paradigms.push({ id: 'P1', name: 'P1', inputs: {}, draft: true, ...has });
+};
+const allInputs = (changes = {}) => ({ baseYear: 2000, currency: 'SEK', year: 2001, inputs: { ...BUILTIN_PARADIGMS[0].inputs, ...changes } });
+const onDraft = (screen = 'paradigm') => on(screen, { paradigmId: 'P1', scenarioId: null });
 const walkAt = (walk) => ({ screen: 'learn', walk });
 const LOWER = '7.74576';
 const HIGHER = '10.25';
@@ -138,6 +144,40 @@ const cases = {
   'Comparison of one column': { study: withColumns(['NBM1']), ui: on('compare') },
   'Comparison of a column without a result': { study: (s) => { withScenario({ A29: 1.4 })(s); s.comparison.columns = ['s9']; }, ui: on('compare') },
   'Comparison with nothing ticked': { study: withColumns([]), ui: on('compare') },
+
+  'Comparison, nothing ticked and no example left': { study: (s) => { s.comparison.columns = []; s.scenarios = []; }, ui: on('compare') },
+
+  'Choose a Paradigm': { study: (s) => { s.comparison.columns = []; }, ui: on('start') },
+  'Choose a Paradigm, with your own and a draft': {
+    study: (s) => { withImported()(s); s.paradigms.push({ id: 'P2', name: 'S9', inputs: {}, draft: true }); },
+    ui: on('start'),
+  },
+  'Choose a Paradigm, after a Study file was opened': { ui: on('start', { notice: { key: 'start.opened', params: { file: 'P1' } } }) },
+  'Choose a Paradigm, a Study file that could not be used': {
+    views: ['as it starts'], ui: on('start', { fileError: { where: 'start-open', code: 'study-invalid', params: {} } }),
+  },
+  'Choose a Paradigm, a CSV file that could not be used': {
+    views: ['as it starts'], ui: on('start', { fileError: { where: 'start-import', code: 'csv-not-nbm', params: {} } }),
+  },
+  'Choose a Paradigm, no room for another': {
+    views: ['as it starts'],
+    study: (s) => { while (s.paradigms.length < MAX_PARADIGMS) s.paradigms.push({ id: `x${s.paradigms.length}`, name: 'x', inputs: {}, draft: true }); },
+    ui: on('start'),
+  },
+
+  'Draft, empty': { study: withDraft(), ui: onDraft() },
+  'Draft, partly filled in': { study: withDraft({ currency: 'SEK', inputs: { A29: 0.7, A30: 0.4, A11: 1e9 } }), ui: onDraft() },
+  'Draft, complete': { study: withDraft(allInputs()), ui: onDraft() },
+  'Draft, unemployment below zero': { study: withDraft(allInputs({ A18: 157108000000 })), ui: onDraft() },
+  'Draft, c and b that give no multiplier': { study: withDraft(allInputs({ A29: 1.4 })), ui: onDraft() },
+  'Draft, a year and a number that cannot be read': {
+    study: withDraft(allInputs()), ui: onDraft(), rejected: ['new-P1-year', 'abc'],
+  },
+  'Draft, a number that cannot be read': { study: withDraft(), ui: onDraft(), rejected: ['new-P1-A6', 'abc'] },
+  'Scenario on a draft': { study: withDraft(), ui: onDraft('scenario') },
+  'Goal seek on a draft': { study: withDraft(), ui: onDraft('goal') },
+  'Sweep on a draft': { study: withDraft(), ui: onDraft('sweep') },
+  'Narrow window on Choose a Paradigm': { ui: on('start', { narrow: true }) },
 
   'Sources': { ui: on('sources') },
   'Study': { ui: on('study') },
@@ -381,8 +421,10 @@ describe('text on screen comes from the language files', () => {
     const labels = elements(root).flatMap((e) => ['aria-label', 'title', 'placeholder', 'label']
       .filter((name) => name in e.attrs).map((name) => e.attrs[name]));
     for (const text of [...texts.map((node) => node.text), ...labels]) note(text);
-    assert.deepEqual(texts.filter((node) => !quoted(node)).map((node) => letters(withoutSymbols(node))).filter(Boolean),
-      [], 'text on the page');
+    // A list of currencies is a list of ISO codes, which are not words of any language.
+    const code = ({ text, inside }) => inside.at(-1)?.tag === 'option' && CURRENCIES.includes(text);
+    assert.deepEqual(texts.filter((node) => !quoted(node) && !code(node))
+      .map((node) => letters(withoutSymbols(node))).filter(Boolean), [], 'text on the page');
     assert.deepEqual(texts.filter((node) => quoted(node) && !fromWorkbooks.has(node.text)).map((node) => node.text),
       [], 'text marked as a quotation from the workbooks that is not one');
     assert.deepEqual(labels.map(letters).filter(Boolean), [], 'aria-label, title or placeholder');
@@ -470,6 +512,8 @@ describe('text on screen comes from the language files', () => {
       'print.page', // in the margin of a printed page, which the style sheet fills
       'scenario.confirmDelete', 'study.confirmOpen', // the browser's own confirm box
       'scenario.newName', // becomes the name of the new Scenario
+      'draft.newName', 'draft.copyName', // become the name of the new Paradigm
+      'compare.shown', 'draft.saved', 'draft.announce', // read out by a screen reader
       'paradigm.deleted', 'announce.scenario', 'announce.goal', 'announce.sweep', // read out by a screen reader
       'eqn.opened', 'eqn.closed', // read out when an equation is opened or closed
       'goalError.generic', 'goalError.target-not-reached', // no state here provokes them

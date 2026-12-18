@@ -2,13 +2,16 @@
 // current screen from the Study store, and turns events into store calls.
 
 import { loadLanguages } from '../i18n/i18n.js';
+import { INPUT_CELLS } from '../engine/nbm.js';
+import { draftMissing } from '../study/draft.js';
 import { createPersistence } from '../study/persistence.js';
-import { createStore, freshStudy } from '../study/store.js';
-import { MAX_SCENARIOS } from '../study/study-file.js';
+import { createStore, examplesIn, freshStudy } from '../study/store.js';
+import { MAX_PARADIGMS, MAX_SCENARIOS } from '../study/study-file.js';
 import { askCurrency } from './ask-currency.js';
 import { confirmDelete } from './confirm-delete.js';
 import { confirmReset } from './confirm-reset.js';
 import { h, morph } from './dom.js';
+import { LABELS, UNITS } from './equations-data.js';
 import { toggleMessage } from './equations.js';
 import { KIND } from './fields.js';
 import { editableText, parseTyped } from './format.js';
@@ -17,19 +20,20 @@ import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { pageNumberWords } from './print-words.js';
 import { newsIn, resultStatus } from './result-status.js';
+import { fieldId, parseYear, stillNeeded } from './screens/draft.js';
 import { deleteScenario } from './screens/scenario.js';
 import { SWITCHES, remember, remembered, rememberedDisplay, setDisplay } from './settings.js';
 import { canContinue, loweredText, newWalk } from './walkthrough.js';
-import { choose, selection } from './working-on.js';
+import { START, choose, selection } from './working-on.js';
 
 async function start() {
   const languages = await loadLanguages();
-  const store = createStore();
+  const store = createStore(); // nothing ticked in the Comparison
   const persistence = createPersistence(store);
   let language = remembered('language', languages.list.map((l) => l.id), languages.default);
   let i18n = languages.translator(language);
   const narrow = window.matchMedia(NARROW);
-  // What is open and typed in at the start of a visit, and again after New Study.
+  // What is open and typed in at the start of a visit and of a new Study.
   const atStart = () => ({
     screen: 'paradigm',
     paradigmId: 'NBM1',
@@ -44,6 +48,8 @@ async function start() {
     fileError: null, // { where, code, params } after a file could not be used
     notice: null, // { key, params } shown on the Paradigm screen until the person moves on
     rejected: new Map(), // input id -> text that could not be read as a number
+    typed: new Map(), // field id of a draft -> what was typed in it
+    copyFrom: null, // the Paradigm chosen to be copied on Choose a Paradigm
     walk: newWalk(), // progress through the walkthrough
   });
   const ui = {
@@ -51,10 +57,13 @@ async function start() {
     menu: false, // that menu is open
     display: rememberedDisplay(),
     ...atStart(),
+    // A first visit begins by choosing. With a Study saved here, the app opens as it did.
+    ...(!persistence.restored() && { screen: START }),
   };
 
   const find = (selector) => document.querySelector(selector);
   const focusById = (id) => document.getElementById(reachable(ui, id))?.focus();
+  const focusTitle = () => document.getElementById('screen-title')?.focus({ preventScroll: true });
 
   function context() {
     const state = store.get();
@@ -162,6 +171,55 @@ async function start() {
     }
   }
 
+  // Another screen, from a choice on the page: the focus goes to its heading.
+  function go(change) {
+    Object.assign(ui, change, { fileError: null, notice: null, menu: false });
+    render();
+    window.scrollTo(0, 0);
+    focusTitle();
+  }
+
+  function newParadigm(from) {
+    const { paradigms } = store.get();
+    if (paradigms.length >= MAX_PARADIGMS) return; // the screen says why
+    let name;
+    if (from === null) {
+      name = i18n.t('draft.newName', { n: String(paradigms.filter((p) => !p.workbook).length + 1) });
+    } else {
+      const source = paradigms.find((p) => p.id === from && !p.draft);
+      if (!source) return;
+      name = i18n.t('draft.copyName', { name: nameOf(context(), source) }).slice(0, 200).trim();
+    }
+    const id = store.addDraft(name, from);
+    // An id can be one that a deleted draft had.
+    ui.typed.clear();
+    ui.rejected.clear();
+    go({ screen: 'paradigm', paradigmId: id, scenarioId: null });
+  }
+
+  function saveDraft() {
+    const { paradigm } = context();
+    if (!paradigm.draft) return;
+    const badYear = fieldId(paradigm, 'year');
+    const missing = draftMissing(paradigm);
+    if (!missing.ready || ui.rejected.has(badYear)) {
+      render();
+      const first = [missing.baseYear && 'baseYear', missing.currency && 'currency', ...missing.inputs,
+        ui.rejected.has(badYear) && 'year', missing.error !== null && 'A29'].find(Boolean);
+      focusById(fieldId(paradigm, first));
+      say([...stillNeeded(paradigm).map((need) => i18n.t(...need)), ui.rejected.has(badYear) && i18n.t('draft.badYear')]
+        .filter(Boolean).join(' '));
+      return;
+    }
+    store.saveDraft(paradigm.id);
+    ui.typed.clear();
+    ui.rejected.clear();
+    render();
+    window.scrollTo(0, 0);
+    focusTitle();
+    announce('draft.saved', { name: paradigm.name });
+  }
+
   const saveFirst = () => persistence.saveFile();
 
   async function newStudy() {
@@ -173,10 +231,7 @@ async function start() {
       return;
     }
     store.replace(freshStudy());
-    Object.assign(ui, atStart());
-    render();
-    window.scrollTo(0, 0);
-    focusById('screen-paradigm');
+    go({ ...atStart(), screen: START });
     announce('newStudy.done');
   }
 
@@ -205,6 +260,47 @@ async function start() {
     schedule();
   }
 
+  // What is typed in a draft is in the Study as soon as it can be read, so that
+  // the results follow and nothing is lost.
+  const draftOf = () => {
+    const { paradigm } = context();
+    return paradigm.draft ? paradigm : null;
+  };
+  const onInput = {
+    // The walkthrough answers while the margin is being typed, so that Next is
+    // ready without first having to leave the field.
+    'walk-text': (el) => { ui.walk.text = el.value; },
+    'draft-name': (el) => {
+      const draft = draftOf();
+      if (!draft) return;
+      ui.typed.set(el.id, el.value);
+      if (el.value.trim() !== '') store.setDraftField(draft.id, 'name', el.value);
+    },
+    'draft-year': (el) => {
+      const draft = draftOf();
+      const { field } = el.dataset;
+      if (!draft || !['year', 'baseYear'].includes(field)) return;
+      ui.typed.set(el.id, el.value);
+      const year = parseYear(el.value);
+      if (year !== null) ui.rejected.delete(el.id);
+      store.setDraftField(draft.id, field, year);
+    },
+    'draft-input': (el) => {
+      const draft = draftOf();
+      const { cell } = el.dataset;
+      if (!draft || !INPUT_CELLS.includes(cell)) return;
+      ui.typed.set(el.id, el.value);
+      const value = parseTyped(el.value, KIND[cell], i18n.locale);
+      if (value !== null) ui.rejected.delete(el.id);
+      store.setDraftInput(draft.id, cell, value);
+    },
+  };
+  // Leaving a field: only then is it said that what stands in it cannot be read.
+  const left = (el, readable) => {
+    if (el.value.trim() === '' || readable) ui.rejected.delete(el.id);
+    else ui.rejected.set(el.id, el.value);
+  };
+
   const onChange = {
     digits: (el) => setDisplay(ui.display, 'digits', el.value),
     ...Object.fromEntries(SWITCHES.map((name) => [name, (el) => setDisplay(ui.display, name, el.checked)])),
@@ -217,7 +313,8 @@ async function start() {
     },
     working: (el) => {
       const picked = choose(store.get(), el.value);
-      if (picked) Object.assign(ui, picked, { notice: null });
+      if (picked?.screen === START) go(picked);
+      else if (picked) Object.assign(ui, picked, { notice: null });
     },
     instrument: (el) => { ui.instrument = el.value; },
     mode: (el) => { ui.mode = el.value; },
@@ -254,29 +351,52 @@ async function start() {
       const same = editableText(cell, value, i18n.locale) === editableText(cell, paradigm.inputs[cell], i18n.locale);
       store.setChange(scenario.id, cell, same ? null : value);
     },
+    'draft-name': (el) => {
+      // A Paradigm has a name. Left empty, the field shows the one there was.
+      if (el.value.trim() === '') ui.typed.delete(el.id);
+    },
+    'draft-year': (el) => {
+      onInput['draft-year'](el);
+      left(el, parseYear(el.value) !== null);
+    },
+    'draft-input': (el) => {
+      onInput['draft-input'](el);
+      left(el, parseTyped(el.value, KIND[el.dataset.cell], i18n.locale) !== null);
+    },
+    'draft-currency': (el) => {
+      const draft = draftOf();
+      if (draft) store.setDraftField(draft.id, 'currency', el.value === '' ? null : el.value);
+    },
+    'copy-from': (el) => { ui.copyFrom = el.value; },
     'open-file': (el) => {
       const [file] = el.files;
       el.value = '';
       if (!file || !window.confirm(i18n.t('study.confirmOpen', { file: file.name }))) return;
-      withFile('study', async () => {
+      const starting = ui.screen === START;
+      withFile(starting ? 'start-open' : 'study', async () => {
         await persistence.openFile(file);
         // Ids in the opened Study may match old ones without being the same things.
-        Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null, base: null });
+        Object.assign(ui, { paradigmId: 'NBM1', scenarioId: null, base: null, copyFrom: null });
         ui.rejected.clear();
+        ui.typed.clear();
         ui.sweep.texts = {};
+        // On Choose a Paradigm the lists change: say why.
+        if (starting) ui.notice = { key: 'start.opened', params: { file: file.name } };
       });
     },
     'import-paradigm': (el) => {
       const [file] = el.files;
       el.value = '';
       if (!file) return;
-      withFile('paradigm', async () => {
+      const starting = ui.screen === START;
+      withFile(starting ? 'start-import' : 'paradigm', async () => {
         const id = await persistence.importParadigm(file, (question) => askCurrency(context(), question));
         if (id === null) {
           document.querySelector('button[data-action="import"]')?.focus();
           return;
         }
         Object.assign(ui, { paradigmId: id, scenarioId: null });
+        if (starting) go({ screen: 'paradigm' });
       });
     },
   };
@@ -314,6 +434,29 @@ async function start() {
     import: () => document.getElementById('import-file').click(),
     'paradigm-delete': () => { deleteParadigm(); },
     'study-new': () => { newStudy(); },
+    choose: (button) => {
+      const picked = choose(store.get(), button.dataset.value);
+      if (picked) go({ ...picked, screen: picked.scenarioId ? 'scenario' : 'paradigm' });
+    },
+    goto: (button) => {
+      const { screen } = button.dataset;
+      if (screen === START || Object.hasOwn(SCREENS, screen)) go({ screen });
+    },
+    'new-empty': () => newParadigm(null),
+    'new-copy': () => newParadigm(document.getElementById('copy-from').value),
+    'draft-save': () => saveDraft(),
+    'paradigm-export': () => {
+      const ctx = context();
+      withFile('paradigm', () => persistence.exportParadigm(ctx.paradigm.id,
+        { name: nameOf(ctx, ctx.paradigm), workbook: { labels: LABELS, units: UNITS } }));
+    },
+    'compare-examples': () => {
+      for (const id of ['NBM1', ...examplesIn(store.get())]) store.setComparisonColumn(id, true);
+      render();
+      // The button is gone: the focus goes to the table that it made.
+      find('.work .scroll[role="region"]')?.focus();
+      announce('compare.shown');
+    },
     forget: () => { forgetData(); },
     'scenario-new': () => {
       const { paradigm, state } = context();
@@ -339,11 +482,10 @@ async function start() {
     handler(event.target);
     schedule();
   });
-  // The walkthrough answers while the margin is being typed, so that Next is
-  // ready without first having to leave the field.
   document.addEventListener('input', (event) => {
-    if (event.target.dataset?.action !== 'walk-text') return;
-    ui.walk.text = event.target.value;
+    const handler = onInput[event.target.dataset?.action];
+    if (!handler) return;
+    handler(event.target);
     schedule();
   });
   document.addEventListener('click', (event) => {

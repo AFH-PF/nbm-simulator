@@ -118,7 +118,7 @@ export function studyScreen(ctx) {
         h('h3', {}, tx(ctx, 'study.include')),
         h('p', { class: 'note' }, tx(ctx, 'study.shared')),
         // Each Scenario stands under its Paradigm.
-        h('ul', { class: 'items tree' }, state.paradigms.map((paradigm) => h('li', {},
+        h('ul', { class: 'items tree' }, state.paradigms.filter((p) => !p.draft).map((paradigm) => h('li', {},
           pick(ctx, paradigm, tx(ctx, 'screen.paradigm')),
           state.scenarios.some((s) => s.paradigmId === paradigm.id) && h('ul', {},
             state.scenarios.filter((s) => s.paradigmId === paradigm.id)

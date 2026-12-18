@@ -7,8 +7,12 @@ import { WORKBOOK_CURRENCY, isCurrency } from './currency.js';
 import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
 
-/** Version 2 gave every Paradigm a `currency`. Version 1 is still read, and everything in it is in NOK. */
-export const VERSION = 2;
+/**
+ * Version 2 gave every Paradigm a `currency`. Version 3 added drafts: Paradigms
+ * being made in the app, which do not yet have everything. Older files are
+ * still read, and everything in a version 1 file is in NOK.
+ */
+export const VERSION = 3;
 export const MAX_PARADIGMS = 200;
 export const MAX_SCENARIOS = 10_000;
 const MAX_NAME = 200;
@@ -22,7 +26,7 @@ const invalid = () => {
 const need = (condition) => condition || invalid();
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const hasOnly = (value, keys) => isObject(value) && Reflect.ownKeys(value).every((k) => keys.includes(k));
-const isYear = (value) => Number.isInteger(value) && value >= 1000 && value <= 9999;
+export const isYear = (value) => Number.isInteger(value) && value >= 1000 && value <= 9999;
 const isName = (value) => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_NAME;
 const isId = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(value)
   && value !== 'comparison';
@@ -37,6 +41,29 @@ function readName(value, allowedKeys) {
   }
   need(allowedKeys.includes(value.nameKey));
   return { nameKey: value.nameKey };
+}
+
+// A draft may lack its year, price base year, currency and any of its inputs.
+// What it does have is checked as in a Paradigm.
+function readDraft(value, version) {
+  need(version >= 3 && value.draft === true);
+  need(hasOnly(value, ['id', 'name', 'baseYear', 'year', 'currency', 'inputs', 'draft']));
+  need(isName(value.name) && hasOnly(value.inputs, INPUT_CELLS));
+  const given = (key) => Object.hasOwn(value, key);
+  need(!given('baseYear') || isYear(value.baseYear));
+  need(!given('year') || isYear(value.year));
+  need(!given('currency') || isCurrency(value.currency));
+  const inputs = {};
+  for (const cell of INPUT_CELLS.filter((c) => Object.hasOwn(value.inputs, c))) {
+    const number = value.inputs[cell];
+    need(typeof number === 'number' && Number.isFinite(number));
+    inputs[cell] = number + 0;
+  }
+  return {
+    id: value.id, name: value.name,
+    ...Object.fromEntries(['baseYear', 'year', 'currency'].filter(given).map((key) => [key, value[key]])),
+    inputs, draft: true,
+  };
 }
 
 function readParadigm(value, version) {
@@ -54,6 +81,7 @@ function readParadigm(value, version) {
     need(known.some((inputs) => INPUT_CELLS.every((cell) => value.inputs[cell] === inputs[cell])));
     return structuredClone(builtin);
   }
+  if (Object.hasOwn(value, 'draft')) return readDraft(value, version);
   need(hasOnly(value, ['id', 'name', 'baseYear', 'year', 'inputs', ...added]));
   need(isName(value.name) && isYear(value.baseYear));
   need(!Object.hasOwn(value, 'year') || isYear(value.year));
@@ -97,17 +125,18 @@ function readIds(value, allowed) {
 export function validateStudy(data) {
   need(isObject(data));
   if (Number.isInteger(data.version) && data.version > VERSION) throw new FileError('study-version');
-  need(data.version === 1 || data.version === VERSION);
+  need([1, 2, VERSION].includes(data.version));
   need(hasOnly(data, ['version', 'paradigms', 'scenarios', 'comparison', 'study']));
 
   need(Array.isArray(data.paradigms) && data.paradigms.length >= 1 && data.paradigms.length <= MAX_PARADIGMS);
   const paradigms = data.paradigms.map((p) => readParadigm(p, data.version));
-  const paradigmIds = new Set(paradigms.map((p) => p.id));
+  // A draft has no Scenarios and no column: there is nothing to compute from it yet.
+  const complete = new Set(paradigms.filter((p) => !p.draft).map((p) => p.id));
 
   need(Array.isArray(data.scenarios) && data.scenarios.length <= MAX_SCENARIOS);
-  const scenarios = data.scenarios.map((s) => readScenario(s, paradigmIds));
-  const ids = new Set([...paradigmIds, ...scenarios.map((s) => s.id)]);
-  need(ids.size === paradigms.length + scenarios.length);
+  const scenarios = data.scenarios.map((s) => readScenario(s, complete));
+  need(new Set([...paradigms, ...scenarios].map((item) => item.id)).size === paradigms.length + scenarios.length);
+  const ids = new Set([...complete, ...scenarios.map((s) => s.id)]);
 
   need(hasOnly(data.comparison, ['columns']));
   need(hasOnly(data.study, ['name', 'nameKey', 'excluded', 'fullSheet']));

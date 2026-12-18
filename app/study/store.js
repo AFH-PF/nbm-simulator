@@ -4,17 +4,22 @@
 // inputs only, never results, and is plain JSON: `get()` returns a copy that
 // can be written to a file as it is, and `replace()` takes one back.
 //
-//   { version: 2,
-//     paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
+//   { version: 3,
+//     paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook?, draft? }],
 //     scenarios:  [{ id, paradigmId, nameKey | name, changes }],
 //     comparison: { columns: [id, ...] },      // Paradigm or Scenario ids
 //     study:      { nameKey | name, excluded: ['comparison'] or [], fullSheet?: true } }
+//
+// A Paradigm with `draft: true` is being made: it may lack inputs, price base
+// year and currency (draft.js). It has no Scenarios and no column.
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
-import { MAX_SCENARIOS, VERSION } from './study-file.js';
+import { isCurrency } from './currency.js';
+import { draftMissing } from './draft.js';
+import { MAX_PARADIGMS, MAX_SCENARIOS, VERSION, isYear } from './study-file.js';
 
-/** The Study the app opens with: the examples from the NBM report and mock-up. */
+/** The Study with the examples from the NBM report and mock-up, all of them in the Comparison. */
 export function defaultStudy() {
   return structuredClone({
     version: VERSION,
@@ -32,14 +37,26 @@ export function defaultStudy() {
 }
 
 /**
- * The Study that **New Study** starts: the same Paradigms and Scenarios, with
- * nothing ticked in the Comparison.
+ * The Study of a first visit, and the one that **New Study** starts: the same
+ * Paradigms and Scenarios, with nothing ticked in the Comparison.
  */
 export function freshStudy() {
   return { ...defaultStudy(), comparison: { columns: [] } };
 }
 
-export function createStore(initial = defaultStudy()) {
+/**
+ * The ids of the NBM report's example Scenarios that are in `state` as the app
+ * made them: not deleted, renamed or changed, and with no other under its id.
+ */
+export function examplesIn(state) {
+  const same = (a, b) => Object.keys(a).length === Object.keys(b).length
+    && Object.keys(a).every((cell) => a[cell] === b[cell]);
+  return defaultStudy().scenarios.filter((example) => state.scenarios.some((s) => s.id === example.id
+    && s.paradigmId === example.paradigmId && s.nameKey === example.nameKey && same(s.changes, example.changes)))
+    .map((example) => example.id);
+}
+
+export function createStore(initial = freshStudy()) {
   let state = structuredClone(initial);
   const listeners = new Set();
   const changed = () => listeners.forEach((listener) => listener());
@@ -57,6 +74,12 @@ export function createStore(initial = defaultStudy()) {
   };
   const isItem = (id) => state.paradigms.some((p) => p.id === id)
     || state.scenarios.some((s) => s.id === id);
+  const isComplete = (id) => state.paradigms.some((p) => p.id === id && !p.draft);
+  const draft = (id) => {
+    const found = state.paradigms.find((p) => p.id === id && p.draft);
+    if (!found) throw new Error('unknown-draft');
+    return found;
+  };
 
   // Everything that deleting a Paradigm would delete, or null if it cannot be
   // deleted: it is built in, it is not here, or it is the only one.
@@ -101,13 +124,72 @@ export function createStore(initial = defaultStudy()) {
     },
 
     /**
+     * Start a new Paradigm. It is a draft until `saveDraft`.
+     * @param {string} name
+     * @param {string|null} from the id of a Paradigm to copy, or null for an empty one
+     * @returns {string} the id of the draft
+     */
+    addDraft(name, from = null) {
+      if (state.paradigms.length >= MAX_PARADIGMS) throw new Error('too-many-paradigms');
+      const source = from === null ? null : state.paradigms.find((p) => p.id === from && !p.draft);
+      if (from !== null && !source) throw new Error('unknown-paradigm');
+      let n = 1;
+      while (isItem(`P${n}`)) n += 1;
+      const id = `P${n}`;
+      // A copy has numbers of its own. Nothing of it is shared with the original.
+      const copied = source ? {
+        baseYear: source.baseYear, currency: source.currency,
+        ...(source.year !== undefined && { year: source.year }), inputs: { ...source.inputs },
+      } : { inputs: {} };
+      state.paradigms.push({ id, name: cleanName(name), ...copied, draft: true });
+      changed();
+      return id;
+    },
+
+    /** Set one input of a draft; `null` leaves it without a value. */
+    setDraftInput(id, cell, value) {
+      const p = draft(id);
+      if (!INPUT_CELLS.includes(cell)) throw new Error('unknown-input');
+      if (value === null) {
+        delete p.inputs[cell];
+      } else {
+        if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error('not-finite');
+        p.inputs[cell] = value + 0;
+      }
+      changed();
+    },
+
+    /** Set the name, year, price base year or currency of a draft; `null` removes all but the name. */
+    setDraftField(id, field, value) {
+      const p = draft(id);
+      const valid = {
+        year: isYear, baseYear: isYear, currency: isCurrency,
+      };
+      if (field === 'name') p.name = cleanName(value);
+      else if (!Object.hasOwn(valid, field)) throw new Error('unknown-field');
+      else if (value === null) delete p[field];
+      else if (valid[field](value)) p[field] = value;
+      else throw new Error('invalid-value');
+      changed();
+    },
+
+    /** Make a draft that has everything into a Paradigm. */
+    saveDraft(id) {
+      const p = draft(id);
+      if (!draftMissing(p).ready) throw new Error('draft-incomplete');
+      p.inputs = Object.fromEntries(INPUT_CELLS.map((cell) => [cell, p.inputs[cell]]));
+      delete p.draft;
+      changed();
+    },
+
+    /**
      * What deleting this Paradigm would delete: `{ paradigm, scenarios, columns }`,
      * or null if it cannot be deleted. Show it, then pass it to `removeParadigm`.
      */
     removalOf,
 
     /**
-     * Delete an imported Paradigm, its Scenarios and their columns in the
+     * Delete a Paradigm that is not built in, its Scenarios and their columns in the
      * Comparison. Takes what the person confirmed, and deletes nothing if that
      * is no longer exactly what would be deleted.
      */
@@ -124,7 +206,7 @@ export function createStore(initial = defaultStudy()) {
     },
 
     addScenario(paradigmId, name) {
-      if (!state.paradigms.some((p) => p.id === paradigmId)) throw new Error('unknown-paradigm');
+      if (!isComplete(paradigmId)) throw new Error('unknown-paradigm');
       // One more, and the Study would not validate: not as a file, and not after a reload.
       if (state.scenarios.length >= MAX_SCENARIOS) throw new Error('too-many-scenarios');
       let n = 1;
@@ -164,7 +246,7 @@ export function createStore(initial = defaultStudy()) {
     },
 
     setComparisonColumn(id, included) {
-      if (!isItem(id)) throw new Error('unknown-item');
+      if (!isComplete(id) && !state.scenarios.some((s) => s.id === id)) throw new Error('unknown-item');
       const others = state.comparison.columns.filter((c) => c !== id);
       state.comparison.columns = included ? [...others, id] : others;
       changed();

@@ -1,6 +1,7 @@
 // Numbers as text, and text as numbers. A display setting chooses the precision
 // and a language chooses the separators. Neither changes a value.
 
+import { plainNumber } from '../study/number.js';
 import { KIND } from './fields.js';
 
 const MINUS = '−';
@@ -68,27 +69,16 @@ export function formatCell(cell, value, digits, locale, { signed = false } = {})
     if (!signed || x === 0) return signed ? '0' : text;
     // A change that is not zero is never written as 0. The chosen digits hide
     // it, so it is written with two significant digits instead.
-    text = localise(inDigits(Number(Math.abs(x).toPrecision(2))), locale, true);
+    text = localise(plainNumber(Number(Math.abs(x).toPrecision(2))), locale, true);
   }
   if (x < 0) return MINUS + text;
   return signed ? `+${text}` : text;
 }
 
-// A number in digits only. String() writes an exponent below 0.000001 and from
-// 10^21, as in 1e-7, and parseTyped does not read exponents.
-function inDigits(x) {
-  const [coefficient, exponent] = String(x).split('e');
-  if (exponent === undefined) return coefficient;
-  const sign = coefficient.startsWith('-') ? '-' : '';
-  const digits = coefficient.replace(/[-.]/g, '');
-  const whole = 1 + Number(exponent); // how many digits come before the decimal point
-  return whole > 0 ? sign + digits.padEnd(whole, '0') : `${sign}0.${'0'.repeat(-whole)}${digits}`;
-}
-
 /** A model value as the text an input field starts with. */
 export function editableText(cell, value, locale) {
   const x = Number(toDisplayUnit(value, KIND[cell]).toPrecision(12));
-  return inDigits(x).replace('-', MINUS).replace('.', locale.decimal);
+  return plainNumber(x).replace('-', MINUS).replace('.', locale.decimal);
 }
 
 /**
