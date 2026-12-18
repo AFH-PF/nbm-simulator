@@ -100,8 +100,8 @@ describe('translator', () => {
     assert.equal(partial.status('screen.goal'), 'untranslated');
   });
   it('does not mark a draft that is letter for letter the English', () => {
-    assert.equal(no['role.student'].text, en['role.student']);
-    assert.equal(tr.status('role.student'), 'final');
+    assert.equal(no['screen.scenario'].text, en['screen.scenario']);
+    assert.equal(tr.status('screen.scenario'), 'final');
   });
   it('names the language in the review note, in English and in itself', () => {
     assert.deepEqual(tr.reviewNote, { base: 'Norwegian awaiting review', own: 'Norsk venter på gjennomgang', draft: true });

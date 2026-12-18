@@ -1,8 +1,8 @@
 // Switching language changes every label and no number, apart from the decimal
 // comma and the grouping of digits.
 //
-// Every screen is built here as main.js builds it: in every role, and in the
-// states that show other text. Each state is built in English, switched to
+// Every screen is built here as main.js builds it: with each display setting both
+// ways, and in the states that show other text. Each state is built in English, switched to
 // Norwegian the way the language switch does it, and compared.
 
 import assert from 'node:assert/strict';
@@ -18,11 +18,10 @@ import { CLAIMS } from '../app/views/claims.js';
 import { confirmDelete } from '../app/views/confirm-delete.js';
 import { h } from '../app/views/dom.js';
 import { FORMULAS, LABELS } from '../app/views/equations-data.js';
-import { ROLES } from '../app/views/format.js';
 import { switchLanguage } from '../app/views/page.js';
 import { tx } from '../app/views/parts.js';
 import {
-  contextFor, elements, hasClass, installDom, makeApp, render, textNodes, textOf,
+  VIEWS, contextFor, elements, hasClass, installDom, makeApp, render, textNodes, textOf,
 } from './helpers/page.js';
 
 installDom();
@@ -54,7 +53,7 @@ const withAllTheScenariosThereCanBe = (study) => {
   }
 };
 const on = (screen, ui = {}) => ({ screen, ...ui });
-const walkAt = (walk) => ({ role: 'student', screen: 'walkthrough', walk });
+const walkAt = (walk) => ({ screen: 'learn', walk });
 const LOWER = '7.74576';
 const HIGHER = '10.25';
 
@@ -84,7 +83,7 @@ const cases = {
   },
   'Scenario, none chosen': { ui: on('scenario', { scenarioId: null }) },
   'Scenario in another currency': { study: withKronor(), ui: on('scenario', { paradigmId: 'P1', scenarioId: 's9' }) },
-  'Scenario, no room for another': { roles: ['insider'], study: withAllTheScenariosThereCanBe, ui: on('scenario') },
+  'Scenario, no room for another': { views: ['as it starts'], study: withAllTheScenariosThereCanBe, ui: on('scenario') },
 
   'Goal seek': { ui: on('goal') },
   'Goal seek, a typed target': { ui: on('goal', { targetText: '2.75' }) },
@@ -158,15 +157,13 @@ const cases = {
   'Walkthrough, finished': { ui: walkAt({ done: true }) },
 
   ...Object.fromEntries([...FILE_ERROR_CODES, 'something-else'].map((code) => [`Paradigm, file error ${code}`,
-    { roles: ['insider'], ui: { fileError: { where: 'paradigm', code, params: { row: 7, cell: 'A9' } } } }])),
-  'Study, file error': { roles: ['insider'], ui: on('study', { fileError: { where: 'study', code: 'study-invalid', params: {} } }) },
+    { views: ['as it starts'], ui: { fileError: { where: 'paradigm', code, params: { row: 7, cell: 'A9' } } } }])),
+  'Study, file error': { views: ['as it starts'], ui: on('study', { fileError: { where: 'study', code: 'study-invalid', params: {} } }) },
 };
 
-/** Each case in each role it applies to, as [name, options]. */
-const states = Object.entries(cases).flatMap(([name, options]) => {
-  const roles = options.roles ?? (options.ui?.role ? [options.ui.role] : ROLES);
-  return roles.map((role) => [`${name} · ${role}`, { ...options, ui: { ...options.ui, role } }]);
-});
+/** Each case in each view it applies to, as [name, options]. */
+const states = Object.entries(cases).flatMap(([name, options]) => (options.views ?? Object.keys(VIEWS))
+  .map((view) => [`${name} · ${view}`, { ...options, ui: { ...options.ui, display: VIEWS[view] } }]));
 
 /** The app in one state, ready to be shown in English. */
 function start(options) {
@@ -234,10 +231,10 @@ describe('switching to Norwegian changes only the separators of a formatted numb
   }
 
   it('the pages above do contain grouped digits, decimals and the word for million', () => {
-    const all = formatted(both({ ui: { role: 'academic' } }).after).join(' | ');
-    assert.match(all, new RegExp(`1${NBSP}899${NBSP}918`));
-    assert.match(all, /11,30/);
-    assert.match(formatted(both({ ui: { role: 'public' } }).after).join(' | '), /1,90 millioner/);
+    const all = formatted(both({}).after).join(' | ');
+    assert.match(all, new RegExp(`1${NBSP}899${NBSP}918,005`));
+    assert.match(all, /11,3017/);
+    assert.match(formatted(both({ ui: { display: { digits: 'rounded' } } }).after).join(' | '), /1,90 millioner/);
   });
 });
 
@@ -284,10 +281,10 @@ describe('what was typed is carried over', () => {
 describe('switching to Norwegian changes every label', () => {
   // The same in both languages, and meant to be.
   const same = new Set([
-    'app.name', 'role.student', 'screen.scenario', 'table.scenario', 'title.scenario',
+    'app.name', 'screen.scenario', 'table.scenario', 'title.scenario',
     'eqn.say.minus', // the word is the same
     'unit.fractionAsPercent', 'unit.percent', 'unit.ratio',
-    'study.finding', 'study.warning', 'working.scenario', 'fact.goal.insider', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
+    'study.finding', 'study.warning', 'working.scenario', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {

@@ -1,4 +1,4 @@
-// The Student walkthrough: the competition test on the 1990 economy. No DOM
+// The walkthrough of the Learn screen: the competition test on the 1990 economy. No DOM
 // here. It calculates on the built-in Paradigm NBM1 and never touches the
 // open Study.
 

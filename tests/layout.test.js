@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { parseStudy } from '../app/study/study-file.js';
-import { SCREENS, available } from '../app/views/page.js';
+import { SCREENS } from '../app/views/page.js';
 import { SCREENS_WORKING_ON, choose, paradigmLine, selection } from '../app/views/working-on.js';
-import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { VIEWS, contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -28,14 +28,15 @@ describe('the screens as tabs', () => {
   const tabs = (ui = {}, i18n = english) => withTag(render(makeApp({ ui: { screen: 'paradigm', ...ui } }), i18n), 'button')
     .filter((button) => hasClass(button, 'tab'));
 
-  it('are six buttons, numbered 1 to 6, in the order of the screens', () => {
+  it('are seven buttons, numbered 1 to 7, in the order of the screens', () => {
     const found = tabs();
-    assert.deepEqual(found.map((tab) => tab.attrs['data-screen']), ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study']);
-    assert.deepEqual(found.map((tab) => textOf(tab)), ['1Paradigm', '2Scenario', '3Goal seek', '4Sweep', '5Comparison', '6Study']);
+    assert.deepEqual(found.map((tab) => tab.attrs['data-screen']), ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn']);
+    assert.deepEqual(found.map((tab) => textOf(tab)),
+      ['1Paradigm', '2Scenario', '3Goal seek', '4Sweep', '5Comparison', '6Study', '7Learn']);
     assert.ok(found.every((tab) => tab.attrs.type === 'button'));
   });
   it('mark the one that is open with aria-current, and no other', () => {
-    for (const screen of ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study']) {
+    for (const screen of ['paradigm', 'scenario', 'goal', 'sweep', 'compare', 'study', 'learn']) {
       const current = tabs({ screen }).filter((tab) => 'aria-current' in tab.attrs);
       assert.deepEqual(current.map((tab) => tab.attrs['data-screen']), [screen]);
       assert.equal(current[0].attrs['aria-current'], 'page');
@@ -51,16 +52,13 @@ describe('the screens as tabs', () => {
     const root = render(makeApp(), english);
     const nav = withTag(root, 'nav')[0];
     assert.equal(nav.attrs['aria-label'], en['screens.label']);
-    assert.equal(withTag(nav, 'li').length, 6);
+    assert.equal(withTag(nav, 'li').length, 7);
   });
-  it('have a seventh, the walkthrough, for the Student only', () => {
-    assert.equal(tabs({ role: 'student' }).length, 7);
-    assert.equal(tabs({ role: 'student' }).at(-1).attrs['data-screen'], 'walkthrough');
-    assert.equal(tabs({ role: 'public' }).length, 6);
-    assert.equal(available('walkthrough', 'public'), false);
+  it('are all seven whatever the display settings', () => {
+    for (const display of Object.values(VIEWS)) assert.equal(tabs({ display }).length, 7);
   });
   it('are in Norwegian too, with the same numbers', () => {
-    assert.deepEqual(tabs({}, norwegian).map((tab) => textOf(tab)[0]), ['1', '2', '3', '4', '5', '6']);
+    assert.deepEqual(tabs({}, norwegian).map((tab) => textOf(tab)[0]), ['1', '2', '3', '4', '5', '6', '7']);
   });
   it('are not radio buttons any more, and there is no side menu', () => {
     const root = render(makeApp(), english);
@@ -78,7 +76,7 @@ describe('Working on', () => {
 
   it('is there for Paradigm, Scenario, Goal seek and Sweep, and not for the others', () => {
     for (const screen of Object.keys(SCREENS)) {
-      assert.equal(on(screen, withImported, { role: 'student' }) !== undefined, SCREENS_WORKING_ON.includes(screen), screen);
+      assert.equal(on(screen, withImported) !== undefined, SCREENS_WORKING_ON.includes(screen), screen);
     }
     assert.deepEqual(SCREENS_WORKING_ON, ['paradigm', 'scenario', 'goal', 'sweep']);
   });

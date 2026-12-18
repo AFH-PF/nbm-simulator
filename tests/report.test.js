@@ -8,16 +8,16 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { COMPARISON_ROWS, REPORT_ROWS, RESULT_ROWS } from '../app/views/fields.js';
-import { ROLES } from '../app/views/format.js';
 import { COLUMNS_PER_TABLE } from '../app/views/screens/study.js';
-import { elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { elements, hasClass, VIEWS, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../app/i18n/${name}.json`, import.meta.url), 'utf8'));
 const [en, no] = [read('en'), read('no')];
 const languages = { en: createTranslator(en, en), no: createTranslator(en, no) };
-const combinations = ROLES.flatMap((role) => Object.entries(languages).map(([lang, i18n]) => ({ role, lang, i18n })));
+const combinations = Object.entries(VIEWS)
+  .flatMap(([view, display]) => Object.entries(languages).map(([lang, i18n]) => ({ view, display, lang, i18n })));
 
 /** The example Study, with these Scenarios of NBM1 instead of its own. */
 const withScenarios = (list, { excluded = [], columns } = {}) => (study) => {
@@ -28,8 +28,8 @@ const withScenarios = (list, { excluded = [], columns } = {}) => (study) => {
 };
 const scenarios = (n) => Array.from({ length: n }, (_, i) => [`Scenario ${i + 1}`, { A28: 0.08 + i / 1000 }]);
 
-function screen(id, { study, role = 'insider', i18n = languages.en, ui = {} } = {}) {
-  return render(makeApp({ study, ui: { screen: id, role, ...ui } }, i18n.locale), i18n);
+function screen(id, { study, display, i18n = languages.en, ui = {} } = {}) {
+  return render(makeApp({ study, ui: { screen: id, display, ...ui } }, i18n.locale), i18n);
 }
 const withClass = (root, name) => elements(root).filter((e) => hasClass(e, name));
 const withTag = (root, tag) => elements(root).filter((e) => e.tag === tag);
@@ -39,7 +39,7 @@ const sheetOf = (options) => withClass(screen('study', options), 'sheet')[0];
 const findings = (sheet) => withClass(sheet, 'finding');
 const bars = (sheet) => withClass(sheet, 'bar-row');
 const tables = (sheet) => withTag(sheet, 'table');
-// The rows of numbers. In the Academic role each has a row with its equation under it.
+// The rows of numbers. With Equations on each has a row with its equation under it.
 const rowsOf = (table) => withTag(withTag(table, 'tbody')[0], 'tr').filter((row) => !hasClass(row, 'eqn-row'));
 const headsOf = (table) => withTag(withTag(table, 'thead')[0], 'th');
 
@@ -55,9 +55,9 @@ describe('the numbers in the report are the numbers on the screen', () => {
     'more columns than fit in one table': withScenarios(scenarios(10)),
   };
   for (const [what, study] of Object.entries(studies)) {
-    for (const { role, lang, i18n } of combinations) {
-      it(`as on the Comparison screen: ${what}, ${role}, ${lang}`, () => {
-        const options = { study, role, i18n };
+    for (const { view, display, lang, i18n } of combinations) {
+      it(`as on the Comparison screen: ${what}, ${view}, ${lang}`, () => {
+        const options = { study, display, i18n };
         const sheet = sheetOf(options);
         const rows = rowsOf(withClass(screen('compare', options), 'pivot')[0]);
         const onScreen = (cell) => withTag(rows[COMPARISON_ROWS.indexOf(cell)], 'td').map(numberIn);
@@ -68,20 +68,20 @@ describe('the numbers in the report are the numbers on the screen', () => {
     }
   }
 
-  for (const { role, lang, i18n } of combinations) {
-    it(`as on the Paradigm screen: ${role}, ${lang}`, () => {
-      const strip = withTag(withClass(screen('paradigm', { role, i18n }), 'strip')[0], 'b').map(numberIn);
-      const report = tableNumbers(sheetOf({ role, i18n }));
+  for (const { view, display, lang, i18n } of combinations) {
+    it(`as on the Paradigm screen: ${view}, ${lang}`, () => {
+      const strip = withTag(withClass(screen('paradigm', { display, i18n }), 'strip')[0], 'b').map(numberIn);
+      const report = tableNumbers(sheetOf({ display, i18n }));
       // The headline results, in the order they stand on the Paradigm screen.
       const headline = ['C46', 'C44', 'C50', 'C53'];
       for (const cell of REPORT_ROWS) assert.equal(report[cell][0], strip[headline.indexOf(cell)], cell);
     });
 
     for (const [column, scenarioId] of [[1, 's1'], [2, 's2'], [3, 's3']]) {
-      it(`as on the Scenario screen for ${scenarioId}: ${role}, ${lang}`, () => {
-        const table = withClass(screen('scenario', { role, i18n, ui: { scenarioId } }), 'res')[0];
+      it(`as on the Scenario screen for ${scenarioId}: ${view}, ${lang}`, () => {
+        const table = withClass(screen('scenario', { display, i18n, ui: { scenarioId } }), 'res')[0];
         const after = (cell) => numberIn(withTag(rowsOf(table)[RESULT_ROWS.indexOf(cell)], 'td')[1]);
-        const report = tableNumbers(sheetOf({ role, i18n }));
+        const report = tableNumbers(sheetOf({ display, i18n }));
         for (const cell of REPORT_ROWS) assert.equal(report[cell][column], after(cell), cell);
       });
     }
@@ -170,9 +170,9 @@ describe('warnings are printed with the results they belong to', () => {
   const findingOf = (sheet, name) => findings(sheet).find((f) => textOf(f).startsWith(`${name}: `));
   const notesOf = (finding) => withClass(finding, 'print-warn').map(textOf);
 
-  for (const { role, lang, i18n } of combinations) {
-    describe(`${role}, ${lang}`, () => {
-      const sheet = sheetOf({ study, role, i18n });
+  for (const { view, display, lang, i18n } of combinations) {
+    describe(`${view}, ${lang}`, () => {
+      const sheet = sheetOf({ study, display, i18n });
 
       for (const [name, [, codes]] of Object.entries(expected)) {
         it(`${name}: ${codes.join(', ') || 'no warning'}`, () => {
@@ -318,9 +318,9 @@ describe('names in the report', () => {
 
 describe('a Norwegian report', () => {
   const note = /Norwegian awaiting review · Norsk venter på gjennomgang/;
-  for (const role of ROLES) {
-    it(`says that the Norwegian awaits review: ${role}`, () => {
-      assert.match(textOf(sheetOf({ role, i18n: languages.no })), note);
+  for (const [view, display] of Object.entries(VIEWS)) {
+    it(`says that the Norwegian awaits review: ${view}`, () => {
+      assert.match(textOf(sheetOf({ display, i18n: languages.no })), note);
     });
   }
   it('says so when nothing is ticked too', () => {

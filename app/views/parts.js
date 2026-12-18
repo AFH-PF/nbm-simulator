@@ -47,7 +47,7 @@ export function fieldName(ctx, cell) {
 }
 
 export function cellRef(ctx, cell) {
-  return (ctx.role === 'insider' || ctx.role === 'academic') && [' ', h('code', { class: 'cell' }, cell)];
+  return ctx.display.addresses && [' ', h('code', { class: 'cell' }, cell)];
 }
 
 /**
@@ -107,13 +107,13 @@ function withMillion(ctx, text, show) {
 }
 
 export function num(ctx, cell, value, options) {
-  const text = formatCell(cell, value, ctx.role, ctx.i18n.locale, options);
+  const text = formatCell(cell, value, ctx.display.digits, ctx.i18n.locale, options);
   return h('span', { class: 'n' }, text === null ? tx(ctx, 'value.undefined') : withMillion(ctx, text, tx));
 }
 
 /** As `num`, for text inside an SVG <text>, and for a value that is known to be a number. */
 export function svgNum(ctx, cell, value) {
-  return withMillion(ctx, formatCell(cell, value, ctx.role, ctx.i18n.locale), svgTx);
+  return withMillion(ctx, formatCell(cell, value, ctx.display.digits, ctx.i18n.locale), svgTx);
 }
 
 export function difference(a, b) {
@@ -139,6 +139,15 @@ export function seg(ctx, { legend, name, options, value, className = '' }) {
     options.map((option) => h('label', {},
       h('input', { type: 'radio', name, id: `${name}-${option.id}`, value: option.id,
         'data-action': name, checked: option.id === value }),
+      h('span', {}, option.content))));
+}
+
+/** A group of checkboxes, each of which turns one thing on or off. */
+export function switches(ctx, { legend, options }) {
+  return h('fieldset', { class: 'switches' },
+    h('legend', {}, legend),
+    options.map((option) => h('label', {},
+      h('input', { type: 'checkbox', id: `display-${option.id}`, 'data-action': option.id, checked: option.on }),
       h('span', {}, option.content))));
 }
 
@@ -172,7 +181,7 @@ export function header(kicker, title) {
 
 /** A value from the current results as text, with its unit. */
 export function valueText(ctx, cell, value, paradigm) {
-  const text = formatCell(cell, value, ctx.role, ctx.i18n.locale);
+  const text = formatCell(cell, value, ctx.display.digits, ctx.i18n.locale);
   return text === null ? ctx.i18n.t('value.undefined') : `${text} ${unitText(ctx, cell, paradigm)}`.trim();
 }
 
@@ -220,7 +229,8 @@ export function claimList(ctx, ids) {
  * calculated; see explain.js.
  */
 export function inspector(ctx, screen, data) {
-  const content = explanation(screen, ctx.role, data);
+  if (!ctx.display.explanations) return false;
+  const content = explanation(screen, data);
   const paradigm = data.paradigm ?? data.columns?.[0]?.paradigm ?? ctx.paradigm;
   const part = (kind, body) => h('section', { class: `xp-part ${kind}` },
     h('h4', {}, tx(ctx, `xp.kind.${kind}`)), body);

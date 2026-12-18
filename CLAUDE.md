@@ -14,7 +14,7 @@ Keep the model engine, study data, views and language text in separate modules. 
 |---|---|---|
 | `app/engine/` | Model engine: workbook formulas, goal seek, sweeps. Pure JavaScript, no DOM. | nothing outside itself |
 | `app/study/` | Study data: Paradigms, Scenarios, Comparisons, Studies; save and import. | `engine` |
-| `app/views/` | Screens, role switcher, charts, print. | `engine`, `study`, `i18n` |
+| `app/views/` | Screens, display settings, charts, print. | `engine`, `study`, `i18n` |
 | `app/i18n/` | Language text, one file per language. | nothing outside itself |
 | `app/plugins/` | Extensions beyond the workbooks. | `engine` |
 
@@ -27,8 +27,8 @@ Use these words, with these meanings, in screens, code and documents:
 - **Comparison**: a side-by-side view of two or more Paradigms or Scenarios.
 - **Study**: a saved bundle of Paradigms, Scenarios and Comparisons that can be printed as a report.
 
-## Role switcher
-Four roles: **Insider**, **Academic**, **Student**, **Public**. They are not accounts or permission levels. A role changes how the numbers are shown and explained, never the numbers themselves.
+## Display settings
+Four switches, remembered in the browser: **Digits** (Exact or Rounded for quoting), **Cell addresses**, **Equations** and **Explanations**. They start as Exact, on, off and on. A setting changes how the numbers are shown and explained, never the numbers themselves, and there is one set of explanations for everybody.
 
 ## Core and extensions
 - The core contains exactly the workbook formulas, tested against the `.xls` files in `data/workbooks/`. Do not add, simplify or "correct" a formula in the core. If a workbook looks wrong or the workbooks disagree, report it.

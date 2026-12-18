@@ -41,7 +41,7 @@ export function chart(ctx, cell, paradigm, items, idSuffix) {
             h('text', { x: 0, y: i * 58 + 16, class: 'lab' },
               item.bad ? [item.svg, ' — ⚠ ', svgTx(ctx, 'warning.implausible')] : item.svg),
             h('rect', { ...box, class: 'bar' },
-              h('title', {}, `${item.name}: ${formatCell(cell, item.value, ctx.role, ctx.i18n.locale) ?? ctx.i18n.t('value.undefined')}`)),
+              h('title', {}, `${item.name}: ${formatCell(cell, item.value, ctx.display.digits, ctx.i18n.locale) ?? ctx.i18n.t('value.undefined')}`)),
             item.bad && h('rect', { ...box, fill: `url(#${hatchId})`, 'aria-hidden': 'true' }));
         }))),
     h('ul', { class: 'chart-values' }, items.map((item) => h('li', { class: item.bad ? 'bad' : null },

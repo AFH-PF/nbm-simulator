@@ -57,3 +57,19 @@ The code is in a public GitHub repository under AGPL, with a reference copy on G
 
 ## Next
 Step 3: break the work into tasks, decide which are PF's, Claude's or shared, and write the plan, with copy-paste prompts for Claude Code CLI.
+
+## Amendment, 18 December 2026: display settings instead of the role switcher
+PF decided this on 17 December 2026. The text above is left as it was written. Where it differs from what follows, what follows holds.
+
+**Who it is for.** The same people as above, but the app no longer asks which of them a visitor is. The four roles under "Who it is for: the role switcher" are replaced by four switches that anybody can set, and that the browser remembers:
+
+| Switch | Choices | At the start |
+|---|---|---|
+| Digits | Exact, or Rounded for quoting | Exact |
+| Cell addresses | on, off | on |
+| Equations | on, off | off |
+| Explanations | on, off | on |
+
+The switches change how the numbers are shown and explained, never the numbers. There is one set of explanations, and the claims in it are those PF has approved. The guided walkthrough has a screen of its own, the seventh, **Learn**, open to everybody.
+
+**Criterion 4** under "How we will know version 1 works" now reads: each task can be completed. The [tester guide](../docs/tester-guide.md) has the tasks.

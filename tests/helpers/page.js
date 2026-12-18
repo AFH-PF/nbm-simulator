@@ -4,6 +4,7 @@
 import { createStore, defaultStudy } from '../../app/study/store.js';
 import { editableText } from '../../app/views/format.js';
 import { page } from '../../app/views/page.js';
+import { DEFAULT_DISPLAY } from '../../app/views/settings.js';
 import { newWalk } from '../../app/views/walkthrough.js';
 import { selection } from '../../app/views/working-on.js';
 
@@ -62,11 +63,19 @@ export function elements(root) {
 
 export const textOf = (root) => textNodes(root).map((node) => node.text).join('');
 
+/** Display settings that between them have each one both ways, for tests that go through them. */
+export const VIEWS = Object.freeze({
+  'as it starts': {},
+  'with Equations': { equations: true },
+  'rounded, without cell addresses': { digits: 'rounded', addresses: false },
+  'without Explanations': { explanations: false },
+});
+
 /**
  * One state of the app.
  * @param {object} [options]
  * @param {function} [options.study] changes the default Study in place
- * @param {object} [options.ui] what differs from the start of a visit
+ * @param {object} [options.ui] what differs from the start of a visit; `ui.display` may name only some settings
  * @param {string} [options.status] whether the Study is being saved in the browser
  */
 export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, locale = { decimal: '.' }) {
@@ -76,10 +85,11 @@ export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, local
     store: createStore(state),
     persistence: { can: { save: true, open: true, importParadigm: true }, status: () => status },
     ui: {
-      role: 'insider', screen: 'paradigm', paradigmId: 'NBM1', scenarioId: 's1', instrument: 'A18',
+      screen: 'paradigm', paradigmId: 'NBM1', scenarioId: 's1', instrument: 'A18',
       targetText: editableText('C46', 1.5, locale), mode: 'values', measure: 'C46',
       fileError: null, notice: null, rejected: new Map(),
       ...ui,
+      display: { ...DEFAULT_DISPLAY, ...ui.display },
       sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {}, ...ui.sweep },
       walk: { ...newWalk(), ...ui.walk },
     },
@@ -90,7 +100,7 @@ export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, local
 export function contextFor({ store, persistence, ui }, i18n) {
   const state = store.get();
   const { paradigm, scenario } = selection(state, ui);
-  return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
+  return { store, persistence, state, paradigm, scenario, i18n, ui, display: ui.display };
 }
 
 export function render(app, i18n, languages = [{ id: 'en', label: 'EN' }, { id: 'no', label: 'NO' }], language = 'en') {

@@ -11,16 +11,17 @@ import { evaluate } from '../app/study/evaluate.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
 import { parseStudy, validateStudy } from '../app/study/study-file.js';
 import { LABELS } from '../app/views/equations-data.js';
-import { ROLES, formatCell, parseTyped } from '../app/views/format.js';
+import { formatCell, parseTyped } from '../app/views/format.js';
 import { sameUnit } from '../app/views/screens/compare.js';
-import { elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { elements, hasClass, VIEWS, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const [en, no] = ['en', 'no'].map((name) => JSON.parse(read(`../app/i18n/${name}.json`)));
 const languages = { en: createTranslator(en, en), no: createTranslator(en, no) };
-const combinations = ROLES.flatMap((role) => Object.entries(languages).map(([lang, i18n]) => ({ role, lang, i18n })));
+const combinations = Object.entries(VIEWS)
+  .flatMap(([view, display]) => Object.entries(languages).map(([lang, i18n]) => ({ view, display, lang, i18n })));
 
 // Written out, and not taken from the code under test: the order is the point.
 const WORKBOOK_ORDER = [
@@ -49,8 +50,8 @@ const withScenarios = (list, { excluded = [], columns } = {}) => (study) => {
 };
 const measure = [['Measure', { A27: 0.0688, A18: 155338000000 }]];
 
-function studyScreen({ study, role = 'insider', i18n = languages.en }) {
-  return render(makeApp({ study, ui: { screen: 'study', role } }, i18n.locale), i18n);
+function studyScreen({ study, display, i18n = languages.en }) {
+  return render(makeApp({ study, ui: { screen: 'study', display } }, i18n.locale), i18n);
 }
 const withClass = (root, name) => elements(root).filter((e) => hasClass(e, name));
 const withTag = (root, tag) => elements(root).filter((e) => e.tag === tag);
@@ -66,7 +67,7 @@ const valuesFor = (changes) => {
   const run = evaluate({ ...paradigmInputs, ...changes });
   return { ...run.inputs, ...run.results };
 };
-const shown = (cell, value, role, i18n, options) => formatCell(as(cell), value, role, i18n.locale, options);
+const shown = (cell, value, display, i18n, options) => formatCell(as(cell), value, display?.digits ?? 'exact', i18n.locale, options);
 
 describe('full sheet: whether it is printed', () => {
   it('not until it is ticked', () => {
@@ -100,9 +101,9 @@ describe('full sheet: whether it is printed', () => {
     assert.equal(sheets({ study: withScenarios(measure, { excluded: ['comparison'] }) }).length, 2);
   });
 
-  for (const { role, lang, i18n } of combinations) {
-    it(`and the summary before it is exactly what it is without it: ${role}, ${lang}`, () => {
-      const report = (on) => withClass(studyScreen({ role, i18n, study: (s) => {
+  for (const { view, display, lang, i18n } of combinations) {
+    it(`and the summary before it is exactly what it is without it: ${view}, ${lang}`, () => {
+      const report = (on) => withClass(studyScreen({ display, i18n, study: (s) => {
         if (on) s.study.fullSheet = true;
       } }), 'sheet')[0];
       const [without, ticked] = [report(false), report(true)];
@@ -123,9 +124,9 @@ describe('full sheet: every input and every result', () => {
     assert.deepEqual([...WORKBOOK_ORDER].sort(), [...INPUT_CELLS, ...RESULT_CELLS].sort());
   });
 
-  for (const { role, lang, i18n } of combinations) {
-    describe(`${role}, ${lang}`, () => {
-      const printed = sheets({ study, role, i18n });
+  for (const { view, display, lang, i18n } of combinations) {
+    describe(`${view}, ${lang}`, () => {
+      const printed = sheets({ study, display, i18n });
       const state = defaultStudy();
       withScenarios(measure, { columns })(state);
       const own = createStore(state);
@@ -148,10 +149,10 @@ describe('full sheet: every input and every result', () => {
           }
         });
 
-        it(`${id}: each with its value, in the role’s number format`, () => {
+        it(`${id}: each with its value, in the chosen number format`, () => {
           for (const cell of WORKBOOK_ORDER) {
             if (id === 's1' && ['A18', 'A27'].includes(cell)) continue; // changed: see below
-            assert.equal(valueIn(printed[n], cell), shown(cell, values[cell], role, i18n), cell);
+            assert.equal(valueIn(printed[n], cell), shown(cell, values[cell], display, i18n), cell);
           }
         });
       });
@@ -162,12 +163,12 @@ describe('full sheet: every input and every result', () => {
 describe('full sheet: the numbers INDECO’s measure gives', () => {
   // 6.88 % and 155.338 bn, read as a person types them.
   const changes = { A27: parseTyped('6.88', 'fractionAsPercent', languages.en.locale), A18: parseTyped('155.338', 'money', languages.en.locale) };
-  const [, scenario] = sheets({ study: withScenarios([['Measure', changes]]), role: 'insider' });
+  const [, scenario] = sheets({ study: withScenarios([['Measure', changes]]) });
 
   for (const [what, cell, printed] of [
     ['employment', 'C44', '2,110,122.587'], ['unemployment rate', 'C46', '1.4882'], ['price level', 'C53', '1.281372'],
   ]) {
-    it(`${what} (${cell}) is printed as ${printed} in Insider`, () => {
+    it(`${what} (${cell}) is printed as ${printed} with exact digits`, () => {
       assert.equal(valueIn(scenario, cell), printed);
     });
   }
@@ -176,30 +177,28 @@ describe('full sheet: the numbers INDECO’s measure gives', () => {
 describe('full sheet: an input that has been changed', () => {
   const second = (options) => sheets({ study: withScenarios(measure), ...options })[1];
   const cases = [
-    ['academic', 'en', '6.00 →changed to 6.88'],
-    ['student', 'en', '6.00 →changed to 6.88'],
-    ['insider', 'en', '6.0000 →changed to 6.8800'],
-    ['public', 'en', '6.0 →changed to 6.9'],
-    ['academic', 'no', '6,00 →endret til 6,88'],
+    ['exact', 'en', '6.0000 →changed to 6.8800'],
+    ['rounded', 'en', '6.0 →changed to 6.9'],
+    ['exact', 'no', '6,0000 →endret til 6,8800'],
   ];
-  for (const [role, lang, text] of cases) {
-    it(`says what it was and what it is: ${role}, ${lang}`, () => {
-      assert.equal(valueIn(second({ role, i18n: languages[lang] }), 'A27'), text);
+  for (const [digits, lang, text] of cases) {
+    it(`says what it was and what it is: ${digits}, ${lang}`, () => {
+      assert.equal(valueIn(second({ display: { digits }, i18n: languages[lang] }), 'A27'), text);
     });
   }
 
   it('with the arrow for the eye and the words for a screen reader', () => {
-    const value = withClass(rowOf(second({ role: 'academic' }), 'A27'), 'full-value')[0];
+    const value = withClass(rowOf(second({}), 'A27'), 'full-value')[0];
     const arrow = elements(value).find((e) => textOf(e) === '→');
     assert.equal(arrow.attrs['aria-hidden'], 'true');
     assert.equal(textOf(withClass(value, 'vh')[0]), 'changed to');
   });
 
-  for (const { role, lang, i18n } of combinations) {
-    it(`only the two that were changed have the arrow: ${role}, ${lang}`, () => {
-      const marked = rowsOf(second({ role, i18n })).filter((row) => textOf(row).includes('→'));
+  for (const { view, display, lang, i18n } of combinations) {
+    it(`only the two that were changed have the arrow: ${view}, ${lang}`, () => {
+      const marked = rowsOf(second({ display, i18n })).filter((row) => textOf(row).includes('→'));
       assert.deepEqual(marked.map((row) => row.attrs['data-cell']), ['A18', 'A27']);
-      assert.deepEqual(marked, rowsOf(second({ role, i18n })).filter((row) => hasClass(row, 'changed')));
+      assert.deepEqual(marked, rowsOf(second({ display, i18n })).filter((row) => hasClass(row, 'changed')));
     });
   }
 
@@ -213,18 +212,18 @@ describe('full sheet: an input that has been changed', () => {
   });
 
   it('it is marked without the Paradigm being in the report', () => {
-    const [sheet] = sheets({ role: 'academic', study: withScenarios(measure, { columns: ['s1'] }) });
-    assert.equal(valueIn(sheet, 'A27'), '6.00 →changed to 6.88');
+    const [sheet] = sheets({ study: withScenarios(measure, { columns: ['s1'] }) });
+    assert.equal(valueIn(sheet, 'A27'), '6.0000 →changed to 6.8800');
   });
 
-  describe('by less than the role’s digits show', () => {
-    const small = (role, cell, value) => valueIn(sheets({ role, study: withScenarios([['Small', { [cell]: value }]]) })[1], cell);
+  describe('by less than the chosen digits show', () => {
+    const small = (digits, cell, value) => valueIn(sheets({ display: { digits }, study: withScenarios([['Small', { [cell]: value }]]) })[1], cell);
     it('is printed with more digits, not as the same number twice', () => {
-      assert.equal(formatCell('A12', 139291000000, 'public', languages.en.locale), formatCell('A12', 139391000000, 'public', languages.en.locale));
-      assert.equal(small('public', 'A12', 139391000000), '139.291000 →changed to 139.391000');
+      assert.equal(formatCell('A12', 139291000000, 'rounded', languages.en.locale), formatCell('A12', 139391000000, 'rounded', languages.en.locale));
+      assert.equal(small('rounded', 'A12', 139391000000), '139.291000 →changed to 139.391000');
     });
-    it('and with all of them, if Insider’s digits do not show it either', () => {
-      assert.equal(small('insider', 'A29', 0.7000000123), '0.7 →changed to 0.7000000123');
+    it('and with all of them, if the exact digits do not show it either', () => {
+      assert.equal(small('exact', 'A29', 0.7000000123), '0.7 →changed to 0.7000000123');
     });
   });
 });
@@ -233,11 +232,11 @@ describe('full sheet: the difference column', () => {
   const changes = measure[0][1];
   const [before, after] = [valuesFor({}), valuesFor(changes)];
 
-  for (const { role, lang, i18n } of combinations) {
-    it(`is after − before in every row: ${role}, ${lang}`, () => {
-      const [, scenario] = sheets({ study: withScenarios(measure), role, i18n });
+  for (const { view, display, lang, i18n } of combinations) {
+    it(`is after − before in every row: ${view}, ${lang}`, () => {
+      const [, scenario] = sheets({ study: withScenarios(measure), display, i18n });
       for (const cell of WORKBOOK_ORDER) {
-        assert.equal(differenceIn(scenario, cell), shown(cell, after[cell] - before[cell], role, i18n, { signed: true }), cell);
+        assert.equal(differenceIn(scenario, cell), shown(cell, after[cell] - before[cell], display, i18n, { signed: true }), cell);
       }
     });
   }
@@ -286,7 +285,7 @@ describe('full sheet: a Scenario without a result', () => {
     assert.equal(textOf(withClass(sheet, 'print-warn')[0]), `⚠ No result: ${en['error.near-zero-multiplier-divisor']}`);
   });
   it('has its inputs', () => {
-    assert.equal(valueIn(sheet, 'A6'), shown('A6', paradigmInputs.A6, 'insider', languages.en));
+    assert.equal(valueIn(sheet, 'A6'), shown('A6', paradigmInputs.A6, undefined, languages.en));
   });
   it('and its results and their differences as not defined', () => {
     for (const cell of RESULT_CELLS) {

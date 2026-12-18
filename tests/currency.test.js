@@ -14,9 +14,8 @@ import { createStore, defaultStudy } from '../app/study/store.js';
 import { MAX_PARADIGMS, VERSION, parseStudy } from '../app/study/study-file.js';
 import { askCurrency } from '../app/views/ask-currency.js';
 import { COMPARISON_ROWS } from '../app/views/fields.js';
-import { ROLES } from '../app/views/format.js';
 import { sameUnit, unitMismatch } from '../app/views/screens/compare.js';
-import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
+import { contextFor, elements, hasClass, VIEWS, installDom, makeApp, render, textOf } from './helpers/page.js';
 
 installDom();
 
@@ -297,9 +296,9 @@ describe('amounts are shown in the currency of the Paradigm', () => {
   const kroner = { en: /\bNOK\b/, no: /mrd\. kr|Kr\/|-kr\b/ };
 
   for (const [lang, i18n] of [['en', english], ['no', norwegian]]) {
-    for (const role of ROLES) {
-      it(`every unit on the Paradigm screen: ${role}, ${lang}`, () => {
-        const root = show({ role, screen: 'paradigm', paradigmId: 'P1' }, { i18n });
+    for (const [view, display] of Object.entries(VIEWS)) {
+      it(`every unit on the Paradigm screen: ${view}, ${lang}`, () => {
+        const root = show({ display, screen: 'paradigm', paradigmId: 'P1' }, { i18n });
         for (const unit of units[lang]) assert.ok(unitsIn(root).includes(unit), unit);
         assert.deepEqual(unitsIn(root).filter((unit) => kroner[lang].test(unit)), []);
       });
@@ -329,9 +328,9 @@ describe('amounts are shown in the currency of the Paradigm', () => {
     'a sweep of the wage': { screen: 'sweep', paradigmId: 'P1', scenarioId: 's9', sweep: { cell: 'A9' } },
   };
   for (const [what, ui] of Object.entries(screens)) {
-    for (const role of ROLES) {
-      it(`${what}: ${role}`, () => {
-        const root = show({ ...ui, role });
+    for (const [view, display] of Object.entries(VIEWS)) {
+      it(`${what}: ${view}`, () => {
+        const root = show({ ...ui, display });
         // Not the list of Working on, which has every Paradigm in its own money.
         const main = textOf(elements(root).find((e) => e.tag === 'main'));
         assert.match(main, /SEK (bn|\/ work-year)/);
@@ -355,7 +354,7 @@ describe('amounts are shown in the currency of the Paradigm', () => {
   });
 
   it('the sentence about the numbers beside a screen', () => {
-    const root = show({ screen: 'goal', role: 'insider', paradigmId: 'P1', scenarioId: 's9' });
+    const root = show({ screen: 'goal', paradigmId: 'P1', scenarioId: 's9' });
     const facts = textOf(withClass(root, 'model')[0]);
     assert.match(facts, /SEK bn/);
     assert.doesNotMatch(facts, /\bNOK\b/);
@@ -451,7 +450,7 @@ describe('a Comparison with more than one currency', () => {
         );
         s.comparison.columns = columns;
       };
-      const root = render(makeApp({ study, ui: { screen: 'compare', role: 'insider', mode } }, i18n.locale), i18n);
+      const root = render(makeApp({ study, ui: { screen: 'compare', mode } }, i18n.locale), i18n);
       const body = elements(withClass(root, 'pivot')[0]).filter((e) => e.tag === 'tr');
       const row = body.find((tr) => textOf(tr).startsWith(i18n.t('field.C53')));
       const tds = row.children.filter((child) => child.tag === 'td');
@@ -534,7 +533,7 @@ describe('a Comparison with more than one currency', () => {
 
   describe('the inputs that changed', () => {
     const listed = (study, ui = {}) => {
-      const root = render(makeApp({ study, ui: { screen: 'compare', role: 'insider', ...ui } }), english);
+      const root = render(makeApp({ study, ui: { screen: 'compare', ...ui } }), english);
       const row = elements(root).find((e) => e.tag === 'tr' && textOf(e).startsWith(en['compare.inputs'].replace(' {name}', '')));
       return withClass(row.children.at(-1), 'chg')
         .map((e) => textOf(elements(e).find((child) => hasClass(child, 'cell'))));

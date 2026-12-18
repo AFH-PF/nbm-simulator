@@ -13,18 +13,22 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fo
 .seg label { border-radius: 4px; font-size: .84rem; min-height: 2.25rem; padding: .25rem .6rem; }
 /* The screens as tabs, with Working on beside them. The row slides sideways where it does not fit. */
 .bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .25rem 1.5rem; padding: .5rem 1rem 0; background: var(--surface); border-bottom: 1px solid var(--line); }
-.tabs { flex: 1 1 28rem; min-width: 0; overflow-x: auto; padding: 4px 4px 0; }
+.tabs { flex: 1 1 auto; min-width: 0; overflow-x: auto; padding: 4px 4px 0; }
 .tabs ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; width: max-content; min-width: 100%; }
 .tab { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; padding: .4rem 1rem; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent; white-space: nowrap; cursor: pointer; }
 .tab:hover { background: var(--bg); }
 .tab:focus-visible { outline-offset: -3px; }
 .tab[aria-current="page"] { background: var(--bg); border-bottom-color: var(--accent); font-weight: 600; color: var(--accent); }
 .tab .num { font: .75rem ui-monospace, monospace; }
-.working { display: flex; align-items: center; gap: .5rem; flex: 0 1 38rem; min-width: min(100%, 18rem); padding-bottom: .4rem; }
+.working { display: flex; align-items: center; gap: .5rem; flex: 1 1 18rem; max-width: 38rem; min-width: min(100%, 18rem); padding-bottom: .4rem; }
 .working label { flex: none; font-size: .8rem; color: var(--muted); }
 .working select { flex: 1 1 auto; min-width: 0; min-height: 2.5rem; padding: .4rem .5rem; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); font: inherit; color: inherit; }
 .on { margin: 0 0 .75rem; font-weight: 600; }
 .screen { display: grid; gap: 1px; background: var(--line); }
+.switches { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.switches legend { font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
+.switches label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; font-size: .84rem; cursor: pointer; }
+.switches input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
 .work { background: var(--surface); padding: 1rem; min-width: 0; }
 .inspector { background: var(--bg); padding: 1rem; }
 .xp h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 .5rem; }
@@ -80,6 +84,8 @@ summary { min-height: 2.5rem; padding: .55rem .7rem; cursor: pointer; font-weigh
 }
 @media (min-width: 80rem) {
   .screen { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); min-height: 100%; }
+  /* With Explanations off there is no panel, and no column for one. */
+  .screen:not(:has(> .inspector)) { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   .split.study { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
   .live { order: 0; }
@@ -313,7 +319,7 @@ button:disabled, button[aria-disabled="true"] { color: var(--muted); background:
 .walk-nav { margin-top: 1.5rem; }
 .walk .xp-claims { margin-top: 1.25rem; }
 
-/* ---- equations, in the Academic role ---- */
+/* ---- equations ---- */
 tr:has(+ tr.eqn-row) > * { border-bottom: 0; }
 /* Over the fonts and the right alignment that cells of numbers have. */
 table tr.eqn-row > td { padding: 0 .6rem .3rem; text-align: left !important; font-family: inherit; }

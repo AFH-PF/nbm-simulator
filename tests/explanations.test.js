@@ -2,17 +2,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore } from '../app/study/store.js';
 import { CLAIMS } from '../app/views/claims.js';
 import { PANEL_CLAIMS, explanation } from '../app/views/explain.js';
-import { ROLES } from '../app/views/format.js';
 import { comparisonColumns } from '../app/views/screens/compare.js';
 import { solve } from '../app/views/screens/goal.js';
 import {
   PARADIGM, STEPS, UNCHANGED, canContinue, direction, explainJobs, loweredText, newWalk, readTest, startText,
 } from '../app/views/walkthrough.js';
+import { VIEWS, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
+
+installDom();
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const en = JSON.parse(read('../app/i18n/en.json'));
@@ -45,62 +48,80 @@ function screenData() {
 
 describe('explanation panels', () => {
   for (const screen of screens) {
-    for (const role of ROLES) {
-      it(`${screen}, ${role}: has a title, an explanation and facts, all in the language files`, () => {
-        const content = explanation(screen, role, screenData()[screen]);
-        assert.ok(content.facts.length > 0);
-        for (const key of [content.title, content.own, ...content.facts.map((f) => f.key)]) {
-          assert.ok(Object.hasOwn(en, key), key);
-        }
-      });
-    }
+    it(`${screen}: has a title, an explanation and facts, all in the language files`, () => {
+      const content = explanation(screen, screenData()[screen]);
+      assert.ok(content.facts.length > 0);
+      for (const key of [content.title, content.own, ...content.facts.map((f) => f.key)]) {
+        assert.ok(Object.hasOwn(en, key), key);
+      }
+    });
   }
 });
 
-describe('a role changes how numbers are explained, never the numbers', () => {
+describe('a panel shows the numbers that were calculated', () => {
   const numbersIn = (content) => content.facts.flatMap((f) => Object.values(f.values).filter((v) => v.cell));
 
-  it('every number a panel shows is the calculated value, in every role', () => {
+  it('every number a panel shows is the calculated value', () => {
     const data = screenData();
     const scenarioRun = data.scenario.run.results;
-    for (const role of ROLES) {
-      const all = { ...run.inputs, ...run.results };
-      for (const { cell, value } of numbersIn(explanation('paradigm', role, data.paradigm))) {
-        assert.ok(Object.is(value, all[cell]), `${role} ${cell}`);
-      }
-      for (const { cell, value } of numbersIn(explanation('scenario', role, data.scenario))) {
-        assert.ok(value === run.results[cell] || value === scenarioRun[cell], `${role} ${cell}`);
-      }
-      const { solution } = data.goal.outcome;
-      const solved = [solution.target.value, solution.instrument.from, solution.instrument.to];
-      for (const { value } of numbersIn(explanation('goal', role, data.goal))) assert.ok(solved.includes(value), role);
-      const swept = data.sweep.points.flatMap((p) => [p.value, p.results.C46]);
-      for (const { value } of numbersIn(explanation('sweep', role, data.sweep))) assert.ok(swept.includes(value), role);
-      const rates = data.compare.columns.map((c) => c.results.C46);
-      for (const { value } of numbersIn(explanation('compare', role, data.compare))) assert.ok(rates.includes(value), role);
+    const all = { ...run.inputs, ...run.results };
+    for (const { cell, value } of numbersIn(explanation('paradigm', data.paradigm))) {
+      assert.ok(Object.is(value, all[cell]), cell);
     }
+    for (const { cell, value } of numbersIn(explanation('scenario', data.scenario))) {
+      assert.ok(value === run.results[cell] || value === scenarioRun[cell], cell);
+    }
+    const { solution } = data.goal.outcome;
+    const solved = [solution.target.value, solution.instrument.from, solution.instrument.to];
+    for (const { value } of numbersIn(explanation('goal', data.goal))) assert.ok(solved.includes(value));
+    const swept = data.sweep.points.flatMap((p) => [p.value, p.results.C46]);
+    for (const { value } of numbersIn(explanation('sweep', data.sweep))) assert.ok(swept.includes(value));
+    const rates = data.compare.columns.map((c) => c.results.C46);
+    for (const { value } of numbersIn(explanation('compare', data.compare))) assert.ok(rates.includes(value));
   });
 
-  it('building the panels for every role changes neither the Study nor the data', () => {
+  it('building the panels changes neither the Study nor the data', () => {
     const study = store.get();
     const data = screenData();
     const copy = structuredClone(data);
-    for (const screen of screens) for (const role of ROLES) explanation(screen, role, data[screen]);
+    for (const screen of screens) explanation(screen, data[screen]);
     assert.deepStrictEqual(data, copy);
     assert.deepStrictEqual(store.get(), study);
   });
+});
 
-  it('results are bit for bit the same whichever panels have been built', () => {
-    const before = evaluate(nbm1.inputs);
-    for (const role of ROLES) {
-      explanation('paradigm', role, { paradigm: nbm1, run });
-      assert.deepStrictEqual(evaluate(nbm1.inputs), before, role);
+describe('the Explanations switch', () => {
+  const places = [
+    ...screens.map((screen) => [screen, { screen }]),
+    ...STEPS.map((step, i) => [`learn, step ${i + 1}`, { screen: 'learn', walk: { step: i, text: '7.74576' } }]),
+  ];
+  const shown = (ui) => elements(render(makeApp({ ui }), createTranslator(en, en)));
+
+  for (const [name, ui] of places) {
+    it(`off leaves no panel and no claim: ${name}`, () => {
+      const off = shown({ ...ui, display: { explanations: false } });
+      assert.equal(off.some((e) => hasClass(e, 'inspector') || hasClass(e, 'xp-claims') || 'data-claim' in e.attrs), false);
+      assert.equal(shown(ui).some((e) => hasClass(e, 'inspector')), true);
+    });
+  }
+
+  it('each panel has the claims of its screen', () => {
+    for (const screen of screens) {
+      const ids = shown({ screen }).filter((e) => 'data-claim' in e.attrs).map((e) => e.attrs['data-claim']);
+      assert.deepEqual(ids.sort(), [...PANEL_CLAIMS[screen]].sort(), screen);
     }
+  });
+
+  it('the last step of the walkthrough points at the sources only when they are there', () => {
+    const ui = { screen: 'learn', walk: { step: STEPS.length - 1 } };
+    const says = (display) => textOf(render(makeApp({ ui: { ...ui, display } }), createTranslator(en, en)))
+      .includes(en['walk.limits.sources']);
+    for (const display of Object.values(VIEWS)) assert.equal(says(display), display.explanations !== false);
   });
 });
 
 describe('explanations stay true when the inputs are edited', () => {
-  const scenarioWith = (changes, role = 'public') => explanation('scenario', role, {
+  const scenarioWith = (changes) => explanation('scenario', {
     scenario: { changes }, base: run, run: evaluate({ ...nbm1.inputs, ...changes }),
   }).facts[0].key;
 
@@ -109,45 +130,44 @@ describe('explanations stay true when the inputs are edited', () => {
   it('says about the same when nothing changed', () => assert.equal(scenarioWith({}), 'fact.scenario.same'));
   it('says there is no result when there is none', () => assert.equal(scenarioWith({ A29: 1.4 }), 'fact.noResult'));
   it('says so when the Paradigm has no Scenario', () => {
-    assert.equal(explanation('scenario', 'public', { scenario: null }).facts[0].key, 'fact.scenario.none');
+    assert.equal(explanation('scenario', { scenario: null }).facts[0].key, 'fact.scenario.none');
   });
 
-  for (const role of ['student', 'public']) {
-    it(`${role}: does not describe unused labour when employment exceeds the labour force`, () => {
-      const over = evaluate({ ...nbm1.inputs, A18: 400e9 });
-      assert.ok(over.results.C45 < 0);
-      assert.deepEqual(explanation('paradigm', role, { run: over }).facts.map((f) => f.key), ['fact.overCapacity']);
-    });
-  }
+  it('does not describe unused labour when employment exceeds the labour force', () => {
+    const over = evaluate({ ...nbm1.inputs, A18: 400e9 });
+    assert.ok(over.results.C45 < 0);
+    assert.deepEqual(explanation('paradigm', { run: over }).facts.map((f) => f.key),
+      ['fact.overCapacity', 'fact.paradigm.relation']);
+  });
 
   it('goal seek with no answer', () => {
-    assert.equal(explanation('goal', 'public', { outcome: { error: 'x' } }).facts[0].key, 'fact.goal.none');
+    assert.equal(explanation('goal', { outcome: { error: 'x' } }).facts[0].key, 'fact.goal.none');
   });
   it('goal seek with a warned answer says there is a warning', () => {
     const data = { ...screenData().goal, warned: true };
-    assert.ok(explanation('goal', 'public', data).facts.some((f) => f.key === 'fact.hasWarning'));
+    assert.ok(explanation('goal', data).facts.some((f) => f.key === 'fact.hasWarning'));
   });
   it('a sweep with fewer than two results', () => {
     for (const points of [null, [], [{ error: 'x' }]]) {
-      assert.equal(explanation('sweep', 'public', { cell: 'A28', measure: 'C46', points }).facts[0].key, 'fact.sweep.none');
+      assert.equal(explanation('sweep', { cell: 'A28', measure: 'C46', points }).facts[0].key, 'fact.sweep.none');
     }
   });
   it('a Comparison with no columns, and with one', () => {
     const [first] = screenData().compare.columns;
-    assert.equal(explanation('compare', 'public', { columns: [] }).facts[0].key, 'fact.compare.none');
-    assert.equal(explanation('compare', 'public', { columns: [first] }).facts[0].key, 'fact.compare.one');
+    assert.equal(explanation('compare', { columns: [] }).facts[0].key, 'fact.compare.none');
+    assert.equal(explanation('compare', { columns: [first] }).facts[0].key, 'fact.compare.one');
   });
   it('a Comparison with a flagged column says there is a warning', () => {
     const columns = screenData().compare.columns.map((c, i) => ({ ...c, bad: i === 1 }));
-    assert.ok(explanation('compare', 'public', { columns }).facts.some((f) => f.key === 'fact.hasWarning'));
+    assert.ok(explanation('compare', { columns }).facts.some((f) => f.key === 'fact.hasWarning'));
   });
   it('an empty report', () => {
-    assert.equal(explanation('study', 'public', { count: 0 }).facts[0].key, 'fact.study.none');
+    assert.equal(explanation('study', { count: 0 }).facts[0].key, 'fact.study.none');
   });
 
   it('no text in a panel, a claim or the walkthrough has a number typed into it', () => {
     const keys = Object.keys(en).filter((k) => /^(xp|fact|claim|walk)\./.test(k));
-    assert.ok(keys.length > 100);
+    assert.ok(keys.length > 80);
     for (const key of keys) {
       for (const text of [en[key], no[key].text]) {
         assert.doesNotMatch(text.replace(/\{\w+\}/g, '').replace(/\b[AC]\d{2}\b/g, ''), /\d/, key);
@@ -158,7 +178,7 @@ describe('explanations stay true when the inputs are edited', () => {
 
 describe('claims', () => {
   const placed = [
-    ...screens.flatMap((s) => ROLES.flatMap((r) => PANEL_CLAIMS[s][r])),
+    ...screens.flatMap((s) => PANEL_CLAIMS[s]),
     ...STEPS.flatMap((step) => step.claims),
   ];
   const ids = Object.keys(CLAIMS);
@@ -177,17 +197,12 @@ describe('claims', () => {
       assert.ok(section.includes(`> ${text}\n`), text);
     });
 
-    it(`${id} is listed under every screen and role it appears in`, () => {
-      const name = (word) => word[0].toUpperCase() + word.slice(1);
-      for (const screen of screens) {
-        for (const role of ROLES) {
-          const label = `${en[`screen.${screen}`]} · ${name(role)}`;
-          assert.equal(section.includes(label), PANEL_CLAIMS[screen][role].includes(id), label);
-        }
-      }
-      STEPS.forEach((step, i) => {
-        assert.equal(section.includes(`Walkthrough, step ${i + 1} ·`), step.claims.includes(id), step.id);
-      });
+    it(`${id} is listed under every screen it appears on`, () => {
+      const places = [
+        ...screens.filter((screen) => PANEL_CLAIMS[screen].includes(id)).map((screen) => en[`screen.${screen}`]),
+        ...STEPS.flatMap((step, i) => (step.claims.includes(id) ? [`${en['screen.learn']}, step ${i + 1}`] : [])),
+      ];
+      assert.equal(section.match(/^- Appears in: (.*)$/m)?.[1], places.join('; '));
     });
 
     it(`${id} carries its real reference`, () => {

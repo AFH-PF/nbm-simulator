@@ -25,15 +25,15 @@ const REPEATS = Object.fromEntries(FORMULAS
 const quote = (text) => h('span', { lang: 'nb', 'data-quote': 'workbook' }, text);
 
 /**
- * What an input was and what it is now, as two texts that differ. The role's
+ * What an input was and what it is now, as two texts that differ. The chosen
  * digits if they tell the two apart. Otherwise more digits, because
  * "139 → 139" would hide the change that the line is there to show.
  */
 function beforeAndAfter(ctx, cell, before, after) {
   const { locale } = ctx.i18n;
-  const inRole = (value) => formatCell(cell, value, ctx.role, locale);
-  if (inRole(before) !== inRole(after)) return [num(ctx, cell, before), num(ctx, cell, after)];
-  let write = (value) => formatCell(cell, value, 'insider', locale);
+  const shown = (value) => formatCell(cell, value, ctx.display.digits, locale);
+  if (shown(before) !== shown(after)) return [num(ctx, cell, before), num(ctx, cell, after)];
+  let write = (value) => formatCell(cell, value, 'exact', locale);
   if (write(before) === write(after)) write = (value) => editableText(cell, value, locale);
   return [before, after].map((value) => h('span', { class: 'n' }, write(value)));
 }

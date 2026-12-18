@@ -14,7 +14,8 @@ How to run, test, change and publish the NBM Simulator. If you want to use the a
 - [Screens](#screens)
 - [The equations](#the-equations)
 - [The printed report](#the-printed-report)
-- [Role content](#role-content)
+- [Display settings](#display-settings)
+- [Explanations and claims](#explanations-and-claims)
 - [Text and languages](#text-and-languages)
 - [Make a change](#make-a-change)
 - [Publish it on GitHub Pages](#publish-it-on-github-pages)
@@ -36,10 +37,10 @@ The website is the folder `app/`, as it is. Python is only there to serve it, an
 
 To see a change, edit the file and reload the page. If nothing has changed, the browser has probably used its cache: reload without it (Ctrl+Shift+R in Chrome and Firefox).
 
-The open Study, the role and the language are kept in `localStorage`, under `nbm.study`, `nbm.role` and `nbm.language`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
+The open Study, the language and the [display settings](#display-settings) are kept in `localStorage`, under `nbm.study`, `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations` and `nbm.explanations`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
 
 ```js
-['nbm.study', 'nbm.role', 'nbm.language'].forEach((key) => localStorage.removeItem(key));
+['nbm.study', 'nbm.language', 'nbm.digits', 'nbm.addresses', 'nbm.equations', 'nbm.explanations'].forEach((key) => localStorage.removeItem(key));
 ```
 
 ## Test and lint it
@@ -75,7 +76,8 @@ What each test file is there to catch:
 | `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
 | `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
-| `role-content.test.js` | A role changes a number, or a claim and its approval disagree. |
+| `explanations.test.js` | A panel shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
+| `display.test.js` | A display setting is not remembered, takes a stored value it should not, or does not do what its control says. |
 | `i18n.test.js` | The language files disagree, or the table of drafts is out of date. |
 | `language-switch.test.js` | Switching language changes a number, or text on a screen is not from the language files. |
 | `add-language.test.js` | A new language would need a change to the app's code. |
@@ -86,7 +88,7 @@ What each test file is there to catch:
 | `layout.test.js` | A tab is not marked, Working on lists or picks the wrong thing, the Comparison and the report no longer share their selection, or the style sheet has text in `px` or `vw` alone. |
 | `change-digits.test.js` | A column that shows a change writes 0 for a change that is not zero. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
-| `equations.test.js` | A formula in the model specification has no equation in the Academic role, the generated equations are out of date, or an equation does not give the number in the workbooks. |
+| `equations.test.js` | A formula in the model specification has no equation when **Equations** is on, the generated equations are out of date, or an equation does not give the number in the workbooks. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |
 
 The tests run in Node, with a very small stand-in for the DOM (`tests/helpers/page.js`). They know what is on a page. They do not know what it looks like, where a printed page ends or where focus goes, so try a change to a screen in a browser.
@@ -235,7 +237,7 @@ A method that refuses throws an `Error` with a code as its message, such as `unk
 
 The built-in Paradigms are in `app/study/builtin.js`, and the Study a new visitor gets is `defaultStudy` in `store.js`.
 
-The role, the language, the open screen and what has been typed on the goal seek and sweep screens are not part of the Study. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
+The display settings, the language, the open screen and what has been typed on the goal seek and sweep screens are not part of the Study. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
 
 ## Saving, opening and importing
 `createPersistence(store)` in `app/study/persistence.js` connects a store to the browser and to files. Creating it loads the Study saved in the browser, if there is one, and from then on it saves after every change.
@@ -341,7 +343,7 @@ The files in `tests/fixtures/csv/` were saved by LibreOffice from the three work
 ## Screens
 Each screen is a file in `app/views/screens/` that exports a function from a context to DOM nodes. `SCREENS` in `app/views/page.js` lists them.
 
-The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `role`, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it. The `scenario` is null unless one of the open Paradigm's Scenarios is picked: a screen must work with the Paradigm alone, as Goal seek and Sweep do (`ctx.scenario ?? ctx.paradigm`).
+The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `display` settings, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it. The `scenario` is null unless one of the open Paradigm's Scenarios is picked: a screen must work with the Paradigm alone, as Goal seek and Sweep do (`ctx.scenario ?? ctx.paradigm`).
 
 The page is the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
 
@@ -352,7 +354,7 @@ The sizes in `style.css` are in `rem`. The text of the page grows with the windo
 A screen only draws. To react to something, give the element a `data-action` and handle that name in `onChange` or `onClick` in `main.js`.
 
 - Write text with `tx(ctx, key)` from `app/views/parts.js`, which marks drafts and untranslated text. Use `txWith` where a placeholder is filled with an element and `svgTx` inside an SVG `<text>`. Plain `ctx.i18n.t` is for places that cannot hold markup: attributes and `<option>`.
-- Write numbers with `num(ctx, cell, value)`. The role chooses the precision and the language the separators, in `app/views/format.js`. What kind of number each cell is, and which cells each table shows, is in `app/views/fields.js`.
+- Write numbers with `num(ctx, cell, value)`. **Digits** chooses the precision and the language the separators, in `app/views/format.js`. What kind of number each cell is, and which cells each table shows, is in `app/views/fields.js`.
 - Read typed numbers with `parseTyped`. If you keep what was typed in `ui`, carry it over in `switchLanguage` in `page.js`, or changing language changes the number it stands for.
 - Fill an input field with `editableText`, not with `String`: `String` writes small numbers with an exponent, which `parseTyped` does not read.
 - Take the unit of a cell from `unitLabel` or `unitText` in `app/views/parts.js`, with the Paradigm the value belongs to. A unit with money in it is two texts: the key itself says kroner, and `<key>.other` has `{currency}` in it for every other currency.
@@ -361,8 +363,20 @@ A screen only draws. To react to something, give the element a `data-action` and
 - A new screen needs a `title.<id>` in the language files: it is the page title.
 - A screen that recalculates results in place needs a case in `app/views/result-status.js`, or a screen reader hears nothing when they change. A unit beside a field needs an id, and the field an `aria-describedby` that names it.
 
+## Display settings
+Four switches at the top say how the page shows things. None of them changes a number.
+
+| Setting | Values | At the start | Changes |
+|---|---|---|---|
+| `digits` | `exact`, `rounded` | `exact` | The precision, in `app/views/format.js`. |
+| `addresses` | on, off | on | Cell addresses beside names, and the Cell column of the field list. The full sheet keeps its column. |
+| `equations` | on, off | off | The equations, and the lines on the Paradigm screen about the formulas that return text and what economists would call the price level. |
+| `explanations` | on, off | on | The explanation panel, and the claims in the walkthrough on Learn. |
+
+They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/settings.js` reads and writes them in `localStorage`, as `nbm.<name>`, with `on` and `off` for the three switches. A stored value that is not one of those is ignored, and so is storage that refuses. A new switch needs a name in `SWITCHES` and `DEFAULT_DISPLAY` there, a text `display.<name>`, a handler in `main.js` and a case in `tests/display.test.js`. The first version kept a `nbm.role` here: nothing reads it now.
+
 ## The equations
-In the Academic role, every formula can be opened as an equation. There is one source for all of it, [`model-spec.md`](model-spec.md): the formulas are its `As stored` lines, the NBM report's equations its `Report equation` lines, and the workbook labels come from its tables.
+With **Equations** on, every formula can be opened as an equation. There is one source for all of it, [`model-spec.md`](model-spec.md): the formulas are its `As stored` lines, the NBM report's equations its `Report equation` lines, and the workbook labels come from its tables.
 
 Only `app/` is served, so the app has its own copy, `app/views/equations-data.js`. It is generated. After changing the specification, run
 
@@ -384,17 +398,17 @@ When you add something to the report:
 - Nothing may scroll. What is scrolled out of view is left out of the print, which is why the table is split into parts of `COLUMNS_PER_TABLE` columns.
 - Names can be 200 characters long with no spaces. They have to wrap, so they are HTML text: text in an SVG does not wrap. The figure is one small SVG per bar for the same reason, and because a drawing taller than a page is cut.
 - A page must not end inside a finding and its warnings, a part of the table or a bar, or right after a heading. Such blocks have `break-inside: avoid`, and `section` puts a heading in one block with the first thing under it.
-- Write numbers with `num`, as the screens do. `tests/report.test.js` compares them with the screens in every role and language.
+- Write numbers with `num`, as the screens do. `tests/report.test.js` compares them with the screens in both languages, with each display setting both ways.
 
 After the summary comes the full sheet of each Paradigm and Scenario, when **Full sheet** is ticked. It is built by `app/views/screens/full-sheet.js`, with the workbook's labels from `equations-data.js`. Its table is the exception to the rule about pages: it is longer than one, so it may be divided between two rows, and its `thead`, which has the name of the Paradigm or Scenario in it, is printed again on each page. Chrome only repeats a `thead` that has `break-inside: avoid`.
 
 The tests cannot see where a page ends. After a change to the report, print it to PDF with many Scenarios, long names and warnings, in both languages, with **Full sheet** ticked and without.
 
-## Role content
-- `app/views/explain.js` decides what the explanation panel says for a screen and a role. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.
+## Explanations and claims
+- `app/views/explain.js` decides what the explanation panel says for a screen. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.
 - `app/views/claims.js` is the registry of political-economic claims: id, source and whether the maintainer has approved it. The text of claim `X` is `claim.X`. Which panel shows which claim is in `PANEL_CLAIMS` in `explain.js`, and in `STEPS` in `app/views/walkthrough.js`.
 - [`role-content-review.md`](role-content-review.md) lists every claim with its text, placement and reference. Change it in the same commit as a claim. A claim is approved when the maintainer has ticked its box there and its id is in `approvedIds` in `claims.js`. The tests fail if the two disagree.
-- `app/views/walkthrough.js` holds the Student walkthrough's steps and logic, and `app/views/screens/walkthrough.js` draws it. It evaluates the built-in `NBM1` and never writes to the store.
+- `app/views/walkthrough.js` holds the steps and logic of the walkthrough on **Learn**, and `app/views/screens/walkthrough.js` draws it. It evaluates the built-in `NBM1` and never writes to the store.
 
 ## Text and languages
 `app/i18n/languages.json` lists the language files and names the default. `app/i18n/en.json` is the base, with one string per key. Every other file has the same keys, and each entry is one of these:
@@ -442,7 +456,7 @@ Where to start, for the usual changes:
 | How precise a number is, or its unit | `app/views/format.js` and `app/views/fields.js` | `tests/views.test.js` |
 | Which results a table shows | `app/views/fields.js` | |
 | Which currencies a Paradigm can be in | `app/study/currency.js` | Only add to the list. A code that is taken out makes the Study files that use it invalid. |
-| What is explained beside a screen | `app/views/explain.js` | See [Role content](#role-content). |
+| What is explained beside a screen | `app/views/explain.js` | See [Explanations and claims](#explanations-and-claims). |
 | A formula | Nowhere. | The core is the workbooks as they are, including what looks wrong. Report it instead. The known cases are under [Findings for review](model-spec.md#findings-for-review). |
 
 ### The user guide

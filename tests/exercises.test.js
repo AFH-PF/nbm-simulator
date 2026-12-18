@@ -88,13 +88,12 @@ for (const lang of ['en', 'no']) {
   });
 
   describe(`exercises (${lang}): the numbers are the ones the app shows`, () => {
-    const roles = ['insider', 'academic', 'student', 'public'];
-    roles.forEach((role, i) => {
-      it(`for everybody: both printouts, as ${role}`, () => {
+    ['exact', 'rounded'].forEach((digits, i) => {
+      it(`for everybody: both printouts, with ${digits} digits`, () => {
         const table = exercise('common');
         assert.equal(table.length, 6);
         ['NBM1', 's9'].forEach((column, printout) => {
-          const root = page({ role, screen: 'study', columns: [column], changes: { A27: rate, A18: investment } });
+          const root = page({ display: { digits }, screen: 'study', columns: [column], changes: { A27: rate, A18: investment } });
           const report = elements(root).find((e) => hasClass(e, 'sheet'));
           ['C46', 'C44', 'C53'].forEach((cell, n) => {
             assert.deepEqual(shown(report, cell), [table[printout * 3 + n][2 + i]], `${cell} of ${column}`);
@@ -111,7 +110,7 @@ for (const lang of ['en', 'no']) {
             study.comparison.columns = columns;
             study.study.fullSheet = true;
           },
-          ui: { role: 'academic', screen: 'study' },
+          ui: { screen: 'study' },
         }, i18n.locale), i18n);
         return elements(root).find((e) => hasClass(e, 'full')
           && textOf(e).startsWith(text(lang, 'sheet.of').replace('{name}', 'S9')));
@@ -138,34 +137,34 @@ for (const lang of ['en', 'no']) {
     });
 
     it('for everybody: 48.23 billion gives the 1.4882 % of the note', () => {
-      const root = page({ role: 'insider', screen: 'scenario', changes: { A27: rate, A18: value('A18', '155.338') } });
+      const root = page({ screen: 'scenario', changes: { A27: rate, A18: value('A18', '155.338') } });
       assert.equal(shown(root, 'C46')[1], typed('1.4882'));
     });
 
-    it('Insider: before goal seek', () => {
-      const root = page({ role: 'insider', screen: 'scenario', scenarioId: 's1' });
-      const table = exercise('insider');
+    it('goal seek: before it', () => {
+      const root = page({ screen: 'scenario', scenarioId: 's1' });
+      const table = exercise('goal');
       assert.deepEqual([shown(root, 'C46')[1], shown(root, 'C44')[1]], [table[0][3], table[1][3]]);
     });
 
-    it('Insider: what goal seek finds', () => {
-      const root = page({ role: 'insider', screen: 'goal', scenarioId: 's1' });
-      const table = exercise('insider');
+    it('goal seek: what it finds', () => {
+      const root = page({ screen: 'goal', scenarioId: 's1' });
+      const table = exercise('goal');
       const change = spaces(textOf(elements(root).find((e) => hasClass(e, 'd'))));
       assert.ok(change.startsWith(table[2][3]), change);
       ['C46', 'C44', 'C53', 'C56'].forEach((cell, n) => assert.equal(shown(root, cell)[1], table[3 + n][3], cell));
     });
 
-    it('Academic', () => {
-      const root = page({ role: 'academic', screen: 'scenario', changes: { A28: value('A28', '7.74576') } });
-      const table = exercise('academic');
+    it('the margin', () => {
+      const root = page({ display: { equations: true }, screen: 'scenario', changes: { A28: value('A28', '7.74576') } });
+      const table = exercise('margin');
       assert.equal(table.length, 6);
       for (const [, cell, , inApp] of table) assert.equal(shown(root, cell)[1], inApp, cell);
     });
 
-    it('Student', () => {
-      const root = page({ role: 'student', screen: 'walkthrough', walk: { step: 2, text: loweredText(i18n.locale) } });
-      const table = exercise('student');
+    it('the walkthrough', () => {
+      const root = page({ screen: 'learn', walk: { step: 2, text: loweredText(i18n.locale) } });
+      const table = exercise('walk');
       ['C46', 'C44', 'C53', 'C63', 'C50'].forEach((cell, n) => {
         assert.deepEqual(shown(root, cell).slice(0, 2), table[n].slice(3), cell);
       });
@@ -177,17 +176,17 @@ for (const lang of ['en', 'no']) {
       ['one billion more, with the tax', { A12: spending, A11: value('A11', '169.272') }, 5],
     ];
     for (const [name, changes, column] of variants) {
-      it(`Public: ${name}`, () => {
-        const root = page({ role: 'public', screen: 'scenario', changes });
-        const table = exercise('public');
+      it(`${name}`, () => {
+        const root = page({ display: { digits: 'rounded' }, screen: 'scenario', changes });
+        const table = exercise('billion');
         ['C46', 'C44', 'C50', 'C54'].forEach((cell, n) => {
           assert.deepEqual(shown(root, cell).slice(0, 2), [table[n][1], table[n][column]], cell);
         });
-        const change = under(exercises, 3, text(lang, 'guide.ex.public.title')).split('\n')
+        const change = under(exercises, 3, text(lang, 'guide.ex.billion.title')).split('\n')
           .find((line) => line.startsWith(`| ${text(lang, 'guide.ex.table.change')} |`));
         assert.equal(spaces(change.split('|')[column + 1]), shown(root, 'C44')[2]);
-        // The change that rounds to nothing in Public is not written as 0.
-        const product = under(exercises, 3, text(lang, 'guide.ex.public.title')).split('\n')
+        // The change that rounds to nothing is not written as 0.
+        const product = under(exercises, 3, text(lang, 'guide.ex.billion.title')).split('\n')
           .find((line) => line.startsWith(`| ${text(lang, 'guide.ex.table.changeProduct')} |`));
         assert.equal(spaces(product.split('|')[column + 1]), shown(root, 'C50')[2]);
       });

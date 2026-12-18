@@ -7,12 +7,13 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | 1 | All 45 results in each of the three workbooks match the `.xls` values | **Pass** |
 | 2 | The app reproduces the NBM report's published cases at the precision shown | **Fail** on one figure in the report's notes, by one krone. All the others match. Not a model question. |
 | 3 | Goal seek finds NOK 115.99 bn (2027) and NOK 48.193 bn (1990) | **Pass** |
-| 4 | In each role, a test user completes that role's own task | **Open.** Needs a person: PF, with the [tester guide](tester-guide.md). |
+| 4 | Each task can be completed | **Open.** Needs a person: PF, with the [tester guide](tester-guide.md). |
 | 5 | A Study saved, closed, reopened and printed to PDF shows the same numbers | **Pass** in Chrome |
 | 6 | Switching to Norwegian changes every label and no number | **Pass** |
 | 7 | The repository passes OpenSSF Scorecard, and the screens meet WCAG 2.2 AA | **Fail.** Six Scorecard findings on `main`, one of them fixed here. WCAG: axe finds no A or AA violations, but there has been no full audit. |
 
 ## How it was checked
+- On 18 December 2026 four display settings replaced the choice of who the app was for (see the amendment in the [vision](../sources/step2-vision.md)). The evidence below was gathered before that and has not been gathered again, so it does not cover the switches. Criterion 4 was reworded with the change.
 - Code: `main` at `7425b69`, plus the accessibility fixes and the exercises that are in the same pull request as this document. No formula and no study data is changed by them.
 - Machine: Ubuntu, Node 22.22.1, Google Chrome 157 (headless), LibreOffice 26.8.3.1.
 - `node --run test`: 2,717 tests, all pass. `node --run lint`: no findings.
@@ -24,7 +25,7 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | Evidence | Result |
 |---|---|
 | In the repository: `node --test tests/engine.test.js` | 29 tests pass. All 135 results (45 in each workbook) are equal to the stored values, bit for bit. |
-| In Chrome: the Paradigm screen as Insider, for each built-in Paradigm | All 38 results that the screen shows are the stored value, in each of the three. The other 7 per workbook are repeats of them in the workbook's identity rows. |
+| In Chrome: the Paradigm screen with all its digits, for each built-in Paradigm | All 38 results that the screen shows are the stored value, in each of the three. The other 7 per workbook are repeats of them in the workbook's identity rows. |
 | LibreOffice recalculating a copy of each workbook, headless | 45 results read from each. Largest relative difference from the stored values: 1.0e-9. The originals were not written to. |
 
 ## 2. The published cases
@@ -68,27 +69,27 @@ The app does not show this figure: it is calculated from three cells and the pop
 | In Chrome: Goal seek, Norway 1990, from **Higher rate**, to 1.5 % | Required 155.300892 NOK bn, **+48.192892**. Forward run: 1.5000 %. |
 | In Chrome: Goal seek, Norway 2026, from a Scenario with A27 at 4.44577614 %, to 1.5 % | Required 1,130.990339 NOK bn, **+115.990339**. Forward run: 1.5000 %. |
 
-## 4. Each role completes its own task
-**Open.** A script has done all five sheets in Chrome and got the expected numbers, which shows that the sheets are right. It says nothing about whether a person finds their way. PF fills this in:
+## 4. Each task can be completed
+**Open.** A script has done the five sheets with numbers in Chrome and got the expected numbers, which shows that the sheets were right. It says nothing about whether a person finds their way. PF fills this in:
 
 - [ ] Sheet 1, print, change, print again
-- [ ] Sheet 2, Insider: goal seek
-- [ ] Sheet 3, Academic: the margin, with the equations
-- [ ] Sheet 4, Student: the walkthrough
-- [ ] Sheet 5, Public: one billion more
-- [ ] Sheet 6, the layout: tabs, Working on, one selection, width and size
+- [ ] Sheet 2, let goal seek find the investment
+- [ ] Sheet 3, one point off the margin, with the equations
+- [ ] Sheet 4, the walkthrough
+- [ ] Sheet 5, one billion more, with and without the tax
+- [ ] Sheet 6, the layout and the display settings: tabs, Working on, one selection, width and size, the four switches
 
-### The equations in the Academic role
-The vision promises the Academic role "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
+### The equations
+The vision promises "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.
 
 | Evidence | Result |
 |---|---|
 | In the repository: `node --test tests/equations.test.js` | 289 tests pass. Every formula in the model specification is shown in the app: 45 with their equation, and the 3 that return text with their formula and a note that there is no equation. |
 | In the repository: the same file | Every equation is read back from the page as MathML, calculated with the values of each workbook, and comes to the value stored in it, to one part in a billion. That includes the 18 equations from the NBM report (6 it prints and 12 it states in words, for 16 cells). The other 29 cells have their equation written from the workbook formula, and say so. |
-| In Chrome 157: Academic, on Paradigm, Scenario, Goal seek, Sweep and Comparison | The equations are beside the numbers on all five, drawn in MathML by the browser. An open equation stays open when the results are recalculated. No errors in the console. |
+| In Chrome 157: the equations shown, on Paradigm, Scenario, Goal seek, Sweep and Comparison | The equations are beside the numbers on all five, drawn in MathML by the browser. An open equation stays open when the results are recalculated. No errors in the console. |
 | In Chrome: the accessibility tree, in English and in Norwegian | An equation is there as a sentence, for example *Employment equals open bracket …* and *Sysselsetting er lik parentes …*. The MathML is not, so nothing is read twice. An equation opens with Enter, and Tab goes on to it. |
 | In Chrome: at 320 px, with every equation open, on the same five screens | The page does not scroll sideways. |
-| Every screen as Insider, Student and Public, compared by a script with `main` at `eadf5ad`: 120 pages, in both languages | Identical. |
+| Every screen without the equations, compared by a script with `main` at `eadf5ad`: 120 pages, in both languages | Identical. |
 
 Not run for the equations: a screen reader (sheet 3 asks for it, if you have one), Firefox, Safari, and axe. The axe run under 7 below is from before the equations were added.
 
@@ -97,7 +98,7 @@ Not run for the equations: a screen reader (sheet 3 asks for it, if you have one
 
 | Evidence | Result |
 |---|---|
-| In Chrome: make a Scenario, put six columns in the Comparison, print, save the Study file. Quit Chrome. Open the file in a Chrome with an empty profile and print again. Start the first Chrome again and print a third time. All four roles, both languages. | 24 PDFs. In all 8 combinations the three PDFs have identical text, and every one of the 30 numbers in the print preview is in the PDF, in order. |
+| In Chrome: make a Scenario, put six columns in the Comparison, print, save the Study file. Quit Chrome. Open the file in a Chrome with an empty profile and print again. Start the first Chrome again and print a third time. Each of the four ways of showing the numbers that there were then, both languages. | 24 PDFs. In all 8 combinations the three PDFs have identical text, and every one of the 30 numbers in the print preview is in the PDF, in order. |
 | In the repository: `node --test tests/persistence.test.js tests/report.test.js` | 249 tests pass. |
 
 ## 6. Norwegian
@@ -105,7 +106,7 @@ Not run for the equations: a screen reader (sheet 3 asks for it, if you have one
 
 | Evidence | Result |
 |---|---|
-| In Chrome: 67 states of the app, in all four roles, each read in English and in Norwegian | 5,363 numbers the same, 4,285 labels compared, no label left in English. The only texts that read the same in both are names that are the same in both: NBM Simulator, NBM1, Scenario, Student, EN, NO. |
+| In Chrome: 67 states of the app, in each of the four ways of showing the numbers that there were then, each read in English and in Norwegian | 5,363 numbers the same, 4,285 labels compared, no label left in English. The only texts that read the same in both are names that are the same in both, such as NBM Simulator, NBM1, Scenario, EN and NO. |
 | In the repository: `node --test tests/language-switch.test.js` | All pass. |
 
 ## 7. Scorecard and WCAG
@@ -152,12 +153,12 @@ The check found five things to fix. They are fixed in the same pull request as t
 ### axe
 [axe-core](https://www.npmjs.com/package/axe-core) 4.14.1, run once on 17 December 2026, with the fixes above in place. The package was downloaded from the npm registry to a folder outside the repository and checked against its published integrity hash, `sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==`. It is not a dependency of the project.
 
-It ran in Chrome 157 at 1400 px on every screen in all four roles and both languages: six screens per role and the Walkthrough for Student, 50 runs. Every section that folds was opened first. Rules: the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`.
+It ran in Chrome 157 at 1400 px on every screen there was, in each of the four ways of showing the numbers that there were then and both languages, 50 runs. Every section that folds was opened first. Rules: the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`.
 
 | Result | Rule | Where |
 |---|---|---|
 | **No violations of WCAG A or AA** | all of them | all 50 |
-| Best practice, not a WCAG failure | `heading-order`: a heading level is skipped | Goal seek and Comparison, in every role and both languages (16 runs) |
+| Best practice, not a WCAG failure | `heading-order`: a heading level is skipped | Goal seek and Comparison, every time, in both languages (16 runs) |
 | Best practice, not a WCAG failure | `region`: content outside any landmark | The "Norwegian awaiting review" notice, on every screen in Norwegian (25 runs) |
 | For a person to look at | `color-contrast` (1.4.3): axe could not decide | 28 runs, 136 elements. 56 are symbols with no letters in them, such as operators and ⚑. 80 are labels inside the SVG charts, where axe cannot work out the background. |
 
@@ -177,7 +178,7 @@ For PF. Work on a copy of the file in `data/workbooks/`; never save over the ori
 - If a value does not update, press Ctrl+Shift+F9.
 - The workbooks show few decimals: C46 reads `11.30` and C53 reads `1.27`. To see the digits below, select the cell, press Ctrl+1 and give it six decimal places. Negative numbers are in brackets.
 - Start each group from the workbook as opened.
-- In the app, choose **Insider**, make a new Scenario on the Paradigm and type what is in the third column. The app takes rates in per cent and money in NOK bn.
+- In the app, choose **Exact** under **Digits**, make a new Scenario on the Paradigm and type what is in the third column. The app takes rates in per cent and money in NOK bn.
 
 The expected values were recalculated with the engine, and read from LibreOffice 26.8.3 by script, on 17 December 2026. Tick a row when all three agree: the value here, LibreOffice and the app.
 

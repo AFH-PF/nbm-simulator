@@ -89,7 +89,7 @@ function sheet(ctx) {
     const files = [...new Set(columns.map((column) => column.paradigm.workbook).filter(Boolean))];
     body.push(h('p', { class: 'src' }, tx(ctx, 'study.source'),
       files.length > 0 && [' ', tx(ctx, 'study.workbooks', { files: files.join(', ') })],
-      (ctx.role === 'insider' || ctx.role === 'academic') && [' ', tx(ctx, 'study.cells')]));
+      ctx.display.addresses && [' ', tx(ctx, 'study.cells')]));
     if (ctx.state.study.fullSheet) body.push(fullSheets(ctx, columns, notes));
   }
   return h('article', { class: 'sheet', 'aria-label': ctx.i18n.t('study.preview') }, body);

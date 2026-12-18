@@ -1,9 +1,9 @@
-// The whole page, as DOM nodes, for one Study, role, language and screen.
+// The whole page, as DOM nodes, for one Study, set of display settings, language and screen.
 // main.js puts it on screen and handles the events.
 
 import { h } from './dom.js';
-import { ROLES, relocalise } from './format.js';
-import { reviewNote, seg, tx } from './parts.js';
+import { DIGITS, relocalise } from './format.js';
+import { reviewNote, seg, switches, tx } from './parts.js';
 import { compareScreen } from './screens/compare.js';
 import { goalScreen } from './screens/goal.js';
 import { paradigmScreen } from './screens/paradigm.js';
@@ -11,13 +11,13 @@ import { scenarioScreen } from './screens/scenario.js';
 import { studyScreen } from './screens/study.js';
 import { sweepScreen } from './screens/sweep.js';
 import { walkthroughScreen } from './screens/walkthrough.js';
+import { SWITCHES } from './settings.js';
 import { SCREENS_WORKING_ON, workingOn } from './working-on.js';
 
 export const SCREENS = {
   paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
-  compare: compareScreen, study: studyScreen, walkthrough: walkthroughScreen,
+  compare: compareScreen, study: studyScreen, learn: walkthroughScreen,
 };
-export const available = (screen, role) => screen !== 'walkthrough' || role === 'student';
 
 /** The title of the page, which is what a browser tab says and what a screen reader says first. */
 export const pageTitle = (ctx) => ctx.i18n.t(`title.${ctx.ui.screen}`);
@@ -29,13 +29,15 @@ export const pageTitle = (ctx) => ctx.i18n.t(`title.${ctx.ui.screen}`);
  */
 export function page(ctx, languages, language) {
   const { i18n, ui } = ctx;
-  const screens = Object.keys(SCREENS).filter((id) => available(id, ui.role));
+  const screens = Object.keys(SCREENS);
   return h('div', { id: 'app' },
     h('a', { class: 'skip', href: '#main' }, tx(ctx, 'app.skip')),
     h('header', { class: 'top' },
       h('h1', {}, tx(ctx, 'app.name')),
-      seg(ctx, { legend: tx(ctx, 'roles.legend'), name: 'role', value: ui.role, className: 'roles',
-        options: ROLES.map((role) => ({ id: role, content: tx(ctx, `role.${role}`) })) }),
+      seg(ctx, { legend: tx(ctx, 'display.digits'), name: 'digits', value: ctx.display.digits, className: 'digits',
+        options: DIGITS.map((id) => ({ id, content: tx(ctx, `display.${id}`) })) }),
+      switches(ctx, { legend: tx(ctx, 'display.show'),
+        options: SWITCHES.map((id) => ({ id, content: tx(ctx, `display.${id}`), on: ctx.display[id] })) }),
       seg(ctx, { legend: tx(ctx, 'language.legend'), name: 'language', value: language, className: 'lang',
         options: languages.map((l) => ({ id: l.id, content: l.label })) })),
     h('div', {}, i18n.awaitingReview && h('p', { class: 'no-notice' },

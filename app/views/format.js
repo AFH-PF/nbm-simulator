@@ -1,26 +1,27 @@
-// Numbers as text, and text as numbers. A role chooses the precision and a
-// language chooses the separators. Neither changes a value.
+// Numbers as text, and text as numbers. A display setting chooses the precision
+// and a language chooses the separators. Neither changes a value.
 
 import { KIND } from './fields.js';
 
 const MINUS = '−';
 const DECIMALS = {
-  //                  insider academic student public
-  money: [6, 3, 1, 0],
-  baseMoney: [6, 3, 1, 0],
-  persons: [3, 0, 0, 0],
-  workYears: [3, 0, 0, 0],
-  baseNokPerWorkYear: [2, 0, 0, 0],
-  nokPerWorkYear: [2, 0, 0, 0],
-  nokPerResident: [2, 0, 0, 0],
-  baseNokPerResident: [2, 0, 0, 0],
-  fractionAsPercent: [4, 2, 2, 1],
-  percent: [4, 2, 2, 1],
-  ratio: [6, 4, 2, 2],
-  effect: [6, 3, 2, 1],
-  perMillion: [6, 4, 2, 2],
+  //                  exact rounded
+  money: [6, 0],
+  baseMoney: [6, 0],
+  persons: [3, 0],
+  workYears: [3, 0],
+  baseNokPerWorkYear: [2, 0],
+  nokPerWorkYear: [2, 0],
+  nokPerResident: [2, 0],
+  baseNokPerResident: [2, 0],
+  fractionAsPercent: [4, 1],
+  percent: [4, 1],
+  ratio: [6, 2],
+  effect: [6, 1],
+  perMillion: [6, 2],
 };
-export const ROLES = ['insider', 'academic', 'student', 'public'];
+/** Exact, and rounded for quoting. */
+export const DIGITS = ['exact', 'rounded'];
 
 /** Powers of ten between the unit a person reads and the unit the model uses. */
 const SHIFT = { money: 9, baseMoney: 9, fractionAsPercent: -2 };
@@ -36,13 +37,13 @@ function localise(plain, locale, grouped) {
   return fraction === undefined ? integer : integer + locale.decimal + fraction;
 }
 
-function magnitude(x, kind, role, locale) {
-  const decimals = DECIMALS[kind][ROLES.indexOf(role)];
+function magnitude(x, kind, digits, locale) {
+  const decimals = DECIMALS[kind][DIGITS.indexOf(digits)];
   if (kind === 'effect') {
     return x === 0 ? '0' : localise(x.toExponential(decimals).split('e')[0], locale, false)
       + 'e' + x.toExponential(decimals).split('e')[1];
   }
-  if (role === 'public') {
+  if (digits === 'rounded') {
     if ((kind === 'persons' || kind === 'workYears') && x >= 1e6) {
       return `${localise((x / 1e6).toFixed(2), locale, true)} ${locale.million}`;
     }
@@ -56,16 +57,16 @@ function magnitude(x, kind, role, locale) {
  * The value of a cell as text, without its unit.
  * @param {number|null} value in model units
  * @param {{signed?: boolean}} options `signed` is for differences. A difference that is not
- *   zero but would round to zero in the role's digits has more digits instead.
+ *   zero but would round to zero in the chosen digits has more digits instead.
  */
-export function formatCell(cell, value, role, locale, { signed = false } = {}) {
+export function formatCell(cell, value, digits, locale, { signed = false } = {}) {
   if (value === null || !Number.isFinite(value)) return null;
   const kind = KIND[cell];
   const x = toDisplayUnit(value, kind);
-  let text = magnitude(Math.abs(x), kind, role, locale);
+  let text = magnitude(Math.abs(x), kind, digits, locale);
   if (!/[1-9]/.test(text)) {
     if (!signed || x === 0) return signed ? '0' : text;
-    // A change that is not zero is never written as 0. The role's digits hide
+    // A change that is not zero is never written as 0. The chosen digits hide
     // it, so it is written with two significant digits instead.
     text = localise(inDigits(Number(Math.abs(x).toPrecision(2))), locale, true);
   }

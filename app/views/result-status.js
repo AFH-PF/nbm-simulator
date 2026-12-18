@@ -12,7 +12,7 @@ import { defaultTexts, readRequest } from './screens/sweep.js';
  * say about them. `text` is null where there are no results, because the screen
  * then shows why, as an alert. Null for a screen that announces nothing.
  *
- * `of` is made of numbers in model units, so a change of role or language,
+ * `of` is made of numbers in model units, so a change of display setting or language,
  * which changes how results are written, is not a change of results.
  */
 export function resultStatus(ctx) {
