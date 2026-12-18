@@ -831,7 +831,7 @@ Det offentlige bruker én milliard kroner mer. Hvor mange får arbeid? Og hva om
 Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt for den, og rundt 2 000 når den er betalt til siste krone. NB! Modellen sier ikke hva milliarden kjøper, eller hvem som betaler skatten.
 
 ## How this was made
-- PF made this app in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.
+- αναρχία.ελ produced this app, indeco.no’s Cogrips-NBM, in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant.
 - PF has reviewed and merged every single change.
 - We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks.
 - The political-economic claims in the app are approved by PF.
@@ -839,7 +839,7 @@ Så ifølge modellen gir milliarden rundt 7 000 årsverk når ingen er skattlagt
 ## Slik ble dette laget
 *Norwegian awaiting review · Norsk venter på gjennomgang*
 
-- Appen er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.
+- αναρχία.ελ har produsert denne appen, Cogrips-NBM fra indeco.no, i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering.
 - PF har kontrollert og flettet inn hver eneste endring.
 - Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark.
 - De politisk-økonomiske påstandene i appen er godkjent av PF.

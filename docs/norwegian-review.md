@@ -466,7 +466,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.table.change` | Change in employment | Endring i sysselsettingen |
 | `guide.ex.table.changeProduct` | Change in nominal net product | Endring i nettoprodukt (verdi) |
 | `guide.made.title` | How this was made | Slik ble dette laget |
-| `guide.made.built` | PF made this app in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | Appen er utarbeidet av PF i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
+| `guide.made.built` | αναρχία.ελ produced this app, indeco.no’s Cogrips-NBM, in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | αναρχία.ελ har produsert denne appen, Cogrips-NBM fra indeco.no, i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
 | `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |
 | `guide.made.core` | We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks. | Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark. |
 | `guide.made.claims` | The political-economic claims in the app are approved by PF. | De politisk-økonomiske påstandene i appen er godkjent av PF. |
