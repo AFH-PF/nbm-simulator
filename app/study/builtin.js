@@ -2,6 +2,12 @@
 // as stored doubles. tests/study.test.js checks them against tests/fixtures/.
 // The workbooks are in Norwegian kroner.
 
+// Inputs a built-in Paradigm had in an earlier version of the app, as the cells
+// that differed. A Study saved then still opens, and gets the inputs of today.
+export const EARLIER_INPUTS = {
+  NBM2025: [{ A28: 0.2977 }], // before INDECO's current NBM2025.xls
+};
+
 export const BUILTIN_PARADIGMS = [
   {
     id: 'NBM1', nameKey: 'paradigm.NBM1', workbook: 'NBM1.xls', year: 1990, baseYear: 1985, currency: 'NOK',
@@ -46,7 +52,7 @@ export const BUILTIN_PARADIGMS = [
       A23: 2511847000000,
       A25: 11032800000,
       A27: 0.0429,
-      A28: 0.2977,
+      A28: 0.2977343506,
       A29: 0.7,
       A30: 0.4,
     },

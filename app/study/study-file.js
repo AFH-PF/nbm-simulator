@@ -2,7 +2,7 @@
 // Both are untrusted. Nothing reaches the store unless all of it passes.
 
 import { INPUT_CELLS } from '../engine/nbm.js';
-import { BUILTIN_PARADIGMS } from './builtin.js';
+import { BUILTIN_PARADIGMS, EARLIER_INPUTS } from './builtin.js';
 import { WORKBOOK_CURRENCY, isCurrency } from './currency.js';
 import { evaluate } from './evaluate.js';
 import { FileError } from './file-error.js';
@@ -49,7 +49,9 @@ function readParadigm(value, version) {
     const same = ['nameKey', 'workbook', 'year', 'baseYear', ...added];
     need(hasOnly(value, ['id', 'inputs', ...same]) && hasOnly(value.inputs, INPUT_CELLS));
     need(same.every((k) => value[k] === builtin[k]));
-    need(INPUT_CELLS.every((cell) => value.inputs[cell] === builtin.inputs[cell]));
+    // The inputs of today, or all of those of an earlier version: never a mix with anything else.
+    const known = [{}, ...(EARLIER_INPUTS[builtin.id] ?? [])].map((earlier) => ({ ...builtin.inputs, ...earlier }));
+    need(known.some((inputs) => INPUT_CELLS.every((cell) => value.inputs[cell] === inputs[cell])));
     return structuredClone(builtin);
   }
   need(hasOnly(value, ['id', 'name', 'baseYear', 'year', 'inputs', ...added]));

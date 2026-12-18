@@ -455,3 +455,45 @@ describe('file errors', () => {
     for (const code of FILE_ERROR_CODES) assert.ok(Object.hasOwn(en, `file.error.${code}`), code);
   });
 });
+
+describe('Study saved before the app took INDECO’s NBM2025', () => {
+  const earlier = (change = () => {}, version = VERSION) => {
+    const state = defaultStudy();
+    state.version = version;
+    if (version === 1) state.paradigms.forEach((p) => { delete p.currency; });
+    state.paradigms.find((p) => p.id === 'NBM2025').inputs.A28 = 0.2977;
+    state.scenarios.push({ id: 's9', paradigmId: 'NBM2025', name: 'Kept', changes: { A27: 0.0423 } });
+    change(state.paradigms.find((p) => p.id === 'NBM2025'), state);
+    return JSON.stringify(state);
+  };
+  const marginOf = (store) => store.get().paradigms.find((p) => p.id === 'NBM2025').inputs.A28;
+
+  for (const version of [1, VERSION]) {
+    it(`opens with INDECO’s margin and keeps its Scenarios (version ${version})`, async () => {
+      const app = setup();
+      await app.persistence.openFile(jsonFile(earlier(undefined, version)));
+      assert.equal(marginOf(app.store), 0.2977343506);
+      assert.deepEqual(app.store.get().scenarios.find((s) => s.id === 's9').changes, { A27: 0.0423 });
+      assert.equal(app.store.inputsOf('s9').A28, 0.2977343506);
+    });
+  }
+
+  it('is restored from the browser, with INDECO’s margin', () => {
+    const app = setup({ storage: fakeStorage({ [STORAGE_KEY]: earlier() }) });
+    assert.equal(app.persistence.status(), 'on');
+    assert.equal(marginOf(app.store), 0.2977343506);
+    assert.ok(app.store.get().scenarios.some((s) => s.id === 's9'));
+  });
+
+  const refused = {
+    'another margin': (p) => { p.inputs.A28 = 0.29773; },
+    'the earlier margin and another altered input': (p) => { p.inputs.A27 = 0.05; },
+    'an input missing': (p) => { delete p.inputs.A9; },
+    'an extra input': (p) => { p.inputs.C46 = 1; },
+  };
+  for (const [what, change] of Object.entries(refused)) {
+    it(`is still refused with ${what}`, () => {
+      assert.throws(() => parseStudy(earlier(change)), { code: 'study-invalid' });
+    });
+  }
+});

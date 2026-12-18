@@ -64,6 +64,6 @@ Follow the [OpenSSF Security-Focused Guide for AI Code Assistant Instructions](h
 ## The seminar note
 `sources/Cogrips_Seminar_Source.pdf` is published in this repository and with the app, with J. H. Østmoe's agreement (PF's decision of 2026-12-18). It is his text and is not covered by the AGPL. Do not copy personal data from it into anything else.
 
-`sources/samgrip2.doc`, the Word original, contains private correspondence. It exists only on the maintainer's machine and is gitignored. Never commit it, never `git add -f` it, and never copy its text in bulk or any personal data from it into the repository, a PR or an issue. Link to INDECO's copy instead: https://www.indeco.no/archive/samgrip2.doc. Tests and CI must not depend on this file. (`sources/step3-plan.md` predates this decision where it says the Word original is published.)
+INDECO publishes the Word original, `samgrip2.doc`, at https://www.indeco.no/archive/samgrip2.doc, so we link to it and do not commit a copy. The maintainer's copy, `sources/samgrip2.doc`, is gitignored. Never commit it, never `git add -f` it, and never copy its text in bulk or any personal data from it into the repository, a PR or an issue. Tests and CI must not depend on this file. (`sources/step3-plan.md` predates this decision where it says the Word original is published.)
 
 Cite the seminar by title, author and page as shown in `sources/README.md`.

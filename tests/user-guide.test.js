@@ -272,10 +272,10 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     const task = section('How much does the return on capital matter?');
     const root = screen({ display: { equations: true }, paradigm: 'NBM2025', changes: {},
       columns: ['NBM2025', 'NBM2'], ui: { screen: 'compare', mode: 'difference' } });
-    assert.deepEqual(onScreen(root, 'C44'), ['—', '+43,429.477']);
-    assert.match(task, /Employment is 43,429\.477 work-years higher/);
-    assert.equal(changedInputs(root).length, 16);
-    assert.match(task, /lists 16 inputs/);
+    assert.deepEqual(onScreen(root, 'C44'), ['—', '+43,600.763']);
+    assert.match(task, /Employment is 43,600\.763 work-years higher/);
+    assert.equal(changedInputs(root).length, 17);
+    assert.match(task, /lists 17 inputs/);
   });
 
   it('the return on capital: the Scenario', () => {

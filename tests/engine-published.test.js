@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
 import { INPUT_CELLS, runModel } from '../app/engine/nbm.js';
+import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 
 const inputsOf = (name) =>
   JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, import.meta.url), 'utf8')).inputs;
@@ -38,6 +39,11 @@ function assertPrinted(rows) {
 const nbm1 = inputsOf('NBM1');
 const nbm2 = inputsOf('NBM2');
 const nbm2025 = inputsOf('NBM2025');
+
+// The report was computed with a 2025 profit margin of 29.77 %. INDECO's current
+// NBM2025.xls has 29.77343506 %. Where a printed figure no longer matches with
+// the file's margin, the test gives the run the report's own input and says so.
+const report2025 = { ...nbm2025, A28: 0.2977 };
 
 const base1990 = run(nbm1);
 const rateOnly = run(nbm1, { A27: 0.0688 });
@@ -217,11 +223,16 @@ describe('report p. 7: two ways to reproduce the example (NBM1)', () => {
   ]));
 });
 
+test("the app's NBM2025 now uses INDECO's margin, 0.2977343506, not the report's 0.2977", () => {
+  assert.equal(BUILTIN_PARADIGMS.find((p) => p.id === 'NBM2025').inputs.A28, 0.2977343506);
+  assert.equal(nbm2025.A28, 0.2977343506);
+});
+
 describe('report p. 8: Norway in 2025 and preliminary 2026', () => {
-  const a = run(nbm2025);
+  const a = run(report2025);
   const b = run(nbm2);
 
-  test('2025 column (NBM2025)', () => assertPrinted([
+  test("2025 column (NBM2025 with the report's A28 = 0.2977)", () => assertPrinted([
     ['A7', a.A7, '2,760,000'],
     ['C44', a.C44, '2,635,571'],
     ['C45', a.C45, '124,429'],
@@ -251,7 +262,7 @@ describe('report p. 8: Norway in 2025 and preliminary 2026', () => {
     ['C56', bn(b.C56), '819.913'],
   ]));
 
-  test('change column', () => assertPrinted([
+  test("change column (2025 with the report's A28 = 0.2977)", () => assertPrinted([
     ['A7', b.A7 - a.A7, '+42,000'],
     ['C44', b.C44 - a.C44, '+43,429'],
     ['C45', b.C45 - a.C45, '−1,429'],
@@ -267,7 +278,7 @@ describe('report p. 8: Norway in 2025 and preliminary 2026', () => {
   ]));
 
   test('full-employment demand = unused work-years × labour cost / (multiplier × (1 − margin))', () => {
-    for (const r of [a, b]) {
+    for (const r of [run(nbm2025), a, b]) {
       const described = r.C45 * r.A9 / (r.C37 * (1 - r.A28));
       assert.ok(Math.abs(described / r.C57 - 1) < 1e-9);
     }
@@ -306,16 +317,16 @@ describe('report p. 9: inputs and the one-change test', () => {
     ]));
   });
 
-  test('16 inputs differ; margin, c and b are held fixed', () => {
+  test("16 inputs differ; margin, c and b are held fixed (with the report's A28 = 0.2977 for 2025)", () => {
     assert.deepEqual(
-      INPUT_CELLS.filter((cell) => nbm2[cell] === nbm2025[cell]),
+      INPUT_CELLS.filter((cell) => nbm2[cell] === report2025[cell]),
       ['A28', 'A29', 'A30'],
     );
   });
 
-  test('NBM2025 with only the rate changed to 4.23%', () => {
-    const before = run(nbm2025);
-    const after = run(nbm2025, { A27: 0.0423 });
+  test("NBM2025 with only the rate changed to 4.23% (with the report's A28 = 0.2977)", () => {
+    const before = run(report2025);
+    const after = run(report2025, { A27: 0.0423 });
     assertPrinted([
       ['C44 before', before.C44, '2,635,571'],
       ['C44 after', after.C44, '2,647,688'],
@@ -353,14 +364,14 @@ describe('report p. 11: reproducing the 2027 targets (NBM2)', () => {
     '4.45000000', '1,131.781682', '116.781682', '2,759,970', '42,030', '1.5000', '1.029672', '753.18',
   ]));
 
-  test('figures in the running text', () => {
+  test("figures in the running text (price growth from 2025 with the report's A28 = 0.2977)", () => {
     const rateOnly2027 = run(nbm2, { A27: 0.0444577614 });
     const offset = (base.C44 - rateOnly2027.C44) * nbm2.A9 / (1 - nbm2.A28) / base.C37;
     const total = reconstructed.A18 - nbm2.A18;
     assertPrinted([
       ['starting deflator', base.C53, '1.0244577614'],
       ['price growth on a base of 1, %', 100 * (base.C53 - 1), '2.44577614'],
-      ['price growth 2025 to 2026, %', pct(base.C53, run(nbm2025).C53), '2.4524'],
+      ['price growth 2025 to 2026, %', pct(base.C53, run(report2025).C53), '2.4524'],
       ['employment, rate only', rateOnly2027.C44, '2,635,682'],
       ['investment that offsets the higher charge', bn(offset), '40.43'],
       ['further investment', bn(total - offset), '75.56'],
