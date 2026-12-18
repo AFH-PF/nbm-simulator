@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 526 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 530 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -497,6 +497,8 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sources.centre.title` | The Progressive Centre | Det progressive sentrum |
 | `sources.pcpi.title` | The People’s Consumer Price Index | Folkets konsumprisindeks |
 | `sources.epmap.title` | Interactive Economic-Political Map | Det interaktive økonomisk-politiske kartet |
+| `sources.ssb.title` | Riv ruskende galt fra Statistisk Sentralbyrå om verdiskapningen by (Oslo) kontra land | Riv ruskende galt fra Statistisk Sentralbyrå om verdiskapningen by (Oslo) kontra land |
+| `sources.ssb.note` | On how SSB measures value creation and GDP in fixed prices. A source for later extensions and new Paradigms. | Om hvordan SSB måler verdiskapning og BNP i faste priser. En kilde for senere utvidelser og nye paradigmer. |
 | `sources.guide.title` | User guide | Brukerveiledning |
 | `sources.tester.title` | Tester guide | Veiledning for testere |
 | `sources.glossary.title` | Glossary of the Norwegian terms | Ordliste for de norske begrepene |
@@ -512,15 +514,17 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sources.by.budget` | Folkerådet – Skyggekabinettet – NACO (AQ and TS, eds.), Oslo | Folkerådet – Skyggekabinettet – NACO (AQ og TS, red.), Oslo |
 | `sources.by.anarchia` | αναρχία.ελ | αναρχία.ελ |
 | `sources.by.edited` | Edited by αναρχία.ελ | Redigert av αναρχία.ελ |
+| `sources.by.iifor` | IIFOR, Oslo | IIFOR, Oslo |
 | `sources.by.fsf` | Free Software Foundation | Free Software Foundation |
 | `sources.date.live` | kept up to date, last changed 13 December 2026 | holdes oppdatert, sist endret 13. desember 2026 |
 | `sources.date.saved2021` | last saved 2 June 2021 | sist lagret 2. juni 2021 |
 | `sources.date.saved2026` | last saved 30 November 2026 | sist lagret 30. november 2026 |
 | `sources.date.seminar` | dated entries up to 30 January 2023 | daterte innlegg til og med 30. januar 2023 |
-| `sources.date.november30` | 30 November 2026 | 30. november 2026 |
+| `sources.date.corrected18` | 30 November 2026, corrected 18 December 2026 | 30. november 2026, korrigert 18. desember 2026 |
 | `sources.date.december9` | 9 December 2026 | 9. desember 2026 |
 | `sources.date.december10` | 10 December 2026 | 10. desember 2026 |
 | `sources.date.december11` | 11 December 2026 | 11. desember 2026 |
+| `sources.date.ssb` | no publication date given, latest entry 9 October 2026 | ingen publiseringsdato oppgitt, siste innlegg 9. oktober 2026 |
 | `sources.date.licence` | 19 November 2007 | 19. november 2007 |
 | `sources.date.none` | no date on the page | ingen dato på siden |
 | `sources.lang.nb` | Norwegian | norsk |

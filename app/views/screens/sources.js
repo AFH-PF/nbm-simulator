@@ -11,6 +11,7 @@ import { header, tx } from '../parts.js';
 
 const INDECO = 'https://www.indeco.no/archive';
 const GREEK_BUDGET = 'https://www.αναρχια.ελ/economy/reports/greek-budget-2027-cogrips.html';
+const SSB_PAGE = 'https://www.anarchy.no/ssbfeil.html';
 
 // What a link does: opens a 'web' page or a 'pdf' beside the app, or downloads a
 // Word 'doc' or an 'xls' workbook. `what` is the key of what is at the other end.
@@ -59,15 +60,17 @@ const groups = (language) => [
       links: [page(GREEK_BUDGET)] },
   ] },
   { id: 'anarchia', entries: [
-    { id: 'report', title: 'sources.report.title', titleLang: 'en', by: 'edited', date: 'november30', lang: 'en',
+    { id: 'report', title: 'sources.report.title', titleLang: 'en', by: 'edited', date: 'corrected18', lang: 'en',
       links: [ourPdf(NBM_REPORT)] },
-    { id: 'seminarReport', title: 'sources.seminarReport.title', titleLang: 'en', by: 'edited', date: 'november30', lang: 'en',
+    { id: 'seminarReport', title: 'sources.seminarReport.title', titleLang: 'en', by: 'edited', date: 'corrected18', lang: 'en',
       links: [ourPdf(SEMINAR_REPORT)] },
     cited('plutarchy', 'both'),
     cited('centre', 'both'),
     cited('pcpi', 'en'),
     // The page for Norwegian readers is in English too.
     cited('epmap', 'en', 'sources.link.anarchy'),
+    { id: 'ssb', title: 'sources.ssb.title', titleLang: 'nb', by: 'iifor', date: 'ssb', lang: 'nb',
+      note: 'sources.ssb.note', links: [page(SSB_PAGE)] },
   ] },
   { id: 'software', entries: [
     project('guide', repositoryFile('docs/user-guide.md'), { lang: 'enPartNb' }),

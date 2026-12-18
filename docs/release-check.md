@@ -5,7 +5,7 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | | Criterion | Result |
 |---|---|---|
 | 1 | All 45 results in each of the three workbooks match the `.xls` values | **Pass** |
-| 2 | The app reproduces the NBM report's published cases at the precision shown | **Fail** on one figure in the report's notes, by one krone. Since 18 December the report's 2025 figures also differ from the app, which now has INDECO's profit margin for that year. Not a model question. |
+| 2 | The app reproduces the NBM report's published cases at the precision shown | **Pass** with the report as corrected on 18 December 2026. The one figure that differs, on p. 6, is in INDECO's published table, and the report's footnote explains it. |
 | 3 | Goal seek finds NOK 115.99 bn (2027) and NOK 48.193 bn (1990) | **Pass** |
 | 4 | Each task can be completed | **Open.** Needs a person: PF, with the [tester guide](tester-guide.md). |
 | 5 | A Study saved, closed, reopened and printed to PDF shows the same numbers | **Pass** in Chrome |
@@ -15,6 +15,7 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 ## How it was checked
 - On 18 December 2026 four display settings replaced the choice of who the app was for (see the amendment in the [vision](../sources/step2-vision.md)). The evidence below was gathered before that and has not been gathered again, so it does not cover the switches. Criterion 4 was reworded with the change.
 - Later on 18 December 2026 INDECO's current `NBM2025.xls` replaced our earlier copy: the profit margin (A28) is 0.2977343506, where it was 0.2977. For the new file, the engine tests reproduce all 45 stored results, and LibreOffice 26.8.3, recalculating a copy with the stored results removed, agrees with them to within 3.4e-15 (relative). The Chrome checks below were not repeated with it.
+- Later again that day αναρχία.ελ's corrected edition of the NBM report replaced the one of 30 November. It is computed with INDECO's margin. Section 2 was checked again against it, in the repository and, for the 2025 and 2026 figures, in Chrome.
 - Code: `main` at `7425b69`, plus the accessibility fixes and the exercises that are in the same pull request as this document. No formula and no study data is changed by them.
 - Machine: Ubuntu, Node 22.22.1, Google Chrome 157 (headless), LibreOffice 26.8.3.1.
 - `node --run test`: 2,717 tests, all pass. `node --run lint`: no findings.
@@ -30,16 +31,17 @@ The seven criteria from the [vision](../sources/step2-vision.md), section "How w
 | LibreOffice recalculating a copy of each workbook, headless | 45 results read from each. Largest relative difference from the stored values: 1.0e-9. The originals were not written to. |
 
 ## 2. The published cases
-**Fail, on one figure in the report's notes.** It is not a question about the model.
+**Pass.** Every published NBM case comes out at the precision it is printed with. (The IMAS scenarios on p. 12 come from another model, which the app does not have.) The one figure that differs is INDECO's: the table on p. 6 reproduces what INDECO published, and the report's footnote says so (below).
 
 | Evidence | Result |
 |---|---|
-| In the repository: `node --test tests/engine-published.test.js` | 31 tests pass, comparing 245 printed figures. One discrepancy is recorded in the test as known: see below. |
+| In the repository: `node --test tests/engine-published.test.js` | 32 tests pass, comparing 253 printed figures, with the app's own inputs for all three Paradigms. One of them is the figure in the footnote on p. 6: see below. |
 | In Chrome: every printed figure that is a cell the app shows, from pp. 5, 6, 7, 8, 9, 11 and 15 | 155 of 155 match at the printed precision. |
+| In Chrome, with the corrected edition: the 2025 figures of pp. 8 and 9 and the 2026 figures of p. 8, read from the Paradigm screen | All 42 agree. The app shows four decimals for C46 and A28, where the report prints 4.515 and 29.77343506. |
 
-**The 2025 figures.** The report was computed with a 2025 profit margin of 29.77 %. The app's Norway 2025 now has INDECO's 29.77343506 %, so some figures on pp. 8, 9 and 11 are no longer what the app shows: unemployment in 2025 is 4.515 %, where the report has 4.508 %. The tests give those runs the report's own input, 0.2977, and say so in their names. The Chrome count above was made before the change.
+The count of 155 was made with the edition of 30 November, before the 2025 figures changed.
 
-The figure that does not come out is on p. 6: real GDP per resident, printed as 135,217 kroner at 1985 prices, with a change of +11,453. The notes are αναρχία.ελ's. The table on p. 6 reproduces one that INDECO published, and both numbers are printed that way on [samgrep3.htm](https://indeco.no/archive/samgrep3.htm).
+**INDECO's table on p. 6.** One figure in it does not come out of the workbook: real GDP per resident, printed as 135,217 kroner at 1985 prices, with a change of +11,453. The notes are αναρχία.ελ's. The table reproduces one that INDECO published, and both numbers are printed that way on [samgrep3.htm](https://indeco.no/archive/samgrep3.htm). The report keeps INDECO's figures, and its footnote says that the table combines two runs, and that recalculated real GDP per resident is 135,218 (+11,454).
 
 That table takes its figures from two runs of the workbook. Here is its scenario column with both runs recalculated, unrounded enough to tell them apart:
 

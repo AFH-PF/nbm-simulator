@@ -291,9 +291,9 @@ describe('switching to Norwegian changes every label', () => {
     'study.finding', 'study.warning', 'working.scenario', 'unit.indexBase', 'unit.indexBaseCurrency', // placeholders, digits and punctuation only
     // Names of people and organisations, and titles quoted as their works have them.
     'link.pdfMark', 'sources.anarchia.heading',
-    'sources.by.anarchia', 'sources.by.fsf', 'sources.by.indeco', 'sources.by.indecoOse', 'sources.by.ostmoe',
+    'sources.by.anarchia', 'sources.by.fsf', 'sources.by.iifor', 'sources.by.indeco', 'sources.by.indecoOse', 'sources.by.ostmoe',
     'sources.budget.title', 'sources.greek.title', 'sources.rate.title', 'sources.report.title',
-    'sources.samgrep3.title', 'sources.seminar.title', 'sources.seminarReport.title',
+    'sources.samgrep3.title', 'sources.seminar.title', 'sources.seminarReport.title', 'sources.ssb.title',
   ]);
 
   it('every text has Norwegian that differs from the English, except a known few', () => {

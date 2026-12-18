@@ -793,7 +793,7 @@ Outside the input values listed under [Inputs](#inputs), the files differ in thr
 | C5 | empty | 2025 | 2025 | None. No formula reads it. |
 | D9 | empty | a single space | empty | None. |
 
-Of the 19 economic inputs, 17 differ between NBM2 and NBM2025. The two that are equal are A29 and A30. The profit margin A28 is 0.2977 in NBM2 and 0.2977343506 in NBM2025. R p. 9 prints 29.77 % for both years and says that the margin is held fixed; its 2025 figures were computed with 0.2977.
+Of the 19 economic inputs, 17 differ between NBM2 and NBM2025. The two that are equal are A29 and A30. The profit margin A28 is 0.2977 in NBM2 and 0.2977343506 in NBM2025. R p. 9, as corrected on 18 December 2026, says the same and prints both margins.
 
 ## Findings for review
 

@@ -1,9 +1,10 @@
 // The seminar speaks of the price level and the price index for GDP, and the
-// model has no deflator. The word stands in one place in each language, where
-// the textbook measure is named as the contrast, and nowhere else.
+// model has no deflator. The word stands where the textbook measure is named as
+// the contrast, and nowhere else: once in each language file, and in the reports
+// of αναρχία.ελ. The seminar note is Østmoe's text and is not checked.
 
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -45,4 +46,30 @@ describe('the wording of the price level', () => {
     });
     assert.deepEqual(found, []);
   });
+});
+
+const SEMINAR_SOURCE = 'sources/Cogrips_Seminar_Source.pdf';
+const CONTRAST_IN_REPORTS = [/textbook GDP deflator/gi, /αποπληθωριστής του ΑΕΠ των εγχειριδίων/gi];
+const reports = tracked.filter((path) => /^sources\/.*\.pdf$/.test(path) && path !== SEMINAR_SOURCE);
+const noPdftotext = spawnSync('pdftotext', ['-v']).error?.code === 'ENOENT'
+  && 'pdftotext is missing, so the PDFs in sources/ were NOT checked. It is in the package poppler-utils.';
+
+describe('the wording in the published reports', { skip: noPdftotext }, () => {
+  it('reads the four reports', () => {
+    assert.deepEqual(reports.map((path) => path.slice('sources/'.length)).sort(), [
+      'Cogrips_Seminar_Report.pdf', 'Cogrips_Seminar_Report_EL.pdf',
+      'NBM_Economic_Report.pdf', 'NBM_Economic_Report_EL.pdf',
+    ]);
+  });
+
+  for (const path of reports) {
+    it(`has the word in ${path} only for the textbook measure`, () => {
+      // One line, composed letters: a phrase may be broken across lines.
+      const text = execFileSync('pdftotext', ['-enc', 'UTF-8', fileURLToPath(new URL(path, root)), '-'],
+        { encoding: 'utf8' }).normalize('NFC').replace(/\s+/g, ' ');
+      assert.ok(text.length > 5000, 'no text was read');
+      const rest = CONTRAST_IN_REPORTS.reduce((left, phrase) => left.replace(phrase, ''), text);
+      assert.deepEqual(rest.match(/.{0,40}(?:deflat|αποπληθ).{0,40}/gi) ?? [], []);
+    });
+  }
 });
