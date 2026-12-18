@@ -2,7 +2,9 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 526 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 527 texts. No text is waiting to be translated.
+
+Where a row has […], a word of the textbook contrast is left out: read it under the same key in the language files.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -241,7 +243,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `sweep.tooMany` | A sweep on this screen can have at most {max} values. | En følsomhetsanalyse på dette skjermbildet kan ha høyst {max} verdier. |
 | `sweep.table` | Results for each value | Resultater for hver verdi |
 | `sweep.nearZero` | No result: 1 − (c − b) is zero or very close to it at this value. | Ikke noe resultat: 1 − (c − b) er null eller svært nær null ved denne verdien. |
-| `paradigm.economistsTerm` | Economists would call the price level of the net product (C53) a net product deflator. | Økonomer ville kalt prisnivået for nettoproduktet (C53) en deflator for nettoproduktet. |
+| `paradigm.priceLevelNote` | C53 is the workbook’s price level of the net product (Prisnivå for nettoproduktet). It is the seminar’s price equation (7), {equationPage}, applied to the net product: (wage + interest rate × capital intensity) ÷ (net labour productivity × (1 − profit margin)). The seminar measures the price level with the price index for GDP (prisindeksen for BNP), {indexPage}. The textbook GDP […], by contrast, is only the ratio nominal GDP ÷ real GDP. | C53 er arbeidsbokens prisnivå for nettoproduktet. Det er seminarets prisligning (7), {equationPage}, anvendt på nettoproduktet: (lønn + renten × kapitalintensiviteten) / (netto arbeidsproduktivitet × (1 − profittmarginen)). Seminaret måler prisnivået med prisindeksen for BNP, {indexPage}. Lærebokens BNP-[…] er derimot bare forholdet nominelt BNP / reelt BNP. |
 | `paradigm.importHint` | Sheet NBM of a workbook, saved as CSV with “Save cell content as shown” switched off. Write the currency of the amounts in cell D5, for example NOK, SEK or EUR. If it is not there, you will be asked. | Arket NBM fra en arbeidsbok, lagret som CSV med «Lagre celleinnholdet som vist» slått av. Skriv valutaen beløpene er i, i celle D5, for eksempel NOK, SEK eller EUR. Står den ikke der, blir du spurt. |
 | `currency.title` | Which currency are the amounts in? | Hvilken valuta er beløpene i? |
 | `currency.missing` | The file does not say. Choose the currency its amounts are in, and the Paradigm will be imported. | Filen sier det ikke. Velg valutaen beløpene er i, så blir paradigmet importert. |
@@ -307,6 +309,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `cite.pcpi` | αναρχία.ελ: The People’s Consumer Price Index (in English) | αναρχία.ελ: Folkets konsumprisindeks (på engelsk) |
 | `cite.epmap` | αναρχία.ελ: Open the interactive Economic-Political Map (in English) | anarchy.no: Åpne det interaktive økonomisk-politiske kartet (på engelsk) |
 | `cite.newTab` | (opens in a new tab, needs a connection) | (åpnes i ny fane, krever internettforbindelse) |
+| `cite.page` | p. {page} | s. {page} |
 | `claim.S01` | Østmoe describes the basic Cogrips model as accounting relations that are practically certain, and the extensions built on top of it as more uncertain and in need of testing. | Østmoe beskriver basis-samgripingsmodellen som regnskapsmessige sammenhenger som er praktisk talt sikre, og overbygningene på den som mer usikre og med behov for etterprøving. |
 | `claim.S02` | Østmoe holds that full employment requires total nominal demand to equal the price level times labour productivity times the labour force, year after year. He calls keeping that balance the knife-edge problem. | Østmoe hevder at full sysselsetting krever at total etterspørsel nominelt er lik prisnivået ganger arbeidsproduktiviteten ganger arbeidsstyrken, år etter år. Å holde den balansen kaller han knivseggsproblemet. |
 | `claim.S03` | Østmoe writes employment as turnover less profit, divided by the full cost of a job: the wage plus interest on the capital each worker uses. | Østmoe skriver sysselsettingen som omsetningen fratrukket profitten, dividert med hele kostnaden per arbeidsplass: lønn pluss rente på kapitalen hver sysselsatt bruker. |

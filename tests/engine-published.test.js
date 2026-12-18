@@ -56,7 +56,7 @@ describe('report p. 5: investment and the cost of capital (NBM1)', () => {
     ['C51 real net product', bn(r.C51), p[1]],
     ['C44 employment', r.C44, p[2]],
     ['C46 unemployment %', r.C46, p[3]],
-    ['C53 deflator', r.C53, p[4]],
+    ['C53 price level', r.C53, p[4]],
     ['C56 net financial investment abroad', bn(r.C56), p[5]],
     ['C61 real net product per resident', r.C61, p[6]],
     ['real private consumption per resident', realConsumptionPerResident(r), p[7]],
@@ -91,7 +91,7 @@ describe('report p. 5: investment and the cost of capital (NBM1)', () => {
       ['further investment to the target', bn(total - offset), '30.844'],
       ['investment package', bn(total), '48.193'],
       ['package, % of initial investment', 100 * total / (nbm1.A17 + nbm1.A18), '37.47'],
-      ['deflator, % above baseline', pct(exact1990.C53, base1990.C53), '0.97'],
+      ['price level, % above baseline', pct(exact1990.C53, base1990.C53), '0.97'],
       ['real net product per resident, % rise', pct(exact1990.C61, base1990.C61), '11.05'],
       ['capital growth, combined case %', pct(exact1990.C36, nbm1.A22), '3.62'],
       ['capital growth, initially %', pct(base1990.C36, nbm1.A22), '1.74'],
@@ -141,9 +141,9 @@ describe('report p. 6: the published 1990 investment scenario (NBM1)', () => {
     ['real private consumption per resident', realConsumptionPerResident(exact1990), '70,843'],
     ['nominal private consumption per resident', exact1990.C67, '90,780'],
     ['capital growth %', pct(exact1990.C36, nbm1.A22), '+3.62'],
-    ['deflator, baseline', base1990.C53, '1.269'],
-    ['deflator, scenario', exact1990.C53, '1.281'],
-    ['deflator, % rise', pct(exact1990.C53, base1990.C53), '0.97'],
+    ['price level, baseline', base1990.C53, '1.269'],
+    ['price level, scenario', exact1990.C53, '1.281'],
+    ['price level, % rise', pct(exact1990.C53, base1990.C53), '0.97'],
   ]));
 
   test('change column', () => {
@@ -348,7 +348,7 @@ describe('report p. 11: reproducing the 2027 targets (NBM2)', () => {
     ['C44 employment', r.C44, p[3]],
     ['C45 unemployment', r.C45, p[4]],
     ['C46 unemployment %', r.C46, p[5]],
-    ['C53 deflator', r.C53, p[6]],
+    ['C53 price level', r.C53, p[6]],
     ['C56 net financial investment abroad', bn(r.C56), p[7]],
   ]);
 
@@ -369,7 +369,7 @@ describe('report p. 11: reproducing the 2027 targets (NBM2)', () => {
     const offset = (base.C44 - rateOnly2027.C44) * nbm2.A9 / (1 - nbm2.A28) / base.C37;
     const total = reconstructed.A18 - nbm2.A18;
     assertPrinted([
-      ['starting deflator', base.C53, '1.0244577614'],
+      ['starting price level', base.C53, '1.0244577614'],
       ['price growth on a base of 1, %', 100 * (base.C53 - 1), '2.44577614'],
       ['price growth 2025 to 2026, %', pct(base.C53, run(report2025).C53), '2.4524'],
       ['employment, rate only', rateOnly2027.C44, '2,635,682'],
@@ -387,7 +387,7 @@ describe('report p. 15: scenario checks (NBM1)', () => {
     ['C46 unemployment %', r.C46, p[1]],
     ['C50 nominal net product', bn(r.C50), p[2]],
     ['C51 real net product', bn(r.C51), p[3]],
-    ['C53 deflator', r.C53, p[4]],
+    ['C53 price level', r.C53, p[4]],
     ['C54 imports', bn(r.C54), p[5]],
     ['C63 labour share %', r.C63, p[6]],
   ]);

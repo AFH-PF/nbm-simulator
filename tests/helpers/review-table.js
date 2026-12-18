@@ -10,9 +10,13 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { readEntry } from '../../app/i18n/i18n.js';
 
+// One note names the textbook measure as a contrast, and the word for it stands
+// in the language files only (tests/price-level-wording.test.js). Here it is left out.
+const CONTRAST = /(?<=textbook GDP |Lærebokens BNP-)\p{L}+/gu;
+
 /** Text as the contents of a Markdown table cell. */
 function cell(text) {
-  return text === '' ? '*(empty)*' : text.replace(/[\\|*_<]/g, '\\$&');
+  return text === '' ? '*(empty)*' : text.replace(CONTRAST, '[…]').replace(/[\\|*_<]/g, '\\$&');
 }
 
 export function reviewTable(base, chosen) {
@@ -23,6 +27,8 @@ export function reviewTable(base, chosen) {
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
 Every Norwegian text in the app that has no source and has not been approved yet: ${drafts.length} texts. ${missing.length === 0 ? 'No text is waiting to be translated.' : `${missing.length} more have no Norwegian at all yet.`}
+
+Where a row has […], a word of the textbook contrast is left out: read it under the same key in the language files.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 

@@ -93,6 +93,7 @@ What each test file is there to catch:
 | `comparison-order.test.js` | The columns of the Comparison or the Study are in another order than a Paradigm before its Scenarios, or differences and changed inputs are counted from another column than the one chosen. |
 | `layout.test.js` | A tab is not marked, Working on lists or picks the wrong thing, the Comparison and the report no longer share their selection, or the style sheet has text in `px` or `vw` alone. |
 | `change-digits.test.js` | A column that shows a change writes 0 for a change that is not zero. |
+| `price-level-wording.test.js` | A tracked text file uses the textbook word for a price level outside the one contrast that each language file makes. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
 | `equations.test.js` | A formula in the model specification has no equation when **Equations** is on, the generated equations are out of date, or an equation does not give the number in the workbooks. |
 | `software-docs.test.js` | This document names a file or function that is not there, or an example in it has stopped working. |
@@ -380,7 +381,7 @@ Four switches at the top say how the page shows things. None of them changes a n
 |---|---|---|---|
 | `digits` | `exact`, `rounded` | `exact` | The precision, in `app/views/format.js`. |
 | `addresses` | on, off | on | Cell addresses beside names, and the Cell column of the field list. The full sheet keeps its column. |
-| `equations` | on, off | off | The equations, and the lines on the Paradigm screen about the formulas that return text and what economists would call the price level. |
+| `equations` | on, off | off | The equations, and the lines on the Paradigm screen about the formulas that return text and the price level note. |
 | `explanations` | on, off | on | The explanation panel, and the claims in the walkthrough on Learn. |
 
 They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/settings.js` reads and writes them in `localStorage`, as `nbm.<name>`, with `on` and `off` for the three switches. A stored value that is not one of those is ignored, and so is storage that refuses. A new switch needs a name in `SWITCHES` and `DEFAULT_DISPLAY` there, a text `display.<name>`, a handler in `main.js` and a case in `tests/display.test.js`. The first version kept a `nbm.role` here: nothing reads it now.

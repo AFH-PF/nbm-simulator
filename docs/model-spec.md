@@ -815,7 +815,7 @@ The recalculated NBM1 figure is the one published on R p. 15 (1,899,918 → 1,90
 
 ### 2. C60 is labelled real income per capita but is nominal
 
-A60 reads `Realinntekt pr capita:`. The formula is `C50 / A6`, nominal net product per resident, with no deflation (D60: `Kr/person `). The deflated figure is C61, and `C60 / C53 = C61`. In NBM1: C60 = 133,587 and C61 = 105,260.
+A60 reads `Realinntekt pr capita:`. The formula is `C50 / A6`, nominal net product per resident, not divided by the price level of the net product (D60: `Kr/person `). The figure divided by the price level of the net product (C53) is C61, and `C60 / C53 = C61`. In NBM1: C60 = 133,587 and C61 = 105,260.
 
 ### 3. C36 adds inventory accumulation to the fixed capital stock
 

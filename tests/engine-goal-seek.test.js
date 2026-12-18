@@ -163,7 +163,7 @@ describe('closed forms', () => {
 
 describe('bracketed solver', () => {
   const cases = [
-    ['C53', 'A18', [5e10, 3e11]], // deflator
+    ['C53', 'A18', [5e10, 3e11]], // price level
     ['C61', 'A12', [5e10, 3e11]], // real net product per resident
     ['C56', 'A23', [1e11, 6e11]], // net financial investment abroad
     ['C63', 'A28', [0.01, 0.3]], // labour share
@@ -262,7 +262,7 @@ describe('goal seek says why it has no answer', () => {
   });
 
   test('a sign change across a discontinuity is not reported as a solution', () => {
-    // Employment passes through zero at a margin of 0.999, so the deflator jumps
+    // Employment passes through zero at a margin of 0.999, so the price level jumps
     // there from large and positive to large and negative. It is above 10 on one
     // side and negative on the other: it is never 0.5.
     const inputs = Object.fromEntries(INPUT_CELLS.map((cell) => [cell, 0]));
