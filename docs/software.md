@@ -73,6 +73,9 @@ What each test file is there to catch:
 | `persistence.test.js` | Saving and reopening changes a Study, or an invalid file or CSV gets in. |
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
 | `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
+| `draft.test.js` | A result depends on another set of inputs than the app says, a draft is lost, saved too soon or changes its original, a Study file with a wrong draft gets in, or the editor for a new Paradigm shows a result it cannot know. |
+| `start.test.js` | Choose a Paradigm lists the wrong things or offers too little, or the Comparison with nothing ticked does not show INDECO’s three steps. |
+| `export.test.js` | An exported Paradigm comes back with another input, a cell of the CSV file is not where the NBM layout has it, or the file holds something a spreadsheet would run. |
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
 | `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
@@ -207,19 +210,22 @@ Not part of the engine, but this is what the screens call instead of it.
 |---|---|
 | `evaluate(inputs)` | `validateInputs`, then `runModel`. Returns `{ ok: true, inputs, results }`, or `{ ok: false, code, cell }` where those would have thrown a `ModelInputError`. |
 | `evaluateSweep(inputs, request)` | The same for `sweep`. Returns `{ ok: true, points }` or `{ ok: false, code, cell }`. |
+| `evaluatePartial(inputs)` | For a Paradigm that is being made, which has only some of the inputs. Runs the model with 0 for the others and returns `{ results, code }`. Only a result whose inputs are all there means anything: the caller shows no other, see `app/views/dependencies.js`. `code` is `near-zero-multiplier-divisor` where c and b are both there and give no multiplier, and otherwise `null`. |
 
 ## Study state
 `createStore` in `app/study/store.js` holds the open Study. Screens read it with `get()` and change it through the other methods. The state is plain JSON:
 
 ```text
 {
-  version: 2,
-  paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
+  version: 3,
+  paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook?, draft? }],
   scenarios:  [{ id, paradigmId, nameKey | name, changes }],
   comparison: { columns: [id, ...] },
   study:      { nameKey | name, excluded: [id | 'comparison', ...], fullSheet?: true },
 }
 ```
+
+A Paradigm with `draft: true` is being made under **New Paradigm**: it has a `name` and whatever else has been typed, so `inputs` has 0 to 19 cells and `baseYear` and `currency` can be missing. It has no Scenario and is in no Comparison. `saveDraft` takes `draft` off, and only when `draftMissing` in `app/study/draft.js` finds nothing missing.
 
 A Scenario holds only the inputs it changes. `nameKey` is a key in the language files, for the names the app comes with, so that they change with the language. Whatever a person has named has `name`.
 
@@ -238,15 +244,19 @@ A Scenario holds only the inputs it changes. `nameKey` is a key in the language 
 | `setIncluded(id, included)` | Ticks or unticks something in the printed report. The id `'comparison'` is the table and the figure. |
 | `setFullSheet(on)` | Ticks or unticks the full sheets in the printed report. |
 | `addParadigm(paradigm)` | Adds a Paradigm. Does not validate it. |
+| `addDraft(name, from)` | Starts a new Paradigm and returns its id: empty, or with the numbers of the Paradigm `from`, which is left as it is. A draft cannot be copied. |
+| `setDraftInput(id, cell, value)` | Sets one input of a draft. `null` takes it away. |
+| `setDraftField(id, field, value)` | Sets `name`, `year`, `baseYear` or `currency` of a draft. `null` takes away any but the name. |
+| `saveDraft(id)` | Makes a draft that has all it needs a Paradigm like any other. |
 | `removalOf(id)` | What deleting a Paradigm would delete, to show before asking. `null` if it cannot be deleted. |
 | `removeParadigm(confirmed)` | Deletes a Paradigm and its Scenarios. Takes what `removalOf` returned, and throws if that is no longer what would be deleted. |
 | `replace(next)` | Replaces the whole Study. Does not validate it. |
 
 A method that refuses throws an `Error` with a code as its message, such as `unknown-scenario`. `addParadigm` and `replace` trust their caller: anything from a file or from storage is validated by `persistence.js` first.
 
-The built-in Paradigms are in `app/study/builtin.js`, and the Study a new visitor gets is `defaultStudy` in `store.js`.
+The built-in Paradigms are in `app/study/builtin.js`, and the Study a new visitor gets is `freshStudy()` in `store.js`: `defaultStudy()` with nothing ticked in the Comparison. `examplesIn` says which of the NBM report’s three example Scenarios are still as `defaultStudy` has them.
 
-The display settings, the language, the open screen and what has been typed on the goal seek and sweep screens are not part of the Study. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
+The display settings, the language, the open screen and what has been typed on the goal seek, sweep and New Paradigm screens are not part of the Study. The values that could be read from a new Paradigm’s fields are. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
 
 ## Saving, opening and importing
 `createPersistence(store)` in `app/study/persistence.js` connects a store to the browser and to files. Creating it loads the Study saved in the browser, if there is one, and from then on it saves after every change.
@@ -256,7 +266,9 @@ The display settings, the language, the open screen and what has been typed on t
 | `saveFile()` | Downloads the Study as `nbm-study.json`: indented, or without indentation if only that is small enough to open again. Rejects if neither is. |
 | `openFile(file)` | Replaces the Study with the one in a `File`, if all of it is valid. |
 | `importParadigm(file, askCurrency)` | Adds a Paradigm from a CSV `File` and returns its id. If the file does not say which currency it is in, it calls `askCurrency({ unknown })` first, which resolves to a code, or to `null` to import nothing. Then it returns `null`. |
+| `exportParadigm(id, { name, workbook })` | Downloads a Paradigm as CSV in the [NBM layout](#the-csv-layout), with its results. `name` becomes the file name, without the characters a file name cannot have. `workbook` is `{ labels, units }`, the workbook’s own words from `app/views/equations-data.js`. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
+| `restored()` | Whether there was a saved Study when the page was opened, readable or not. Where there was none, the app starts on **Choose a Paradigm**. |
 | `forget()` | Removes every `nbm.*` key from the browser: the Study and the settings. Nothing is saved after it, so the caller reloads the page. Returns `false` if the browser would not remove them. |
 | `status()` | `'on'`: changes are being saved in the browser. `'unavailable'`: the browser will not store them. `'unreadable'`: there is a saved Study that does not validate. It is left untouched, and nothing is saved until a Study file is opened. |
 | `subscribe(listener)` | Calls `listener` when `status()` changes. |
@@ -265,14 +277,14 @@ A file that cannot be used changes nothing. The method rejects with a `FileError
 
 If another tab saves the Study, this one follows it. If another tab removes it, which only **Forget this browser's data** does, this one reloads, so that it does not write its own Study back.
 
-Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. New Study replaces the Study with `freshStudy()` from `store.js`: the default Study with nothing ticked in the Comparison. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
+Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. New Study replaces the Study with `freshStudy()` from `store.js` and goes to **Choose a Paradigm**. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
 
 ## The Study file
 A Study file is the state as JSON. So is the value under `nbm.study` in `localStorage`. This is a complete one:
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "paradigms": [
     {
       "id": "P1",
@@ -299,12 +311,13 @@ A Study file is the state as JSON. So is the value under `nbm.study` in `localSt
 
 `validateStudy` in `app/study/study-file.js` checks all of it, and refuses the whole file if any part is wrong:
 
-- `version` is `2`. A higher number gets its own message, which says that the file is from a newer version of the app. Version 1, from before Paradigms had a currency, is still read: it has no `currency` anywhere, and every Paradigm in it is in NOK.
+- `version` is `3`. A higher number gets its own message, which says that the file is from a newer version of the app. Versions 1 and 2 are still read. Version 2 has no drafts. Version 1 is from before Paradigms had a currency: it has no `currency` anywhere, and every Paradigm in it is in NOK.
 - There are 1 to 200 Paradigms and at most 10,000 Scenarios.
 - The file's name ends in `.json`, and the file is at most 5 MB. `saveFile` applies the same limit, so that the app does not write a file it will not open.
 - An `id` is up to 64 letters, digits, `_` or `-`, is not `comparison`, and is used once.
 - A name is not blank and is at most 200 characters. `nameKey` is accepted only for the names the app itself uses.
 - An imported Paradigm has `id`, `name`, `baseYear`, `currency`, `inputs` and optionally `year`. Its inputs must pass `validateInputs`, and its `currency` must be one of the codes in `app/study/currency.js`.
+- A draft has `draft: true`, `id` and `name`, and of `baseYear`, `year`, `currency` and `inputs` what there is. Each input in it is a finite number, but they are not run through the model. No Scenario, column or `excluded` names a draft, and a built-in Paradigm is never one.
 - A built-in Paradigm (`NBM1`, `NBM2`, `NBM2025`) must be exactly as it is in `builtin.js`, so that a file cannot show other numbers under a workbook's name. The one exception is a Paradigm whose inputs are those of an earlier version of the app, listed in `EARLIER_INPUTS` in `builtin.js`: it is accepted, and opens with the inputs of today. When the inputs of a built-in Paradigm change, add the old ones there, or every Study saved before the change is refused.
 - A Scenario's `changes` are finite numbers for input cells. They are not run through the model: a person can type inputs that have no result, and that Scenario must still reopen.
 - `comparison.columns` and `study.excluded` hold ids from the same file, without repeats. `excluded` can also hold `"comparison"`.
@@ -350,10 +363,14 @@ Row *N* of the file is row *N* of the sheet. The value of input A*N* is in the f
 - The file's name ends in `.csv`, and the file is at most 1 MB.
 - The 19 values must pass `validateInputs`.
 
+**Export Paradigm as CSV** writes the same layout, with `paradigmCsv` in `app/study/csv-export.js`: the 76 rows of the sheet in columns A to E, separated by commas, with CRLF and a byte order mark, so that a spreadsheet reads the Norwegian letters. Each input and result is in its own cell, with the workbook’s label and unit; row 5 has the year, the price base year and the currency in D5. A result that is not defined is an empty field. Nothing that a person typed is written, so nothing in the file can be taken for a formula. Numbers are written in full, so that they come back bit for bit, which `tests/export.test.js` checks. The file does not hold the name: the import asks for none and takes it from the file name.
+
 The files in `tests/fixtures/csv/` were saved by LibreOffice from the three workbooks, plus one saved "as shown" that must be refused.
 
 ## Screens
-Each screen is a file in `app/views/screens/` that exports a function from a context to DOM nodes. `SCREENS` in `app/views/page.js` lists them.
+Each screen is a file in `app/views/screens/` that exports a function from a context to DOM nodes. `SCREENS` in `app/views/page.js` lists those that have a tab.
+
+Two screens are not in that list. **Choose a Paradigm** (`screens/start.js`, `ui.screen` `'start'`) is reached on a first visit, after New Study and from the first item of **Working on**. Its groups, and those of **Working on**, come from `PARADIGM_GROUPS` in `app/views/paradigm-groups.js`: another group of Paradigms is one more entry there, and a title in the language files. The editor for a new Paradigm (`screens/draft.js`) is what tab **Paradigm** shows for a draft. It shows a result only when the inputs that the result depends on are there: the lists are in `app/views/dependencies.js`, worked out from the generated equations, and `tests/draft.test.js` checks each of them against the engine.
 
 The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `display` settings, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it. The `scenario` is null unless one of the open Paradigm's Scenarios is picked: a screen must work with the Paradigm alone, as Goal seek and Sweep do (`ctx.scenario ?? ctx.paradigm`).
 
@@ -617,8 +634,9 @@ The app itself:
 - It works offline only while the page stays open. There is no service worker, so reloading or reopening the page needs the server.
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.
-- Paradigms can be imported from CSV only. CSV saved from Excel has not been tested.
-- Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again.
+- A spreadsheet file can be imported as CSV only. CSV saved from Excel has not been tested.
+- A new Paradigm cannot be edited after it has been saved. Make a copy of it and change that.
+- Nothing is converted between currencies, and the currency of an imported Paradigm cannot be changed without importing it again or making a copy of it.
 - The screens offer less than the engine can do. Goal seek on screen targets the unemployment rate, with three instruments to choose from, and a sweep on screen has at most 50 values.
 - The Norwegian, apart from the terms quoted from the workbooks and the seminar note, is drafted and has not been reviewed.
 

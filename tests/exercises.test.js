@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
+import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
+import { evaluate } from '../app/study/evaluate.js';
+import { createStore, defaultStudy } from '../app/study/store.js';
 import { KIND } from '../app/views/fields.js';
 import { parseTyped } from '../app/views/format.js';
 import { loweredText } from '../app/views/walkthrough.js';
@@ -204,9 +207,34 @@ describe('tester guide', () => {
     assert.deepEqual(blocks.filter((block) => !sheets.includes(block.trim())), []);
   });
 
-  it('has six sheets, each with somewhere to write down how it went', () => {
-    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 6);
-    assert.equal(sheets.match(/^Browser and date: /gm).length, 6);
-    assert.equal(sheets.match(/^- \[ \] Every number was as in the table$/gm).length, 5);
+  it('has seven sheets, each with somewhere to write down how it went', () => {
+    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 7);
+    assert.equal(sheets.match(/^Browser and date: /gm).length, 7);
+    assert.equal(sheets.match(/^- \[ \] Every number was as in the table$/gm).length, 6);
+  });
+
+  it('sheet 7 has the numbers that the app shows', () => {
+    const table = rows(under(sheets, 2, 'Sheet 7. Choose, make and export a Paradigm'));
+    const at = (row) => row.at(-1).replace('−', '-');
+    const i18n = createTranslator(files.en, files.en);
+    const made = (inputs) => render(makeApp({
+      study: (study) => { study.paradigms.push({ id: 'P1', name: 'P1', inputs, draft: true }); },
+      ui: { paradigmId: 'P1', scenarioId: null },
+    }), i18n);
+    const result = (inputs, cell) => {
+      const row = elements(made(inputs)).find((e) => e.tag === 'tr'
+        && textNodes(e)[0]?.text === cell);
+      return spaces(textOf(row.children.at(-2))).replace('−', '-');
+    };
+    const [NBM1] = BUILTIN_PARADIGMS;
+    const higher = { ...NBM1.inputs, A27: 0.0688 };
+    assert.equal(table.length, 9);
+    assert.equal(result({ A28: 0.2 }, 'C38'), at(table[0]));
+    assert.deepEqual([result(NBM1.inputs, 'C46'), result(NBM1.inputs, 'C44')], [at(table[1]), at(table[2])]);
+    assert.deepEqual([result(higher, 'C46'), result(higher, 'C44')], [at(table[3]), at(table[4])]);
+    const store = createStore(defaultStudy());
+    ['NBM1', 's1', 's2', 's3'].forEach((id, n) => {
+      assert.equal(evaluate(store.inputsOf(id)).results.C46.toFixed(4), at(table[5 + n]), id);
+    });
   });
 });

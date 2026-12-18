@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 547 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 595 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -43,12 +43,51 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `language.legend` | Language | Språk |
 | `screens.label` | Screens | Skjermbilder |
 | `working.label` | Working on | Arbeider med |
-| `working.hint` | Choose a Paradigm, and if you like one of its Scenarios. Scenario, Goal seek and Sweep work on what you choose. | Velg et paradigme, og om du vil ett av scenariene på det. Scenario, Målsøking og Følsomhetsanalyse arbeider med det du velger. |
+| `working.start` | Choose a Paradigm… | Velg et paradigme… |
+| `working.hint` | Choose a Paradigm, and if you like one of its Scenarios. Scenario, Goal seek and Sweep work on what you choose. The first item, “Choose a Paradigm…”, opens the screen where you can also make or import one. | Velg et paradigme, og om du vil ett av scenariene på det. Scenario, Målsøking og Følsomhetsanalyse arbeider med det du velger. Det første valget, «Velg et paradigme…», åpner skjermbildet der du også kan lage eller importere et. |
 | `working.workbooks` | Workbooks | Arbeidsbøker |
-| `working.imported` | Imported | Importerte |
+| `working.yours` | Your Paradigms | Dine paradigmer |
 | `working.scenario` | Scenario: {name} | Scenario: {name} |
 | `working.line` | {name} · {year} · {baseYear} prices · {currency} | {name} · {year} · {baseYear}-priser · {currency} |
 | `working.lineNoYear` | {name} · {baseYear} prices · {currency} | {name} · {baseYear}-priser · {currency} |
+| `working.lineDraft` | {name} · incomplete | {name} · ikke ferdig |
+| `title.start` | Choose a Paradigm – Cogrips-NBM | Velg et paradigme – Cogrips-NBM |
+| `start.title` | Choose a Paradigm | Velg et paradigme |
+| `start.noneYours` | None yet. Make a new Paradigm, or import one. | Ingen ennå. Lag et nytt paradigme, eller importer et. |
+| `start.new` | New Paradigm | Nytt paradigme |
+| `start.empty` | Empty | Tomt |
+| `start.copyOf` | Copy of | Kopi av |
+| `start.copy` | Make the copy | Lag kopien |
+| `start.full` | This Study already has as many Paradigms as a Study can hold. Delete one to make room for a new one. | Denne studien har allerede det høyeste antallet paradigmer en studie kan inneholde. Slett ett for å gjøre plass til et nytt. |
+| `start.study` | Study file | Studiefil |
+| `start.opened` | “{file}” is open. Choose a Paradigm. | «{file}» er åpnet. Velg et paradigme. |
+| `start.import` | From a spreadsheet | Fra et regneark |
+| `draft.kicker` | New Paradigm · {id} | Nytt paradigme · {id} |
+| `draft.intro` | Fill in the 19 inputs. The 45 results are computed from them, as in Østmoe’s sheet: each appears as soon as every input it is computed from has a value. What you type is kept in this Study as you go. | Fyll inn de 19 inndataene. De 45 resultatene regnes ut fra dem, slik som i Østmoes ark: hvert av dem vises så snart alle inndataene det regnes ut fra, har en verdi. Det du skriver, tas vare på i studien underveis. |
+| `draft.name` | Name | Navn |
+| `draft.year` | Year (may be left empty) | År (kan stå tomt) |
+| `draft.baseYear` | Price base year | Basisår for prisene |
+| `draft.badYear` | Write the year with four digits. | Skriv året med fire sifre. |
+| `draft.inWorkbook` | In the workbook: | I arbeidsboken: |
+| `draft.someCurrency` | currency | valuta |
+| `draft.someYear` | base-year | basisår |
+| `draft.results` | Results | Resultater |
+| `draft.progress` | {inputs} of 19 inputs have a value. {results} of 45 results are shown. | {inputs} av 19 inndata har en verdi. {results} av 45 resultater vises. |
+| `draft.resultsNote` | Those that need the most inputs come last. | De som trenger flest inndata, kommer sist. |
+| `draft.waiting` | waiting for inputs | venter på inndata |
+| `draft.repeat` | identity row | identitetsrad |
+| `draft.announce` | {count} of 45 results are shown. | {count} av 45 resultater vises. |
+| `draft.needInputs` | Inputs still without a value: {count}. | Inndata som fortsatt mangler verdi: {count}. |
+| `draft.needBaseYear` | The price base year is missing. | Basisåret for prisene mangler. |
+| `draft.needCurrency` | No currency is chosen. | Ingen valuta er valgt. |
+| `draft.needUsable` | 1 − (c − b) must not be zero or very close to it. | 1 − (c − b) kan ikke være null eller svært nær null. |
+| `draft.ready` | Everything is filled in. Save the Paradigm to make Scenarios on it and to compare it. | Alt er fylt inn. Lagre paradigmet for å lage scenarier på det og sammenligne det. |
+| `draft.save` | Save Paradigm | Lagre paradigmet |
+| `draft.saved` | “{name}” is saved. | «{name}» er lagret. |
+| `draft.notOffered` | {name} is incomplete. Scenario, Goal seek, Sweep and Comparison are not offered for it until it is saved. | {name} er ikke ferdig. Scenario, Målsøking, Følsomhetsanalyse og Sammenligning tilbys ikke for det før det er lagret. |
+| `draft.continue` | Go on filling it in | Fortsett å fylle det ut |
+| `draft.newName` | New Paradigm {n} | Nytt paradigme {n} |
+| `draft.copyName` | Copy of {name} | Kopi av {name} |
 | `paradigm.country.NBM1` | Norway | Norge |
 | `paradigm.country.NBM2025` | Norway | Norge |
 | `paradigm.country.NBM2` | Norway | Norge |
@@ -64,6 +103,8 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `paradigm.NBM2` | Norway 2026 (preliminary), 2025 prices | Norge 2026 (foreløpig), 2025-priser |
 | `paradigm.header` | Paradigm · {id} | Paradigme · {id} |
 | `paradigm.import` | Import a Paradigm from CSV | Importer et paradigme fra CSV |
+| `paradigm.export` | Export Paradigm as CSV | Eksporter paradigmet som CSV |
+| `paradigm.exportHint` | The inputs and results in NBM layout, which “Import a Paradigm from CSV” reads back. | Inndata og resultater i NBM-oppsett, som «Importer et paradigme fra CSV» leser inn igjen. |
 | `checks.title` | Balance checks | Balansekontroller |
 | `checks.expenditure` | 1. Expenditure | 1. Anvendelse |
 | `checks.capacity` | 2. Capacity | 2. Kapasitet |
@@ -198,7 +239,14 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `compare.inputs` | Inputs that differ from {name} | Inndata som skiller seg fra {name} |
 | `compare.base` | Count differences from | Tell differanser fra |
 | `compare.table` | Comparison table | Sammenligningstabell |
-| `compare.empty` | Choose at least one Paradigm or Scenario under Columns. | Velg minst ett paradigme eller scenario under Kolonner. |
+| `compare.empty` | Nothing is ticked yet. The table appears as soon as you tick a Paradigm or Scenario under Columns. A measure is analysed in three steps: | Ingenting er haket av ennå. Tabellen vises så snart du haker av et paradigme eller scenario under Kolonner. Et tiltak analyseres i tre trinn: |
+| `compare.step1` | Choose the baseline Paradigm. | Velg paradigmet du går ut fra. |
+| `compare.step2` | Make or choose a Scenario. The inputs you change are marked, as INDECO marks them with \<---. | Lag eller velg et scenario. Inndataene du endrer, blir merket, slik INDECO merker dem med \<---. |
+| `compare.step3` | Compare: the Paradigm, the Scenario and the difference column. Tick them under Columns; “Table shows” turns the values into differences. | Sammenlign: paradigmet, scenarioet og differansekolonnen. Hak dem av under Kolonner; «Tabellen viser» gjør verdiene om til differanser. |
+| `compare.toScenario` | Open Scenario | Åpne Scenario |
+| `compare.examples` | Compare Norway 1990 with the NBM report’s examples | Sammenlign Norge 1990 med eksemplene i NBM-rapporten |
+| `compare.stepsSource` | The steps are INDECO’s own, in | Trinnene er INDECOs egne, i |
+| `compare.shown` | The table is shown. | Tabellen vises. |
 | `compare.currencies` | These columns are not all in the same currency, and nothing is converted. Amounts and price levels in different currencies cannot be subtracted, so you see a dash instead of a difference. Unemployment and employment you can compare as they are. | Disse kolonnene er ikke i samme valuta, og ingenting regnes om. Beløp og prisnivåer i ulike valutaer kan ikke trekkes fra hverandre, så du ser en strek i stedet for en differanse. Arbeidsledighet og sysselsetting kan du sammenligne som de er. |
 | `compare.dash.currency` | Different currency | Annen valuta |
 | `compare.dash.baseYear` | Different price base year | Annet basisår for prisene |
@@ -373,7 +421,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `fact.study.none` | Nothing is selected for the report yet. | Ingenting er valgt til rapporten ennå. |
 | `fact.study.count` | Columns in the report: {count}. Every number in it is calculated from the saved inputs when the report is shown. | Kolonner i rapporten: {count}. Hvert tall i den regnes ut fra de lagrede inndataene når rapporten vises. |
 | `xp.paradigm.title` | Start here | Start her |
-| `xp.paradigm.own` | A Paradigm is one economy with all its numbers filled in. A work-year is one person working full time for a year. Read from the inputs down: employment is calculated from nominal net product, the profit margin, the return on real capital and the labour cost per work-year. A built-in Paradigm holds the stored workbook values; an imported one holds the values from its file. For a complete experiment, step by step, open Learn. | Et paradigme er én økonomi med alle tallene fylt inn. Et årsverk er én person i full jobb i ett år. Les fra inndataene og nedover: Sysselsettingen regnes ut fra det nominelle nettoproduktet, profittmarginen, avkastningsraten på realkapital og arbeidsgodtgjørelsen per årsverk. Et innebygd paradigme har de lagrede verdiene fra arbeidsboken; et importert har verdiene fra filen sin. Vil du ha et helt eksperiment, steg for steg, åpner du Lær. |
+| `xp.paradigm.own` | A Paradigm is one economy with all its numbers filled in. A work-year is one person working full time for a year. Read from the inputs down: employment is calculated from nominal net product, the profit margin, the return on real capital and the labour cost per work-year. A built-in Paradigm holds the stored workbook values; one you have made or imported holds what was typed or what was in the file. For a complete experiment, step by step, open Learn. | Et paradigme er én økonomi med alle tallene fylt inn. Et årsverk er én person i full jobb i ett år. Les fra inndataene og nedover: Sysselsettingen regnes ut fra det nominelle nettoproduktet, profittmarginen, avkastningsraten på realkapital og arbeidsgodtgjørelsen per årsverk. Et innebygd paradigme har de lagrede verdiene fra arbeidsboken; et du har laget eller importert, har det som ble skrevet inn, eller det som sto i filen. Vil du ha et helt eksperiment, steg for steg, åpner du Lær. |
 | `xp.scenario.title` | What if? | Hva om? |
 | `xp.scenario.own` | A Scenario changes some numbers and shows what the model says would follow. It is a calculation, not a forecast. Every input you leave alone is held at the Paradigm’s value, so the difference in the results is the model’s response to the changed inputs taken together. Change one input at a time. Before you look at the results, say what you think will happen. Then check. | Et scenario endrer noen tall og viser hva som ville følge, ifølge modellen. Det er en utregning, ikke en prognose. Alle inndata du ikke rører, holdes på paradigmets verdier. Forskjellen i resultatene er derfor modellens respons på de endrede inndataene sett under ett. Endre én ting om gangen. Si hva du tror vil skje før du ser på resultatene. Sjekk etterpå. |
 | `xp.goal.title` | What would it take? | Hva skal til? |

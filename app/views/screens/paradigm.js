@@ -8,6 +8,7 @@ import {
   cellRef, fieldName, fileError, header, inspector, label, num, pdfLink, tx, txMoney, txWith, unit, unitLabel, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
+import { draftScreen } from './draft.js';
 
 // The formulas that are in none of the groups of fields: the cells of the
 // workbook's two identity rows, each of which shows another cell again, and the
@@ -47,11 +48,17 @@ function priceLevelNote(ctx) {
 
 export function paradigmScreen(ctx) {
   const { paradigm } = ctx;
+  if (paradigm.draft) return draftScreen(ctx);
   const run = evaluate(ctx.store.inputsOf(paradigm.id));
   // Always rendered, empty for a Paradigm that cannot be deleted.
+  const removable = ctx.store.removalOf(paradigm.id) !== null;
   const manage = h('div', { id: 'paradigm-manage' },
-    ctx.store.removalOf(paradigm.id) !== null && h('div', { class: 'actions manage' },
-      h('button', { type: 'button', id: 'paradigm-delete', 'data-action': 'paradigm-delete' }, tx(ctx, 'paradigm.delete'))),
+    (run.ok || removable) && h('div', { class: 'actions manage' },
+      run.ok && h('button', { type: 'button', id: 'paradigm-export', 'data-action': 'paradigm-export',
+        'aria-describedby': 'export-hint' }, tx(ctx, 'paradigm.export')),
+      removable && h('button', { type: 'button', id: 'paradigm-delete', 'data-action': 'paradigm-delete' },
+        tx(ctx, 'paradigm.delete'))),
+    run.ok && h('p', { class: 'note', id: 'export-hint' }, tx(ctx, 'paradigm.exportHint')),
     ctx.ui.notice && h('p', { class: 'field-error' }, tx(ctx, ctx.ui.notice.key, ctx.ui.notice.params)));
   const importer = ctx.persistence.can.importParadigm && h('div', { class: 'file' },
     h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),

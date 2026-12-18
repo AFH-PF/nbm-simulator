@@ -10,7 +10,7 @@ const fixture = (id) => JSON.parse(readFileSync(new URL(`./fixtures/${id}.json`,
 describe('built-in Paradigms', () => {
   for (const id of ['NBM1', 'NBM2', 'NBM2025']) {
     it(`${id} has exactly the workbook inputs`, () => {
-      assert.deepEqual(createStore().inputsOf(id), fixture(id).inputs);
+      assert.deepEqual(createStore(defaultStudy()).inputsOf(id), fixture(id).inputs);
     });
   }
 });
@@ -38,14 +38,14 @@ describe('evaluate', () => {
 
 describe('store', () => {
   it('applies Scenario changes on top of the Paradigm, and removes them', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     assert.equal(store.inputsOf('s1').A27, 0.0688);
     store.setChange('s1', 'A27', null);
     assert.deepEqual(store.inputsOf('s1'), store.inputsOf('NBM1'));
   });
 
   it('creates, renames and removes a Scenario', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     const id = store.addScenario('NBM2', ' Test ');
     assert.equal(store.get().scenarios.at(-1).name, 'Test');
     store.setComparisonColumn(id, true);
@@ -55,21 +55,21 @@ describe('store', () => {
   });
 
   it('gives copies, so callers cannot change state from outside', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     store.get().paradigms[0].inputs.A6 = 0;
     assert.equal(store.inputsOf('NBM1').A6, fixture('NBM1').inputs.A6);
   });
 
   it('round-trips through JSON with get and replace', () => {
-    const source = createStore();
+    const source = createStore(defaultStudy());
     source.addScenario('NBM1', 'Kept');
-    const target = createStore();
+    const target = createStore(defaultStudy());
     target.replace(JSON.parse(JSON.stringify(source.get())));
     assert.deepEqual(target.get(), source.get());
   });
 
   it('notifies subscribers until they unsubscribe', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     let calls = 0;
     const stop = store.subscribe(() => { calls += 1; });
     store.setIncluded('comparison', false);
@@ -105,7 +105,7 @@ describe('store', () => {
   });
 
   it('rejects unknown cells, ids, non-finite values and empty names', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     assert.throws(() => store.setChange('s1', 'C46', 1));
     assert.throws(() => store.setChange('s1', '__proto__', 1));
     assert.throws(() => store.setChange('s1', 'A27', NaN));

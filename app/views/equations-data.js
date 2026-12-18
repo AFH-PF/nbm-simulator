@@ -76,6 +76,9 @@ export const LABELS = {
   E75: {"label":"(**)     ARBEIDSLEDIGHETEN =                               ARBEIDSSTYRKEN - SYSSELSETTINGEN","at":"A74","unit":"Årsverk"},
 };
 
+/** The unit that the workbooks write in column D, beside the cells of rows 35 to 67. */
+export const UNITS = {"C35":"Kr/årsverk","C36":"Kr","C37":"Ubenevnt forholdstall","C38":"Ubenevnt forholdstall","C39":"Årsverk/BasisårKr direkte endring","C40":"Årsverk/Mill.BasisårKr","C42":"Antall personer","C43":"% av befolkningen","C44":"Årsverk","C45":"Årsverk","C46":"% av arbeidsstyrken","C47":"BasisårKr (cet. par)","C48":"BasisårKr ","C49":"Kr ","C50":"Kr ","C51":"BasisårKr","C52":"Kr (Etterspørselssvikt, cet.par)","C53":"Kr/BasisårKr","C54":"Kr","C55":"Kr","C56":"Kr","C57":"Kr (Aktivitetskorrigert)","C58":"Kr","C60":"Kr/person ","C61":"BasisårKr/person","C62":"Kr ","C63":"% av NNP i Kr","C64":"Kr ","C65":"Kr ","C66":"Kr","C67":"Kr/person"};
+
 /** All 48 formulas, in sheet order. */
 export const FORMULAS = [
   {"cell":"B3","stored":"=\"===================================================================================================================\"","tree":null,"report":[]},

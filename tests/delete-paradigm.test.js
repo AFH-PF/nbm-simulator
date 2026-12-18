@@ -13,7 +13,7 @@ const imported = (id, name) => ({ id, name, baseYear: 2025, currency: 'NOK', inp
 
 /** The default Study plus two imported Paradigms; P1 has two Scenarios, P2 has one. */
 function setup() {
-  const store = createStore();
+  const store = createStore(defaultStudy());
   store.addParadigm(imported('P1', 'Greece 2025'));
   store.addParadigm(imported('P2', 'Other'));
   const high = store.addScenario('P1', 'High rate');
@@ -275,7 +275,7 @@ describe('deleting a Paradigm and browser storage', () => {
     study.scenarios.push({ id: 's4', paradigmId: 'P1', name: 'High rate', changes: {} });
     storage.setItem(STORAGE_KEY, JSON.stringify(study));
     const open = () => {
-      const store = createStore();
+      const store = createStore(defaultStudy());
       return { store, persistence: createPersistence(store, { storage, events: null }) };
     };
     return { storage, open, ...open() };
@@ -316,7 +316,7 @@ describe('deleting a Paradigm and browser storage', () => {
   });
 
   it('there is nothing to remove when the browser has no storage', () => {
-    const store = createStore();
+    const store = createStore(defaultStudy());
     store.addParadigm(imported('P1', 'Greece 2025'));
     const persistence = createPersistence(store, { storage: null, events: null });
     assert.equal(persistence.removeParadigm(store.removalOf('P1')), true);

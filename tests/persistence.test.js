@@ -27,7 +27,7 @@ function fakeStorage(initial = {}) {
 }
 
 function setup({ storage = fakeStorage(), events = null } = {}) {
-  const store = createStore();
+  const store = createStore(defaultStudy());
   const downloads = [];
   const persistence = createPersistence(store, {
     storage, events, download: (text, name) => downloads.push({ text, name }),

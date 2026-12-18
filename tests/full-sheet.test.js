@@ -318,7 +318,7 @@ describe('full sheet: warnings and names', () => {
 
 describe('full sheet: the choice is part of the Study', () => {
   it('can be turned on, and off again without leaving anything behind', () => {
-    const own = createStore();
+    const own = createStore(defaultStudy());
     own.setFullSheet(true);
     assert.equal(own.get().study.fullSheet, true);
     own.setFullSheet(false);
@@ -326,7 +326,7 @@ describe('full sheet: the choice is part of the Study', () => {
   });
 
   it('is kept by a Study file', () => {
-    const own = createStore();
+    const own = createStore(defaultStudy());
     own.setFullSheet(true);
     assert.deepEqual(parseStudy(JSON.stringify(own.get())), own.get());
   });

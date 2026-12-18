@@ -87,14 +87,14 @@ describe('Working on', () => {
     assert.equal(textOf(byId(root, 'working-hint')), en['working.hint']);
     assert.equal(byId(root, 'working-on').attrs['aria-describedby'], 'working-hint');
   });
-  it('has the Paradigms that come with the app as Workbooks, and the others as Imported', () => {
+  it('has the Paradigms that come with the app as Workbooks, and the others as Your Paradigms', () => {
     const groups = elements(on('scenario')).filter((e) => e.tag === 'optgroup');
-    assert.deepEqual(groups.map((g) => g.attrs.label), ['Workbooks', 'Imported']);
+    assert.deepEqual(groups.map((g) => g.attrs.label), ['Workbooks', 'Your Paradigms']);
     assert.deepEqual(options(groups[0]).filter((o) => o.attrs.value.startsWith('p:')).map((o) => o.attrs.value),
       ['p:NBM1', 'p:NBM2025', 'p:NBM2']);
     assert.deepEqual(options(groups[1]).map((o) => o.attrs.value), ['p:P1']);
   });
-  it('has no group for Imported when nothing is imported', () => {
+  it('has no group for your own when there are none', () => {
     const groups = elements(on('scenario', () => {})).filter((e) => e.tag === 'optgroup');
     assert.deepEqual(groups.map((g) => g.attrs.label), ['Workbooks']);
   });
@@ -115,7 +115,7 @@ describe('Working on', () => {
       withImported(study);
       study.scenarios.push({ id: 's9', paradigmId: 'P1', name: 'Austerity', changes: {} });
     })).map((o) => o.attrs.value);
-    assert.deepEqual(list, ['p:NBM1', 's:s1', 's:s2', 's:s3', 'p:NBM2025', 'p:NBM2', 'p:P1', 's:s9']);
+    assert.deepEqual(list, ['start', 'p:NBM1', 's:s1', 's:s2', 's:s3', 'p:NBM2025', 'p:NBM2', 'p:P1', 's:s9']);
     const select = on('scenario');
     assert.match(textOf(options(select).find((o) => o.attrs.value === 's:s1')), /^\u00a0+Scenario: Higher rate$/);
   });
@@ -131,8 +131,9 @@ describe('Working on', () => {
   });
   it('is in Norwegian too', () => {
     const select = on('scenario', withImported, {}, norwegian);
-    assert.deepEqual(elements(select).filter((e) => e.tag === 'optgroup').map((g) => g.attrs.label), ['Arbeidsbøker', 'Importerte']);
-    assert.equal(textOf(options(select)[0]), 'Norge · 1990 · 1985-priser · NOK');
+    assert.deepEqual(elements(select).filter((e) => e.tag === 'optgroup').map((g) => g.attrs.label), ['Arbeidsbøker', 'Dine paradigmer']);
+    assert.equal(textOf(options(select)[0]), 'Velg et paradigme…');
+    assert.equal(textOf(options(select)[1]), 'Norge · 1990 · 1985-priser · NOK');
   });
 });
 

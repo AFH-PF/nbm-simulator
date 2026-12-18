@@ -2,6 +2,7 @@
 // here: main.js asks after each render and puts the answer in its live region.
 
 import { evaluate, evaluateSweep } from '../study/evaluate.js';
+import { draftResults } from './screens/draft.js';
 import { parseTyped } from './format.js';
 import { valueText } from './parts.js';
 import { solve } from './screens/goal.js';
@@ -20,6 +21,12 @@ export function resultStatus(ctx) {
   const item = ctx.scenario ?? paradigm;
   const inputs = ctx.store.inputsOf(item.id);
   const status = (what, text) => ({ screen: ui.screen, of: JSON.stringify([inputs, what]), text });
+  if (paradigm.draft) {
+    if (ui.screen !== 'paradigm') return null;
+    // Typing changes the values all the time. What is said is how many results there are.
+    const count = String(Object.keys(draftResults(paradigm).values).length);
+    return { screen: ui.screen, of: JSON.stringify([paradigm.id, count]), text: i18n.t('draft.announce', { count }) };
+  }
   switch (ui.screen) {
     case 'scenario': {
       if (!ctx.scenario) return null;

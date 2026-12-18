@@ -4,22 +4,43 @@
 import { h } from './dom.js';
 import { footer } from './footer.js';
 import { DIGITS, relocalise } from './format.js';
-import { label, reviewNote, seg, switches, tx } from './parts.js';
+import { header, label, reviewNote, seg, switches, tx, txWith } from './parts.js';
 import { compareScreen } from './screens/compare.js';
 import { goalScreen } from './screens/goal.js';
 import { paradigmScreen } from './screens/paradigm.js';
 import { scenarioScreen } from './screens/scenario.js';
 import { sourcesScreen } from './screens/sources.js';
+import { startScreen } from './screens/start.js';
 import { studyScreen } from './screens/study.js';
 import { sweepScreen } from './screens/sweep.js';
 import { walkthroughScreen } from './screens/walkthrough.js';
 import { SWITCHES } from './settings.js';
-import { SCREENS_WORKING_ON, workingOn } from './working-on.js';
+import { SCREENS_WORKING_ON, START, workingOn } from './working-on.js';
 
 export const SCREENS = {
   paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
   compare: compareScreen, study: studyScreen, learn: walkthroughScreen, sources: sourcesScreen,
 };
+
+/** The screens that have nothing to work on while a Paradigm is a draft. */
+const NEEDS_A_PARADIGM = ['scenario', 'goal', 'sweep'];
+
+function incomplete(ctx) {
+  const { screen } = ctx.ui;
+  return h('div', { class: 'work' },
+    header(tx(ctx, `screen.${screen}`), label(ctx, ctx.paradigm)),
+    h('p', {}, txWith(ctx, 'draft.notOffered', { name: label(ctx, ctx.paradigm) })),
+    h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'primary', 'data-action': 'goto', 'data-screen': 'paradigm' },
+        tx(ctx, 'draft.continue'))));
+}
+
+function content(ctx) {
+  const { screen } = ctx.ui;
+  if (screen === START) return startScreen(ctx);
+  if (ctx.paradigm.draft && NEEDS_A_PARADIGM.includes(screen)) return incomplete(ctx);
+  return SCREENS[screen](ctx);
+}
 
 /** The title of the page, which is what a browser tab says and what a screen reader says first. */
 export const pageTitle = (ctx) => ctx.i18n.t(`title.${ctx.ui.screen}`);
@@ -38,6 +59,7 @@ function tabs(ctx) {
 /** Where a person is, on the slim bar of a narrow window: the screen, and what it works on. */
 function here(ctx) {
   const { screen } = ctx.ui;
+  if (screen === START) return h('p', { class: 'here' }, tx(ctx, 'start.title'));
   return h('p', { class: 'here' },
     h('span', { class: 'num', 'aria-hidden': 'true' }, Object.keys(SCREENS).indexOf(screen) + 1), ' ',
     tx(ctx, `screen.${screen}`),
@@ -88,7 +110,7 @@ export function page(ctx, languages, language) {
     h('div', {}, i18n.awaitingReview && h('p', { class: 'no-notice' },
       reviewNote(ctx), ' ', tx(ctx, 'notice.detail', { base: i18n.baseLabel }))),
     h('main', { id: 'main', tabindex: -1 },
-      h('section', { class: 'screen', id: ui.screen }, SCREENS[ui.screen](ctx))),
+      h('section', { class: 'screen', id: ui.screen }, content(ctx))),
     footer(ctx));
 }
 
@@ -107,4 +129,5 @@ export function switchLanguage(ui, from, to) {
   ui.sweep.texts = Object.fromEntries(Object.entries(ui.sweep.texts)
     .map(([key, text]) => [key, key === 'list' ? text.split(';').map(carry).join(';') : carry(text)]));
   ui.rejected.clear(); // text that was not a number; the fields show their values again
+  ui.typed?.clear();
 }

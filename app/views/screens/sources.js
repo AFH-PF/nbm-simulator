@@ -10,6 +10,8 @@ import { MADE, REPOSITORY, repositoryFile } from '../footer.js';
 import { header, tx } from '../parts.js';
 
 const INDECO = 'https://www.indeco.no/archive';
+/** Where INDECO says how to use the NBM workbooks. The Comparison cites it too. */
+export const SAMGREP3 = `${INDECO}/samgrep3.htm`;
 const GREEK_BUDGET = 'https://www.αναρχια.ελ/economy/reports/greek-budget-2027-cogrips.html';
 const SSB_PAGE = 'https://www.anarchy.no/ssbfeil.html';
 
@@ -43,7 +45,7 @@ const groups = (language) => [
     { id: 'samgrep', title: 'sources.samgrep.title', by: 'indeco', date: 'live', lang: 'nbMostly',
       links: [page(`${INDECO}/samgrep.htm`)] },
     { id: 'samgrep3', title: 'sources.samgrep3.title', titleLang: 'en', by: 'indeco', date: 'live', lang: 'both',
-      note: 'sources.samgrep3.note', links: [page(`${INDECO}/samgrep3.htm`)] },
+      note: 'sources.samgrep3.note', links: [page(SAMGREP3)] },
     workbook('NBM1', 'saved2021'),
     workbook('NBM2025', 'saved2026', 'sources.NBM2025.copy'),
     workbook('NBM2', 'saved2026'),
