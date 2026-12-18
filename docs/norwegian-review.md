@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 471 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 482 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -27,13 +27,23 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `role.public` | Public | Allmennheten |
 | `language.legend` | Language | Språk |
 | `screens.label` | Screens | Skjermbilder |
-| `screens.legend` | Screen | Skjermbilde |
+| `working.label` | Working on | Arbeider med |
+| `working.hint` | Choose a Paradigm, and if you like one of its Scenarios. Scenario, Goal seek and Sweep work on what you choose. | Velg et paradigme, og om du vil ett av scenariene på det. Scenario, Målsøking og Følsomhetsanalyse arbeider med det du velger. |
+| `working.workbooks` | Workbooks | Arbeidsbøker |
+| `working.imported` | Imported | Importerte |
+| `working.scenario` | Scenario: {name} | Scenario: {name} |
+| `working.line` | {name} · {year} · {baseYear} prices · {currency} | {name} · {year} · {baseYear}-priser · {currency} |
+| `working.lineNoYear` | {name} · {baseYear} prices · {currency} | {name} · {baseYear}-priser · {currency} |
+| `paradigm.country.NBM1` | Norway | Norge |
+| `paradigm.country.NBM2025` | Norway | Norge |
+| `paradigm.country.NBM2` | Norway | Norge |
+| `compare.shared` | The columns are also what the report on the Study screen includes: one selection for both. | Kolonnene er også det rapporten på Studie-skjermen tar med: ett utvalg for begge. |
+| `study.shared` | What you tick here is also ticked under Columns on the Comparison screen: one selection for both. | Det du haker av her, er også avhaket under Kolonner på Sammenligning-skjermen: ett utvalg for begge. |
 | `screen.paradigm` | Paradigm | Paradigme |
 | `screen.scenario` | Scenario | Scenario |
 | `screen.goal` | Goal seek | Målsøking |
 | `screen.compare` | Comparison | Sammenligning |
 | `screen.study` | Study | Studie |
-| `paradigm.pick` | Open Paradigm | Åpne paradigme |
 | `paradigm.NBM1` | Norway 1990, 1985 prices | Norge 1990, 1985-priser |
 | `paradigm.NBM2025` | Norway 2025 | Norge 2025 |
 | `paradigm.NBM2` | Norway 2026 (preliminary), 2025 prices | Norge 2026 (foreløpig), 2025-priser |
@@ -105,8 +115,9 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `value.undefined` | not defined | ikke definert |
 | `scenario.kicker` | Scenario editor | Scenarioredigering |
 | `scenario.title` | Change inputs, read results | Endre inndata, les av resultatene |
-| `scenario.pick` | Scenario on {paradigm} | Scenario for {paradigm} |
-| `scenario.none` | This Paradigm has no Scenarios yet. | Dette paradigmet har ingen scenarier ennå. |
+| `scenario.none` | This Paradigm has no Scenarios yet. Press New Scenario to make one. | Dette paradigmet har ingen scenarier ennå. Trykk Nytt scenario for å lage ett. |
+| `scenario.choose` | No Scenario is chosen. Choose one under Working on, or press New Scenario. | Ingen scenarier er valgt. Velg ett under Arbeider med, eller trykk Nytt scenario. |
+| `scenario.on` | {name}, a Scenario on {paradigm} | {name}, et scenario på {paradigm} |
 | `scenario.new` | New Scenario | Nytt scenario |
 | `scenario.newName` | New Scenario {n} | Nytt scenario {n} |
 | `scenario.full` | This Study already has as many Scenarios as a Study can hold. Delete one to make room for a new one. | Denne studien har allerede det høyeste antallet scenarier en studie kan inneholde. Slett ett for å gjøre plass til et nytt. |

@@ -11,6 +11,7 @@ import { scenarioScreen } from './screens/scenario.js';
 import { studyScreen } from './screens/study.js';
 import { sweepScreen } from './screens/sweep.js';
 import { walkthroughScreen } from './screens/walkthrough.js';
+import { SCREENS_WORKING_ON, workingOn } from './working-on.js';
 
 export const SCREENS = {
   paradigm: paradigmScreen, scenario: scenarioScreen, goal: goalScreen, sweep: sweepScreen,
@@ -39,15 +40,17 @@ export function page(ctx, languages, language) {
         options: languages.map((l) => ({ id: l.id, content: l.label })) })),
     h('div', {}, i18n.awaitingReview && h('p', { class: 'no-notice' },
       reviewNote(ctx), ' ', tx(ctx, 'notice.detail', { base: i18n.baseLabel }))),
-    h('div', { class: 'shell' },
-      h('nav', { 'aria-label': i18n.t('screens.label') },
-        h('fieldset', { class: 'screens' }, h('legend', { class: 'vh' }, tx(ctx, 'screens.legend')),
-          screens.map((id, n) => h('label', {},
-            h('input', { type: 'radio', name: 'screen', id: `screen-${id}`, value: id, 'data-action': 'screen', checked: id === ui.screen }),
-            h('span', { class: 'num', 'aria-hidden': 'true' }, n + 1),
-            h('span', { class: 'txt' }, tx(ctx, `screen.${id}`)))))),
-      h('main', { id: 'main', tabindex: -1 },
-        h('section', { class: 'screen', id: ui.screen }, SCREENS[ui.screen](ctx)))));
+    h('div', { class: 'bar' },
+      // The screens are numbered, and the row scrolls sideways where it does not fit.
+      h('nav', { 'aria-label': i18n.t('screens.label'), class: 'tabs' },
+        h('ul', {}, screens.map((id, n) => h('li', {},
+          h('button', { type: 'button', id: `screen-${id}`, class: 'tab', 'data-action': 'screen', 'data-screen': id,
+            'aria-current': id === ui.screen ? 'page' : null },
+          h('span', { class: 'num', 'aria-hidden': 'true' }, n + 1),
+          h('span', { class: 'txt' }, tx(ctx, `screen.${id}`))))))),
+      SCREENS_WORKING_ON.includes(ui.screen) && workingOn(ctx)),
+    h('main', { id: 'main', tabindex: -1 },
+      h('section', { class: 'screen', id: ui.screen }, SCREENS[ui.screen](ctx))));
 }
 
 /**

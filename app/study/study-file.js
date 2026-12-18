@@ -111,14 +111,17 @@ export function validateStudy(data) {
   need(hasOnly(data.study, ['name', 'nameKey', 'excluded', 'fullSheet']));
   // Only there when it is on, so a Study without it is the file it always was.
   need(!Object.hasOwn(data.study, 'fullSheet') || data.study.fullSheet === true);
+  // A Study saved before the report and the Comparison shared one selection could leave a column
+  // out of the report. Those columns are now left out of the Comparison, which is the same selection.
+  const excluded = readIds(data.study.excluded, new Set([...ids, 'comparison']));
   return {
     version: VERSION,
     paradigms,
     scenarios,
-    comparison: { columns: readIds(data.comparison.columns, ids) },
+    comparison: { columns: readIds(data.comparison.columns, ids).filter((id) => !excluded.includes(id)) },
     study: {
       ...readName(data.study, STUDY_NAME_KEYS),
-      excluded: readIds(data.study.excluded, new Set([...ids, 'comparison'])),
+      excluded: excluded.filter((id) => id === 'comparison'),
       ...(data.study.fullSheet === true && { fullSheet: true }),
     },
   };

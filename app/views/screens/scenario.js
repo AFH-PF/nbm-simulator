@@ -6,7 +6,7 @@ import { equationRow } from '../equations.js';
 import { RESULT_ROWS } from '../fields.js';
 import { editableText } from '../format.js';
 import {
-  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, seg, tx, unit, unitLabel, unitText, warnings,
+  cellRef, changeTable, fieldName, header, inspector, label, nameOf, num, tx, txWith, unit, unitLabel, unitText, warnings,
 } from '../parts.js';
 import { warningsFor } from '../warnings.js';
 
@@ -19,8 +19,12 @@ import { warningsFor } from '../warnings.js';
  * @param find as `document.querySelector`
  */
 export function deleteScenario(ctx, { render, find }) {
+  // The Scenario that was next to it is picked, or the one before if it was the last.
+  const own = ctx.state.scenarios.filter((s) => s.paradigmId === ctx.paradigm.id);
+  const at = own.findIndex((s) => s.id === ctx.scenario.id);
+  const next = own[at + 1] ?? own[at - 1] ?? null;
   ctx.store.removeScenario(ctx.scenario.id);
-  ctx.ui.scenarioId = null;
+  ctx.ui.scenarioId = next === null ? null : next.id;
   render();
   if (!find('button[data-action="scenario-delete"]')) find('button[data-action="scenario-new"]')?.focus();
 }
@@ -61,19 +65,10 @@ export function scenarioScreen(ctx) {
 
   const work = [
     header(tx(ctx, 'scenario.kicker'), tx(ctx, 'scenario.title')),
-    seg(ctx, {
-      legend: tx(ctx, 'paradigm.pick'), name: 'paradigm', value: paradigm.id, className: 'picker',
-      options: ctx.state.paradigms.map((p) => ({ id: p.id, content: label(ctx, p) })),
-    }),
-    scenarios.length > 0 ? seg(ctx, {
-      legend: tx(ctx, 'scenario.pick', { paradigm: paradigm.id }), name: 'scenario', value: scenario.id, className: 'scn',
-      options: scenarios.map((s) => {
-        const run = evaluate(ctx.store.inputsOf(s.id));
-        const flagged = run.ok && warningsFor(run.inputs, run.results).length > 0;
-        return { id: s.id, content: [label(ctx, s),
-          flagged && [' ', h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', { class: 'vh' }, ctx.i18n.t('warning.mark'))]] };
-      }),
-    }) : h('p', {}, tx(ctx, 'scenario.none')),
+    // Which Scenario is open is chosen under Working on. Here is what it is working on.
+    h('p', { class: 'on' }, scenario
+      ? txWith(ctx, 'scenario.on', { name: label(ctx, scenario), paradigm: label(ctx, paradigm) })
+      : tx(ctx, scenarios.length > 0 ? 'scenario.choose' : 'scenario.none')),
     h('div', { class: 'actions manage' },
       // Not `disabled`: it becomes unavailable as it is pressed, and would drop the focus.
       h('button', { type: 'button', 'data-action': 'scenario-new',

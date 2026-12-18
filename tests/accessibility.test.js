@@ -121,7 +121,7 @@ describe('WCAG 2.4.3: deleting a Scenario keeps the focus on the page', () => {
     const app = makeApp({ ui: { screen: 'scenario' } });
     assert.equal(deleting(app), null);
     assert.deepEqual(app.store.get().scenarios.map((s) => s.id), ['s2', 's3']);
-    assert.equal(app.ui.scenarioId, null);
+    assert.equal(app.ui.scenarioId, 's2', 'the one after it is open now');
   });
 });
 

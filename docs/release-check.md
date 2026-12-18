@@ -76,6 +76,7 @@ The app does not show this figure: it is calculated from three cells and the pop
 - [ ] Sheet 3, Academic: the margin, with the equations
 - [ ] Sheet 4, Student: the walkthrough
 - [ ] Sheet 5, Public: one billion more
+- [ ] Sheet 6, the layout: tabs, Working on, one selection, width and size
 
 ### The equations in the Academic role
 The vision promises the Academic role "each equation and argument beside the numbers". The arguments were there when the rest of this document was checked. The equations were added after it, in their own pull request, and this is what was checked for them on 17 December 2026. It does not replace sheet 3.

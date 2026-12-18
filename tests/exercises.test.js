@@ -205,8 +205,9 @@ describe('tester guide', () => {
     assert.deepEqual(blocks.filter((block) => !sheets.includes(block.trim())), []);
   });
 
-  it('has five sheets, each with somewhere to write down how it went', () => {
-    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 5);
+  it('has six sheets, each with somewhere to write down how it went', () => {
+    assert.equal(sheets.match(/^## Sheet \d\. /gm).length, 6);
+    assert.equal(sheets.match(/^Browser and date: /gm).length, 6);
     assert.equal(sheets.match(/^- \[ \] Every number was as in the table$/gm).length, 5);
   });
 });

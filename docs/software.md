@@ -83,6 +83,7 @@ What each test file is there to catch:
 | `app-rules.test.js` | A module imports what it may not, or uses `innerHTML` or `eval`. |
 | `user-guide.test.js` | The user guide names a button, message or number that the app no longer has. |
 | `comparison-order.test.js` | The columns of the Comparison or the Study are in another order than a Paradigm before its Scenarios, or differences and changed inputs are counted from another column than the one chosen. |
+| `layout.test.js` | A tab is not marked, Working on lists or picks the wrong thing, the Comparison and the report no longer share their selection, or the style sheet has text in `px` or `vw` alone. |
 | `change-digits.test.js` | A column that shows a change writes 0 for a change that is not zero. |
 | `exercises.test.js` | An exercise in the user guide or the tester guide has another number than the app shows. |
 | `equations.test.js` | A formula in the model specification has no equation in the Academic role, the generated equations are out of date, or an equation does not give the number in the workbooks. |
@@ -340,7 +341,13 @@ The files in `tests/fixtures/csv/` were saved by LibreOffice from the three work
 ## Screens
 Each screen is a file in `app/views/screens/` that exports a function from a context to DOM nodes. `SCREENS` in `app/views/page.js` lists them.
 
-The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `role`, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it.
+The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `role`, the translator `i18n`, and `ui`: what is on screen but not part of the Study. `context` in `app/views/main.js` builds it. The `scenario` is null unless one of the open Paradigm's Scenarios is picked: a screen must work with the Paradigm alone, as Goal seek and Sweep do (`ctx.scenario ?? ctx.paradigm`).
+
+The page is the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
+
+The Paradigms and Scenarios in the Comparison and in the report are one selection, `comparison.columns`. `study.excluded` can only hold `'comparison'` now, the table and the figure of the report. A Study file from before, with a column left out of the report, is read with that column left out of the Comparison.
+
+The sizes in `style.css` are in `rem`. The text of the page grows with the window by `clamp()` on `html`, so that a person's own size in the browser is what grows. `tests/layout.test.js` fails for a size in `px` on text, or `vw` outside `clamp()`.
 
 A screen only draws. To react to something, give the element a `data-action` and handle that name in `onChange` or `onClick` in `main.js`.
 

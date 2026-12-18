@@ -8,7 +8,7 @@
 //     paradigms:  [{ id, nameKey | name, inputs, baseYear, currency, year?, workbook? }],
 //     scenarios:  [{ id, paradigmId, nameKey | name, changes }],
 //     comparison: { columns: [id, ...] },      // Paradigm or Scenario ids
-//     study:      { nameKey | name, excluded: [id | 'comparison', ...], fullSheet?: true } }
+//     study:      { nameKey | name, excluded: ['comparison'] or [], fullSheet?: true } }
 
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { BUILTIN_PARADIGMS } from './builtin.js';
@@ -112,7 +112,6 @@ export function createStore(initial = defaultStudy()) {
       state.comparison.columns = state.comparison.columns.filter((c) => !gone.has(c));
       state.paradigms = state.paradigms.filter((p) => p.id !== id);
       state.scenarios = state.scenarios.filter((s) => s.paradigmId !== id);
-      state.study.excluded = state.study.excluded.filter((c) => !gone.has(c));
       changed();
     },
 
@@ -164,7 +163,8 @@ export function createStore(initial = defaultStudy()) {
     },
 
     setIncluded(id, included) {
-      if (id !== 'comparison' && !isItem(id)) throw new Error('unknown-item');
+      // Which Paradigms and Scenarios are in the report is which are in the Comparison: `setComparisonColumn`.
+      if (id !== 'comparison') throw new Error('unknown-item');
       const others = state.study.excluded.filter((c) => c !== id);
       state.study.excluded = included ? others : [...others, id];
       changed();

@@ -65,8 +65,9 @@ function section([first, ...rest], ...heading) {
 
 /** The report: the preview on the screen, and the only thing that is printed. */
 function sheet(ctx) {
-  const excluded = ctx.state.study.excluded;
-  const columns = comparisonColumns(ctx).filter((column) => !excluded.includes(column.id));
+  const { excluded } = ctx.state.study;
+  // What is in the report is what is ticked under Columns on the Comparison screen.
+  const columns = comparisonColumns(ctx);
   const body = [
     h('p', { class: 'run' }, tx(ctx, 'app.name'), ' · ', tx(ctx, 'screen.study')),
     h('h3', {}, label(ctx, ctx.state.study)),
@@ -94,27 +95,39 @@ function sheet(ctx) {
   return h('article', { class: 'sheet', 'aria-label': ctx.i18n.t('study.preview') }, body);
 }
 
+/** A checkbox for a Paradigm or Scenario. It is the same selection as the Columns of the Comparison. */
+function pick(ctx, item, kind) {
+  return h('label', {},
+    h('input', { type: 'checkbox', id: `include-${item.id}`, value: item.id, 'data-action': 'column',
+      checked: ctx.state.comparison.columns.includes(item.id) }),
+    h('span', {}, h('b', {}, kind), ' ', label(ctx, item)));
+}
+
 export function studyScreen(ctx) {
   const { can } = ctx.persistence;
-  const included = (id) => !ctx.state.study.excluded.includes(id);
-  const item = (id, kind, name) => h('li', {}, h('label', {},
-    h('input', { type: 'checkbox', id: `include-${id}`, value: id, 'data-action': 'include', checked: included(id) }),
-    h('span', {}, h('b', {}, kind), ' ', name)));
+  const { state } = ctx;
   const columns = comparisonColumns(ctx);
+  const option = (id, content) => h('li', {}, h('label', {},
+    h('input', { type: 'checkbox', ...id }), content));
   return [h('div', { class: 'work' },
-    header(tx(ctx, 'screen.study'), label(ctx, ctx.state.study)),
+    header(tx(ctx, 'screen.study'), label(ctx, state.study)),
     h('div', { class: 'split study' },
       h('div', {},
         h('h3', {}, tx(ctx, 'study.include')),
-        h('ul', { class: 'items' },
-          columns.map((column) => item(column.id,
-            column.scenario ? tx(ctx, 'screen.scenario') : tx(ctx, 'screen.paradigm'), label(ctx, column.item))),
-          columns.length > 0 && item('comparison', tx(ctx, 'screen.compare'), ''),
-          // Not with `item`: its ids are those of Paradigms and Scenarios, and a file may give one any id.
-          columns.length > 0 && h('li', {}, h('label', {},
-            h('input', { type: 'checkbox', id: 'study-full-sheet', 'data-action': 'full-sheet',
-              checked: ctx.state.study.fullSheet === true }),
-            h('span', {}, h('b', {}, tx(ctx, 'study.fullSheet')))))),
+        h('p', { class: 'note' }, tx(ctx, 'study.shared')),
+        // Each Scenario stands under its Paradigm.
+        h('ul', { class: 'items tree' }, state.paradigms.map((paradigm) => h('li', {},
+          pick(ctx, paradigm, tx(ctx, 'screen.paradigm')),
+          state.scenarios.some((s) => s.paradigmId === paradigm.id) && h('ul', {},
+            state.scenarios.filter((s) => s.paradigmId === paradigm.id)
+              .map((scenario) => h('li', {}, pick(ctx, scenario, tx(ctx, 'screen.scenario')))))))),
+        columns.length > 0 && h('ul', { class: 'items' },
+          // Not a Paradigm or Scenario, and not in `pick`: a file may give one any id.
+          option({ id: 'include-comparison', value: 'comparison', 'data-action': 'include',
+            checked: !state.study.excluded.includes('comparison') },
+          h('span', {}, h('b', {}, tx(ctx, 'screen.compare')))),
+          option({ id: 'study-full-sheet', 'data-action': 'full-sheet', checked: state.study.fullSheet === true },
+            h('span', {}, h('b', {}, tx(ctx, 'study.fullSheet'))))),
         h('div', { class: 'actions' },
           h('button', { type: 'button', class: 'primary', 'data-action': 'print' }, tx(ctx, 'study.print')),
           h('button', { type: 'button', 'data-action': 'save', disabled: !can.save }, tx(ctx, 'study.save')),
@@ -124,5 +137,5 @@ export function studyScreen(ctx) {
           tx(ctx, `study.browser.${ctx.persistence.status()}`)),
         fileError(ctx, 'study')),
       h('div', {}, h('h3', {}, tx(ctx, 'study.preview')), sheet(ctx)))),
-  inspector(ctx, 'study', { count: columns.filter((column) => included(column.id)).length })];
+  inspector(ctx, 'study', { count: columns.length })];
 }

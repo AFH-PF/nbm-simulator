@@ -5,6 +5,7 @@ import { createStore, defaultStudy } from '../../app/study/store.js';
 import { editableText } from '../../app/views/format.js';
 import { page } from '../../app/views/page.js';
 import { newWalk } from '../../app/views/walkthrough.js';
+import { selection } from '../../app/views/working-on.js';
 
 class TestNode {}
 
@@ -88,9 +89,7 @@ export function makeApp({ study = () => {}, ui = {}, status = 'on' } = {}, local
 /** What main.js hands to the views. */
 export function contextFor({ store, persistence, ui }, i18n) {
   const state = store.get();
-  const paradigm = state.paradigms.find((p) => p.id === ui.paradigmId) ?? state.paradigms[0];
-  const own = state.scenarios.filter((s) => s.paradigmId === paradigm.id);
-  const scenario = own.find((s) => s.id === ui.scenarioId) ?? own[0] ?? null;
+  const { paradigm, scenario } = selection(state, ui);
   return { store, persistence, state, paradigm, scenario, i18n, ui, role: ui.role };
 }
 
