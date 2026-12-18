@@ -435,13 +435,15 @@ describe('saving in the browser', () => {
 
   it('follows a change saved by another tab', () => {
     let handler;
-    const app = setup({ events: { addEventListener: (type, fn) => { handler = fn; } } });
+    let reloads = 0;
+    const app = setup({ events: { addEventListener: (type, fn) => { handler = fn; } }, reload: () => { reloads += 1; } });
     const other = defaultStudy();
     other.scenarios[0].changes.A27 = 0.07;
     handler({ key: STORAGE_KEY, newValue: JSON.stringify(other) });
     assert.deepEqual(app.store.get(), other);
     handler({ key: 'something-else', newValue: 'x' });
-    handler({ key: STORAGE_KEY, newValue: null });
+    handler({ key: 'something-else', newValue: null });
+    assert.equal(reloads, 0);
     assert.deepEqual(app.store.get(), other);
     handler({ key: STORAGE_KEY, newValue: 'garbage' });
     assert.deepEqual(app.store.get(), other);

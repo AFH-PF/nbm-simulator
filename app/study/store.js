@@ -31,6 +31,14 @@ export function defaultStudy() {
   });
 }
 
+/**
+ * The Study that **New Study** starts: the same Paradigms and Scenarios, with
+ * nothing ticked in the Comparison.
+ */
+export function freshStudy() {
+  return { ...defaultStudy(), comparison: { columns: [] } };
+}
+
 export function createStore(initial = defaultStudy()) {
   let state = structuredClone(initial);
   const listeners = new Set();

@@ -76,6 +76,8 @@ What each test file is there to catch:
 | `views.test.js` | A number is formatted or read wrongly, or a warning is missing. |
 | `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
+| `print.test.js` | A wide Comparison is printed with a column lost or without its first column, the wrong pages lie on their side, or “page N of M” has its words from somewhere else. |
+| `reset.test.js` | New Study or **Forget this browser’s data** replaces or removes what it should not, leaves something behind, or goes ahead without a yes. |
 | `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
 | `explanations.test.js` | A panel shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
 | `display.test.js` | A display setting is not remembered, takes a stored value it should not, or does not do what its control says. |
@@ -255,12 +257,15 @@ The display settings, the language, the open screen and what has been typed on t
 | `openFile(file)` | Replaces the Study with the one in a `File`, if all of it is valid. |
 | `importParadigm(file, askCurrency)` | Adds a Paradigm from a CSV `File` and returns its id. If the file does not say which currency it is in, it calls `askCurrency({ unknown })` first, which resolves to a code, or to `null` to import nothing. Then it returns `null`. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
+| `forget()` | Removes every `nbm.*` key from the browser: the Study and the settings. Nothing is saved after it, so the caller reloads the page. Returns `false` if the browser would not remove them. |
 | `status()` | `'on'`: changes are being saved in the browser. `'unavailable'`: the browser will not store them. `'unreadable'`: there is a saved Study that does not validate. It is left untouched, and nothing is saved until a Study file is opened. |
 | `subscribe(listener)` | Calls `listener` when `status()` changes. |
 
 A file that cannot be used changes nothing. The method rejects with a `FileError` from `app/study/file-error.js`, and the screen shows the text `file.error.<code>` from the language files.
 
-If another tab saves the Study, this one follows it.
+If another tab saves the Study, this one follows it. If another tab removes it, which only **Forget this browser's data** does, this one reloads, so that it does not write its own Study back.
+
+Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. New Study replaces the Study with `freshStudy()` from `store.js`: the default Study with nothing ticked in the Comparison. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
 
 ## The Study file
 A Study file is the state as JSON. So is the value under `nbm.study` in `localStorage`. This is a complete one:
@@ -387,13 +392,15 @@ Four switches at the top say how the page shows things. None of them changes a n
 They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/settings.js` reads and writes them in `localStorage`, as `nbm.<name>`, with `on` and `off` for the three switches. A stored value that is not one of those is ignored, and so is storage that refuses. A new switch needs a name in `SWITCHES` and `DEFAULT_DISPLAY` there, a text `display.<name>`, a handler in `main.js` and a case in `tests/display.test.js`. The first version kept a `nbm.role` here: nothing reads it now.
 
 ## Header, foot and colours
-`page` in `app/views/page.js` builds the header in one of two ways, by `ui.narrow`. In a wide window it has the name and the settings in one row and the tabs and **Working on** in the next. In a window narrower than 1024 px, which `NARROW` in `app/views/header.js` says, it has a slim bar with the menu button, and a panel that holds the rest. The order in the page is the order on screen in both, so CSS does not move anything about. `main.js` watches the width and builds the page again when it changes.
+`page` in `app/views/page.js` builds the header in one of two ways, by `ui.narrow`. In a wide window it has the name and the settings in one row and the tabs and **Working on** in the next. That row is a grid of three columns, which puts the tabs in the middle and **Working on** at the right end. Where there is not room for both, at about 1200 pixels and below, the right column keeps its 12 rem and the tabs stand left of the middle. The column is there also on a screen without **Working on**, so that the tabs do not move from screen to screen. The classes are placed only as children of `.bar`: the menu uses the same two elements. In a window narrower than 1024 px, which `NARROW` in `app/views/header.js` says, it has a slim bar with the menu button, and a panel that holds the rest. The order in the page is the order on screen in both, so CSS does not move anything about. `main.js` watches the width and builds the page again when it changes.
 
 The menu closes on Esc or when a tab is chosen, and then the focus goes back to its button. It also closes when the focus or a click lands outside the header, so that it never covers what has the focus. Something that sends the focus to an element in the header has to go through `reachable` in `app/views/header.js`: inside a closed menu it cannot be focused.
 
 The header is sticky. `main.js` measures it and sets `scroll-padding-top` to its height, so that a field that gets the focus is not scrolled to under it. A browser does not scroll for a field that is in the window but behind the header, so `main.js` also moves the page then, by what `hiddenBy` in `header.js` says. The tests cannot see this: after a change to the header, tab forwards and back through the Study screen with the full sheet on.
 
 The foot is `app/views/footer.js`. Its version and date are in `app/version.js`, and `CITATION.cff` has the same two: change both in one commit. When a release is published, set `RELEASED` in `app/version.js` to `true`, and **Download** points to the latest release instead of the ZIP of `main`.
+
+The page is white, and what has to stand out has a border (`--control`, `#767676`), not a grey fill. The head of every table is white on dark green (`--head`), and on dark grey in print (`--head-print`). The black focus frame has a white ring inside it, because black on the green is under 3:1. A changed input on the full sheet is boxed in the dark salmon-red, and the column of differences has a grey line in front of it.
 
 Every colour is a variable in `:root` in `app/views/style.css`, and `tests/helpers/colours.js` lists which of them meet on screen. Add a pair there when you put a colour on a new background. `node tests/helpers/colours.js` prints the contrasts.
 
@@ -413,7 +420,11 @@ node tests/helpers/equations.js
 Opening or closing an equation is said through the live region of `main.js`: `toggleMessage` gives “Equation for Employment expanded” or “collapsed”, and nothing of the equation, which is not read twice. It is there because Orca in Chrome did not say that a `<summary>` had been expanded. A browser that does say it may say it twice. Listen with Orca in Chrome and in Firefox after a change here.
 
 ## The printed report
-The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.
+The report is the `.sheet` element on the Study screen, built by `sheet` in `app/views/screens/study.js`. The preview and the paper are the same markup.
+
+The Comparison screen has a second `.sheet`, `.cmp-sheet`, which is only seen on paper: `printed` in `app/views/screens/compare.js`. A screen cannot be split into pages by the style sheet, so it builds the table in parts of the first column and `PRINT_COLUMNS` more (`printParts`), each with its own head, which the browser repeats when the rows go on to another page. On paper each input that differs has a row of its own, not a list in one cell: a row taller than a page is split, and Chrome then leaves the head off. Five fit on A4 landscape with exact digits.
+
+Pages are A4 upright. `.cmp-sheet`, the full sheets and the line after them have the named page `landscape`. Firefox loses the name after a forced break unless the children have it too, hence `.sheet.cmp-sheet > *`. “page N of M” is in the bottom margin, from `@page`, between words that `app/views/print-words.js` takes from `print.page` in the language files and `main.js` sets as custom properties. Chrome prints it. Firefox has no margin boxes and prints its own numbers, about 17 mm up from the edge, which is why the bottom margin is 20 mm. The `@media print` block in `app/views/style.css` hides everything else, and the browser makes the PDF: there is no PDF library.
 
 When you add something to the report:
 
@@ -424,7 +435,7 @@ When you add something to the report:
 
 After the summary comes the full sheet of each Paradigm and Scenario, when **Full sheet** is ticked. It is built by `app/views/screens/full-sheet.js`, with the workbook's labels from `equations-data.js`. Its table is the exception to the rule about pages: it is longer than one, so it may be divided between two rows, and its `thead`, which has the name of the Paradigm or Scenario in it, is printed again on each page. Chrome only repeats a `thead` that has `break-inside: avoid`.
 
-The tests cannot see where a page ends. After a change to the report, print it to PDF with many Scenarios, long names and warnings, in both languages, with **Full sheet** ticked and without.
+The tests cannot see where a page ends. After a change to the report or to the printed Comparison, print to PDF in Chrome and in Firefox with 2, 6 and 12 columns, long names and warnings, in both languages, with **Full sheet** ticked and without.
 
 ## Explanations and claims
 - `app/views/explain.js` decides what the explanation panel says for a screen. It has no DOM and does no calculation of its own: each screen passes in the results it has already computed, and facts are filled from those. Text is in the language files under `xp.*` and `fact.*`. Do not write a number into any of it.
@@ -583,12 +594,12 @@ This workflow has not been run yet, so the first publish is also its first test.
 - To take the site down, unpublish it under Settings > Pages and disable the workflow under Actions. With the workflow left on, the next change to the website publishes the app again.
 
 ## Known limitations
-As of 17 December 2026.
+As of 18 December 2026.
 
 Browsers:
 
 - The app has been tested in Chrome 157.
-- In Firefox 161 the printed report has been tested, and nothing else.
+- In Firefox 161 the printed report and the printed Comparison have been tested, and nothing else.
 - Safari has never been tested, on a Mac or on an iPhone or iPad. Edge has not been tested.
 - It has never been tried on a real phone or tablet. Narrow layouts have been checked in Chrome on a computer.
 - Only current browsers are targeted. There are no polyfills or fallbacks.
@@ -602,6 +613,7 @@ Accessibility. WCAG 2.2 AA is the target, and the app has not had a full audit a
 
 The app itself:
 
+- On paper, a name of some 150 characters or more in the Comparison makes the head of its table taller than a quarter of the page, and then Chrome does not repeat the head when the rows go on to another page. Nothing is cut off.
 - It works offline only while the page stays open. There is no service worker, so reloading or reopening the page needs the server.
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.

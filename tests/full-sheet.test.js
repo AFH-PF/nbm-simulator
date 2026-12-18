@@ -347,7 +347,7 @@ describe('full sheet: the choice is part of the Study', () => {
 describe('full sheet: on paper', () => {
   const print = read('../app/views/style.css').match(/@media print \{\n([\s\S]*?)\n\}/)[1];
   const rules = {
-    'is on A4, upright': /@page \{ size: A4 portrait;/,
+    'is on A4, on its side': /\.sheet \.full, \.sheet \.full ~ \.src \{ page: landscape; \}/,
     'starts on a page of its own': /\.sheet \.full \{ break-before: page;/,
     'may run over to the next page': /\.sheet \.scroll\.full-scroll \{ break-inside: auto; \}/,
     'has the head of its table on every page': /\.sheet \.full-sheet thead \{ display: table-header-group; break-inside: avoid; \}/,

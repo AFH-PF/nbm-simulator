@@ -323,6 +323,16 @@ describe('the style sheet', () => {
     assert.match(css, /\.tab:focus-visible/);
     assert.match(css, /\.tab\[aria-current="page"\]/);
   });
+  it('centres the tabs of a wide window, with Working on in the column at the right', () => {
+    assert.match(css, /\.bar \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, auto\) minmax\(12rem, 1fr\);/);
+    assert.match(css, /\.bar > \.tabs \{ grid-column: 2; \}/);
+    assert.match(css, /\.bar > \.working \{ grid-column: 3; justify-self: end;/);
+  });
+  it('and places them in no column inside the menu, which would set the settings on top of each other', () => {
+    for (const [, selector, body] of screenCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/grid-column:/.test(body)) assert.match(selector.trim(), /^\.bar > /, selector);
+    }
+  });
   it('has nothing left of the side menu', () => {
     assert.doesNotMatch(screenCss, /\.shell|\.screens/);
   });

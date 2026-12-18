@@ -34,20 +34,25 @@ const each = (name, colour, backgrounds) => backgrounds.map((background) => [nam
 /** [what it is, colour, what it sits on], each a variable of :root. */
 export const PAIRS = {
   text: [
-    ...each('text', 'ink', ['surface', 'bg', 'changed', 'warn-bg']),
-    ...each('muted text', 'muted', ['surface', 'bg', 'changed', 'warn-bg']),
-    ...each('accent text, links and "was" values', 'accent', ['surface', 'bg', 'changed']),
+    ...each('text', 'ink', ['surface', 'warn-bg']),
+    ...each('muted text', 'muted', ['surface', 'warn-bg']),
+    ...each('accent text, links and "was" values', 'accent', ['surface']),
     ...each('text on salmon', 'on-fill', ['fill']),
     ...each('warning text', 'warn-ink', ['warn-bg']),
-    ...each('text of the report', 'paper-ink', ['surface', 'changed', 'warn-bg']),
-    ...each('muted text of the report', 'paper-muted', ['surface', 'changed', 'warn-bg']),
-    ...each('skip link', 'bg', ['ink']),
+    ...each('table head', 'on-head', ['head']),
+    ...each('table head on paper', 'on-head', ['head-print']),
+    ...each('text of the report', 'paper-ink', ['surface', 'warn-bg']),
+    ...each('muted text of the report', 'paper-muted', ['surface', 'warn-bg']),
+    ...each('skip link', 'surface', ['ink']),
   ],
   lines: [
-    ...each('focus frame', 'focus', ['surface', 'bg', 'changed', 'warn-bg', 'fill']),
-    ...each('field and button border', 'control', ['surface', 'bg']),
-    ...each('accent line', 'accent', ['surface', 'bg', 'changed', 'fill']),
-    ...each('warning line', 'warn-line', ['surface', 'bg', 'warn-bg']),
+    ...each('focus frame', 'focus', ['surface', 'warn-bg', 'fill']),
+    // The frame is under 3:1 on the green, so it has a white ring inside it.
+    ...each('white ring inside the focus frame', 'surface', ['head']),
+    ...each('grey line, and field and button border', 'control', ['surface']),
+    ...each('accent line', 'accent', ['surface', 'fill']),
+    ...each('warning line', 'warn-line', ['surface', 'warn-bg']),
+    ...each('edge of a table head', 'head', ['surface']),
   ],
 };
 

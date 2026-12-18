@@ -91,8 +91,8 @@ The app opens with a Study that already has three Scenarios on Norway 1990, so y
 The top of the page stays where it is while you scroll. In a window 1024 pixels wide or more it has two rows:
 
 - First the name, **Cogrips-NBM**. In the middle, **Digits** and **Show**. On the right, **Language**.
-- Below, the eight screens as tabs, numbered 1 to 8: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study**, **Learn** and **Sources**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
-- **Working on**, at the right end of that row, is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
+- Below, in the middle, the eight screens as tabs, numbered 1 to 8: **Paradigm**, **Scenario**, **Goal seek**, **Sweep**, **Comparison**, **Study**, **Learn** and **Sources**. The one you are on is marked. Move between them with the Tab key and press Enter or Space.
+- **Working on**, at the right end of that row (where the window has no room for the tabs in the middle beside it, they stand a little to the left), is where you choose what you work on: a Paradigm, and if you like one of its Scenarios, which stands under it. The Paradigms are in two groups, **Workbooks** (the ones that come with the app) and **Imported** (yours). Each says which economy it is, the year, the price base year and the currency. You choose once, for **Paradigm**, **Scenario**, **Goal seek** and **Sweep**. **Comparison** and **Study** have their own selection, under **Columns** and **Include in report**, and they share it.
 
 In a narrower window, on a phone, or when you zoom a long way in, the two rows fold into one slim bar. It has a menu button, `☰`, the name, and where you are: the number and name of the screen, and what you work on. Press `☰`, the **Menu** button, to find the tabs, **Working on**, **Digits**, **Show** and **Language**. Esc closes the menu, and so does choosing a screen.
 
@@ -105,7 +105,9 @@ What the settings do:
 - Beside each screen we explain what you are looking at, while **Explanations** is on. If the window is narrow, the explanation is below the screen.
 - A value you type is used when you press Enter or move to another field. Type it without thousands separators: `1130.5`, not `1,130.5`.
 
-At the bottom of every screen you find which version this is, where the source code is, and how to cite it. **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact** each open in a new tab, and need a connection.
+At the bottom of every screen you find which version this is, where the source code is, and how to cite it. **Licence AGPL-3.0**, **Source code**, **Download**, **How to cite**, **Report a problem**, **Security**, **How this was made** and **Contact** each open in a new tab, and need a connection. There, beside the line that says that nothing leaves your device, is also [**Forget this browser’s data**](#your-data).
+
+The page is white. The heads of the tables are dark green, salmon marks where you are and what you have chosen, and amber marks a warning.
 
 At the start you have **Exact** digits, **Cell addresses** on, **Equations** off and **Explanations** on. Here is the same unemployment rate, both ways:
 
@@ -237,7 +239,7 @@ INDECO tells you how to analyse a measure with the NBM spreadsheet, in three ste
 
 Now do the same in the app. The measure is INDECO’s own: the return on capital up from 6 to 6.88 %, and 48.193 billion kroner more private investment, which is what it takes for unemployment to be exactly 1.50 %.
 
-1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study**, tick **Full sheet** and press **Print or save as PDF**. First you get the summary, and then the sheet itself: every input and every result, in the workbook’s order, under the workbook’s own labels.
+1. First printout. Open **Comparison**. Under **Columns**, untick everything and tick **Norway 1990, 1985 prices**. Open **Study**, tick **Full sheet** and press **Print or save as PDF**. First you get the summary, and then the sheet itself, on A4 landscape: every input and every result, in the workbook’s order, under the workbook’s own labels.
 2. The measure. Open **Scenario**, choose **Norway 1990, 1985 prices** and press **New Scenario**. Change two of the inputs that have an arrow in the workbook, and nothing else: in **Nominal annual return on capital**, replace 6 with `6.88`, and in **Private gross fixed investment**, replace 107.108 with `155.300892`.
 3. Second printout. Open **Comparison**, untick **Norway 1990, 1985 prices** and tick your new Scenario. Open **Study** and press **Print or save as PDF** again. Look at A27 in the sheet: the input as it was, an arrow, and the input as it is now. With **Exact** digits it says `6.0000 → 6.8800`. So nobody has to take your word for what you changed.
 4. Compare. Lay the two printouts side by side. This is what they should say, with the **Digits** you have chosen:
@@ -513,6 +515,9 @@ And if one economy counts in Norwegian kroner and the other in Swedish kronor? T
 
 But there is no currency in unemployment or employment, so for those you still get your differences, straight across the border. A person without a job is without a job in Oslo and in Stockholm.
 
+#### Print the Comparison
+Print the Comparison with your browser’s own print command (Ctrl+P, or ⌘P). It is printed on A4 landscape, with the warnings, the table and the chart, and without the boxes you tick. A page takes the first column and five more. With more columns than that, the table continues on the next page: the row names and the first column are there again, and each part says which columns it has, for example “columns 7–11 of 12”.
+
 ### 6. Study
 Here you turn your analysis into a report that you can put in other people's hands. And here you save and open your work.
 
@@ -532,7 +537,7 @@ The table and the figure are included while **Comparison** is ticked. The headin
 #### Print the whole sheet
 The summary tells your reader what came out. But perhaps they want to check you, cell by cell? Or you want to do it INDECO’s way: print the sheet, change the inputs that have an arrow, print again, and compare.
 
-Then tick **Full sheet**. After the summary you now get one sheet for each Paradigm and Scenario you have ticked. Each starts on a new page and takes about two A4 pages, so it fits on one piece of paper, front and back.
+Then tick **Full sheet**. After the summary you now get one sheet for each Paradigm and Scenario you have ticked. Each starts on a new page and takes two pages of A4 landscape, so it fits on one piece of paper, front and back. An input that a Scenario has changed is boxed, with a bar at its left, so you find it also in black and white.
 
 - All 19 inputs and all 45 results are there, in the workbook’s order, each with its cell address and the workbook’s own label. The digits are the ones you have chosen. The cell addresses are on the full sheet also when **Cell addresses** is off: they are what you check it by.
 - An input that a Scenario has changed says what it was and what it is now, for example `6.0000 → 6.8800`. If your digits round the two to the same number, you get more digits, so the change shows. The same goes for every column that shows a change or a difference: a change that is not zero is never written as `0`. Where your digits would hide it, you get two significant digits instead, for example `+0.43` with **Rounded for quoting**.
@@ -542,10 +547,12 @@ Then tick **Full sheet**. After the summary you now get one sheet for each Parad
 
 #### Print or save as PDF
 1. First, choose **Digits**, **Cell addresses** and **Language**. The report has the digits, the cell addresses and the language you have chosen.
-2. Then, press **Print or save as PDF**. Your browser's print dialog opens, with the report on A4 pages.
+2. Then, press **Print or save as PDF**. Your browser's print dialog opens, with the report on A4 pages: the summary upright, and the full sheets on their side.
 3. For paper, choose your printer. For a PDF file, choose **Save as PDF** as the destination (in Firefox, **Save to PDF**). And then send it to whoever ought to read it!
 
-You do not need to turn on background graphics.
+You do not need to turn on background graphics. The heads of the tables are printed in dark grey, so that they read well in black and white.
+
+Every page says which page it is, such as “page 2 of 5”. Chrome prints this from the app. Firefox prints its own page numbers, with the title and address of the page, unless you turn headers and footers off in the print dialog. Printing has been tested in Chrome and Firefox. NB! It has not been tested in Safari.
 
 #### Save and open
 The app saves your Study in this browser as you work. A Study file is a copy that is yours, to keep or to pass on.
@@ -554,6 +561,11 @@ The app saves your Study in this browser as you work. A Study file is a copy tha
 - **Open Study file** opens such a file, on this computer or another. NB! It replaces the Study you have open. The app asks you first, so if you want to keep the open Study, save it as a file before you say yes. A file from before the app knew about currencies still opens, with all of it in Norwegian kroner.
 
 A file that cannot be used changes nothing: see [the messages](#when-a-study-file-is-not-opened).
+
+#### New Study
+Do you want a clean sheet? **New Study** gives you the built-in Paradigms and the three example Scenarios from the NBM report, with nothing ticked in the Comparison, and opens **Paradigm**. Your imported Paradigms and your own Scenarios are removed. **Digits**, **Show** and **Language** stay as they are. The app asks you first, and offers **Save Study file**, so that you can keep what you have.
+
+NB! If the app says that there is a saved Study that it cannot read, New Study leaves that one where it is, and your changes are still not saved.
 
 ### 7. Learn
 Never done anything like this before? Start here. The walkthrough takes you through one experiment on the 1990 economy in six steps, as in the [task on competition and jobs](#does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning.
@@ -690,7 +702,8 @@ What you calculate is your own business.
 - Nothing is sent anywhere: not to us, not to the top, not to anybody. There are no accounts and no tracking.
 - Your Study, your display settings and your language are saved in this browser, so they are there when you come back.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
-- If you clear the browser's data for the site, it is gone, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
+- **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show** and **Language**. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
+- If you clear the browser's data for the site, it is gone too, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
 
 ## Øvelser
 *Norwegian awaiting review · Norsk venter på gjennomgang*
@@ -711,7 +724,7 @@ INDECO forteller hvordan du analyserer et tiltak med NBM-regnearket, i tre trinn
 
 Gjør nå det samme i appen. Tiltaket er INDECOs eget: avkastningsraten opp fra 6 til 6,88 %, og 48,193 milliarder kroner mer i private investeringer, som er det som skal til for at arbeidsledigheten blir nøyaktig 1,50 %.
 
-1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie**, hak av **Hele arket** og trykk **Skriv ut eller lagre som PDF**. Først får du sammendraget, og så selve arket: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster.
+1. Første utskrift. Åpne **Sammenligning**. Under **Kolonner** fjerner du alle hakene og haker av **Norge 1990, 1985-priser**. Åpne **Studie**, hak av **Hele arket** og trykk **Skriv ut eller lagre som PDF**. Først får du sammendraget, og så selve arket, på liggende A4: hver variabel og hvert resultat, i arbeidsbokens rekkefølge, under arbeidsbokens egne ledetekster.
 2. Tiltaket. Åpne **Scenario**, velg **Norge 1990, 1985-priser** og trykk **Nytt scenario**. Endre to av variablene som er merket med pil i regnearket, og ingenting annet: I **RENTE/AVKASTNINGSRATE PÅ REALKAPITAL** bytter du 6 med `6,88`, og i **PRIVAT BRUTTO REALINVESTERING - FAST KAPITAL** bytter du 107,108 med `155,300892`.
 3. Andre utskrift. Åpne **Sammenligning**, fjern haken ved **Norge 1990, 1985-priser** og hak av det nye scenarioet ditt. Åpne **Studie** og trykk **Skriv ut eller lagre som PDF** en gang til. Se på A27 i arket: variabelen slik den var, en pil, og variabelen slik den er nå. Med **Nøyaktige** sifre står det `6,0000 → 6,8800`. Så ingen trenger å ta ditt ord for hva du endret.
 4. Sammenlign. Legg de to utskriftene ved siden av hverandre. Dette skal de vise, med de sifrene du har valgt under **Sifre**:

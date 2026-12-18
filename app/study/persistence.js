@@ -3,6 +3,7 @@
 // - The open Study is saved in the browser (localStorage) after every change,
 //   and restored the next time the app is opened.
 // - saveFile and openFile write and read the same state as a JSON file.
+// - forget removes everything the app has stored in this browser.
 // - importParadigm adds a Paradigm from a CSV file in NBM layout.
 //
 // Files and stored data are untrusted and are validated in full before they
@@ -15,6 +16,8 @@ import { FileError } from './file-error.js';
 import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
 
 export const STORAGE_KEY = 'nbm.study';
+/** Every key the app writes in the browser starts with this: the Study and the settings. */
+export const STORAGE_PREFIX = 'nbm.';
 export const MAX_STUDY_BYTES = 5 * 1024 * 1024;
 export const MAX_CSV_BYTES = 1024 * 1024;
 export const FILE_NAME = 'nbm-study.json';
@@ -72,12 +75,14 @@ export function createPersistence(store, {
   storage = browserStorage(),
   download = browserDownload,
   events = globalThis.window ?? null,
+  reload = () => globalThis.location.reload(),
 } = {}) {
   // 'on': changes are saved in this browser. 'unavailable': the browser does not
   // let us. 'unreadable': something is saved that we cannot read, and it is left
   // untouched until a Study file is opened.
   let status = storage ? 'on' : 'unavailable';
   let last = null; // what we know is in storage
+  let forgotten = false; // the data was removed, and nothing may be written back
   const listeners = new Set();
   const setStatus = (next) => {
     if (next === status) return;
@@ -92,7 +97,7 @@ export function createPersistence(store, {
   }
 
   function autosave() {
-    if (!storage || status === 'unreadable') return;
+    if (!storage || forgotten || status === 'unreadable') return;
     const text = JSON.stringify(store.get());
     if (text === last) return;
     try {
@@ -123,8 +128,14 @@ export function createPersistence(store, {
 
   // Another tab saved the Study. Follow it, so this tab does not later
   // overwrite that work with an older state.
+  // Only `forget` removes a key, so a removal means that the person chose it in
+  // another tab. This tab must then not write its Study back, and starts again.
   events?.addEventListener('storage', (event) => {
-    if (event.key !== STORAGE_KEY || event.newValue === null || event.newValue === last) return;
+    if (event.newValue === null && event.key?.startsWith(STORAGE_PREFIX) && !forgotten) {
+      forgotten = true;
+      reload();
+    }
+    if (forgotten || event.key !== STORAGE_KEY || event.newValue === null || event.newValue === last) return;
     try {
       load(event.newValue);
       setStatus('on');
@@ -149,6 +160,24 @@ export function createPersistence(store, {
     async saveFile() {
       // Never write a file that would not reopen: it must be valid, and not too large.
       download(studyFileText(validateStudy(store.get())), FILE_NAME);
+    },
+
+    /**
+     * Remove the Study and every setting the app has stored in this browser.
+     * Nothing is saved after this, so the caller reloads the page.
+     * @returns {boolean} false if it could not be removed
+     */
+    forget() {
+      if (storage) {
+        try {
+          const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i));
+          for (const key of keys.filter((k) => k.startsWith(STORAGE_PREFIX))) storage.removeItem(key);
+        } catch {
+          return false;
+        }
+      }
+      forgotten = true;
+      return true;
     },
 
     async openFile(file) {

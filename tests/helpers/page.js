@@ -33,9 +33,34 @@ class TestElement extends TestNode {
     this.children.push(...items.map((item) => (item instanceof TestNode ? item : new TestText(String(item)))));
   }
 
-  // For the dialog in confirm-delete.js. Nothing is ever pressed here.
-  addEventListener() {}
-  showModal() {}
+  // For the dialogs. A test presses a button with `fire`, and Escape is `close()`.
+  addEventListener(type, listener) {
+    this.listeners ??= {};
+    (this.listeners[type] ??= []).push(listener);
+  }
+
+  fire(type) {
+    return Promise.all((this.listeners?.[type] ?? []).map((listener) => listener()));
+  }
+
+  showModal() {
+    this.returnValue = '';
+  }
+
+  close(value) {
+    if (value !== undefined) this.returnValue = value;
+    this.fire('close');
+  }
+
+  replaceChildren(...items) {
+    this.children = [];
+    this.append(...items);
+  }
+
+  remove() {
+    const { body } = globalThis.document;
+    body.children = body.children.filter((child) => child !== this);
+  }
 }
 
 export function installDom() {

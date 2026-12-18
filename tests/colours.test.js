@@ -1,4 +1,4 @@
-// The colours of the style sheet: one accent family, neutral greys, and the
+// The colours of the style sheet: one accent family, green table heads, neutral greys, and the
 // contrasts of WCAG 2.2 AA between each colour and what it sits on.
 
 import assert from 'node:assert/strict';
@@ -56,16 +56,26 @@ describe('the palette', () => {
   });
 
   it('has neutral greys, with no tint', () => {
-    for (const name of ['bg', 'surface', 'ink', 'muted', 'line', 'control', 'on-fill', 'focus', 'changed',
-      'paper-ink', 'paper-muted', 'paper-line', 'paper-edge']) {
+    for (const name of ['surface', 'ink', 'muted', 'line', 'control', 'on-fill', 'focus', 'on-head', 'head-print',
+      'paper-ink', 'paper-muted', 'paper-line']) {
       const hex = palette[name].slice(1);
       const channels = hex.length === 3 ? [...hex] : hex.match(/../g);
       assert.equal(new Set(channels).size, 1, `--${name}: ${palette[name]}`);
     }
   });
 
+  it('has white for the page, and no grey fill', () => {
+    assert.equal(palette.surface, '#fff');
+    const fills = [...outsideRoot.matchAll(/background(?:-color)?:\s*var\(--([a-z-]+)\)/g)].map((match) => match[1]);
+    // The two lines are drawn as the gaps of a grid, and the ink is the skip link.
+    const allowed = ['surface', 'fill', 'warn-bg', 'head', 'head-print', 'ink', 'line', 'control', 'shade'];
+    assert.deepEqual(fills.filter((name) => !allowed.includes(name)), []);
+  });
+
   it('every variable that is used is defined, and every one defined is used', () => {
-    const used = new Set([...css.matchAll(/var\(--([a-z-]+)\)/g)].map((match) => match[1]));
+    // The --page-* are not colours: main.js sets them from the language files.
+    const used = new Set([...css.matchAll(/var\(--([a-z-]+)\)/g)].map((match) => match[1])
+      .filter((name) => !name.startsWith('page-')));
     assert.deepEqual([...used].sort(), Object.keys(palette).sort());
   });
 });
@@ -92,11 +102,25 @@ describe('where the colours are used', () => {
     has('.field.changed input', 'var(--accent)');
     has('.eqn > summary', 'color: var(--accent)');
     has('.eqn-body', 'border-left: 3px solid var(--accent)');
-    has('.sheet .full-sheet tr.changed .full-value', 'var(--accent)');
+    has('.sheet .full-sheet tr.changed > *', 'border-top: 2px solid var(--accent)', 'border-bottom: 2px solid var(--accent)');
+    has('.sheet .full-sheet tr.changed > :first-child', 'border-left: 5px solid var(--accent)');
     has('input[type="checkbox"], input[type="radio"]', 'accent-color: var(--accent)');
   });
-  it('a black focus frame, 3px, 2px off what it frames', () => {
-    assert.match(css, /:focus-visible,[^{]*\{\s*outline: 3px solid var\(--focus\); outline-offset: 2px; \}/);
+  it('a black focus frame, 3px, 2px off what it frames, with a white ring inside it', () => {
+    assert.match(css, /:focus-visible,[^{]*\{\s*outline: 3px solid var\(--focus\); outline-offset: 2px; box-shadow: 0 0 0 2px var\(--surface\); \}/);
+  });
+  it('dark green for the head of every table, with white text, and dark grey on paper', () => {
+    assert.deepEqual([palette.head, palette['on-head']], ['#1f5c4a', '#fff']);
+    has('thead th, thead td', 'background: var(--head)', 'color: var(--on-head)', 'print-color-adjust: exact');
+    assert.match(css, /@media print \{[\s\S]*thead th, thead td \{ background: var\(--head-print\); \}/);
+  });
+  it('a grey line above the foot, and between the work and the explanation', () => {
+    has('.foot', 'border-top: 1px solid var(--control)');
+    has('.screen', 'background: var(--control)');
+    assert.equal(palette.control, '#767676');
+  });
+  it('a flagged table head stays amber', () => {
+    has('thead th.bad', 'background: var(--warn-bg)', 'color: var(--warn-ink)');
   });
   it('a white header with a thin salmon band under it', () => {
     has('.head', 'background: var(--surface)', 'border-bottom: 4px solid var(--fill)');
