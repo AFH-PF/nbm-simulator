@@ -8,6 +8,7 @@ license: AGPL-3.0-only
 version: "0.9.0"
 date-released: "2026-12-18"
 repository-code: "https://github.com/AFH-PF/nbm-simulator"
+url: "https://afh-pf.github.io/nbm-simulator/"
 abstract: "A simulator of J. H. Østmoe's National Budgeting Model that runs in the web browser."
 references:
   - type: software

@@ -181,6 +181,11 @@ It ran in Chrome 157 at 1400 px on every screen there was, in each of the four w
 - Safari: deferred by PF. Firefox, and real phones: not run.
 - The criteria that take judgement, such as whether headings and labels are good enough (2.4.6).
 
+## The published copy
+For PF, in a private window, after the first run of **Publish** ([software notes](software.md#4-turn-it-on)).
+
+- [ ] Published at <https://afh-pf.github.io/nbm-simulator/>: language switch, a Scenario kept after reload, a PDF reference opens at its page
+
 ## Manual spot checks against the workbooks in LibreOffice
 For PF. Work on a copy of the file in `data/workbooks/`; never save over the original. Inputs are in column A, results in column C, sheet `NBM`. Money cells are in kroner, A27 and A28 are fractions.
 

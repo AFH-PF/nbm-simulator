@@ -71,6 +71,7 @@ What each test file is there to catch:
 | `engine-goal-seek.test.js` | Goal seek gives another answer, gives one it should not, or gives the wrong reason for having none. |
 | `engine-sweep.test.js` | A sweep gives other results or accepts a request it should refuse. |
 | `study.test.js` | A built-in Paradigm differs from its workbook, or the store misbehaves. |
+| `pages.test.js` | `pages.yml` skips a step of `ci.yml`, asks for more permissions or leaves a folder out of its paths filter, or `_site/` holds more than the app and its documents. |
 | `persistence.test.js` | Saving and reopening changes a Study, or an invalid file or CSV gets in. |
 | `spreadsheet.test.js` | A spreadsheet gives other inputs than its workbook, a changed formula goes unnoticed, or a damaged or hostile file is taken, hangs or is refused with the wrong reason. |
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
@@ -572,17 +573,22 @@ Where to start, for the usual changes:
 - *How this was made* is in both languages. Its texts are the `guide.made.*` keys in the language files, so that the Norwegian is reviewed like the other drafts. The app does not show them. In the guide, *Report a problem* is a link to the same page as at the foot of the app, and the bold lead-ins are not words on the screen.
 
 ## Publish it on GitHub Pages
-The app has not been published yet. Publishing it means serving the contents of `_site/`, as `scripts/build-site.js` builds it.
+The reference copy of the app is at <https://afh-pf.github.io/nbm-simulator/> (PF’s decision of 19 December 2026). The app is tied to no domain: it uses only relative paths, and anybody can still run it on their own computer or server.
 
-This takes a workflow. When GitHub Pages deploys from a branch, it can serve only the root of the branch or its `/docs` folder, so it would either put the whole repository on the web or serve these documents.
+Publishing means serving the contents of `_site/`, as `scripts/build-site.js` builds it. This takes a workflow, [`pages.yml`](../.github/workflows/pages.yml). When GitHub Pages deploys from a branch, it can serve only the root of the branch or its `/docs` folder, so it would either put the whole repository on the web or serve these documents.
 
-### 1. Choose the address
-At `https://afh-pf.github.io/nbm-simulator/`, the app would share its origin with every other GitHub Pages site of the AFH-PF account, and `localStorage` belongs to an origin. **Any of those sites could read or overwrite the Study a visitor has saved.** On [a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) the app has an origin to itself.
+### 1. The address, and why it is safe
+`localStorage`, where the app keeps a visitor’s Study, belongs to an origin, not to a path. The origin here is `https://afh-pf.github.io`, and every Pages site of the AFH-PF account is on it: **any one of them could read or overwrite what a visitor has saved.** So the rule is that **the AFH-PF account publishes no other Pages site**, neither another project’s nor one of its own at `https://afh-pf.github.io/`. Then the app has the origin to itself. A site of an organisation is on the organisation’s own origin, `<org>.github.io`, and is not affected.
 
-Decide before you give the address out. Saved Studies do not move with the app: if the address changes later, people open it and their work is not there.
+Before you switch Pages on in another repository of the account, give the app an address of its own first.
 
-### 2. Try it from a subfolder
-The app uses only relative paths, so it works from a subfolder as it is. To see it the way Pages would serve it:
+### 2. Moving to another address
+Saved Studies do not move with the app. A visitor takes theirs along with **Save Study file** at the old address and **Open Study file** at the new one. Display settings and language are chosen again.
+
+So tell visitors before the move, and keep the old address working while they save their files. NB! GitHub Pages redirects `github.io` addresses to [a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site) once one is set, and then nobody can open the old address to save their file. Publish at the new address from somewhere else first, or ask people to save their files before you set the domain.
+
+### 3. Try it from a subfolder
+To see the app the way Pages serves it:
 
 ```sh
 site=$(mktemp -d)
@@ -592,76 +598,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$site"
 
 Open <http://127.0.0.1:8000/nbm-simulator/>.
 
-### 3. Turn it on
-1. In the repository on GitHub, open Settings > Pages. Under Build and deployment, set Source to GitHub Actions.
-2. In a pull request, add this as `.github/workflows/pages.yml`:
+### 4. Turn it on
+In this order:
 
-```yaml
-name: Publish
+1. In the repository on GitHub, open Settings > Pages. Under Build and deployment, set Source to **GitHub Actions**. Do this before `pages.yml` reaches `main`, or the first deploy fails.
+2. Open Settings > Environments > `github-pages` (create it if it is not there) and limit the deployment branches to `main`.
+3. Merge the pull request that adds the workflow. Watch the run called **Publish** under Actions.
+4. Open the address in a private window and do the line for the published copy in [`release-check.md`](release-check.md#the-published-copy).
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - app/**
-      - data/workbooks/**
-      - sources/*.pdf
-      - scripts/**
-      - .github/workflows/pages.yml
-  workflow_dispatch:
-
-permissions: {}
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-          package-manager-cache: false
-      - name: Test
-        run: node --run test
-      - name: Build the website
-        run: node scripts/build-site.js
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: _site
-
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-```
-
-3. Merge it. That starts the first run, and from then on every change to the website that reaches `main` is tested and published. The address is shown on the run and under Settings > Pages.
-4. Open the address. Switch language, make a Scenario and reload the page: the Scenario should still be there.
-
-This workflow has not been run yet, so the first publish is also its first test. The actions are pinned to the commits of their releases as of 17 December 2026. Dependabot will propose newer ones.
-
-### 4. Afterwards
-- The user guide says that the app has no web address, and tells people to run it on their own computer. Change [Open the app](user-guide.md#open-the-app), and the row for "The app could not be loaded" under [Other messages](user-guide.md#other-messages), which mentions a terminal.
+### 5. Afterwards
+- A push to `main` that changes what is in `_site/`, or how it is built, is tested as a pull request is, built and published. The paths that start a run are listed in `pages.yml`, and `tests/pages.test.js` fails if `scripts/build-site.js` starts copying from somewhere that the list leaves out. **Run workflow** under Actions publishes `main` again by hand.
+- The test job repeats the steps of `ci.yml`. Change both together: `tests/pages.test.js` compares them.
 - File names have no version in them. For a while after a change is published, a browser can still be using files it cached before.
+- The actions are pinned to the commits of their releases as of 19 December 2026. Dependabot will propose newer ones.
 - To take the site down, unpublish it under Settings > Pages and disable the workflow under Actions. With the workflow left on, the next change to the website publishes the app again.
 
 ## Known limitations
@@ -685,7 +634,7 @@ Accessibility. WCAG 2.2 AA is the target, and the app has not had a full audit a
 The app itself:
 
 - On paper, a name of some 150 characters or more in the Comparison makes the head of its table taller than a quarter of the page, and then Chrome does not repeat the head when the rows go on to another page. Nothing is cut off.
-- It works offline only while the page stays open. There is no service worker, so reloading or reopening the page needs the server.
+- It works offline only while the page stays open. There is no service worker, so reloading or reopening the page needs the server, or at the web address a connection.
 - A Study is saved in one browser, on one device, under one web address. A Study file is the only way to move it.
 - One Study is open at a time, and it has one Comparison. A Study cannot be renamed. There is no undo.
 - No file saved by Excel itself has been imported, in any of the four formats. The spreadsheets tested are INDECO’s `.xls` files, copies saved by LibreOffice 26.8, and files written by the tests.

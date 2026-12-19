@@ -11,7 +11,7 @@ You do not need to be an economist. First read the four short sections below. Th
 Words in **bold** are words you see on the screen. Text in `this style` is something you type, or the name of a file.
 
 ## Contents
-- [Open the app](#open-the-app)
+- [Open the app](#open-the-app), also in Norwegian: [Åpne appen](#åpne-appen)
 - [What the model does](#what-the-model-does)
 - [Four words](#four-words)
 - [Find your way around](#find-your-way-around)
@@ -39,7 +39,11 @@ Words in **bold** are words you see on the screen. Text in `this style` is somet
 - [How this was made](#how-this-was-made) · [Slik ble dette laget](#slik-ble-dette-laget)
 
 ## Open the app
-The app has no address on the web yet, so you run it yourself, on your own machine. All you need is Node.js 22 or later, Python 3 and a current web browser. Here is how you do it:
+Open <https://afh-pf.github.io/nbm-simulator/> in a current web browser. There is nothing to install, and there is no account.
+
+What you enter stays in your browser. The pages themselves come from GitHub Pages, and like other web hosts GitHub logs the IP address of whoever fetches them.
+
+Or run it on your own computer. All you need is Node.js 22 or later, Python 3 and a current web browser. Here is how you do it:
 
 1. First, get the files. On [github.com/AFH-PF/nbm-simulator](https://github.com/AFH-PF/nbm-simulator), press Code, then Download ZIP, and unzip what you get.
 2. Then, open a terminal in the unzipped folder and run:
@@ -56,7 +60,9 @@ Leave the terminal open while you use the app. When you are done, press Ctrl+C i
 
 NB! Double-clicking `index.html` does not work. The page stays blank, because a browser does not let a page opened from disk load the rest of the app.
 
-Once the page has loaded, you can pull out the network cable. The app works without the internet.
+Either way, once the page has loaded, you can pull out the network cable. The app works without the internet for as long as the page stays open. At the web address, the workbooks and the PDFs still need a connection.
+
+A Study is saved in your browser for one address. To take it from one to the other, save it as a Study file at the first address and open the file at the second.
 
 ## What the model does
 The model bakes a cake and shares it out. The cake is what the economy produces in one year. 19 numbers, called the inputs, describe the economy, and everything else the model calculates from them. It is four simple questions:
@@ -618,7 +624,7 @@ It calculates on its own copy of the economy, so nothing you do there changes yo
 ### 8. Sources
 Don’t take our word for it. Here is everything the app is built on, so that you can check it, and us: **The model (J. H. Østmoe, NØI-INDECO)**, **Reports that use the model**, **αναρχία.ελ** and **This software**.
 
-Each entry says who made it, when and in which language, and each link says what it will do: open a web page or a PDF in a new tab, or download a Word document or a workbook. **Our copy** of a workbook or a PDF comes with the app, so it is there without the internet. Everything on other sites needs a connection.
+Each entry says who made it, when and in which language, and each link says what it will do: open a web page or a PDF in a new tab, or download a Word document or a workbook. **Our copy** of a workbook or a PDF comes with the app: on your own computer it is there without the internet, and at the web address it needs a connection. Everything on other sites needs a connection.
 
 A page number anywhere in the app is a link too. Press it, and the PDF opens in a new tab at that page: the NBM report, or **Our copy** of Østmoe’s seminar note. The page numbers are those of our PDF. Opened in Word or LibreOffice, the original may break its pages a little differently.
 
@@ -748,7 +754,7 @@ The **Study** screen always tells you whether your work is being saved in the br
 | That Paradigm is no longer in this Study. Nothing was deleted. | It has been deleted already, in another tab for example. |
 | This Study already has as many Scenarios as a Study can hold. Delete one to make room for a new one. | A Study holds 10,000 Scenarios, so this took some doing! Open **Scenario** and delete one that you are done with. |
 | This Study is too large to save: a Study file can be at most 5 MB. No file was saved. Delete Scenarios you do not need and try again. | Delete the Scenarios you are done with, and press **Save Study file** again. |
-| The app could not be loaded. Reload the page to try again. | Reload the page. If it happens again, check that the terminal from [Open the app](#open-the-app) is still running. |
+| The app could not be loaded. Reload the page to try again. | Reload the page. If it happens again at the web address, check your internet connection and try again later. On your own computer, check that the terminal from [Open the app](#open-the-app) is still running. |
 
 ## Languages
 Norsk or English? Choose **NO** or **EN** under **Language**. Labels, explanations, units and messages change. The numbers do not: the same results are written with a decimal comma and a space between groups of digits, so `1,899,918.005` becomes `1 899 918,005`. A number you have typed stays the same number. Names you have given to Scenarios are not translated.
@@ -759,7 +765,7 @@ NB! The Norwegian has not been reviewed yet. Until it has, the app says **Norweg
 - Other Norwegian text is a draft until it has been reviewed, and has a dotted underline.
 - Text that has not been translated at all is shown in English, tagged **EN**.
 
-The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md). This guide is in English, apart from [Øvelser](#øvelser) and [Slik ble dette laget](#slik-ble-dette-laget).
+The [glossary](glossary.md) lists the Norwegian terms and where each one comes from. The drafts are listed for review in [norwegian-review.md](norwegian-review.md). This guide is in English, apart from [Åpne appen](#åpne-appen), [Øvelser](#øvelser) and [Slik ble dette laget](#slik-ble-dette-laget).
 
 ## Your data
 What you calculate is your own business.
@@ -769,6 +775,38 @@ What you calculate is your own business.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
 - **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show**, **Language** and which introductions you have folded. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
 - If you clear the browser's data for the site, it is gone too, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
+
+## Åpne appen
+*Norwegian awaiting review · Norsk venter på gjennomgang*
+
+Åpne <https://afh-pf.github.io/nbm-simulator/> i en oppdatert nettleser. Det er ingenting å installere, og ingen konto.
+
+Det du skriver inn, blir i nettleseren din. Selve sidene kommer fra GitHub Pages, og som andre nettverter logger GitHub IP-adressen til den som henter dem.
+
+Eller kjør den på din egen datamaskin. Alt du trenger er Node.js 22 eller nyere, Python 3 og en oppdatert nettleser. Slik gjør du det:
+
+1. Først henter du filene. På [github.com/AFH-PF/nbm-simulator](https://github.com/AFH-PF/nbm-simulator) trykker du Code, deretter Download ZIP, og pakker ut det du får.
+2. Så åpner du et terminalvindu i den utpakkede mappen og kjører:
+
+   ```sh
+   node scripts/build-site.js && python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
+   ```
+
+3. Til slutt åpner du <http://127.0.0.1:8000/> i nettleseren. Det var det!
+
+Den første delen av kommandoen samler appen, arbeidsbøkene og PDF-ene i en mappe som heter `_site`, og den andre serverer den mappen.
+
+La terminalvinduet stå åpent mens du bruker appen. Når du er ferdig, trykker du Ctrl+C i det.
+
+NB! Å dobbeltklikke på `index.html` virker ikke. Siden forblir blank, fordi en nettleser ikke lar en side som er åpnet fra disken, laste resten av appen.
+
+Uansett hvilken vei du velger: Når siden er lastet, kan du trekke ut nettverkskabelen. Appen virker uten internett så lenge siden er åpen. På nettadressen trenger arbeidsbøkene og PDF-ene fortsatt en tilkobling.
+
+En studie lagres i nettleseren din for én adresse. Vil du ta den med fra den ene til den andre, lagrer du den som studiefil på den første adressen og åpner filen på den andre.
+
+| Appen sier | Dette gjør du |
+|---|---|
+| Appen kunne ikke lastes. Last siden på nytt for å prøve igjen. | Last siden på nytt. Skjer det igjen på nettadressen, sjekker du internettforbindelsen og prøver igjen senere. På din egen datamaskin sjekker du at terminalvinduet fra [Åpne appen](#åpne-appen) fortsatt kjører. |
 
 ## Øvelser
 *Norwegian awaiting review · Norsk venter på gjennomgang*

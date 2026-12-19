@@ -99,10 +99,11 @@ describe('user guide: words in bold are words on the screen', () => {
     || patterns.some((pattern) => pattern.test(words));
   const boldIn = (text) => [...new Set([...text.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1]))];
   const norwegianPart = section(no['guide.ex.title'].text);
+  const norwegianOpen = section(no['guide.open.title'].text);
   // How this was made has bold lead-ins, which are not on the screen. Its own
   // tests compare it with the language files, word for word.
   const made = [en['guide.made.title'], no['guide.made.title'].text].map(section);
-  const bold = boldIn([norwegianPart, ...made].reduce((rest, part) => rest.replace(part, ''), guide));
+  const bold = boldIn([norwegianPart, norwegianOpen, ...made].reduce((rest, part) => rest.replace(part, ''), guide));
   const norwegianTexts = new Set(Object.entries(no).filter(([key]) => key !== '_meta').map(([, entry]) => entry.text));
 
   it('every one of them is a text of the app, or a known exception', () => {
@@ -354,6 +355,37 @@ describe('user guide: the worked tasks give the numbers it says', () => {
     assert.equal(changed.length, 2);
     assert.match(changed[0], /A18/);
     assert.match(changed[1], /A27/);
+  });
+});
+
+describe('user guide: open the app', () => {
+  const ADDRESS = 'https://afh-pf.github.io/nbm-simulator/';
+  const keys = Object.keys(en).filter((key) => key.startsWith('guide.open.') && key !== 'guide.open.title');
+  const text = (lang, key) => (lang === 'en' ? en[key] : no[key].text);
+
+  for (const lang of ['en', 'no']) {
+    const part = section(text(lang, 'guide.open.title'));
+    it(`has every text of the section as the language file has it (${lang})`, () => {
+      const whole = lang === 'en' ? `${part}\n${section('Other messages')}` : part;
+      assert.ok(keys.length > 10);
+      assert.deepEqual(keys.filter((key) => !whole.includes(text(lang, key))), []);
+    });
+
+    it(`gives the web address before the way to run it yourself (${lang})`, () => {
+      const web = part.indexOf(`<${ADDRESS}>`);
+      assert.ok(web >= 0 && web < part.indexOf('node scripts/build-site.js'));
+    });
+  }
+
+  it('gives the address that CITATION.cff and the software notes give', () => {
+    assert.ok(read('../CITATION.cff').split('\n').includes(`url: "${ADDRESS}"`));
+    assert.ok(read('../docs/software.md').includes(`<${ADDRESS}>`));
+  });
+
+  it('marks the Norwegian as awaiting review for as long as any of it is not approved', () => {
+    const waiting = ['guide.open.title', ...keys].some((key) => no[key].approved !== true);
+    const { base, own } = createTranslator(en, no).reviewNote;
+    assert.equal(section(no['guide.open.title'].text).includes(`${base} · ${own}`), waiting);
   });
 });
 
