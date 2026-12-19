@@ -34,17 +34,28 @@ class TestElement extends TestNode {
   }
 
   // For the dialogs. A test presses a button with `fire`, and Escape is `close()`.
+  // Closing does not give the focus back, as a browser would: the app has to.
   addEventListener(type, listener) {
     this.listeners ??= {};
     (this.listeners[type] ??= []).push(listener);
   }
 
-  fire(type) {
-    return Promise.all((this.listeners?.[type] ?? []).map((listener) => listener()));
+  fire(type, event) {
+    return Promise.all((this.listeners?.[type] ?? []).map((listener) => listener(event)));
+  }
+
+  focus() {
+    globalThis.document.activeElement = this;
+  }
+
+  // Where a test says the box is.
+  getBoundingClientRect() {
+    return this.box ?? { left: 0, right: 0, top: 0, bottom: 0 };
   }
 
   showModal() {
     this.returnValue = '';
+    this.focus();
   }
 
   close(value) {
@@ -69,6 +80,7 @@ export function installDom() {
     body: new TestElement('body'),
     createElement: (tag) => new TestElement(tag),
     createElementNS: (namespace, tag) => new TestElement(tag),
+    getElementById: (id) => elements(globalThis.document.body).find((e) => e.attrs.id === id) ?? null,
   };
 }
 

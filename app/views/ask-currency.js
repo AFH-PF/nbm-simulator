@@ -1,10 +1,10 @@
 // The question asked when a CSV file does not say which currency its amounts
-// are in. A modal <dialog>, outside #app so that re-rendering the page does not
-// touch it.
+// are in.
 
 import { CURRENCIES, isCurrency } from '../study/currency.js';
 import { h } from './dom.js';
 import { tx } from './parts.js';
+import { ask } from './question.js';
 
 /**
  * @param ctx see `context` in main.js
@@ -12,7 +12,7 @@ import { tx } from './parts.js';
  * @returns {Promise<string|null>} the code the person chose, or null if they
  *   chose not to import the file
  */
-export function askCurrency(ctx, { unknown }) {
+export async function askCurrency(ctx, { unknown }) {
   // Nothing is chosen to begin with: a currency that was guessed would be shown
   // on every amount as if the file had said so.
   const select = h('select', { id: 'currency-code', autofocus: true, 'aria-describedby': 'currency-note' },
@@ -46,13 +46,7 @@ export function askCurrency(ctx, { unknown }) {
     select.setAttribute('aria-invalid', 'true');
     select.focus();
   });
-  document.body.append(dialog);
-  return new Promise((resolve) => {
-    // Cancel and Escape close without a value, which is a no.
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      resolve(isCurrency(dialog.returnValue) ? dialog.returnValue : null);
-    }, { once: true });
-    dialog.showModal();
-  });
+  // Cancel closes without a value, which is a no, as Esc and a click outside do.
+  const code = await ask(dialog, { yes: isCurrency, opener: 'import-button' });
+  return isCurrency(code) ? code : null;
 }

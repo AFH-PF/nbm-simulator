@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 620 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 621 texts. No text is waiting to be translated.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -16,6 +16,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | Key | English | Norwegian |
 |---|---|---|
 | `app.name` | Cogrips-NBM | Cogrips-NBM |
+| `app.home` | Cogrips-NBM, go to Choose a Paradigm | Cogrips-NBM, gå til Velg et paradigme |
 | `menu.label` | Menu | Meny |
 | `footer.about` | Cogrips-NBM: J. H. Østmoe’s National Budgeting Model (NØI-INDECO), produced by αναρχία.ελ | Cogrips-NBM: J. H. Østmoes National Budgeting Model (NØI-INDECO), produsert av αναρχία.ελ |
 | `footer.version` | Version {version} · {date} | Versjon {version} · {date} |

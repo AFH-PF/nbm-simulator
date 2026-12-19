@@ -32,8 +32,11 @@ export function leftMenu(ui, target) {
   return true;
 }
 
+/** What is on the slim bar itself, and so within reach while the menu is closed. */
+const ON_THE_BAR = ['menu', 'home'];
+
 /** The id to focus for `id`, which is out of reach while it is inside a closed menu. */
-export const reachable = (ui, id) => (ui.narrow && !ui.menu ? 'menu' : id);
+export const reachable = (ui, id) => (ui.narrow && !ui.menu && !ON_THE_BAR.includes(id) ? 'menu' : id);
 
 /** Room above a focused element for its frame, which is drawn outside it. */
 export const FRAME = 8;
