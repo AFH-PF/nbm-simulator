@@ -2,7 +2,9 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 621 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 623 texts. No text is waiting to be translated.
+
+Where a row has […], a word quoted as a contrast is left out: read it under the same key in the language files.
 
 Words quoted from the workbooks or from the seminar note are not in this table. They are in the [glossary](glossary.md), which also lists the unsourced terms used inside these drafts.
 
@@ -559,10 +561,12 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.ex.table.change` | Change in employment | Endring i sysselsettingen |
 | `guide.ex.table.changeProduct` | Change in nominal net product | Endring i nettoprodukt (verdi) |
 | `guide.made.title` | How this was made | Slik ble dette laget |
-| `guide.made.built` | αναρχία.ελ produced this app, indeco.no’s Cogrips-NBM, in dialogue with an AI: Claude Code, Anthropic’s AI coding assistant. | αναρχία.ελ har produsert denne appen, Cogrips-NBM fra indeco.no, i dialog med en KI: Claude Code, Anthropics KI-assistent for programmering. |
-| `guide.made.review` | PF has reviewed and merged every single change. | PF har kontrollert og flettet inn hver eneste endring. |
-| `guide.made.core` | We don’t take the numbers on trust: the model core is tested against J. H. Østmoe’s three workbooks. | Tallene tar vi ikke på tro: Modellkjernen er testet mot J. H. Østmoes tre NBM-regneark. |
-| `guide.made.claims` | The political-economic claims in the app are approved by PF. | De politisk-økonomiske påstandene i appen er godkjent av PF. |
+| `guide.made.built` | αναρχία.ελ produced this app, indeco.no’s Cogrips-NBM, in dialogue with AI. | αναρχία.ελ har produsert denne appen, Cogrips-NBM fra indeco.no, i dialog med KI. |
+| `guide.made.ai` | \*\*What the AI did.\*\* Claude Code (Anthropic, model Claude Sonnet 5.5) wrote the program code, the automated tests and the documentation, and drafted the explanations and the Norwegian text. Claude on claude.ai helped plan the work, wrote the instructions for Claude Code, reviewed every change before it was merged, and proposed corrections to αναρχία.ελ’s reports. | \*\*Hva KI-en gjorde.\*\* Claude Code (Anthropic, modell Claude Sonnet 5.5) skrev programkoden, de automatiske testene og dokumentasjonen, og laget utkast til forklaringene og den norske teksten. Claude på claude.ai hjalp til med å planlegge arbeidet, skrev instruksjonene til Claude Code, gikk gjennom hver endring før den ble flettet inn, og foreslo rettelser til rapportene fra αναρχία.ελ. |
+| `guide.made.pf` | \*\*What PF did.\*\* PF set the goals, the design and the wording, decided every question of content, and changed or rejected AI proposals where needed. For example, PF dropped the word “[…]” in favour of Østmoe’s own “price level”, after consulting J. H. Østmoe, and chose INDECO’s current NBM2025 workbook over an older copy. PF reviewed and merged every single change; the AI was not allowed to merge. | \*\*Hva PF gjorde.\*\* PF satte målene, utformingen og ordlyden, avgjorde alle spørsmål om innholdet, og endret eller avviste forslag fra KI-en der det trengtes. For eksempel droppet PF ordet «[…]» til fordel for Østmoes eget «prisnivå», etter å ha rådført seg med J. H. Østmoe, og valgte INDECOs gjeldende NBM2025-regneark framfor en eldre kopi. PF gikk gjennom og flettet inn hver eneste endring; KI-en hadde ikke lov til å flette inn. |
+| `guide.made.checked` | \*\*How it was checked.\*\* The model core reproduces all 45 results of each of Østmoe’s three NBM workbooks exactly, and more than 4,700 automated tests run on every change. PF repeated INDECO’s own method by hand in a spreadsheet and ran the tester guide, including with a screen reader. Every political-economic claim is a paraphrase checked against the page it cites, and approved by PF. | \*\*Hvordan det ble kontrollert.\*\* Modellkjernen gjengir alle 45 resultatene i hvert av Østmoes tre NBM-regneark nøyaktig, og over 4 700 automatiske tester kjøres ved hver endring. PF gjentok INDECOs egen metode for hånd i et regneark og gikk gjennom veiledningen for testere, også med skjermleser. Hver politisk-økonomisk påstand er en omskriving som er kontrollert mot siden den viser til, og godkjent av PF. |
+| `guide.made.unchecked` | \*\*What is not yet checked.\*\* The Norwegian text is an AI draft awaiting PF’s review, and is marked as such in the app. | \*\*Hva som ikke er kontrollert ennå.\*\* Den norske teksten er et utkast fra KI-en som venter på gjennomgang av PF, og er merket slik i appen. |
+| `guide.made.responsibility` | \*\*Responsibility.\*\* αναρχία.ελ and PF take full responsibility for this app, its numbers and its texts. If you find an error, please use “Report a problem”. | \*\*Ansvar.\*\* αναρχία.ελ og PF tar det fulle ansvaret for denne appen, tallene og tekstene i den. Finner du en feil, så bruk «Meld fra om et problem». |
 | `link.pdf` | (PDF, opens in a new tab) | (PDF, åpnes i ny fane) |
 | `link.pdfMark` | PDF | PDF |
 | `cite.noSeminarPage` | No page in the seminar note. | Ingen tilsvarende side i seminarnotatet. |

@@ -1,7 +1,8 @@
 // The seminar speaks of the price level and the price index for GDP, and the
 // model has no deflator. The word stands where the textbook measure is named as
-// the contrast, and nowhere else: once in each language file, and in the reports
-// of αναρχία.ελ. The seminar note is Østmoe's text and is not checked. The ZIP
+// the contrast: once in each language file, and in the reports of αναρχία.ελ. It
+// also stands in one sentence of How this was made, which says that PF dropped
+// the word: in its key in each language file and in the guide. The seminar note is Østmoe's text and is not checked. The ZIP
 // compression method has a like name, which code has to write as it is.
 
 import assert from 'node:assert/strict';
@@ -15,9 +16,14 @@ const THIS_FILE = 'tests/price-level-wording.test.js';
 const WORD = /deflat/i;
 // The browser's and Node's names for that compression, and nothing wider.
 const COMPRESSION = /'deflate-raw'|\bdeflateRawSync\b/g;
+// The one sentence of How this was made, whole, as PF approved it.
+const DROPPED = 'For example, PF dropped the word “deflator” in favour of Østmoe’s own “price level”, after consulting J. H. Østmoe, and chose INDECO’s current NBM2025 workbook over an older copy.';
+const DROPPED_NO = 'For eksempel droppet PF ordet «deflator» til fordel for Østmoes eget «prisnivå», etter å ha rådført seg med J. H. Østmoe, og valgte INDECOs gjeldende NBM2025-regneark framfor en eldre kopi.';
+// Each file, and the phrases it may hold, once each.
 const ALLOWED = {
-  'app/i18n/en.json': 'textbook GDP deflator',
-  'app/i18n/no.json': 'Lærebokens BNP-deflator',
+  'app/i18n/en.json': ['textbook GDP deflator', DROPPED],
+  'app/i18n/no.json': ['Lærebokens BNP-deflator', DROPPED_NO],
+  'docs/user-guide.md': [DROPPED, DROPPED_NO],
 };
 
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: fileURLToPath(root), encoding: 'utf8' })
@@ -35,16 +41,25 @@ describe('the wording of the price level', () => {
     assert.ok(texts.length > 100);
   });
 
-  for (const [path, phrase] of Object.entries(ALLOWED)) {
-    it(`names the textbook measure once in ${path}`, () => {
-      assert.equal(read(path).split(phrase).length - 1, 1);
+  for (const [path, phrases] of Object.entries(ALLOWED)) {
+    it(`has each allowed phrase once in ${path}`, () => {
+      for (const phrase of phrases) assert.equal(read(path).split(phrase).length - 1, 1, phrase);
     });
   }
 
+  it('allows the sentence about the dropped word in its own key only', () => {
+    for (const [path, sentence, text] of [
+      ['app/i18n/en.json', DROPPED, (entry) => entry],
+      ['app/i18n/no.json', DROPPED_NO, (entry) => entry.text],
+    ]) {
+      assert.ok(text(JSON.parse(read(path))['guide.made.pf']).includes(sentence), path);
+    }
+  });
+
   it('has the word nowhere else in any tracked text file', () => {
     const found = texts.flatMap((path) => {
-      const allowed = ALLOWED[path];
-      const text = (allowed ? read(path).replace(allowed, '') : read(path)).replace(COMPRESSION, '');
+      const text = (ALLOWED[path] ?? []).reduce((left, phrase) => left.replace(phrase, ''), read(path))
+        .replace(COMPRESSION, '');
       return text.split('\n').flatMap((line, i) => (WORD.test(line) ? [`${path}:${i + 1}`] : []));
     });
     assert.deepEqual(found, []);

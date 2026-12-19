@@ -11,6 +11,7 @@ import { createTranslator } from '../app/i18n/i18n.js';
 import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { evaluate } from '../app/study/evaluate.js';
 import { createStore, defaultStudy } from '../app/study/store.js';
+import { footerLinks } from '../app/views/footer.js';
 import { KIND } from '../app/views/fields.js';
 import { parseTyped } from '../app/views/format.js';
 import { warningsFor, warningsForSolution } from '../app/views/warnings.js';
@@ -98,7 +99,10 @@ describe('user guide: words in bold are words on the screen', () => {
     || patterns.some((pattern) => pattern.test(words));
   const boldIn = (text) => [...new Set([...text.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1]))];
   const norwegianPart = section(no['guide.ex.title'].text);
-  const bold = boldIn(guide.replace(norwegianPart, ''));
+  // How this was made has bold lead-ins, which are not on the screen. Its own
+  // tests compare it with the language files, word for word.
+  const made = [en['guide.made.title'], no['guide.made.title'].text].map(section);
+  const bold = boldIn([norwegianPart, ...made].reduce((rest, part) => rest.replace(part, ''), guide));
   const norwegianTexts = new Set(Object.entries(no).filter(([key]) => key !== '_meta').map(([, entry]) => entry.text));
 
   it('every one of them is a text of the app, or a known exception', () => {
@@ -354,15 +358,28 @@ describe('user guide: the worked tasks give the numbers it says', () => {
 });
 
 describe('user guide: how this was made', () => {
-  const keys = ['built', 'review', 'core', 'claims'].map((name) => `guide.made.${name}`);
+  const keys = ['built', 'ai', 'pf', 'checked', 'unchecked', 'responsibility'].map((name) => `guide.made.${name}`);
+  // The guide quotes the name of the footer's link and makes it that link.
+  const [, report] = footerLinks('en').find(([key]) => key === 'footer.report');
+  const bullet = (text, name) => `- ${text.replace(name, `[${name}](${report})`)}`;
 
   it('says it in English as the language file has it', () => {
-    assert.equal(section(en['guide.made.title']).trim(), keys.map((key) => `- ${en[key]}`).join('\n'));
+    assert.equal(section(en['guide.made.title']).trim(),
+      keys.map((key) => bullet(en[key], en['footer.report'])).join('\n'));
   });
 
   it('says it in Norwegian as the language file has it', () => {
     const bullets = section(no['guide.made.title'].text).split('\n').filter((line) => line.startsWith('- '));
-    assert.deepEqual(bullets, keys.map((key) => `- ${no[key].text}`));
+    assert.deepEqual(bullets, keys.map((key) => bullet(no[key].text, no['footer.report'].text)));
+  });
+
+  it('links “Report a problem” to where the foot links it, in both languages', () => {
+    for (const [title, name] of [
+      [en['guide.made.title'], en['footer.report']],
+      [no['guide.made.title'].text, no['footer.report'].text],
+    ]) {
+      assert.ok(section(title).includes(`[${name}](${report})`), title);
+    }
   });
 
   it('marks the Norwegian as awaiting review for as long as any of it is not approved', () => {
