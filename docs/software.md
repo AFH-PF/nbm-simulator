@@ -569,7 +569,7 @@ Where to start, for the usual changes:
 - A word in bold in the guide is a word on the screen. It has to be a text in `en.json`, or one of the exceptions listed in `tests/user-guide.test.js`.
 - Every warning has a row in the guide. Every message about a file, goal seek, a sweep or saving is quoted there as the app says it.
 - The numbers in the worked tasks are compared with what the screens show. The steps are not tested: after a change to how a screen is used, follow the tasks by hand.
-- *How this was made* is in both languages. Its texts are the `guide.made.*` keys in the language files, so that the Norwegian is reviewed like the other drafts. The app does not show them.
+- *How this was made* is in both languages. Its texts are the `guide.made.*` keys in the language files, so that the Norwegian is reviewed like the other drafts. The app does not show them. In the guide, *Report a problem* is a link to the same page as at the foot of the app, and the bold lead-ins are not words on the screen.
 
 ## Publish it on GitHub Pages
 The app has not been published yet. Publishing it means serving the contents of `_site/`, as `scripts/build-site.js` builds it.

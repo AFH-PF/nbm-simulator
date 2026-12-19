@@ -227,14 +227,14 @@ References for the choices:
 | `som oppgitt, se funn 1 i spesifikasjonen` | as labelled, see spec finding 1 | *Som oppgitt*, as stated: the workbook's own unit, which may itself be wrong. | `unit.effect` |
 | `konkurransetesten` | the competition test | From the NBM report's *competition experiment*. | `walk.title` |
 | `Lagre celleinnholdet som vist` | Save cell content as shown | Not ours to translate: the name of the option in LibreOffice's Norwegian export dialog, so that a reader can find it. | `paradigm.importHint` |
-| `KI-assistent` | AI assistant | *KI* is *kunstig intelligens*, artificial intelligence, and is what Norwegian writes where English writes *AI*. | `guide.made.built` |
+| `KI` | AI | *Kunstig intelligens*, artificial intelligence. *KI* is what Norwegian writes where English writes *AI*. | `guide.made.built` |
 | `ligning` | Equation | In Østmoe's spelling, *ligning* rather than *likning*. | `eqn.summary` |
 | `ledetekst` | label, in a spreadsheet | The text that says what the field beside it is: *lede*, to lead, and *tekst*. The usual word for a field label in Norwegian software. | `eqn.cells` |
 | `identitetsrad` | identity row | *Identitet*, an equation that holds by definition, and *rad*, a row of a spreadsheet. The workbooks have two: rows 71 and 75. | `eqn.group` |
 | `parentes slutt` | close bracket | How brackets are read aloud in Norwegian: *parentes … parentes slutt*. Only heard, by someone who has an equation read to them. | `eqn.say.brackets` |
 | `hele arket` | Full sheet | *Ark*, the sheet of a spreadsheet and a sheet of paper, which is both things the printout is. INDECO's *regnearket som det er*, the spreadsheet as it is. | `study.fullSheet` |
-| `modellkjernen` | the model core | *Kjerne*, kernel or core, in a compound with *modell*: the part that is exactly the workbook formulas. | `guide.made.core` |
-| `flettet inn` | merged | *Å flette inn*, to braid in, is the usual Norwegian for merging a change into code. | `guide.made.review` |
+| `modellkjernen` | the model core | *Kjerne*, kernel or core, in a compound with *modell*: the part that is exactly the workbook formulas. | `guide.made.checked` |
+| `flettet inn` | merged | *Å flette inn*, to braid in, is the usual Norwegian for merging a change into code. | `guide.made.pf` |
 
 ### Where the two languages name a result differently
 The Norwegian is the workbook's label and the English is from the NBM report or the model spec.

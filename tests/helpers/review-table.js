@@ -10,9 +10,10 @@ import { argv } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { readEntry } from '../../app/i18n/i18n.js';
 
-// One note names the textbook measure as a contrast, and the word for it stands
-// in the language files only (tests/price-level-wording.test.js). Here it is left out.
-const CONTRAST = /(?<=textbook GDP |Lærebokens BNP-)\p{L}+/gu;
+// One note names the textbook measure as a contrast, and one sentence of How this
+// was made quotes the word PF dropped. The word stands in the language files and
+// the guide only (tests/price-level-wording.test.js). Here it is left out.
+const CONTRAST = /(?<=textbook GDP |Lærebokens BNP-|PF dropped the word “|droppet PF ordet «)\p{L}+/gu;
 
 /** Text as the contents of a Markdown table cell. */
 function cell(text) {
@@ -24,7 +25,7 @@ export function reviewTable(base, chosen) {
   const missing = Object.keys(base).filter((key) => key !== '_meta' && readEntry(chosen[key]) === null);
   // Said only when a row has something left out.
   const leftOut = drafts.some((key) => [base[key], chosen[key].text].some((text) => text.search(CONTRAST) >= 0))
-    ? 'Where a row has […], a word of the textbook contrast is left out: read it under the same key in the language files.\n\n'
+    ? 'Where a row has […], a word quoted as a contrast is left out: read it under the same key in the language files.\n\n'
     : '';
   return `# Norwegian drafts awaiting approval
 
