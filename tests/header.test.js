@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { createTranslator } from '../app/i18n/i18n.js';
 import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from '../app/views/header.js';
+import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
+import { go } from '../app/views/navigate.js';
 import { SCREENS } from '../app/views/page.js';
 import { elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
@@ -40,6 +42,77 @@ describe('the header of a wide window', () => {
     for (const i18n of [english, norwegian]) {
       assert.equal(textOf(elements(show({}, i18n)).find((e) => e.tag === 'h1')), 'Cogrips-NBM');
     }
+  });
+});
+
+describe('the name, which leads home', () => {
+  const both = [false, true];
+  const names = [[english, 'Cogrips-NBM, go to Choose a Paradigm'], [norwegian, 'Cogrips-NBM, gå til Velg et paradigme']];
+
+  it('is a button in the heading, with a name that says where it goes, in a wide and a narrow window', () => {
+    for (const narrow of both) {
+      for (const [i18n, name] of names) {
+        const heading = elements(headerOf(show({ narrow }, i18n))).find((e) => e.tag === 'h1');
+        const [button] = heading.children;
+        assert.equal(button.tag, 'button');
+        assert.equal(button.attrs.id, 'home');
+        assert.equal(button.attrs.type, 'button');
+        assert.equal(button.attrs['aria-label'], name);
+        // What is seen begins what is said (WCAG 2.5.3).
+        assert.ok(name.startsWith(textOf(button)));
+      }
+    }
+    assert.equal(no['app.home'].approved, false);
+  });
+
+  it('is reached and pressed with the keyboard, and keeps the black focus frame', () => {
+    for (const narrow of both) {
+      const inHeader = elements(headerOf(show({ narrow }))).filter((e) => e.tag === 'button' || e.tag === 'input');
+      // A button takes Tab, Enter and Space by itself. Only the menu button stands before it.
+      assert.equal(inHeader[narrow ? 1 : 0].attrs.id, 'home');
+      const button = byId(show({ narrow }), 'home');
+      assert.equal(button.attrs.tabindex, undefined);
+      assert.equal(button.attrs['data-action'], 'goto');
+    }
+    assert.match(css, /--focus: #000;/);
+    assert.doesNotMatch(css.match(/[^}]*\.home[^{]*\{[^}]*\}/g).join(''), /outline/);
+  });
+
+  it('keeps the focus when the window crosses 1024 px, with the menu closed too', () => {
+    assert.equal(reachable({ narrow: true, menu: false }, 'home'), 'home');
+  });
+
+  it('does not look like a tab', () => {
+    const root = show({ screen: 'start' });
+    const button = byId(root, 'home');
+    assert.ok(!hasClass(button, 'tab'));
+    assert.equal(button.attrs['aria-current'], undefined);
+    assert.ok(!elements(root).some((e) => e.tag === 'nav' && elements(e).includes(button)));
+    assert.match(css, /\.head \.home \{[^}]*border: 0;[^}]*background: none;/);
+  });
+
+  it('goes to Choose a Paradigm and leaves the Study and the selection as they were', () => {
+    const app = makeApp({
+      study: (study) => {
+        study.paradigms.push({ id: 'P1', name: 'Mine', baseYear: 2025, currency: 'NOK', inputs: { ...BUILTIN_PARADIGMS[1].inputs } });
+        study.scenarios[0].name = 'Changed';
+        study.comparison.columns = ['P1'];
+      },
+      ui: { screen: 'scenario', scenarioId: 's2', menu: true, narrow: true },
+    });
+    let changes = 0;
+    app.store.subscribe(() => { changes += 1; });
+    const before = app.store.get();
+    globalThis.window = { scrollTo: () => {} };
+    const press = byId(render(app, english), 'home').attrs['data-screen'];
+    go(app.ui, { screen: press }, () => { globalThis.document.body.children = [render(app, english)]; });
+    delete globalThis.window;
+    assert.equal(app.ui.screen, 'start');
+    assert.equal(app.ui.menu, false);
+    assert.deepEqual([app.ui.paradigmId, app.ui.scenarioId], ['NBM1', 's2']);
+    assert.deepEqual(app.store.get(), before);
+    assert.equal(changes, 0);
+    assert.equal(globalThis.document.activeElement.attrs.id, 'screen-title');
   });
 });
 

@@ -9,8 +9,10 @@ import { BUILTIN_PARADIGMS } from '../app/study/builtin.js';
 import { FILE_NAME, STORAGE_KEY, createPersistence } from '../app/study/persistence.js';
 import { createStore, defaultStudy, freshStudy } from '../app/study/store.js';
 import { validateStudy } from '../app/study/study-file.js';
-import { confirmReset } from '../app/views/confirm-reset.js';
+import { confirmReset, forgetData, newStudy } from '../app/views/confirm-reset.js';
+import { atStart, go } from '../app/views/navigate.js';
 import { SCREENS } from '../app/views/page.js';
+import { SWITCHES, remember, rememberedDisplay, setDisplay } from '../app/views/settings.js';
 import { FileError } from '../app/study/file-error.js';
 import { contextFor, elements, hasClass, installDom, makeApp, render, textOf } from './helpers/page.js';
 
@@ -57,14 +59,6 @@ describe('where the two buttons are', () => {
       assert.equal(button.attrs['data-action'], 'forget');
     }
   });
-
-  it('main.js asks before either, and puts the focus back after a no', () => {
-    const main = read('../app/views/main.js');
-    assert.match(main, /if \(!sure\) \{\s*document\.getElementById\('new-study'\)\?\.focus\(\);\s*return;\s*\}\s*store\.replace\(freshStudy\(\)\);/);
-    assert.match(main, /if \(!sure\) \{\s*document\.getElementById\('forget'\)\?\.focus\(\);\s*return;\s*\}\s*if \(persistence\.forget\(\)\) window\.location\.reload\(\);/);
-    assert.match(main, /store\.replace\(freshStudy\(\)\);\s*go\(\{ \.\.\.atStart\(\), screen: START \}\);/);
-    assert.doesNotMatch(main.slice(main.indexOf('async function newStudy'), main.indexOf('async function forgetData')), /display|language|remember/);
-  });
 });
 
 describe('the Study that New Study starts', () => {
@@ -96,6 +90,106 @@ describe('the Study that New Study starts', () => {
     store.replace(freshStudy());
     assert.equal(persistence.status(), 'unreadable');
     assert.equal(storage.getItem(STORAGE_KEY), 'from a newer version');
+  });
+});
+
+/** The button of the open question that has this value. */
+const answer = (value) => elements(globalThis.document.body.children.find((e) => e.tag === 'dialog'))
+  .find((e) => e.tag === 'button' && e.attrs.value === value).fire('click');
+
+describe('New Study, run', () => {
+  const norwegian = createTranslator(en, no);
+  const LANGUAGES = [{ id: 'en', label: 'EN' }, { id: 'no', label: 'NO' }];
+
+  /** A visit with every display setting and the language changed, a Scenario made, and then New Study. */
+  async function run(digits, switches, language) {
+    const storage = memory();
+    const store = createStore();
+    const persistence = createPersistence(store, { storage, events: null });
+    const i18n = language === 'no' ? norwegian : english;
+    const display = rememberedDisplay(() => storage);
+    setDisplay(display, 'digits', digits, () => storage);
+    for (const name of SWITCHES) setDisplay(display, name, switches, () => storage);
+    remember('language', language, () => storage);
+    const app = makeApp({ ui: { ...atStart(i18n.locale), screen: 'study', display } });
+    Object.assign(app, { store, persistence });
+    store.addScenario('NBM1', 'Mine');
+    let shown;
+    const show = () => {
+      shown = render(app, i18n, LANGUAGES, language);
+      globalThis.document.body.children = [shown, ...globalThis.document.body.children.filter((e) => e.tag === 'dialog')];
+    };
+    show();
+    // Nothing but the app may write a setting, also not through the browser's own storage.
+    globalThis.window = { localStorage: storage, scrollTo: () => {} };
+    const settings = () => storage.keys().filter((key) => key !== STORAGE_KEY).map((key) => [key, storage.getItem(key)]);
+    const before = { display: { ...app.ui.display }, settings: settings() };
+    let saved = 0;
+    const said = [];
+    const done = newStudy(contextFor(app, i18n), {
+      save: async () => { saved += 1; },
+      go: (change) => go(app.ui, change, show),
+      announce: (key) => said.push(key),
+    });
+    await answer('save');
+    await answer('confirm');
+    await done;
+    delete globalThis.window;
+    assert.equal(saved, 1);
+    assert.deepEqual(said, ['newStudy.done']);
+    return { app, storage, shown, before, settings: settings() };
+  }
+
+  const checked = (root) => elements(root).filter((e) => e.tag === 'input' && 'checked' in e.attrs)
+    .map((e) => e.attrs.id);
+
+  // Each setting both ways, so that none passes by being what the app starts with.
+  for (const [digits, on, language] of [['rounded', false, 'no'], ['rounded', true, 'en'], ['exact', false, 'en']]) {
+    it(`keeps Digits ${digits}, the switches ${on ? 'on' : 'off'} and Language ${language}, on the page and in storage`, async () => {
+      const { app, storage, shown, before, settings } = await run(digits, on, language);
+      assert.deepEqual(app.ui.display, before.display);
+      assert.deepEqual(settings, before.settings);
+      assert.deepEqual(rememberedDisplay(() => storage), before.display);
+      const controls = checked(shown).filter((id) => /^(digits|display|language)-/.test(id));
+      assert.deepEqual(controls, [`digits-${digits}`, ...(on ? SWITCHES.map((name) => `display-${name}`) : []),
+        `language-${language}`]);
+    });
+  }
+
+  it('replaces the Study and goes to Choose a Paradigm, with the focus on its title', async () => {
+    const { app, storage } = await run('rounded', true, 'en');
+    assert.deepEqual(app.store.get(), freshStudy());
+    assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY)), freshStudy());
+    assert.equal(app.ui.screen, 'start');
+    assert.equal(globalThis.document.activeElement.attrs.id, 'screen-title');
+  });
+});
+
+describe('forgetting this browser’s data, run', () => {
+  function run(forgets) {
+    const app = makeApp({ ui: { screen: 'study' } });
+    app.persistence.forget = () => forgets;
+    globalThis.document.body.children = [render(app, english)];
+    const happened = [];
+    const done = forgetData(contextFor(app, english), {
+      save: async () => {}, reload: () => happened.push('reload'), alert: (text) => happened.push(text),
+    });
+    return { done, happened };
+  }
+
+  it('after a yes, removes the data and loads the page again', async () => {
+    const { done, happened } = run(true);
+    await answer('confirm');
+    await done;
+    assert.deepEqual(happened, ['reload']);
+  });
+
+  it('says so if the browser refuses, and puts the focus back on the button', async () => {
+    const { done, happened } = run(false);
+    await answer('confirm');
+    await done;
+    assert.deepEqual(happened, [en['forget.failed']]);
+    assert.equal(globalThis.document.activeElement.attrs.id, 'forget');
   });
 });
 

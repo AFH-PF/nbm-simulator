@@ -58,6 +58,7 @@
   "field.C66": "Private consumption",
   "field.C67": "Nominal private consumption per resident",
   "app.name": "Cogrips-NBM",
+  "app.home": "Cogrips-NBM, go to Choose a Paradigm",
   "menu.label": "Menu",
   "footer.about": "Cogrips-NBM: J. H. Østmoe’s National Budgeting Model (NØI-INDECO), produced by αναρχία.ελ",
   "footer.version": "Version {version} · {date}",

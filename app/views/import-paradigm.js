@@ -18,7 +18,7 @@ const ACCEPT = [
 /** @param {string} where the screen, as `ui.fileError.where` names it */
 export function importControls(ctx, where) {
   return [
-    h('button', { type: 'button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
+    h('button', { type: 'button', id: 'import-button', 'data-action': 'import', 'aria-describedby': 'import-hint' }, tx(ctx, 'paradigm.import')),
     h('input', { type: 'file', id: 'import-file', hidden: true, accept: ACCEPT, 'data-action': 'import-paradigm' }),
     h('p', { class: 'note', id: 'import-hint' }, tx(ctx, 'paradigm.importHint')),
     fileError(ctx, where),

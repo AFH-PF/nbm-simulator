@@ -1,8 +1,8 @@
-// The question asked before a Paradigm is deleted. A modal <dialog>, outside
-// #app so that re-rendering the page does not touch it.
+// The question asked before a Paradigm is deleted.
 
 import { h } from './dom.js';
 import { label, tx, txWith } from './parts.js';
+import { ask } from './question.js';
 import { baseId, orderColumns } from './screens/compare.js';
 
 function contents(ctx, plan, changed) {
@@ -34,7 +34,7 @@ function contents(ctx, plan, changed) {
  * @param {boolean} changed the Study changed since the question was last asked
  * @returns {Promise<boolean>} true only if the person pressed Delete
  */
-export function confirmDelete(ctx, plan, changed) {
+export async function confirmDelete(ctx, plan, changed) {
   const button = (value, key, attrs) => h('button', { type: 'button', value, ...attrs }, tx(ctx, key));
   const cancel = button('cancel', 'paradigm.delete.cancel', { autofocus: true });
   const confirm = button('delete', 'paradigm.delete', { class: 'primary' });
@@ -43,13 +43,5 @@ export function confirmDelete(ctx, plan, changed) {
     h('div', { id: 'confirm-text' }, contents(ctx, plan, changed)),
     h('div', { class: 'actions' }, cancel, confirm));
   for (const el of [cancel, confirm]) el.addEventListener('click', () => dialog.close(el.value));
-  document.body.append(dialog);
-  return new Promise((resolve) => {
-    // Escape closes with an empty returnValue, which is a no.
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      resolve(dialog.returnValue === 'delete');
-    }, { once: true });
-    dialog.showModal();
-  });
+  return (await ask(dialog, { yes: (value) => value === 'delete', opener: 'paradigm-delete' })) === 'delete';
 }

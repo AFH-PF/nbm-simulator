@@ -58,6 +58,7 @@
   "field.C66": {"text": "Privat konsum", "source": "NBM workbook label for C66, as recorded in docs/model-spec.md"},
   "field.C67": {"text": "Privat konsum pr capita", "source": "NBM workbook label for C67, as recorded in docs/model-spec.md"},
   "app.name": {"text": "Cogrips-NBM", "source": null, "approved": false},
+  "app.home": {"text": "Cogrips-NBM, gå til Velg et paradigme", "source": null, "approved": false},
   "menu.label": {"text": "Meny", "source": null, "approved": false},
   "footer.about": {"text": "Cogrips-NBM: J. H. Østmoes National Budgeting Model (NØI-INDECO), produsert av αναρχία.ελ", "source": null, "approved": false},
   "footer.version": {"text": "Versjon {version} · {date}", "source": null, "approved": false},

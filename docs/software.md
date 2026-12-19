@@ -82,13 +82,14 @@ What each test file is there to catch:
 | `accessibility.test.js` | A unit is no longer announced with its field, focus is lost after a deletion, new results are not announced, a target that cannot be read is not marked invalid, or two screens share a page title. |
 | `report.test.js` | The printed report has another number than the screens, or leaves out a warning. |
 | `print.test.js` | A wide Comparison is printed with a column lost or without its first column, the wrong pages lie on their side, or “page N of M” has its words from somewhere else. |
-| `reset.test.js` | New Study or **Forget this browser’s data** replaces or removes what it should not, leaves something behind, or goes ahead without a yes. |
+| `reset.test.js` | New Study or **Forget this browser’s data** replaces or removes what it should not, changes a display setting or the language, leaves something behind, or goes ahead without a yes. |
+| `question.test.js` | After Cancel, Esc or a click outside a question, the focus is not on the button that opened it, or a click inside the question closes it. |
 | `full-sheet.test.js` | The full sheet leaves out a cell, has the cells in another order than the workbook, or says the wrong thing about a change or a difference. |
 | `explanations.test.js` | An explanation shows a number that was not calculated, **Explanations** off leaves a claim, or a claim and its approval disagree. |
 | `placement.test.js` | [`explanation-mapping.md`](explanation-mapping.md) and `app/views/placement.js` disagree, a text is shown at another place or nowhere, or an approved claim has other words. |
 | `explainer.test.js` | An introduction or an ⓘ button has the wrong state or name for a keyboard or a screen reader, a fold is not remembered or not forgotten, Esc does something else, or an explanation would be printed. |
 | `display.test.js` | A display setting is not remembered, takes a stored value it should not, or does not do what its control says. |
-| `header.test.js` | The header or the menu has the wrong things in it or in the wrong order, Esc or a chosen tab does not return the focus to the menu button, or the header, menu or foot would be printed. |
+| `header.test.js` | The header or the menu has the wrong things in it or in the wrong order, the name does not lead home or says it badly, going there changes the Study, Esc or a chosen tab does not return the focus to the menu button, or the header, menu or foot would be printed. |
 | `footer.test.js` | A link in the foot is wrong or does not say that it opens a new tab, `CITATION.cff` and `app/version.js` disagree, the app gets a way to send data out, or a text says “simulator”. |
 | `colours.test.js` | A colour has too little contrast on what it sits on, or a colour is written outside `:root`. |
 | `sources.test.js` | A link in tab 8 or a reference to a page leads somewhere else or does not say what it does, or the printed Study does not end with the version. |
@@ -281,7 +282,9 @@ A file that cannot be used changes nothing. The method rejects with a `FileError
 
 If another tab saves the Study, this one follows it. If another tab removes it, which only **Forget this browser's data** does, this one reloads, so that it does not write its own Study back.
 
-Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. New Study replaces the Study with `freshStudy()` from `store.js` and goes to **Choose a Paradigm**. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
+Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. What follows a yes is `newStudy` and `forgetData` in the same file. New Study replaces the Study with `freshStudy()` from `store.js` and goes to **Choose a Paradigm**. It does not touch the display settings or the language: each tab of the app has its own, read when the page is loaded, so a change made in one tab is not seen in another until that one is reloaded. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
+
+Every question in a dialog, also the one before a Paradigm is deleted and the one about the currency of a file, is asked with `ask` in `app/views/question.js`. Cancel, Esc and a click outside the box are all a no, and after a no it puts the focus on the button that opened the question, by its id. A new question needs such a button and a case in `tests/question.test.js`.
 
 ## The Study file
 A Study file is the state as JSON. So is the value under `nbm.study` in `localStorage`. This is a complete one:
@@ -419,6 +422,8 @@ The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `di
 
 The page is the header, the screen and the foot. The header has the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
 
+The name **Cogrips-NBM** in the header is the way home, to **Choose a Paradigm**. It is a button with `data-action="goto"` and `data-screen="start"`, named “Cogrips-NBM, go to Choose a Paradigm” and drawn without a box, so that it does not look like a tab. It goes there with `go` in `app/views/navigate.js`, as any choice on a page that leads to another screen does: the Study, what is picked in it and the settings stay as they are. `atStart` in the same file is what is open at the start of a visit and of a new Study.
+
 The Paradigms and Scenarios in the Comparison and in the report are one selection, `comparison.columns`. `study.excluded` can only hold `'comparison'` now, the table and the figure of the report. A Study file from before, with a column left out of the report, is read with that column left out of the Comparison.
 
 The sizes in `style.css` are in `rem`. The text of the page grows with the window by `clamp()` on `html`, so that a person's own size in the browser is what grows. `tests/layout.test.js` fails for a size in `px` on text, or `vw` outside `clamp()`.
@@ -454,7 +459,7 @@ They are in `ui.display`, and a screen gets them as `ctx.display`. `app/views/se
 ## Header, foot and colours
 `page` in `app/views/page.js` builds the header in one of two ways, by `ui.narrow`. In a wide window it has the name and the settings in one row and the tabs and **Working on** in the next. That row is a grid of three columns, which puts the tabs in the middle and **Working on** at the right end. Where there is not room for both, at about 1200 pixels and below, the right column keeps its 12 rem and the tabs stand left of the middle. The column is there also on a screen without **Working on**, so that the tabs do not move from screen to screen. The classes are placed only as children of `.bar`: the menu uses the same two elements. In a window narrower than 1024 px, which `NARROW` in `app/views/header.js` says, it has a slim bar with the menu button, and a panel that holds the rest. The order in the page is the order on screen in both, so CSS does not move anything about. `main.js` watches the width and builds the page again when it changes.
 
-The menu closes on Esc or when a tab is chosen, and then the focus goes back to its button. It also closes when the focus or a click lands outside the header, so that it never covers what has the focus. Something that sends the focus to an element in the header has to go through `reachable` in `app/views/header.js`: inside a closed menu it cannot be focused.
+The menu closes on Esc or when a tab is chosen, and then the focus goes back to its button. It also closes when the focus or a click lands outside the header, so that it never covers what has the focus. Something that sends the focus to an element in the header has to go through `reachable` in `app/views/header.js`: inside a closed menu it cannot be focused. The menu button and the name are on the slim bar itself, and are listed there.
 
 The header is sticky. `main.js` measures it and sets `scroll-padding-top` to its height, so that a field that gets the focus is not scrolled to under it. A browser does not scroll for a field that is in the window but behind the header, so `main.js` also moves the page then, by what `hiddenBy` in `header.js` says. The tests cannot see this: after a change to the header, tab forwards and back through the Study screen with the full sheet on.
 

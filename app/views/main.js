@@ -5,11 +5,11 @@ import { loadLanguages } from '../i18n/i18n.js';
 import { INPUT_CELLS } from '../engine/nbm.js';
 import { draftMissing } from '../study/draft.js';
 import { createPersistence } from '../study/persistence.js';
-import { createStore, examplesIn, freshStudy } from '../study/store.js';
+import { createStore, examplesIn } from '../study/store.js';
 import { MAX_PARADIGMS, MAX_SCENARIOS } from '../study/study-file.js';
 import { askCurrency } from './ask-currency.js';
 import { confirmDelete } from './confirm-delete.js';
-import { confirmReset } from './confirm-reset.js';
+import { forgetData, newStudy } from './confirm-reset.js';
 import { h, morph } from './dom.js';
 import { LABELS, UNITS } from './equations-data.js';
 import { toggleMessage } from './equations.js';
@@ -18,6 +18,7 @@ import { KIND } from './fields.js';
 import { editableText, parseTyped } from './format.js';
 import { FRAME, NARROW, closeMenu, hiddenBy, leftMenu, menuKey, reachable } from './header.js';
 import { checkKey } from './import-paradigm.js';
+import { atStart, focusTitle, go as goTo } from './navigate.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
 import { PLACEMENT } from './placement.js';
@@ -38,40 +39,18 @@ async function start() {
   let language = remembered('language', languages.list.map((l) => l.id), languages.default);
   let i18n = languages.translator(language);
   const narrow = window.matchMedia(NARROW);
-  // What is open and typed in at the start of a visit and of a new Study.
-  const atStart = () => ({
-    screen: 'paradigm',
-    paradigmId: 'NBM1',
-    scenarioId: 's1',
-    instrument: 'A18',
-    targetText: editableText('C46', 1.5, i18n.locale),
-    mode: 'values',
-    measure: 'C46',
-    base: null, // the id of the Comparison column that differences are counted from; null is the first
-    // texts holds only the fields someone has typed in; the rest show defaults.
-    sweep: { cell: 'A28', mode: 'range', measure: 'C46', texts: {} },
-    fileError: null, // { where, code, params } after a file could not be used
-    notice: null, // { key, params } shown on the Paradigm screen until the person moves on
-    rejected: new Map(), // input id -> text that could not be read as a number
-    typed: new Map(), // field id of a draft -> what was typed in it
-    copyFrom: null, // the Paradigm chosen to be copied on Choose a Paradigm
-    checks: new Map(), // id of an imported Paradigm -> what the check of its stored results found
-    walk: newWalk(), // progress through the walkthrough
-    info: new Set(), // the ⓘ texts that are open, as screen.place
-  });
   const ui = {
     narrow: narrow.matches, // the header is folded into a menu
     menu: false, // that menu is open
     display: rememberedDisplay(),
     folded: rememberedFolds(Object.keys(PLACEMENT)), // the intros that are folded away
-    ...atStart(),
+    ...atStart(i18n.locale),
     // A first visit begins by choosing. With a Study saved here, the app opens as it did.
     ...(!persistence.restored() && { screen: START }),
   };
 
   const find = (selector) => document.querySelector(selector);
   const focusById = (id) => document.getElementById(reachable(ui, id))?.focus();
-  const focusTitle = () => document.getElementById('screen-title')?.focus({ preventScroll: true });
 
   function context() {
     const state = store.get();
@@ -153,10 +132,7 @@ async function start() {
         announce(ui.notice.key);
         return;
       }
-      if (!(await confirmDelete(context(), plan, changed))) {
-        document.getElementById('paradigm-delete')?.focus();
-        return;
-      }
+      if (!(await confirmDelete(context(), plan, changed))) return;
       const index = store.get().paradigms.findIndex((p) => p.id === id);
       let saved;
       try {
@@ -180,13 +156,7 @@ async function start() {
     }
   }
 
-  // Another screen, from a choice on the page: the focus goes to its heading.
-  function go(change) {
-    Object.assign(ui, change, { fileError: null, notice: null, menu: false });
-    render();
-    window.scrollTo(0, 0);
-    focusTitle();
-  }
+  const go = (change) => goTo(ui, change, render);
 
   function newParadigm(from) {
     const { paradigms } = store.get();
@@ -231,34 +201,6 @@ async function start() {
   }
 
   const saveFirst = () => persistence.saveFile();
-
-  async function newStudy() {
-    const sure = await confirmReset(context(), {
-      title: 'newStudy.title', text: ['newStudy.text', 'newStudy.stays'], confirm: 'newStudy.confirm', save: saveFirst,
-    });
-    if (!sure) {
-      document.getElementById('new-study')?.focus();
-      return;
-    }
-    store.replace(freshStudy());
-    go({ ...atStart(), screen: START });
-    announce('newStudy.done');
-  }
-
-  async function forgetData() {
-    const sure = await confirmReset(context(), {
-      title: 'forget.title', text: ['forget.text', 'forget.tabs'], confirm: 'forget.confirm', save: saveFirst,
-    });
-    if (!sure) {
-      document.getElementById('forget')?.focus();
-      return;
-    }
-    if (persistence.forget()) window.location.reload();
-    else {
-      window.alert(i18n.t('forget.failed'));
-      document.getElementById('forget')?.focus();
-    }
-  }
 
   async function withFile(where, action) {
     ui.fileError = null;
@@ -404,10 +346,7 @@ async function start() {
         let found;
         const id = await persistence.importParadigm(file, (question) => askCurrency(context(), question),
           (report) => { found = report; });
-        if (id === null) {
-          document.querySelector('button[data-action="import"]')?.focus();
-          return;
-        }
+        if (id === null) return;
         ui.checks.set(id, found);
         Object.assign(ui, { paradigmId: id, scenarioId: null });
         if (starting) go({ screen: 'paradigm' });
@@ -460,7 +399,7 @@ async function start() {
     open: () => document.getElementById('open-file').click(),
     import: () => document.getElementById('import-file').click(),
     'paradigm-delete': () => { deleteParadigm(); },
-    'study-new': () => { newStudy(); },
+    'study-new': () => { newStudy(context(), { save: saveFirst, go, announce }); },
     choose: (button) => {
       const picked = choose(store.get(), button.dataset.value);
       if (picked) go({ ...picked, screen: picked.scenarioId ? 'scenario' : 'paradigm' });
@@ -484,7 +423,11 @@ async function start() {
       find('.work .scroll[role="region"]')?.focus();
       announce('compare.shown');
     },
-    forget: () => { forgetData(); },
+    forget: () => {
+      forgetData(context(), {
+        save: saveFirst, reload: () => window.location.reload(), alert: (text) => window.alert(text),
+      });
+    },
     'scenario-new': () => {
       const { paradigm, state } = context();
       if (state.scenarios.length >= MAX_SCENARIOS) return; // the screen says why

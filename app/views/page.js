@@ -73,7 +73,9 @@ function here(ctx) {
  */
 function siteHeader(ctx, languages, language) {
   const { i18n, ui } = ctx;
-  const name = h('h1', {}, tx(ctx, 'app.name'));
+  // The name leads home, to Choose a Paradigm. It goes there and changes nothing.
+  const name = h('h1', {}, h('button', { type: 'button', id: 'home', class: 'home', 'data-action': 'goto',
+    'data-screen': START, 'aria-label': i18n.t('app.home') }, tx(ctx, 'app.name')));
   const digits = seg(ctx, { legend: tx(ctx, 'display.digits'), name: 'digits', value: ctx.display.digits, className: 'digits',
     options: DIGITS.map((id) => ({ id, content: tx(ctx, `display.${id}`) })) });
   const show = switches(ctx, { legend: tx(ctx, 'display.show'),

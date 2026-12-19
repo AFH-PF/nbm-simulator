@@ -1,11 +1,14 @@
-// The question asked before a new Study is started, or before the data in this
-// browser is removed. Both offer to save a Study file first. A modal <dialog>,
-// outside #app so that re-rendering the page does not touch it.
+// New Study, and Forget this browser's data: the question asked before either,
+// which offers to save a Study file first, and what is done after a yes.
 
 import { FILE_NAME } from '../study/persistence.js';
 import { FILE_ERROR_CODES } from '../study/file-error.js';
+import { freshStudy } from '../study/store.js';
 import { h } from './dom.js';
+import { atStart } from './navigate.js';
 import { tx } from './parts.js';
+import { ask } from './question.js';
+import { START } from './working-on.js';
 
 /**
  * @param {object} question
@@ -13,9 +16,10 @@ import { tx } from './parts.js';
  * @param {string[]} question.text the keys of the paragraphs
  * @param {string} question.confirm the key of the button that goes ahead
  * @param {function(): Promise<void>} question.save saves a Study file
+ * @param {string} question.opener the id of the button that opened the question
  * @returns {Promise<boolean>} true only if the person pressed the button that goes ahead
  */
-export function confirmReset(ctx, { title, text, confirm, save }) {
+export async function confirmReset(ctx, { title, text, confirm, save, opener }) {
   const button = (value, key, attrs) => h('button', { type: 'button', value, ...attrs }, tx(ctx, key));
   const cancel = button('cancel', 'paradigm.delete.cancel', { autofocus: true });
   const go = button('confirm', confirm, { class: 'primary' });
@@ -41,13 +45,39 @@ export function confirmReset(ctx, { title, text, confirm, save }) {
       failed.append(h('p', { class: 'field-error' }, tx(ctx, `file.error.${code}`, error?.params ?? {})));
     }
   });
-  document.body.append(dialog);
-  return new Promise((resolve) => {
-    // Escape closes with an empty returnValue, which is a no.
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      resolve(dialog.returnValue === 'confirm');
-    }, { once: true });
-    dialog.showModal();
+  return (await ask(dialog, { yes: (value) => value === 'confirm', opener })) === 'confirm';
+}
+
+/**
+ * New Study: ask, and after a yes replace the Study and go to Choose a Paradigm.
+ * The display settings and the language stay as they are.
+ * @param ctx see `context` in main.js
+ * @param {object} page `save` as above, `go` to another screen and `announce` a text
+ */
+export async function newStudy(ctx, { save, go, announce }) {
+  const sure = await confirmReset(ctx, {
+    title: 'newStudy.title', text: ['newStudy.text', 'newStudy.stays'], confirm: 'newStudy.confirm', save,
+    opener: 'new-study',
   });
+  if (!sure) return;
+  ctx.store.replace(freshStudy());
+  go({ ...atStart(ctx.i18n.locale), screen: START });
+  announce('newStudy.done');
+}
+
+/**
+ * Forget this browser's data: ask, and after a yes remove it and load the page again.
+ * @param ctx see `context` in main.js
+ * @param {object} page `save` as above, `reload` the page and `alert` a text
+ */
+export async function forgetData(ctx, { save, reload, alert }) {
+  const sure = await confirmReset(ctx, {
+    title: 'forget.title', text: ['forget.text', 'forget.tabs'], confirm: 'forget.confirm', save, opener: 'forget',
+  });
+  if (!sure) return;
+  if (ctx.persistence.forget()) reload();
+  else {
+    alert(ctx.i18n.t('forget.failed'));
+    document.getElementById('forget')?.focus();
+  }
 }

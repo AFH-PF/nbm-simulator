@@ -93,10 +93,9 @@ describe('Choose a Paradigm', () => {
     assert.match(textOf(elements(root).find((e) => e.attrs.id === 'working-hint')), /“Choose a Paradigm…”/);
   });
 
-  it('is where a first visit and a new Study begin, and a saved Study does not', () => {
+  it('is where a first visit begins, and a saved Study does not', () => {
     const app = read('../app/views/main.js');
     assert.match(app, /\.\.\.\(!persistence\.restored\(\) && \{ screen: START \}\)/);
-    assert.match(app, /store\.replace\(freshStudy\(\)\);\s*go\(\{ \.\.\.atStart\(\), screen: START \}\);/);
   });
 });
 
