@@ -21,6 +21,7 @@ import { checkKey } from './import-paradigm.js';
 import { atStart, focusTitle, go as goTo } from './navigate.js';
 import { SCREENS, page, pageTitle, switchLanguage } from './page.js';
 import { nameOf } from './parts.js';
+import { placeKeeper, restorePlace } from './place.js';
 import { PLACEMENT } from './placement.js';
 import { pageNumberWords } from './print-words.js';
 import { newsIn, resultStatus } from './result-status.js';
@@ -44,10 +45,11 @@ async function start() {
     menu: false, // that menu is open
     display: rememberedDisplay(),
     folded: rememberedFolds(Object.keys(PLACEMENT)), // the intros that are folded away
-    ...atStart(i18n.locale),
-    // A first visit begins by choosing. With a Study saved here, the app opens as it did.
-    ...(!persistence.restored() && { screen: START }),
+    // A first visit begins by choosing. With a Study saved here, the app opens on
+    // it. A reload of a tab goes back to where the tab was.
+    ...restorePlace({ ...atStart(i18n.locale), ...(!persistence.restored() && { screen: START }) }, store.get()),
   };
+  const place = placeKeeper(ui);
 
   const find = (selector) => document.querySelector(selector);
   const focusById = (id) => document.getElementById(reachable(ui, id))?.focus();
@@ -83,6 +85,8 @@ async function start() {
     const ctx = context();
     document.title = pageTitle(ctx);
     morph(document.getElementById('app'), page(ctx, languages.list, language));
+    // Every change of what is on screen ends here. Not after Forget: the page is being left.
+    if (!persistence.forgotten()) place.keep();
     watchHeader();
     const now = resultStatus(ctx);
     const news = newsIn(shown, now);
@@ -399,7 +403,7 @@ async function start() {
     open: () => document.getElementById('open-file').click(),
     import: () => document.getElementById('import-file').click(),
     'paradigm-delete': () => { deleteParadigm(); },
-    'study-new': () => { newStudy(context(), { save: saveFirst, go, announce }); },
+    'study-new': () => { newStudy(context(), { save: saveFirst, forgetPlace: place.clear, go, announce }); },
     choose: (button) => {
       const picked = choose(store.get(), button.dataset.value);
       if (picked) go({ ...picked, screen: picked.scenarioId ? 'scenario' : 'paradigm' });

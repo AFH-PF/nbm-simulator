@@ -2,7 +2,7 @@
 
 <!-- Written by tests/helpers/review-table.js from app/i18n/en.json and no.json. Do not edit by hand. -->
 
-Every Norwegian text in the app that has no source and has not been approved yet: 636 texts. No text is waiting to be translated.
+Every Norwegian text in the app that has no source and has not been approved yet: 637 texts. No text is waiting to be translated.
 
 Where a row has […], a word quoted as a contrast is left out: read it under the same key in the language files.
 
@@ -518,6 +518,7 @@ Words quoted from the workbooks or from the seminar note are not in this table. 
 | `guide.open.file` | NB! Double-clicking `index.html` does not work. The page stays blank, because a browser does not let a page opened from disk load the rest of the app. | NB! Å dobbeltklikke på `index.html` virker ikke. Siden forblir blank, fordi en nettleser ikke lar en side som er åpnet fra disken, laste resten av appen. |
 | `guide.open.offline` | Either way, once the page has loaded, you can pull out the network cable. The app works without the internet for as long as the page stays open. At the web address, the workbooks and the PDFs still need a connection. | Uansett hvilken vei du velger: Når siden er lastet, kan du trekke ut nettverkskabelen. Appen virker uten internett så lenge siden er åpen. På nettadressen trenger arbeidsbøkene og PDF-ene fortsatt en tilkobling. |
 | `guide.open.move` | A Study is saved in your browser for one address. To take it from one to the other, save it as a Study file at the first address and open the file at the second. | En studie lagres i nettleseren din for én adresse. Vil du ta den med fra den ene til den andre, lagrer du den som studiefil på den første adressen og åpner filen på den andre. |
+| `guide.open.reload` | Reload a tab and you are on the same screen, with the same Paradigm and Scenario open. Each tab has its own place, until you close it. | Last en fane på nytt, og du er på samme skjermbilde, med det samme paradigmet og scenarioet åpent. Hver fane har sin egen plass, til du lukker den. |
 | `guide.open.loadError` | Reload the page. If it happens again at the web address, check your internet connection and try again later. On your own computer, check that the terminal from [Open the app](#open-the-app) is still running. | Last siden på nytt. Skjer det igjen på nettadressen, sjekker du internettforbindelsen og prøver igjen senere. På din egen datamaskin sjekker du at terminalvinduet fra [Åpne appen](#åpne-appen) fortsatt kjører. |
 | `guide.ex.title` | Exercises | Øvelser |
 | `guide.ex.intro` | Five exercises on Norway in 1990, each on a task of its own. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM\_Economic\_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself! | Fem øvelser på Norge i 1990, hver med sin egen oppgave. Hver av dem ender i tall som står på trykk i [NBM-rapporten](../sources/NBM\_Economic\_Report.pdf), så du trenger ikke ta vårt ord for noe. Legg rapporten ved siden av deg, regn, og se selv! |

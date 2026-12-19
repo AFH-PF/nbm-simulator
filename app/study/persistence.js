@@ -3,7 +3,8 @@
 // - The open Study is saved in the browser (localStorage) after every change,
 //   and restored the next time the app is opened.
 // - saveFile and openFile write and read the same state as a JSON file.
-// - forget removes everything the app has stored in this browser.
+// - forget removes everything the app has stored in this browser: in
+//   localStorage, and in the sessionStorage of the tab.
 // - importParadigm adds a Paradigm from a CSV file or a spreadsheet in NBM
 //   layout, and exportParadigm writes a CSV file.
 //
@@ -20,7 +21,7 @@ import { SPREADSHEET_EXTENSIONS, readParadigmSpreadsheet } from './spreadsheet.j
 import { MAX_PARADIGMS, parseStudy, validateStudy } from './study-file.js';
 
 export const STORAGE_KEY = 'nbm.study';
-/** Every key the app writes in the browser starts with this: the Study and the settings. */
+/** Every key the app writes in the browser starts with this: the Study, the settings and a tab's place. */
 export const STORAGE_PREFIX = 'nbm.';
 export const MAX_STUDY_BYTES = 5 * 1024 * 1024;
 export const MAX_CSV_BYTES = 1024 * 1024;
@@ -28,12 +29,18 @@ export const MAX_CSV_BYTES = 1024 * 1024;
 export const MAX_SPREADSHEET_BYTES = MAX_CSV_BYTES;
 export const FILE_NAME = 'nbm-study.json';
 
-function browserStorage() {
+function browserStorage(area) {
   try {
-    return globalThis.localStorage ?? null;
+    return globalThis[area] ?? null;
   } catch {
     return null; // storage is blocked
   }
+}
+
+/** Remove every key of the app's from one storage area. Throws if the browser refuses. */
+function removeOwnKeys(area) {
+  const keys = Array.from({ length: area.length }, (_, i) => area.key(i));
+  for (const key of keys.filter((k) => k.startsWith(STORAGE_PREFIX))) area.removeItem(key);
 }
 
 /**
@@ -93,7 +100,8 @@ export function nameFromFile(fileName) {
  * @param {object} [env] replaced in tests
  */
 export function createPersistence(store, {
-  storage = browserStorage(),
+  storage = browserStorage('localStorage'),
+  session = browserStorage('sessionStorage'), // of this tab
   download = browserDownload,
   events = globalThis.window ?? null,
   reload = () => globalThis.location.reload(),
@@ -156,6 +164,12 @@ export function createPersistence(store, {
   events?.addEventListener('storage', (event) => {
     if (event.newValue === null && event.key?.startsWith(STORAGE_PREFIX) && !forgotten) {
       forgotten = true;
+      // This tab's place is its own to remove: the other tab cannot.
+      try {
+        if (session) removeOwnKeys(session);
+      } catch {
+        // The browser refuses. The Study and the settings are gone all the same.
+      }
       reload();
     }
     if (forgotten || event.key !== STORAGE_KEY || event.newValue === null || event.newValue === last) return;
@@ -189,22 +203,23 @@ export function createPersistence(store, {
     },
 
     /**
-     * Remove the Study and every setting the app has stored in this browser.
-     * Nothing is saved after this, so the caller reloads the page.
+     * Remove the Study, every setting and this tab's place that the app has
+     * stored in this browser. Nothing is saved after this, so the caller reloads
+     * the page.
      * @returns {boolean} false if it could not be removed
      */
     forget() {
-      if (storage) {
-        try {
-          const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i));
-          for (const key of keys.filter((k) => k.startsWith(STORAGE_PREFIX))) storage.removeItem(key);
-        } catch {
-          return false;
-        }
+      try {
+        for (const area of [storage, session]) if (area) removeOwnKeys(area);
+      } catch {
+        return false;
       }
       forgotten = true;
       return true;
     },
+
+    /** Whether the data has been removed, so that nothing may be written back. */
+    forgotten: () => forgotten,
 
     async openFile(file) {
       const state = parseStudy(await readText(file, '.json', MAX_STUDY_BYTES, 'study'));

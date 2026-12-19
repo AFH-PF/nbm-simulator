@@ -39,10 +39,21 @@ The website is the folder `_site/`, which `scripts/build-site.js` builds: `app/`
 
 To see a change, edit the file, run `node scripts/build-site.js` again and reload the page. If nothing has changed, the browser has probably used its cache: reload without it (Ctrl+Shift+R in Chrome and Firefox).
 
-The open Study, the language and the [display settings](#display-settings) are kept in `localStorage`, under `nbm.study`, `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations` and `nbm.explanations`, and which [introductions](#explanations-and-claims) are folded under `nbm.intro.<screen>`, for example `nbm.intro.paradigm`. To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
+What the app keeps in the browser, and where:
+
+| What | Where | Keys | How long |
+|---|---|---|---|
+| The open Study | `localStorage`, shared by the tabs | `nbm.study` | Until it is removed |
+| The language and the [display settings](#display-settings) | `localStorage` | `nbm.language`, `nbm.digits`, `nbm.addresses`, `nbm.equations`, `nbm.explanations` | Until they are removed |
+| Which [introductions](#explanations-and-claims) are folded | `localStorage` | `nbm.intro.<screen>`, for example `nbm.intro.paradigm` | Until they are removed |
+| The [place](#screens) of a tab | `sessionStorage`, one for each tab | `nbm.place` | Until the tab is closed, so also over a reload |
+
+To start again as a new visitor, deleting the Study saved in this browser, run this in the browser's console and reload:
 
 ```js
-Object.keys(localStorage).filter((key) => key.startsWith('nbm.')).forEach((key) => localStorage.removeItem(key));
+for (const area of [localStorage, sessionStorage]) {
+  Object.keys(area).filter((key) => key.startsWith('nbm.')).forEach((key) => area.removeItem(key));
+}
 ```
 
 ## Test and lint it
@@ -73,6 +84,7 @@ What each test file is there to catch:
 | `study.test.js` | A built-in Paradigm differs from its workbook, or the store misbehaves. |
 | `pages.test.js` | `pages.yml` skips a step of `ci.yml`, asks for more permissions or leaves a folder out of its paths filter, or `_site/` holds more than the app and its documents. |
 | `persistence.test.js` | Saving and reopening changes a Study, or an invalid file or CSV gets in. |
+| `place.test.js` | A reload loses the screen, the Paradigm or the Scenario of a tab, a stored place that does not fit the Study is used, or New Study or **Forget this browser’s data** leaves it behind. |
 | `spreadsheet.test.js` | A spreadsheet gives other inputs than its workbook, a changed formula goes unnoticed, or a damaged or hostile file is taken, hangs or is refused with the wrong reason. |
 | `delete-paradigm.test.js` | Deleting a Paradigm removes more or less than the person confirmed, or the question says something else. |
 | `currency.test.js` | An amount is shown in another currency than its Paradigm's, or amounts in two currencies are subtracted. |
@@ -262,7 +274,7 @@ A method that refuses throws an `Error` with a code as its message, such as `unk
 
 The built-in Paradigms are in `app/study/builtin.js`, and the Study a new visitor gets is `freshStudy()` in `store.js`: `defaultStudy()` with nothing ticked in the Comparison. `examplesIn` says which of the NBM report’s three example Scenarios are still as `defaultStudy` has them.
 
-The display settings, the language, the open screen and what has been typed on the goal seek, sweep and New Paradigm screens are not part of the Study. The values that could be read from a new Paradigm’s fields are. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
+The display settings, the language, the [place](#screens) in the app and what has been typed on the goal seek, sweep and New Paradigm screens are not part of the Study. The values that could be read from a new Paradigm’s fields are. They live in `app/views/main.js`: the language in a variable of its own, the rest in `ui`.
 
 ## Saving, opening and importing
 `createPersistence(store)` in `app/study/persistence.js` connects a store to the browser and to files. Creating it loads the Study saved in the browser, if there is one, and from then on it saves after every change.
@@ -275,15 +287,16 @@ The display settings, the language, the open screen and what has been typed on t
 | `exportParadigm(id, { name, workbook })` | Downloads a Paradigm as CSV in the [NBM layout](#the-csv-layout), with its results. `name` becomes the file name, without the characters a file name cannot have. `workbook` is `{ labels, units }`, the workbook’s own words from `app/views/equations-data.js`. |
 | `removeParadigm(confirmed)` | Calls the store's `removeParadigm`. Returns `false` if the copy in the browser could not be updated. |
 | `restored()` | Whether there was a saved Study when the page was opened, readable or not. Where there was none, the app starts on **Choose a Paradigm**. |
-| `forget()` | Removes every `nbm.*` key from the browser: the Study and the settings. Nothing is saved after it, so the caller reloads the page. Returns `false` if the browser would not remove them. |
+| `forget()` | Removes every `nbm.*` key from the browser: the Study and the settings in `localStorage`, and this tab’s place in `sessionStorage`. Nothing is saved after it, so the caller reloads the page. Returns `false` if the browser would not remove them. |
+| `forgotten()` | Whether the data has been removed, here or in another tab, so that nothing may be written back. |
 | `status()` | `'on'`: changes are being saved in the browser. `'unavailable'`: the browser will not store them. `'unreadable'`: there is a saved Study that does not validate. It is left untouched, and nothing is saved until a Study file is opened. |
 | `subscribe(listener)` | Calls `listener` when `status()` changes. |
 
 A file that cannot be used changes nothing. The method rejects with a `FileError` from `app/study/file-error.js`, and the screen shows the text `file.error.<code>` from the language files.
 
-If another tab saves the Study, this one follows it. If another tab removes it, which only **Forget this browser's data** does, this one reloads, so that it does not write its own Study back.
+If another tab saves the Study, this one follows it. If another tab removes it, which only **Forget this browser's data** does, this one removes its own place and reloads, so that it does not write its own Study back.
 
-Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. What follows a yes is `newStudy` and `forgetData` in the same file. New Study replaces the Study with `freshStudy()` from `store.js` and goes to **Choose a Paradigm**. It does not touch the display settings or the language: each tab of the app has its own, read when the page is loaded, so a change made in one tab is not seen in another until that one is reloaded. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
+Both **New Study** and **Forget this browser's data** ask first, with `confirmReset` in `app/views/confirm-reset.js`, which offers **Save Study file**. What follows a yes is `newStudy` and `forgetData` in the same file. New Study replaces the Study with `freshStudy()` from `store.js`, removes the tab’s `nbm.place` and goes to **Choose a Paradigm**, which is then the place that a reload goes back to. It does not touch the display settings or the language: each tab of the app has its own, read when the page is loaded, so a change made in one tab is not seen in another until that one is reloaded. A saved Study that is `'unreadable'` is left as it is by New Study, and removed by `forget`.
 
 Every question in a dialog, also the one before a Paradigm is deleted and the one about the currency of a file, is asked with `ask` in `app/views/question.js`. Cancel, Esc and a click outside the box are all a no, and after a no it puts the focus on the button that opened the question, by its id. A new question needs such a button and a case in `tests/question.test.js`.
 
@@ -424,6 +437,8 @@ The context, `ctx`, has the `store`, the open `paradigm` and `scenario`, the `di
 The page is the header, the screen and the foot. The header has the numbered tabs, which are buttons marked with `aria-current="page"` and handled by the `screen` case of `onClick`, and **Working on**, which is `app/views/working-on.js`. That one list picks the Paradigm and, under it, a Scenario, for the screens in `SCREENS_WORKING_ON`. `selection` turns `ui.paradigmId` and `ui.scenarioId` into what is open, and `choose` turns a value of the list into a new selection and refuses what is not an option. A screen does not have a picker of its own for these. Its option values are `p:` and `s:` followed by the id, since a Paradigm and a Scenario in a file can have the same id.
 
 The name **Cogrips-NBM** in the header is the way home, to **Choose a Paradigm**. It is a button with `data-action="goto"` and `data-screen="start"`, named “Cogrips-NBM, go to Choose a Paradigm” and drawn without a box, so that it does not look like a tab. It goes there with `go` in `app/views/navigate.js`, as any choice on a page that leads to another screen does: the Study, what is picked in it and the settings stay as they are. `atStart` in the same file is what is open at the start of a visit and of a new Study.
+
+The place in the app is kept for each tab by `app/views/place.js`, in `sessionStorage` under `nbm.place`: `screen`, `paradigmId`, `scenarioId`, `instrument`, `measure`, `mode`, `base` and, of `sweep`, `cell`, `mode` and `measure`. Nothing typed is in it, and no open ⓘ text, error or notice. `placeKeeper` writes it after a render in which it has changed, and `restorePlace` reads it once, after the Study has been restored. A stored value is untrusted: each part is used only if it is valid in that Study, so a deleted Paradigm or Scenario falls back to what `atStart` has. Another choice that a reload should keep goes in both functions, with the values it is allowed to have, and in `tests/place.test.js`.
 
 The Paradigms and Scenarios in the Comparison and in the report are one selection, `comparison.columns`. `study.excluded` can only hold `'comparison'` now, the table and the figure of the report. A Study file from before, with a column left out of the report, is read with that column left out of the Comparison.
 

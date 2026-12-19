@@ -128,6 +128,7 @@ describe('New Study, run', () => {
     const said = [];
     const done = newStudy(contextFor(app, i18n), {
       save: async () => { saved += 1; },
+      forgetPlace: () => storage.removeItem('nbm.place'),
       go: (change) => go(app.ui, change, show),
       announce: (key) => said.push(key),
     });

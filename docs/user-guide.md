@@ -64,6 +64,8 @@ Either way, once the page has loaded, you can pull out the network cable. The ap
 
 A Study is saved in your browser for one address. To take it from one to the other, save it as a Study file at the first address and open the file at the second.
 
+Reload a tab and you are on the same screen, with the same Paradigm and Scenario open. Each tab has its own place, until you close it.
+
 ## What the model does
 The model bakes a cake and shares it out. The cake is what the economy produces in one year. 19 numbers, called the inputs, describe the economy, and everything else the model calculates from them. It is four simple questions:
 
@@ -379,7 +381,7 @@ So, according to the model, the billion gives about 7,000 work-years when nobody
 ## The screens
 
 ### Choose a Paradigm
-This is where you begin: the first time you open the app, after [New Study](#new-study), and after [Forget this browser’s data](#your-data). Come back to it at any time with **Choose a Paradigm…**, the first item under **Working on**. It has no number among the tabs. When you have work saved in this browser, the app opens where the work is, not here.
+This is where you begin: the first time you open the app, after [New Study](#new-study), and after [Forget this browser’s data](#your-data). Come back to it at any time with **Choose a Paradigm…**, the first item under **Working on**. It has no number among the tabs. When you have work saved in this browser, the app opens where the work is, not here. And when you reload a tab, you are back where that tab was.
 
 On the left are the Paradigms. Under **Workbooks** are the three that come with the app, each with its economy, year, price base year, currency and workbook. Under Norway 1990 stand the NBM report’s three example Scenarios. Under **Your Paradigms** are the ones you have made or imported. Press a Paradigm to open it, or a Scenario to open that.
 
@@ -619,7 +621,7 @@ NB! If the app says that there is a saved Study that it cannot read, New Study l
 ### 7. Learn
 Never done anything like this before? Start here. The walkthrough takes you through one experiment on the 1990 economy in six steps, as in the [task on competition and jobs](#does-stronger-competition-give-more-jobs). **Back** takes you back a step, and **Start again** at the end takes you back to the beginning. With **Explanations** on, **How this works** stands under the title.
 
-It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place is kept while you visit other screens, and lost if you reload the page.
+It calculates on its own copy of the economy, so nothing you do there changes your Study. Your place in it is kept while you visit other screens, and lost if you reload the page: you are back on **Learn**, at the start of it.
 
 ### 8. Sources
 Don’t take our word for it. Here is everything the app is built on, so that you can check it, and us: **The model (J. H. Østmoe, NØI-INDECO)**, **Reports that use the model**, **αναρχία.ελ** and **This software**.
@@ -772,8 +774,9 @@ What you calculate is your own business.
 
 - Nothing is sent anywhere: not to us, not to the top, not to anybody. There are no accounts and no tracking.
 - Your Study, your display settings and your language are saved in this browser, so they are there when you come back.
+- Where you are is remembered too, for each tab by itself: the screen, the Paradigm and the Scenario, and what you have chosen on **Goal seek**, **Sweep** and **Comparison**. So a reload takes you back there. It is gone when you close the tab. NB! What you have typed to ask a question, such as the target on **Goal seek** or the values on **Sweep**, is not kept.
 - What is saved stays on this device. NB! Anyone who uses the same browser profile can see it.
-- **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show**, **Language** and which introductions you have folded. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
+- **Forget this browser’s data**, at the bottom of every screen, removes all of it: your Study, **Digits**, **Show**, **Language**, which introductions you have folded and where you are. The app then loads as on a first visit, and so do other tabs that have it open. It asks first, and offers **Save Study file**. Study files you have saved are not touched. This is the button to press on a computer you share.
 - If you clear the browser's data for the site, it is gone too, and the app starts again with the built-in examples. To keep a copy, [save a Study file](#save-and-open).
 
 ## Åpne appen
@@ -803,6 +806,8 @@ NB! Å dobbeltklikke på `index.html` virker ikke. Siden forblir blank, fordi en
 Uansett hvilken vei du velger: Når siden er lastet, kan du trekke ut nettverkskabelen. Appen virker uten internett så lenge siden er åpen. På nettadressen trenger arbeidsbøkene og PDF-ene fortsatt en tilkobling.
 
 En studie lagres i nettleseren din for én adresse. Vil du ta den med fra den ene til den andre, lagrer du den som studiefil på den første adressen og åpner filen på den andre.
+
+Last en fane på nytt, og du er på samme skjermbilde, med det samme paradigmet og scenarioet åpent. Hver fane har sin egen plass, til du lukker den.
 
 | Appen sier | Dette gjør du |
 |---|---|

@@ -49,18 +49,21 @@ export async function confirmReset(ctx, { title, text, confirm, save, opener }) 
 }
 
 /**
- * New Study: ask, and after a yes replace the Study and go to Choose a Paradigm.
+ * New Study: ask, and after a yes replace the Study, forget the tab's place in
+ * the old one and go to Choose a Paradigm.
  * The display settings and the language stay as they are.
  * @param ctx see `context` in main.js
- * @param {object} page `save` as above, `go` to another screen and `announce` a text
+ * @param {object} page `save` as above, `forgetPlace`, `go` to another screen
+ *   and `announce` a text
  */
-export async function newStudy(ctx, { save, go, announce }) {
+export async function newStudy(ctx, { save, forgetPlace, go, announce }) {
   const sure = await confirmReset(ctx, {
     title: 'newStudy.title', text: ['newStudy.text', 'newStudy.stays'], confirm: 'newStudy.confirm', save,
     opener: 'new-study',
   });
   if (!sure) return;
   ctx.store.replace(freshStudy());
+  forgetPlace();
   go({ ...atStart(ctx.i18n.locale), screen: START });
   announce('newStudy.done');
 }
