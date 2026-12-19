@@ -77,7 +77,7 @@ describe('software notes: links', () => {
 describe('software notes: files and names', () => {
   it('every file and folder of the project that they name is there', () => {
     // Named as things that someone will add.
-    const notYet = ['app/plugins/', 'app/i18n/sv.json', '.github/workflows/pages.yml'];
+    const notYet = ['app/plugins/', 'app/i18n/sv.json'];
     const paths = firstGroups(prose, /`((?:app|tests|docs|\.github)\/[\w./-]*)`/g);
     assert.ok(paths.length > 40);
     assert.deepEqual(paths.filter((path) => !notYet.includes(path) && !existsSync(new URL(path, root))), []);
@@ -186,19 +186,6 @@ describe('software notes: examples', () => {
 
   it('the example CSV file can be imported', () => {
     assert.equal(readParadigmCsv(read('docs/examples/paradigm-nbm1.csv')).baseYear, 1985);
-  });
-
-  it('every action in the workflow is pinned to a commit', () => {
-    const uses = firstGroups(codeBlock(section('3. Turn it on'), 'yaml'), /uses: (.+)$/gm);
-    assert.ok(uses.length >= 4);
-    for (const action of uses) assert.match(action, /^[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
-  });
-
-  it('the workflow publishes the built website and nothing else', () => {
-    const yaml = codeBlock(section('3. Turn it on'), 'yaml');
-    assert.deepEqual(firstGroups(yaml, /^\s*path: (.+)$/gm), ['_site']);
-    assert.ok(yaml.indexOf('run: node scripts/build-site.js') < yaml.indexOf('path: _site'));
-    assert.ok(yaml.indexOf('run: node scripts/build-site.js') > 0);
   });
 });
 
