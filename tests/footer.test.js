@@ -156,9 +156,17 @@ describe('the name of the app', () => {
   const interfaceText = (dict) => Object.entries(dict).filter(([key]) => key !== '_meta')
     .map(([key, entry]) => [key, typeof entry === 'string' ? entry : entry.text]);
 
+  // The repository and the web address are still called nbm-simulator.
+  const named = (text) => /simulat/i.test((text ?? '').replace(/(https?:\/\/|github\.(com|io)\/)[\w./-]*/g, ''));
+
+  it('only a web address may say it', () => {
+    assert.equal(named('Open <https://afh-pf.github.io/nbm-simulator/> in a browser.'), false);
+    assert.equal(named('Welcome to the NBM Simulator, at https://example.org/.'), true);
+  });
+
   for (const [lang, dict] of Object.entries({ en, no })) {
     it(`no text says “simulator” (${lang})`, () => {
-      assert.deepEqual(interfaceText(dict).filter(([, text]) => /simulat/i.test(text ?? '')), []);
+      assert.deepEqual(interfaceText(dict).filter(([, text]) => named(text)), []);
     });
     it(`the name, every title and the newer-version message say Cogrips-NBM (${lang})`, () => {
       const texts = Object.fromEntries(interfaceText(dict));
