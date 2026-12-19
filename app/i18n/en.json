@@ -565,6 +565,7 @@
   "guide.open.file": "NB! Double-clicking `index.html` does not work. The page stays blank, because a browser does not let a page opened from disk load the rest of the app.",
   "guide.open.offline": "Either way, once the page has loaded, you can pull out the network cable. The app works without the internet for as long as the page stays open. At the web address, the workbooks and the PDFs still need a connection.",
   "guide.open.move": "A Study is saved in your browser for one address. To take it from one to the other, save it as a Study file at the first address and open the file at the second.",
+  "guide.open.reload": "Reload a tab and you are on the same screen, with the same Paradigm and Scenario open. Each tab has its own place, until you close it.",
   "guide.open.loadError": "Reload the page. If it happens again at the web address, check your internet connection and try again later. On your own computer, check that the terminal from [Open the app](#open-the-app) is still running.",
   "guide.ex.title": "Exercises",
   "guide.ex.intro": "Five exercises on Norway in 1990, each on a task of its own. Every one of them ends in numbers that are printed in the [NBM report](../sources/NBM_Economic_Report.pdf), so you do not have to take our word for anything. Lay the report beside you, do the sums, and see for yourself!",
